@@ -1,0 +1,22 @@
+# Kirby's Dream Course / Kirby Bowl: codes and secrets
+
+Read from the code of the US, European and Japanese Super NES carts and tested in Mesen 2.
+Full notes: [docs/kdc.md](docs/kdc.md). Codes as data: [docs/kdc_codes.json](docs/kdc_codes.json).
+
+- ★ **Soft reset:** hold L + R + Select + Start during play (all three carts).
+- ★ **Unlock everything:** `6DAD-4761` `6DA7-4FA1` (map select, sound room, dance select, extra courses) and
+  `6DEC-3DA1` (every course on the map), with Japanese versions.
+- ★ **Every enemy gives the ability you pick:** three Game Genie codes, same in all three carts (ability numbers
+  read from the game's demos).
+- ★ **IPS patches** in `patches/`: unlock everything (US/Europe and Japan) and the Japanese debug menu.
+- ★ **Hold Y + B on OK** when naming a new member: saved, back to the members list instead of the course map.
+- ★ **Japanese debug menu without a patch:** `A487-44D0` `E787-4400` `6687-4460` make Start open it.
+- ★ **Japanese map select and sound test:** `0F3E-1F67` `3F3E-1FA7` replace the course select.
+- ★ **New Game Genie codes:** no life lost when the tomatoes run out (`C2E5-4F64`), shot counter frozen (`82AD-14AF`),
+  and the official US codes moved to the Japanese cart.
+- ★ The Japanese cart once kept its debug settings in the save file; the loader is still there, uncalled.
+- ★ Controller 2's X button is read during the King Dedede fight and flips a flag nothing uses.
+
+Codes page: `index.html` (works offline and installs as an app; built by `python tools/build_codes.py` then `python tools/build_page.py`).
+
+ROMs are not included: put them in `roms/`. Tools are described at the end of the notes.

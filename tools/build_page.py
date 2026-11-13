@@ -1,0 +1,17 @@
+"""Build index.html from tools/page_template.html and docs/kdc_codes.json (python tools/build_codes.py writes that).
+
+    python tools/build_page.py
+"""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+codes = json.loads((ROOT / "docs" / "kdc_codes.json").read_text(encoding="utf-8"))
+for c in codes:
+    assert set(c["versions"]) <= {"US", "EU", "JP"} and c["verified"] in ("mesen", "code"), c
+    assert "img" not in c or (ROOT / "docs" / "img" / c["img"]).exists(), c
+js = json.dumps(codes, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
+html = (ROOT / "tools" / "page_template.html").read_text(encoding="utf-8").replace("/*DATA*/null", js)
+with open(ROOT / "index.html", "w", encoding="utf-8", newline="\n") as f:
+    f.write(html)
+print("index.html: %d codes" % len(codes))

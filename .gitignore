@@ -1,0 +1,7 @@
+# ROMs, extracted game data and saved reference pages stay local
+roms/
+res/
+disasm/**/*.asm
+
+__pycache__/
+.claude/
