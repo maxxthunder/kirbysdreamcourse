@@ -6,6 +6,8 @@ N = ["R", "L", "X", "A", "Right", "Left", "Down", "Up", "Start", "Select", "Y", 
 d = open(sys.argv[1], "rb").read()
 adr = lambda o: 0x800000 | (o // 0x8000) << 16 | 0x8000 | o % 0x8000
 PADS = {0x4F: "held1", 0x51: "held2", 0x5F: "new1", 0x61: "new2", 0x57: "rep1", 0x59: "rep2", 0x67: "held", 0x6B: "new", 0x69: "rep"}
+if "Proto" in sys.argv[1]:  # Special Tee Shot keeps its pads lower
+    PADS = {0x51: "held1", 0x53: "held2", 0x55: "rep1", 0x57: "rep2", 0x59: "new1", 0x5B: "new2", 0x5D: "held", 0x5F: "rep", 0x61: "new"}
 
 
 def padload(o):

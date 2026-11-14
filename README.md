@@ -17,6 +17,10 @@ Full notes: [docs/kdc.md](docs/kdc.md). Codes as data: [docs/kdc_codes.json](doc
 - ★ The Japanese cart once kept its debug settings in the save file; the loader is still there, uncalled.
 - ★ Controller 2's X button is read during the King Dedede fight and flips a flag nothing uses.
 
+**Special Tee Shot prototype** ([docs/tee.md](docs/tee.md)), the game Dream Course grew out of: ★ a tile viewer nothing
+calls, ★ an input recorder switched by the first ROM byte, ★ placeholder hole names (MAP0A, EE, DD, HOLEXA…) that
+show on screen, and ★ the soft reset, which here returns to the class select.
+
 Codes page: `index.html` (works offline and installs as an app; built by `python tools/build_codes.py` then `python tools/build_page.py`).
 
 ROMs are not included: put them in `roms/`. Tools are described at the end of the notes.

@@ -44,6 +44,8 @@ for c, e in [("D0A9-4F6D", "Start with 5 lives"), ("D1A9-4F6D", "Start with 7 li
              ("82E2-4DD4", "Don't lose a life from falling out of bounds")]:
     add(c, e, ["US", "EU"], "known", "mesen" if c in ("D6A9-4F6D", "DFAD-1F0D", "82CD-4D0E") else "code", "Official Game Genie code; the European cart has the same bytes", G)
 
+add("Hold L + R + Select + Start", "Soft reset to SELECT CLASS, during play", ["TEE"], "new", "mesen", "tools/tests/tee_reset.lua", "Button codes")
+
 NAMES = ["Stone", "Parasol", "Fireball", "Needle", "Tornado", "Wheel", "Freeze", "Hi-Jump", "Spark", "UFO"]
 for n, name in enumerate(NAMES, 1):
     gg = " + ".join(encode(a, v) for a, v in [(0x828A4F, 0xA9), (0x828A50, n), (0x828A51, 0x00)])

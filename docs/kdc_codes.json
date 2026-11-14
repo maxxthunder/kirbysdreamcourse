@@ -367,6 +367,17 @@
   "section": "Game Genie"
  },
  {
+  "code": "Hold L + R + Select + Start",
+  "effect": "Soft reset to SELECT CLASS, during play",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "tools/tests/tee_reset.lua",
+  "section": "Button codes"
+ },
+ {
   "code": "CB60-C7AC + DF69-CDDC + DD69-CD0C",
   "effect": "Every enemy gives Stone",
   "versions": [

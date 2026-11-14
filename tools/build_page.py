@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 codes = json.loads((ROOT / "docs" / "kdc_codes.json").read_text(encoding="utf-8"))
 for c in codes:
-    assert set(c["versions"]) <= {"US", "EU", "JP"} and c["verified"] in ("mesen", "code"), c
+    assert set(c["versions"]) <= {"US", "EU", "JP", "TEE"} and c["verified"] in ("mesen", "code"), c
     assert "img" not in c or (ROOT / "docs" / "img" / c["img"]).exists(), c
 js = json.dumps(codes, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
 html = (ROOT / "tools" / "page_template.html").read_text(encoding="utf-8").replace("/*DATA*/null", js)
