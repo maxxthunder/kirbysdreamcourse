@@ -1,8 +1,10 @@
--- US/EU leftover debug flag $EDEF (the Japanese ANG-DIR), held at FLAG (default 1) from power-on. Its only test is at
--- the start of a title-screen demo ($80F1B5). Shots of the first demo every 40 frames; prints whether the skipped
--- calls ran.
-MAXF = 2600
-watch(0x80F1BA) watch(0x80F1B5)
-emu.addEventCallback(function() emu.writeWord(0xEDEF, FLAG or 1, W) end, emu.eventType.startFrame)
-wait(1540) for i = 1, 16 do wait(40) S(string.format('d%02d', i)) end
-at(function() print('flag', FLAG or 1, 'test', hits[0x80F1B5], 'music call', hits[0x80F1BA]) end)
+-- US/EU leftover debug flag $EDEF (the Japanese ANG-DIR, $ED35 there), held at FLAG from power-on when FLAG is set.
+-- Its only test ($80F1B5) runs as a demo starts: when set, the task that draws the controller picture ($849426) is
+-- not started and its graphics are not loaded. Plays the Stone demo from DEMO PLAY; shots every 150 frames.
+MAXF = 4000
+watch(0x80F1B5) watch(0x80F1BA)
+if FLAG then emu.addEventCallback(function() emu.writeWord(0xEDEF, FLAG, W) end, emu.eventType.startFrame) end
+wait(600) press({start=true}) wait(200) press({down=true}) wait(20) press({down=true}) wait(20) press({a=true}) wait(250)
+press({down=true}) wait(25) press({down=true}) wait(25) press({a=true})
+for i = 1, 8 do wait(150) S('a' .. i) end
+at(function() print('flag', FLAG, 'test', hits[0x80F1B5], 'controller task started', hits[0x80F1BA]) end)

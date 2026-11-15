@@ -35,7 +35,7 @@ for c, n, v in [("D083-37D4", 5, "code"), ("D183-37D4", 7, "code"), ("D683-37D4"
     add(c, f"Start with {n} lives", ["JP"], "new", "mesen", "80BBEC; port of the official US code", G)
 add("82CB-CD63", "Infinite tomatoes", ["JP"], "new", "mesen", "83AA92:BD; port of the official US code", G)
 add("82C6-CD03", "Never gain tomatoes (not even the refill after a lost life)", ["JP"], "new", "mesen", "83AA81:BD; port of the official US code", G)
-add("C265-44A1", "No life lost out of bounds", ["JP"], "new", "code", "81887B:AD; port, not run", G)
+add("C265-44A1", "No life lost out of bounds", ["JP"], "new", "mesen", "81887B:AD; port of the official US code. tools/tests/oob.lua", G)
 for c, n in [("DF8B-44A7", 1), ("D48B-44A7", 2), ("D78B-44A7", 3)]:
     add(c, f"Start with {n} tomato{'es' if n > 1 else ''}", ["JP"], "new", "mesen", "80BC9B; port of the official US code", G)
 for c, e in [("D0A9-4F6D", "Start with 5 lives"), ("D1A9-4F6D", "Start with 7 lives"), ("D6A9-4F6D", "Start with 9 lives"),
@@ -49,9 +49,13 @@ add("Hold L + R + Select + Start", "Soft reset to SELECT CLASS, during play", ["
 NAMES = ["Stone", "Parasol", "Fireball", "Needle", "Tornado", "Wheel", "Freeze", "Hi-Jump", "Spark", "UFO"]
 for n, name in enumerate(NAMES, 1):
     gg = " + ".join(encode(a, v) for a, v in [(0x828A4F, 0xA9), (0x828A50, n), (0x828A51, 0x00)])
-    add(gg, f"Every enemy gives {name}", ALL, "new", "mesen" if name == "Needle" else "code",
+    add(gg, f"Every enemy gives {name}", ALL, "new", "mesen",
         f"828A4F:A9 828A50:{n:02X} 828A51:00, the same in all three carts. From the code, enemies that normally give nothing give {name} too", "Abilities",
         "ability_needle.png" if name == "Needle" else None)
+add(" + ".join(encode(a, v) for a, v in [(0x828A4F, 0xA9), (0x828A50, 0x0B), (0x828A51, 0x00)]), "Every enemy starts the ability roulette",
+    ALL, "new", "mesen", "828A50:0B. Press A to stop it on the ability showing; left alone it stops after 5 seconds. tools/tests/roulette.lua", "Abilities", "roulette.png")
+add("Action Replay 7EEDEF01", "The demos in DEMO PLAY run without the controller picture", ["US", "EU"], "new", "mesen",
+    "A debug flag left from the Japanese cart (ANG-DIR). tools/tests/angdir.lua", "Debug", "angdir.png")
 
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "kdc_codes.json")
 json.dump(C, open(out, "w", encoding="utf-8"), indent=1, ensure_ascii=False)

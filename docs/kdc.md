@@ -42,11 +42,17 @@ the real state. Whether a hole played under them saves medals normally was not c
 ## Switched-off flags
 
 `tools/unset.py` lists flags that traced code tests and nothing in the ROM writes. In the US and European carts there
-is one: ★ `$EDEF`, tested at `$80F1B5` just before a hole starts. It is the Japanese ANG-DIR debug flag left behind at
-a new address; when set, the hole's opening music and the call after it are skipped. Japan: none beyond the debug
-menu's own flags. Its only test runs as each title-screen demo starts (not in a played game). With Action Replay
-`7EEDEF01` held in Mesen the demo's music request is skipped and the picture is the same frame for frame; the audio
-itself was not checked (`tools/tests/angdir.lua`).
+is one: ★ `$EDEF`, tested at `$80F1B5` as a demo starts. It is the Japanese ANG-DIR debug flag (`$ED35` there, tested
+at `$80EDCB`) left behind at a new address. When it is set the game does not start the task that draws the controller
+picture (`$849426`, which lights each button the demo presses) and does not load its graphics. Japan: none beyond the
+debug menu's own flags.
+
+★ Action Replay `7EEDEF01` (US / Europe): the demos in DEMO PLAY run without the controller picture. Run in Mesen on
+the US and European carts with the Stone demo (`tools/tests/angdir.lua`); left without the flag, right with it. Nothing
+else on screen changed. The title-screen
+demos never show the controller, so nothing changes there. The Japanese flag was not run.
+
+![controller picture gone](img/angdir.png)
 
 ## ★ Japanese debug menu and map select, without a patch
 
@@ -87,8 +93,8 @@ What the live flags change on screen was not tested.
 ## Game Genie codes
 
 Each code changes one ROM byte. "Verified" means run in Mesen in a one-player game on that cart
-(`tools/tests/codes.lua`), with the copy-protection result `$3798` still 0. "Ported" means the same instruction was
-found at the Japanese address but the code was not run.
+(`tools/tests/codes.lua`), with the copy-protection result `$3798` still 0. The Japanese ports are the same instruction found
+at the Japanese address.
 
 | Effect | US / Europe | Japan | Status |
 |---|---|---|---|
@@ -97,7 +103,7 @@ found at the Japanese address but the code was not run.
 | Start with 5 / 7 / 9 lives | `D0A9-4F6D` `D1A9-4F6D` `D6A9-4F6D` (official) | ★ `D083-37D4` `D183-37D4` `D683-37D4` | Japan new; all three verified in Japan, 9 lives on all three carts |
 | Infinite tomatoes | `82CF-4D6E` (official) | ★ `82CB-CD63` (`83AA92:BD`) | Japan new, verified |
 | Never gain tomatoes | `82CD-4D0E` (official) | ★ `82C6-CD03` (`83AA81:BD`) | Japan new, verified; the official code too. Both also stop the refill to 4 after a lost life |
-| No life lost out of bounds | `82E2-4DD4` (official) | ★ `C265-44A1` (`81887B:AD`) | Japan ported, not run: a scripted shot never left the course |
+| No life lost out of bounds | `82E2-4DD4` (official, `80F8D0:BD`) | ★ `C265-44A1` (`81887B:AD`) | Japan new, verified: a fly shot off the first hole cost a life on the plain cart and none with the code (`tools/tests/oob.lua`) |
 | Start with 1 / 2 / 3 tomatoes ("strawberries" in the official list) | `DFAD-1F0D` `D4AD-1F0D` `D7AD-1F0D` (official) | ★ `DF8B-44A7` `D48B-44A7` `D78B-44A7` | Japan new; all three verified in Japan, 1 tomato on the US cart |
 
 The official codes are for the US cart; the European cart has the same bytes at the same addresses, and the three
@@ -124,15 +130,30 @@ there make every enemy give one chosen ability. Same address in all three carts:
 | Stone / Parasol / Fireball / Needle / Tornado | `CB60-C7AC` `DD69-CD0C` plus `DF69-CDDC` / `D469-CDDC` / `D769-CDDC` / `D069-CDDC` / `D969-CDDC` |
 | Wheel / Freeze / Hi-Jump / Spark / UFO | `CB60-C7AC` `DD69-CD0C` plus `D169-CDDC` / `D569-CDDC` / `D669-CDDC` / `DB69-CDDC` / `DC69-CDDC` |
 
-Needle was run on all three carts through the Stone demo (its recorded shot hits an enemy): Kirby got Needle and the
-HUD showed it (`tools/tests/ability.lua`). The other nine are the same code with another number, not run.
+All ten were run on all three carts through the Stone demo (its recorded shot hits an enemy): Kirby got the chosen
+ability each time and the HUD showed it (`tools/tests/ability.lua`).
 
 ![Needle from the Stone demo's enemy](img/ability_needle.png)
 
-★ Ability `$0B` is not an ability: an enemy carrying it starts a roulette (`$828DD2`) that steps the pending ability
-through 0–10 every three frames, flipping the HUD icon. With the three-byte code set to `$0B`, the demo's hit
-started it and it was still spinning when the demo ended. Whether a button stops it, and whether any enemy in the
-game carries `$0B`, was not found; it may be what the unused Mix icon was for.
+### The ability roulette
+
+Ability `$0B` is not an ability: an enemy carrying it starts a roulette (`$828DD2`). The pending ability steps through
+none, Stone … UFO every three frames with a tick (sound `$43`, named MIX in the Japanese sound test) and the HUD icon
+flips with it. A on the current player's pad stops it on the ability showing; left alone it stops by itself after
+100 steps (300 frames), one step past where it started. Stopping on "none" gives nothing.
+
+The table at `$82B6EB` gives each enemy type (`$40`–`$57`) its ability, and only type `$57` carries `$0B`. It is part
+of the normal game: the roulette ran in an unchanged two-player game during the coverage runs below. What is new is
+how it works and the code: ★ `CB60-C7AC` `DD69-CD0C` `D869-CDDC` (`828A50:0B`) makes every enemy start
+the roulette, in all three carts.
+
+Run on all three carts in a played one-player game (`tools/tests/roulette.lua`): hands off, it ran 300 frames and
+ended on Stone; with A pressed 40 frames in it stopped at once on Parasol and the HUD showed Parasol.
+
+![Parasol from the roulette](img/roulette.png)
+
+Ability values `$0C`–`$15` are not abilities either: `$80C840` treats `$0E` and `$10` as two special states of
+Kirby and ignores the rest. Their meaning was not worked out.
 
 ### Start on any hole
 
@@ -160,8 +181,14 @@ second checksum that guards the first was not located.
 
 `$81EA36` / near `$88CE00`. The sequence is only watched while (`$81EB7B`) the cursor is on file 5, file 5 exists and
 the save is not marked `$9999`. Y, B, A, X step the medal of courses 1–4 (5–8 with L held) and recompute that block's
-checksum; Up/Down add to the courses-cleared word (`$700018` / `$700008`) and do **not** recompute anything. Why only
-the US and European saves are reported to be erased by that was not worked out.
+checksum; Up/Down add to file 5's first word (`$700018` / `$700008`; `$9999` there means "no file") and do **not** recompute
+anything.
+
+★ That is why Up/Down erase the file on the US and European carts only: their file checksum (`$81C4B7`) adds in that
+word, and the Japanese one (`$88A878`) does not. The next time the game starts, the checksum no longer matches and the
+file is cleared. Run in Mesen (`tools/tests/medal_erase.lua`): a new file 1 with 1 added to its word in battery RAM
+was gone after a reset on the US and European carts (word back to `$9999`), and still there on the Japanese cart and
+on a US cart reset without the change.
 
 ## ★ Controller 2 in the King Dedede fight
 
@@ -171,6 +198,78 @@ but in about 1,700 frames of play nothing else in RAM changed and nothing read t
 nothing behind it. Later phases of the fight and a won fight were not covered. The fight was reached by writing 8 to `$D7BC` and
 `$D7BE` and 16 to `$D7C0` on the course map of a save that already had a member; the same writes on a blank save
 did not start it, so no helper for it is kept.
+
+## ★ Routines nothing reaches
+
+`tools/orphans.py` lists traced routines that no reached code calls, no pointer names, and that never ran in five
+coverage runs of the US cart (`tools/emu/cov.lua`, 60,000 frames each: random pad from the title, from the title with
+everything unlocked, from a one-player and a two-player game, and the attract demos left alone). The two title runs
+went to a black screen early and added little. 73 pieces were left; most are the tracer misreading code that follows data. The ones that are real, from the code only (no call or
+jump to them anywhere in the ROM, and no pointer in their bank):
+
+| Address (US / Europe; Japan) | What it is |
+|---|---|
+| `$83B190`, `$83B1A1`, `$83B1B2` (`$83B017`, `$83B028`, `$83B039`) | A three-digit number drawn in sprites at the top left (`$83B190`) or top right (`$83B1A1`) of the screen, value in A. No caller in any cart: a debug read-out |
+| `$82F302` (`$82C688`) | Fills some twenty of the shot's working values with `$9999`, the game's "nothing here" marker. No caller |
+| `$80F79F` (`$81874A`) | Copies the shot's working values back into the current player's slots. No caller |
+| `$808EDD` | Builds a list of the numbers 0 to A−1 in random order at `$379A`. No caller |
+
+Not covered by the runs: the title menus beyond the first screens, later courses, the King Dedede fight, DEMO PLAY,
+the sound room and the endings, so a
+routine used only there would still be listed, and nothing like the prototype's tile viewer turned up.
+
+## ★ Sounds
+
+Read from the code, not run. Sound effects are requested through `$80B542` (Japan `$80B721`) with a number from `$01`
+to `$7D`; music through `$80B4AC` (`$80B68B`) with `$7E` and up. The SOUND ROOM passes its number straight to the
+same routines, so it can play every effect and every track; nothing is hidden from it.
+
+Five effects have no request anywhere that was found, in any cart: no load before a call, no entry in the sound
+tables that were identified, and none in the bank `$87` scripts. Names are from the Japanese sound test's table
+(`$88E818`):
+
+| Effect | Name |
+|---|---|
+| `$0A` | BUTUKAR2 |
+| `$12` | DE TOBI |
+| `$56` | SELECT STOP |
+| `$5D`, `$5E` | SPIN Y, SPIN Y2 |
+
+A table or computed number that was missed is not ruled out. The unused title jingle (track `$81`, BYOON in Japan)
+is known; in the US and European carts no request for it was found, while the Japanese cart has one at `$889D18`.
+The Japanese cart has 34 tracks, the others 33
+(Japan's OPENING DEMO, `$83`, is missing, so later numbers are one lower); the other 33 are byte for byte the same.
+
+Track names in the Japanese sound test, by number: `7E` MUON, `7F` MEDAL, `80` EPILOGUE, `81` BYOON, `82` TITLE,
+`83` OPENING DEMO, `84` PRESENT FOR YOU, `85` YAMAYAMA, `86` ISHIKAWA, `87` DAMEDAME, `88` SAWAYAKA, `89` NIGIYAKA,
+`8A` NORMAL, `8B` WHITE, `8C` SAIGO, `8D` YUMEYUME, `8E` CDANCE, `8F` CONTINUE, `90` OB, `91` OB2, `92` SCORE,
+`93` NEXT HOLE, `94` EYECATCH, `95` NAME, `96` COURSE 1P, `97` COURSE 2P, `98` CUPIN, `99` CUPONE, `9A` GAME 0,
+`9B` BOSS DEDEDE, `9C` BOSS KITA, `9D` BOSS DETA, `9E` BOSS BKHT, `9F` GAME OVER.
+
+## ★ Leftover screens and text
+
+Read from the data, not shown in an emulator.
+
+- **The debug map select screen is still in the US and European carts.** Its tilemap (US `$949CFF`, Europe
+  `$949F64`) and its tile graphics (US `$94EBAB`, Europe `$94EF59`) unpack to exactly the bytes the Japanese cart
+  loads for its map select (`$96CA01`, `$979278`): MAP SELECT, CLASS, HOLE NUM, SOUND TEST, SOUND, MUSIC, VOLUME.
+  The code that used them is gone and no pointer to either block is left.
+- **Japanese cart, a "closed" notice.** `$83BBEC` holds a message saying the place is closed for refurbishment and
+  to please come again. It belongs to a menu entry at `$83B7D9`, straight after the MAP SELECT entry, and nothing
+  points at that entry. Not in the other carts.
+- **Japanese cart, draft medal messages.** After the six medal messages in use (table `$84F05E`), `$84F383`–`$84F4E5`
+  holds more with no pointer: one about watching Kirby's dances, and one saying gold medals on every course make
+  EXTRA playable in MAP SELECT.
+- **Japanese cart, spare course data.** Bank `$A5` has a second copy of 32 course headers (MAP00–MAP37, `$A5F347`)
+  and their data, the same bytes as the ones in use; the course tables never point there.
+
+## Regional differences found on the way
+
+- Pause menu: Japan's second entry is "give up"; the US cart shows COURSE SELECT SCREEN in both places (`$83AFE4`,
+  `$83B01B`). The US text is all capitals, the European mixed case.
+- Staff roll data: the US and European carts add a SPECIAL THANKS page (JIM WORNELL, DAN OWSEN).
+- Europe against US, beyond the header: the PAL/NTSC branch in the boot check (`$80813B`), a limit of 4 raised to 5
+  at `$80BA75` and `$80BAA4` (purpose not found), re-timed scripts in bank `$83`, and a longer boot warning screen.
 
 ## Switch Online dumps
 
@@ -185,6 +284,7 @@ Python 3. `MESEN` = a portable Mesen 2 `Mesen.exe`, `SCRATCH` = a scratch folder
 - `tools/refs.py rom LO-HI` every instruction touching a RAM address; `tools/combos.py rom` button-combination sweep;
   `tools/seqs.py rom` button-sequence sweep; `tools/unset.py ver rom` flags tested but never set
 - `tools/port.py ADDR…` finds a US code address in the other carts; `tools/gg.py` Game Genie encode/decode
+- `tools/orphans.py rom disasmdir [cov.cdl…]` routines nothing reaches; `tools/emu/cov.lua` makes the coverage logs
 - `tools/make_ips.py` writes and checks the patches in `patches/`
 - `tools/emu/run.sh script.lua [us|eu|jp]` runs a test headless from a blank save; `tools/emu/lib.lua` has the menu
-  walks (`to_game1p`, `to_game2p`); `tools/tests/*.lua` are the checks above
+  walks (`to_game1p`, `to_game2p`) and a savestate shot search (`shot_search`); `tools/tests/*.lua` are the checks above

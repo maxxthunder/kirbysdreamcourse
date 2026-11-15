@@ -221,8 +221,8 @@
    "JP"
   ],
   "status": "new",
-  "verified": "code",
-  "note": "81887B:AD; port, not run",
+  "verified": "mesen",
+  "note": "81887B:AD; port of the official US code. tools/tests/oob.lua",
   "section": "Game Genie"
  },
  {
@@ -386,7 +386,7 @@
    "JP"
   ],
   "status": "new",
-  "verified": "code",
+  "verified": "mesen",
   "note": "828A4F:A9 828A50:01 828A51:00, the same in all three carts. From the code, enemies that normally give nothing give Stone too",
   "section": "Abilities"
  },
@@ -399,7 +399,7 @@
    "JP"
   ],
   "status": "new",
-  "verified": "code",
+  "verified": "mesen",
   "note": "828A4F:A9 828A50:02 828A51:00, the same in all three carts. From the code, enemies that normally give nothing give Parasol too",
   "section": "Abilities"
  },
@@ -412,7 +412,7 @@
    "JP"
   ],
   "status": "new",
-  "verified": "code",
+  "verified": "mesen",
   "note": "828A4F:A9 828A50:03 828A51:00, the same in all three carts. From the code, enemies that normally give nothing give Fireball too",
   "section": "Abilities"
  },
@@ -439,7 +439,7 @@
    "JP"
   ],
   "status": "new",
-  "verified": "code",
+  "verified": "mesen",
   "note": "828A4F:A9 828A50:05 828A51:00, the same in all three carts. From the code, enemies that normally give nothing give Tornado too",
   "section": "Abilities"
  },
@@ -452,7 +452,7 @@
    "JP"
   ],
   "status": "new",
-  "verified": "code",
+  "verified": "mesen",
   "note": "828A4F:A9 828A50:06 828A51:00, the same in all three carts. From the code, enemies that normally give nothing give Wheel too",
   "section": "Abilities"
  },
@@ -465,7 +465,7 @@
    "JP"
   ],
   "status": "new",
-  "verified": "code",
+  "verified": "mesen",
   "note": "828A4F:A9 828A50:07 828A51:00, the same in all three carts. From the code, enemies that normally give nothing give Freeze too",
   "section": "Abilities"
  },
@@ -478,7 +478,7 @@
    "JP"
   ],
   "status": "new",
-  "verified": "code",
+  "verified": "mesen",
   "note": "828A4F:A9 828A50:08 828A51:00, the same in all three carts. From the code, enemies that normally give nothing give Hi-Jump too",
   "section": "Abilities"
  },
@@ -491,7 +491,7 @@
    "JP"
   ],
   "status": "new",
-  "verified": "code",
+  "verified": "mesen",
   "note": "828A4F:A9 828A50:09 828A51:00, the same in all three carts. From the code, enemies that normally give nothing give Spark too",
   "section": "Abilities"
  },
@@ -504,8 +504,35 @@
    "JP"
   ],
   "status": "new",
-  "verified": "code",
+  "verified": "mesen",
   "note": "828A4F:A9 828A50:0A 828A51:00, the same in all three carts. From the code, enemies that normally give nothing give UFO too",
   "section": "Abilities"
+ },
+ {
+  "code": "CB60-C7AC + D869-CDDC + DD69-CD0C",
+  "effect": "Every enemy starts the ability roulette",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "828A50:0B. Press A to stop it on the ability showing; left alone it stops after 5 seconds. tools/tests/roulette.lua",
+  "section": "Abilities",
+  "img": "roulette.png"
+ },
+ {
+  "code": "Action Replay 7EEDEF01",
+  "effect": "The demos in DEMO PLAY run without the controller picture",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "A debug flag left from the Japanese cart (ANG-DIR). tools/tests/angdir.lua",
+  "section": "Debug",
+  "img": "angdir.png"
  }
 ]

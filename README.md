@@ -6,8 +6,13 @@ Full notes: [docs/kdc.md](docs/kdc.md). Codes as data: [docs/kdc_codes.json](doc
 - ★ **Soft reset:** hold L + R + Select + Start during play (all three carts).
 - ★ **Unlock everything:** `6DAD-4761` `6DA7-4FA1` (map select, sound room, dance select, extra courses) and
   `6DEC-3DA1` (every course on the map), with Japanese versions.
-- ★ **Every enemy gives the ability you pick:** three Game Genie codes, same in all three carts (ability numbers
-  read from the game's demos).
+- ★ **Every enemy gives the ability you pick:** three Game Genie codes, same in all three carts, all ten run.
+  An eleventh makes every enemy start the two-player game's ability roulette (A stops it).
+- ★ **Why the medal editor wipes US and European saves:** Up/Down change a word only their checksum covers.
+- ★ **A debug flag left in the US and European carts:** Action Replay `7EEDEF01` hides the controller picture in
+  DEMO PLAY.
+- ★ **The debug map select screen** (tilemap and letters) is still in the US and European carts, with no code left
+  to show it; the Japanese cart has unused text, and five sound effects have no request in any cart.
 - ★ **IPS patches** in `patches/`: unlock everything (US/Europe and Japan) and the Japanese debug menu.
 - ★ **Hold Y + B on OK** when naming a new member: saved, back to the members list instead of the course map.
 - ★ **Japanese debug menu without a patch:** `A487-44D0` `E787-4400` `6687-4460` make Start open it.

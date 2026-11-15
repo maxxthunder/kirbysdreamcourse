@@ -46,3 +46,27 @@ function to_tee_member()
   wait(500) press({start=true}) wait(150) press({a=true}) wait(200) press({down=true}, 8) wait(60) press({a=true}) wait(200)
   steer(0xB0, 0x60) steer(0xC8, 0x60, {a=true}) wait(5) steer(0xD8, 0x84) wait(5) press({a=true}) wait(250)
 end
+-- run fn inside the CPU (savestates can only be made or loaded there): it runs at the next frame interrupt
+local cpu_todo
+do local P = emu.memType.snesPrgRom local o = emu.readWord(0x7FEA, P) & 0x7FFF
+  emu.addMemoryCallback(function() if cpu_todo then local f = cpu_todo cpu_todo = nil f() end end, emu.callbackType.exec, o, o, emu.cpuType.snes, P) end
+function in_cpu(fn) cpu_todo = fn end
+-- patch ROM bytes: poke("80F876:AD,81C80E:80")
+function poke(s) for a, v in s:gmatch("(%x+):(%x+)") do a = tonumber(a, 16) emu.write((a >> 16 & 0x7F) * 0x8000 + (a & 0x7FFF), tonumber(v, 16), emu.memType.snesPrgRom) end end
+-- shot search from the first tee of a one-player game: tries turn/power variations from a savestate until
+-- found() is true, then calls after(k, state) (which may queue more input). shoot(k) queues try k's input:
+-- turn, Up for a fly shot if FLY is set, A (aim), A (spin panel), A (power gauge), A again to stop the gauge.
+function shoot(k) local d = k % 2 == 0 and 'left' or 'right'
+  if k > 0 then press({[d]=true}, (k // 2 % 8 + 1) * 6) end
+  if FLY then press({up=true}, 4) end
+  press({a=true}) wait(40) press({a=true}) wait(40) press({a=true}) wait(12 + (k // 16) * 12) press({a=true}) end
+function shot_search(n, found, after)
+  local st, done
+  to_game1p() wait(300) at(function() in_cpu(function() st = emu.createSavestate() end) end) wait(3)
+  for k = 0, n - 1 do
+    at(function() if not done then in_cpu(function() emu.loadSavestate(st) end) end end) wait(3)
+    shoot(k)
+    for i = 1, 70 do wait(10) at(function() if not done and found() then done = true q = {} print('found at try', k, 'frame', frame) after(k, st) end end) end
+  end
+  at(function() print('nothing found in', n, 'tries') end)
+end
