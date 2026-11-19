@@ -62,6 +62,7 @@
   "verified": "mesen",
   "note": "88ABC6:80 88ABEF:80. The save is not changed. The patch also opens every course",
   "section": "Unlocks",
+  "img": "jp_unlock_title.png",
   "patch": "kirbybowl_unlock_all.ips"
  },
  {
@@ -75,7 +76,8 @@
   "verified": "mesen",
   "note": "81FBA3:80",
   "section": "Unlocks",
-  "img": "unlock_map.png"
+  "img": "unlock_map.png",
+  "patch": "kdc_unlock_all.ips"
  },
  {
   "code": "6D29-3437",
@@ -86,7 +88,9 @@
   "status": "new",
   "verified": "mesen",
   "note": "88DF5B:80",
-  "section": "Unlocks"
+  "section": "Unlocks",
+  "img": "jp_unlock_map.png",
+  "patch": "kirbybowl_unlock_all.ips"
  },
  {
   "code": "A487-44D0 + E787-4400 + 6687-4460",
@@ -111,7 +115,8 @@
   "verified": "mesen",
   "note": "80EDF6:41 80EDF7:E1",
   "section": "Debug",
-  "img": "jp_mapselect.png"
+  "img": "jp_mapselect.png",
+  "patch": "kirbybowl_debug.ips"
  },
  {
   "code": "C2E5-4F64",
@@ -223,7 +228,8 @@
   "status": "new",
   "verified": "mesen",
   "note": "81887B:AD; port of the official US code. tools/tests/oob.lua",
-  "section": "Game Genie"
+  "section": "Game Genie",
+  "img": "jp_oob.png"
  },
  {
   "code": "DF8B-44A7",
@@ -375,7 +381,8 @@
   "status": "new",
   "verified": "mesen",
   "note": "tools/tests/tee_reset.lua",
-  "section": "Button codes"
+  "section": "Button codes",
+  "img": "tee_reset.png"
  },
  {
   "code": "CB60-C7AC + DF69-CDDC + DD69-CD0C",
@@ -388,7 +395,8 @@
   "status": "new",
   "verified": "mesen",
   "note": "828A4F:A9 828A50:01 828A51:00, the same in all three carts. From the code, enemies that normally give nothing give Stone too",
-  "section": "Abilities"
+  "section": "Abilities",
+  "img": "ability_stone.png"
  },
  {
   "code": "CB60-C7AC + D469-CDDC + DD69-CD0C",
@@ -401,7 +409,8 @@
   "status": "new",
   "verified": "mesen",
   "note": "828A4F:A9 828A50:02 828A51:00, the same in all three carts. From the code, enemies that normally give nothing give Parasol too",
-  "section": "Abilities"
+  "section": "Abilities",
+  "img": "ability_parasol.png"
  },
  {
   "code": "CB60-C7AC + D769-CDDC + DD69-CD0C",
@@ -414,7 +423,8 @@
   "status": "new",
   "verified": "mesen",
   "note": "828A4F:A9 828A50:03 828A51:00, the same in all three carts. From the code, enemies that normally give nothing give Fireball too",
-  "section": "Abilities"
+  "section": "Abilities",
+  "img": "ability_fireball.png"
  },
  {
   "code": "CB60-C7AC + D069-CDDC + DD69-CD0C",
@@ -441,7 +451,8 @@
   "status": "new",
   "verified": "mesen",
   "note": "828A4F:A9 828A50:05 828A51:00, the same in all three carts. From the code, enemies that normally give nothing give Tornado too",
-  "section": "Abilities"
+  "section": "Abilities",
+  "img": "ability_tornado.png"
  },
  {
   "code": "CB60-C7AC + D169-CDDC + DD69-CD0C",
@@ -454,7 +465,8 @@
   "status": "new",
   "verified": "mesen",
   "note": "828A4F:A9 828A50:06 828A51:00, the same in all three carts. From the code, enemies that normally give nothing give Wheel too",
-  "section": "Abilities"
+  "section": "Abilities",
+  "img": "ability_wheel.png"
  },
  {
   "code": "CB60-C7AC + D569-CDDC + DD69-CD0C",
@@ -467,7 +479,8 @@
   "status": "new",
   "verified": "mesen",
   "note": "828A4F:A9 828A50:07 828A51:00, the same in all three carts. From the code, enemies that normally give nothing give Freeze too",
-  "section": "Abilities"
+  "section": "Abilities",
+  "img": "ability_freeze.png"
  },
  {
   "code": "CB60-C7AC + D669-CDDC + DD69-CD0C",
@@ -480,7 +493,8 @@
   "status": "new",
   "verified": "mesen",
   "note": "828A4F:A9 828A50:08 828A51:00, the same in all three carts. From the code, enemies that normally give nothing give Hi-Jump too",
-  "section": "Abilities"
+  "section": "Abilities",
+  "img": "ability_hijump.png"
  },
  {
   "code": "CB60-C7AC + DB69-CDDC + DD69-CD0C",
@@ -493,7 +507,8 @@
   "status": "new",
   "verified": "mesen",
   "note": "828A4F:A9 828A50:09 828A51:00, the same in all three carts. From the code, enemies that normally give nothing give Spark too",
-  "section": "Abilities"
+  "section": "Abilities",
+  "img": "ability_spark.png"
  },
  {
   "code": "CB60-C7AC + DC69-CDDC + DD69-CD0C",
@@ -506,7 +521,8 @@
   "status": "new",
   "verified": "mesen",
   "note": "828A4F:A9 828A50:0A 828A51:00, the same in all three carts. From the code, enemies that normally give nothing give UFO too",
-  "section": "Abilities"
+  "section": "Abilities",
+  "img": "ability_ufo.png"
  },
  {
   "code": "CB60-C7AC + D869-CDDC + DD69-CD0C",

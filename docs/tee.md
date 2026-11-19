@@ -82,8 +82,16 @@ screen that was still black 500 frames later.
 `$83AAD0` its object table (`$85D2E3`), and word tables at `$85DA29`–`$85DD49` give its sizes. Unpacking all 80 slots
 and comparing them:
 - **Every extra hole plays WELCOME.** Classes 4–7, holes 1–8, each have their own stored copy of the map data, and
-  every copy is Beginner hole 1 (WELCOME) in an older state (two of the nine tables differ from the real one, by 2 and
-  50 bytes). That is the ramp seen in play. The one exception is Extra.4 hole 1.
+  every copy is Beginner hole 1 (WELCOME) in an older state. That is the ramp seen in play. The one exception is
+  Extra.4 hole 1.
+- ★ **What the older WELCOME lacks:** two of its ten tables differ. In the 8 × 16 feature map (`$85CD43`, unpacked to
+  `$7EE1E3`) the real hole has `$81` at row 3, column 3 and `$82` below it in rows 3 and 4 (cells 59 and 67); the copy
+  has the `$81` but 0 for both `$82`s. In the big tile map (`$85D103`, to `$7F0C00`) the 50 differing bytes are the
+  tiles that draw those two cells, zero in the copy. In Mesen (`tools/tests/tee_holes.lua`, `CLASS=0` and `CLASS=4`,
+  hole 1) the red step strip up the ramp is three blocks long on WELCOME and one block long on the copy; the rest of
+  the hole is the same. Whether the shorter strip plays differently was not tried.
+
+![WELCOME, and the older copy every extra hole uses](img/tee_welcome_old.png)
 - **Extra.4 hole 1 is the attract demo's hole.** After 600 idle frames on the title (`$81F17C`), `$84B2ED` sets class
   7, hole 0 and plays it; that is why it has a tee of its own.
 - **The overviews belong to the main classes.** Each extra slot's data also stores the overview of the same hole one
