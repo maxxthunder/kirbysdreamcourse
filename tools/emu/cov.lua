@@ -2,17 +2,43 @@
 -- pass, then the code/data log as <outdir>/cov.cdl. MODE picks where the random pad starts:
 --   title (default) the title screen;  unlock  the title with every medal unlock and course open;
 --   1p  the first tee of a one-player game;  2p  a two-player game (both pads random);  demo  no input (attract demos)
+--   map  the course map of a new member with everything unlocked;  tee  SELECT CLASS in the prototype
+--   menus  everything unlocked; DEMO PLAY, MAP SELECT, SOUND ROOM and DANCE SELECT in turn (FRAMES/4 each, a reset
+--          between), random pad without B, Start or Select so it stays inside
+--   courses  everything unlocked; MAP SELECT starts each normal and extra course 1-8 (hole k on course k) and the
+--          random pad plays it for FRAMES/16 frames, with a reset between (US/EU menu layout)
 -- SEED picks the pad sequence. Run: LUA='MODE="1p" SEED=2' tools/emu/run.sh tools/emu/cov.lua us
 FRAMES = FRAMES or 60000
-MAXF = FRAMES + 6000
+MAXF = FRAMES + (MODE == "menus" and 14000 or MODE == "courses" and 34000 or 6000)
 math.randomseed(SEED or 1)
 local dirs = {'up', 'down', 'left', 'right'}
 local function rnd() local b, r = {}, math.random(24)
   if r <= 8 then b.a = true elseif r <= 10 then b.b = true elseif r <= 12 then b.start = true elseif r == 13 then b.select = true
   elseif r == 14 then b.x = true elseif r == 15 then b.y = true elseif r == 16 then b.l = true elseif r == 17 then b.r = true
   elseif r <= 22 then b[dirs[math.random(4)]] = true end return b end
-if MODE == "unlock" then poke(REG == "jp" and "88ABC6:80,88ABEF:80,88DF5B:80" or "81C80E:80,81C837:80,81FBA3:80") end
-if MODE == "1p" then to_game1p() elseif MODE == "2p" then to_game2p() else wait(300) end
+if MODE == "unlock" or MODE == "map" or MODE == "menus" or MODE == "courses" then poke(REG == "jp" and "88ABC6:80,88ABEF:80,88DF5B:80" or "81C80E:80,81C837:80,81FBA3:80") end
+if MODE == "1p" then to_game1p() elseif MODE == "tee" then to_tee_member() elseif MODE == "map" then to_map1p() elseif MODE == "2p" then to_game2p() else wait(300) end
+if MODE == "courses" then
+  for c = 1, 16 do local k = (c - 1) % 8
+    wait(BOOT or 600) press({start=true}) wait(200) for j = 1, 3 do press({down=true}) wait(20) end press({a=true}) wait(200)
+    press({a=true}) wait(120) if c > 8 then press({right=true}) wait(20) end
+    press({down=true}) wait(20) for j = 1, k do press({right=true}) wait(12) end
+    press({down=true}) wait(20) for j = 1, k do press({right=true}) wait(12) end
+    press({down=true}) wait(20) press({a=true}) wait(400) S('course' .. c)
+    for j = 1, FRAMES // 96 do local b = rnd() b.start, b.select = nil, nil for i = 1, 6 do q[#q+1] = b end end
+    at(function() emu.reset() end)
+  end
+  FRAMES = 0
+end
+if MODE == "menus" then
+  for i = 2, 5 do
+    wait(BOOT or (REG == "jp" and 1300 or 600)) press({start=true}) wait(200)
+    for j = 1, i do press({down=true}) wait(20) end press({a=true}) wait(200) S('menu' .. i)
+    for k = 1, FRAMES // 24 do local b = rnd() b.b, b.start, b.select = nil, nil, nil for j = 1, 6 do q[#q+1] = b end end
+    S('menu' .. i .. 'end') at(function() emu.reset() end)
+  end
+  FRAMES = 0
+end
 for k = 1, FRAMES // 6 do
   local b = MODE == "demo" and {} or rnd()
   if MODE == "2p" then b.p2 = rnd() end

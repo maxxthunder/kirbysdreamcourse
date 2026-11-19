@@ -11,8 +11,15 @@ Full notes: [docs/kdc.md](docs/kdc.md). Codes as data: [docs/kdc_codes.json](doc
 - ★ **Why the medal editor wipes US and European saves:** Up/Down change a word only their checksum covers.
 - ★ **A debug flag left in the US and European carts:** Action Replay `7EEDEF01` hides the controller picture in
   DEMO PLAY.
-- ★ **The debug map select screen** (tilemap and letters) is still in the US and European carts, with no code left
-  to show it; the Japanese cart has unused text, and five sound effects have no request in any cart.
+- ★ **The debug map select screen** (tilemap, letters and palette) is still in the US and European carts, with no
+  code left to show it; a test stub puts it on screen on a US cart. The Japanese cart has unused text, and five sound
+  effects have no request in any cart.
+- ★ **An unused HUD Kirby face** (frowning, open mouth) that no list loads, in every cart.
+- ★ **The second copy-protection check** (`$878000`): it checksums the first check and wipes the save if either fails.
+- ★ **VITAL SUPER** in the Japanese debug menu is the one-player tomato setting (0–1000); the other debug flags are
+  read by nothing in play. Ability values `$0C`–`$15` show the HUD's Kirby faces.
+- ★ **The uncalled number read-out works** when wired into the frame routine. The European cart's 4 → 5 is the
+  camera's speed limit.
 - ★ **IPS patches** in `patches/`: unlock everything (US/Europe and Japan) and the Japanese debug menu.
 - ★ **Hold Y + B on OK** when naming a new member: saved, back to the members list instead of the course map.
 - ★ **Japanese debug menu without a patch:** `A487-44D0` `E787-4400` `6687-4460` make Start open it.
@@ -24,7 +31,8 @@ Full notes: [docs/kdc.md](docs/kdc.md). Codes as data: [docs/kdc_codes.json](doc
 
 **Special Tee Shot prototype** ([docs/tee.md](docs/tee.md)), the game Dream Course grew out of: ★ a tile viewer nothing
 calls, ★ an input recorder switched by the first ROM byte, ★ placeholder hole names (MAP0A, EE, DD, HOLEXA…) that
-show on screen, and ★ the soft reset, which here returns to the class select.
+show on screen, ★ four extra classes ("Extra.1"–"Extra.4") whose first holes load, ★ a switched-off on-screen check,
+and ★ the soft reset, which here returns to the class select.
 
 Codes page: `index.html` (works offline and installs as an app; built by `python tools/build_codes.py` then `python tools/build_page.py`).
 

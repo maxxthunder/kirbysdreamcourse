@@ -55,10 +55,31 @@ Each class plays ten holes in order (Beginner 0–9, Amateur 10–19 and so on);
 the two-letter ones are two separate holes. Beginner holes 9 and 10 were reached in Mesen by setting the hole counter
 `$9E0D` when the game looks it up (`tools/tests/tee_holes.lua`): the intro reads "Beginner :9 Par :0 MAP0A" and
 "Beginner :A Par :0 MAP0B" (par 0, and hole 10 printed as the hex digit A). After the intro, hole 9 went to a black
-screen that was still black 500 frames later. The menu shows only the four main classes; the extra classes were not
-reached.
+screen that was still black 500 frames later.
 
 ![MAP0A](img/tee_map0a.png)
+
+★ The same test with the class `$9E07` set too (`CLASS=`, written at the same moment) reaches everything else:
+
+- **Holes 9 and 10 of every class** behave like Beginner's: the intro prints the name with par 0 (`Pro. :9 Par :0 "EE"`,
+  `Master :A Par :0 "DD"`, `Extra.1 :9 Par :0 "BONUS1"`, `Extra.4 :A Par :0 "BONUS2"`), then the screen goes black. They are empty slots.
+- **The four extra classes are real.** The menu offers only the four main classes, but classes 4–7 print as
+  "Extra.1" to "Extra.4" and their first holes are par 5 and load. Extra.1, Extra.2 and Extra.3 hole 1 (all named
+  HOLEXA) are one layout with three different backdrops and palettes; Extra.4 hole 1 is a different, larger hole, and
+  it went on to the tee with a HUD reading "EX4.1 PAR5". Only hole 1 of each was run, and none was played.
+
+![Pro hole 9](img/tee_pro9.png) ![Extra.1 hole 1](img/tee_extra_c4_h1.png) ![Extra.2 hole 1](img/tee_extra_c5_h1.png)
+![Extra.4 hole 1](img/tee_extra_c7_h1.png) ![Extra.4 hole 1 on the tee](img/tee_extra4_play.png)
+
+## ★ Code that never runs
+
+`tools/orphans.py` over three coverage runs (`tools/emu/cov.lua` with `MODE="tee"` twice from SELECT CLASS and once
+from the title, 60,000 frames each) leaves 63 pieces, mostly data the tracer read as code. Two are real, from the code:
+
+- `$809B28` rotates the point `$9F39`/`$9F3B` by an angle (sine and cosine from `$859DC9`). Nothing calls it.
+- `$83A044` checks whether an object (`$C7D3`/`$C7D7`) is on screen, 32 pixels in from each edge, and jumps on if so.
+  The code just before it ends with `BNE $83A077` / `BRA $83A077`, which always skips it: a check that was switched
+  off.
 
 ## Playing it in Mesen
 
