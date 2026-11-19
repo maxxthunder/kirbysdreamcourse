@@ -12,6 +12,7 @@ Genie codes in docs/kdc.md, which were run in Mesen; the game's own checksum ($8
                             TM SELECT value is set (Action Replay 7EED3D17).
   kdc_debug_mapselect.ips   Kirby's Dream Course (USA) only: the Japanese debug map select and sound test, ported by
                             tools/port_mapsel.py into a new bank $A0 (the ROM grows to 2 MB); the course select opens it.
+  kdc_debug_mapselect_eu.ips  The same for Kirby's Dream Course (Europe) only.
 
     python tools/make_ips.py
 """
@@ -45,12 +46,13 @@ for name, (edits, roms) in PATCHES.items():
     open(os.path.join(ROOT, "patches", name + ".ips"), "wb").write(p)
     print("patches/%s.ips, %d bytes, checked on %d ROMs" % (name, len(p), len(roms)))
 
-# the US port of the Japanese map select: every run of changed bytes, the new 1 MB included
-us_path, jp_path = (os.path.join(ROOT, "roms", r) for r in (US[0], JP[0]))
-if os.path.exists(us_path) and os.path.exists(jp_path):
+# the US and European ports of the Japanese map select: every run of changed bytes, the new 1 MB included
+for us_name, eu, name in ((US[0], False, "kdc_debug_mapselect"), (US[1], True, "kdc_debug_mapselect_eu")):
+    us_path, jp_path = (os.path.join(ROOT, "roms", r) for r in (us_name, JP[0]))
+    if not (os.path.exists(us_path) and os.path.exists(jp_path)): continue
     from port_mapsel import build
     us = open(us_path, "rb").read()
-    new = build(us, open(jp_path, "rb").read())[0]
+    new = build(us, open(jp_path, "rb").read(), eu)[0]
     old = us + bytes(len(new) - len(us))
     runs, i = [], 0
     while i < len(new):
@@ -72,5 +74,5 @@ if os.path.exists(us_path) and os.path.exists(jp_path):
                 split.append((o + k, data[k:e])); k = e
     p = ips(split)
     assert apply(us, p) == bytes(new)
-    open(os.path.join(ROOT, "patches", "kdc_debug_mapselect.ips"), "wb").write(p)
-    print("patches/kdc_debug_mapselect.ips, %d bytes, checked on 1 ROM" % len(p))
+    open(os.path.join(ROOT, "patches", name + ".ips"), "wb").write(p)
+    print("patches/%s.ips, %d bytes, checked on 1 ROM" % (name, len(p)))

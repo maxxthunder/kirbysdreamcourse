@@ -1,12 +1,14 @@
 """Port the Japanese debug map select and sound test ($88E141-$88F217 in Kirby Bowl) to Kirby's Dream Course (USA).
 
-Usage: python tools/port_mapsel.py us.sfc jp.sfc out.sfc
+Usage: python tools/port_mapsel.py us.sfc jp.sfc out.sfc  (or the European cart with --eu)
 The US cart has no room at $88E141, so the ROM grows to 2 MB and the Japanese bytes go to bank $A0 at the same
 offsets (local JSRs, jump tables and DMA list pointers stay valid). Then every operand that names the Japanese cart is
 retargeted: calls into banks $80/$81, RAM that moved (the course/hole words and tomatoes are 2 lower in the US cart,
 the two-player flag is $17FF), bank $88 data reads, the screen's US graphics and palette, and the exit to the course
 start. The music name list loses OPENING DEMO ($83), which the US cart does not have, and the music limit drops by one.
 The course select call at $80F1E3 is pointed at the map select, as the Japanese debug code does with $80EDF5.
+The European cart has every routine, RAM word and the palette at the US addresses; only the screen's tiles ($94EF59)
+and tile map ($949F64) sit elsewhere (eu=True).
 """
 import sys
 
@@ -33,8 +35,12 @@ LONG = {0x22, 0x5C, 0xAF, 0xBF, 0x8F, 0x9F}
 ABS = {0xAD, 0x8D, 0x9C, 0xEE, 0xCE, 0xAE, 0xAC, 0x9D, 0x99, 0xBD, 0xB9, 0xCD, 0xEC, 0xCC, 0x0D, 0x2D, 0x6D, 0xED}
 
 
-def build(us, jp):
-    """The ported ROM (2 MB) and a log of (address, old, new) for every retargeted operand."""
+EU = {"a9 94 00 a2 ab eb": "a9 94 00 a2 59 ef", "a9 94 00 a2 ff 9c": "a9 94 00 a2 64 9f"}
+
+
+def build(us, jp, eu=False):
+    """The ported ROM (2 MB) and a log of (address, old, new) for every retargeted operand. us is the US cart, or the
+    European one with eu=True."""
     import os
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import disasm as D
@@ -70,7 +76,7 @@ def build(us, jp):
                     rom[b + 1:b + 3] = bytes([RAM[t] & 255, RAM[t] >> 8]); log.append((a, t, RAM[t]))
             a += n
     for a, old, new in FIXED:
-        old, new = bytes.fromhex(old), bytes.fromhex(new)
+        old, new = bytes.fromhex(old), bytes.fromhex(EU.get(new, new) if eu else new)
         assert jp[off(a):off(a) + len(old)] == old, hex(a)
         rom[base(a):base(a) + len(new)] = new; log.append((a, int(old.hex(), 16), int(new.hex(), 16)))
     assert rom[off(0x80F1E3):off(0x80F1E3) + 4] == bytes.fromhex("22 f5 fb 81")
@@ -82,6 +88,7 @@ def build(us, jp):
 
 
 if __name__ == "__main__":
-    rom, log = build(open(sys.argv[1], "rb").read(), open(sys.argv[2], "rb").read())
-    open(sys.argv[3], "wb").write(rom)
+    a = [x for x in sys.argv[1:] if x != "--eu"]
+    rom, log = build(open(a[0], "rb").read(), open(a[1], "rb").read(), "--eu" in sys.argv)
+    open(a[2], "wb").write(rom)
     for a, t, n in log: print(f"${a:06X}  {t:X} -> {n:X}")

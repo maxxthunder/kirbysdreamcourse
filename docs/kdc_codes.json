@@ -534,5 +534,44 @@
   "note": "A debug flag left from the Japanese cart (ANG-DIR). tools/tests/angdir.lua",
   "section": "Debug",
   "img": "angdir.png"
+ },
+ {
+  "code": "41E3-1FDD + E8E3-1F0D + 60E3-1F6D",
+  "effect": "The course select plays the ending instead",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "80F1E4:26 80F1E5:FB 80F1E6:84 (JSL $84FB26). Start a two-player game; run on the US cart",
+  "section": "Debug",
+  "img": "ending.png"
+ },
+ {
+  "code": "IPS patch",
+  "effect": "The Japanese debug map select and sound test, ported; the course select opens it",
+  "versions": [
+   "US"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "The ROM grows to 2 MB. tools/port_mapsel.py, tools/tests/us_mapsel_port.lua",
+  "section": "Debug",
+  "img": "us_mapsel_port.png",
+  "patch": "kdc_debug_mapselect.ips"
+ },
+ {
+  "code": "IPS patch",
+  "effect": "The Japanese debug map select and sound test, ported; the course select opens it",
+  "versions": [
+   "EU"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "The ROM grows to 2 MB. tools/port_mapsel.py --eu, tools/tests/us_mapsel_port.lua",
+  "section": "Debug",
+  "img": "eu_mapsel_port.png",
+  "patch": "kdc_debug_mapselect_eu.ips"
  }
 ]

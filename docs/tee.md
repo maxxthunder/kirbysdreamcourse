@@ -74,8 +74,32 @@ screen that was still black 500 frames later.
   - **Not their own layouts:** in play, Extra.1 hole 5, Extra.3 hole 2 and Extra.4 hole 3 all start on the same tee
     area (a mat in front of a ramp with red steps), where their overviews differ; Extra.4 hole 1 has a tee of its
     own, and Beginner hole 2 plays its own layout. (200 frames after any intro, Beginner hole 1 included, the game
-    shows that same ramp, so only the later shots of those holes count here.) The extra holes look like slots wired
-    to a stand-in, but only those few were played.
+    shows that same ramp, so only the later shots of those holes count here.)
+
+★ **How a hole is chosen, from the code.** `$80FDA7` reads the class's list at `$85C793` (all eight are simply 0, 1,
+2 … so the slot is class × 10 + hole) into `$9E1F`. With it, `$8288F8` and `$828803` unpack the hole's map tables
+(long pointers at `$85CA73`, `$85CB63`, `$85CC53`, `$85CD43`, `$85CE33`, `$85CF23`, `$85D013`, `$85D103`, `$85D1F3`),
+`$83AAD0` its object table (`$85D2E3`), and word tables at `$85DA29`–`$85DD49` give its sizes. Unpacking all 80 slots
+and comparing them:
+- **Every extra hole plays WELCOME.** Classes 4–7, holes 1–8, each have their own stored copy of the map data, and
+  every copy is Beginner hole 1 (WELCOME) in an older state (two of the nine tables differ from the real one, by 2 and
+  50 bytes). That is the ramp seen in play. The one exception is Extra.4 hole 1.
+- **Extra.4 hole 1 is the attract demo's hole.** After 600 idle frames on the title (`$81F17C`), `$84B2ED` sets class
+  7, hole 0 and plays it; that is why it has a tee of its own.
+- **The overviews belong to the main classes.** Each extra slot's data also stores the overview of the same hole one
+  row up (class − 4), but the overview pointers (`$85D782`, 4 bytes a slot) for classes 5–7 point at the previous
+  class's copies: Extra.1 and Extra.2 show Beginner's overviews, Extra.3 Amateur's, Extra.4 Pro's, and the stored copies
+  of Master's overviews are never used. The marker positions (`$85D8E9`, `$85D989`) follow the stored order, so they
+  sit wrong on Extra.2–4.
+- **Why Extra.3's overviews are scrambled:** the overview's tile graphics are chosen by class (`$8484BD` reads
+  `$8484CB`): classes 0, 1, 4, 5 get one set and 2, 3, 6, 7 the other. Extra.3 (6) shows Amateur's pictures (which
+  need the first set) with the second. Run in Mesen with class 6's entry pointed at the first set
+  (`tools/tests/tee_holes.lua` with `POKE="8484D7:DB"`): Extra.3 holes 2 and 5 then show clean overviews.
+
+![Extra.3 hole 2 and hole 5 overviews, each as is and with the other tile set](img/tee_extra3_tiles.png)
+- **Two par sources.** The intro's par is `$85D691` by slot (5 for every extra hole, 0 for holes 9 and 10). The HUD's is
+  an 8-byte copy at `$EAAD` that `$84AECD` fills from the class list at the start of a round, so with the class forced
+  after that, the HUD showed Beginner's pars (EX1.5 PAR4, EX3.2 PAR4, EX4.3 PAR3 are Beginner holes 5, 2 and 3).
 
 ![every extra class's holes 1-8: intros](img/tee_extra_intros.png)
 

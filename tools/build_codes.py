@@ -56,6 +56,15 @@ add(" + ".join(encode(a, v) for a, v in [(0x828A4F, 0xA9), (0x828A50, 0x0B), (0x
     ALL, "new", "mesen", "828A50:0B. Press A to stop it on the ability showing; left alone it stops after 5 seconds. tools/tests/roulette.lua", "Abilities", "roulette.png")
 add("Action Replay 7EEDEF01", "The demos in DEMO PLAY run without the controller picture", ["US", "EU"], "new", "mesen",
     "A debug flag left from the Japanese cart (ANG-DIR). tools/tests/angdir.lua", "Debug", "angdir.png")
+add(" + ".join(encode(a, v) for a, v in [(0x80F1E4, 0x26), (0x80F1E5, 0xFB), (0x80F1E6, 0x84)]),
+    "The course select plays the ending instead", ["US", "EU"], "new", "mesen",
+    "80F1E4:26 80F1E5:FB 80F1E6:84 (JSL $84FB26). Start a two-player game; run on the US cart", "Debug", "ending.png")
+add("IPS patch", "The Japanese debug map select and sound test, ported; the course select opens it", ["US"], "new", "mesen",
+    "The ROM grows to 2 MB. tools/port_mapsel.py, tools/tests/us_mapsel_port.lua", "Debug", "us_mapsel_port.png",
+    "kdc_debug_mapselect.ips")
+add("IPS patch", "The Japanese debug map select and sound test, ported; the course select opens it", ["EU"], "new", "mesen",
+    "The ROM grows to 2 MB. tools/port_mapsel.py --eu, tools/tests/us_mapsel_port.lua", "Debug", "eu_mapsel_port.png",
+    "kdc_debug_mapselect_eu.ips")
 
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "kdc_codes.json")
 json.dump(C, open(out, "w", encoding="utf-8"), indent=1, ensure_ascii=False)

@@ -12,8 +12,8 @@ Full notes: [docs/kdc.md](docs/kdc.md). Codes as data: [docs/kdc_codes.json](doc
 - ★ **A debug flag left in the US and European carts:** Action Replay `7EEDEF01` hides the controller picture in
   DEMO PLAY.
 - ★ **The debug map select screen** (tilemap, letters and palette) is still in the US and European carts, with no
-  code left to show it. `patches/kdc_debug_mapselect.ips` ports the Japanese map select and sound test to the US cart,
-  working. The Japanese cart has unused text, and five sound effects have no request in any cart.
+  code left to show it. `patches/kdc_debug_mapselect.ips` and `kdc_debug_mapselect_eu.ips` port the Japanese map
+  select and sound test to the US and European carts, working. The Japanese cart has unused text, and five sound effects have no request in any cart.
 - ★ **The ending** can be started from the course select with three bytes (`80F1E4:26 80F1E5:FB 80F1E6:84`).
 - ★ **Four unused colours** for the tee mat's flashing border.
 - ★ **An unused HUD Kirby face** (frowning, open mouth) that no list loads, in every cart.
@@ -31,10 +31,14 @@ Full notes: [docs/kdc.md](docs/kdc.md). Codes as data: [docs/kdc_codes.json](doc
   and the official US codes moved to the Japanese cart.
 - ★ The Japanese cart once kept its debug settings in the save file; the loader is still there, uncalled.
 - ★ Controller 2's X button is read during the King Dedede fight and flips a flag nothing uses.
+- ★ **A cleared course, the score screens and game over** run in Mesen: CONTINUE / GAME END, and what each does.
+- ★ **King Dedede's health** is `$7EED2D` (24 at the start); 0 wins the fight at the next shot and plays the ending.
+- ★ **Three more routines nothing calls**, one a ball wobble switched off by a call aimed one byte short.
 
 **Special Tee Shot prototype** ([docs/tee.md](docs/tee.md)), the game Dream Course grew out of: ★ a tile viewer nothing
 calls, ★ an input recorder switched by the first ROM byte, ★ placeholder hole names (MAP0A, EE, DD, HOLEXA…) that
-show on screen, ★ four extra classes ("Extra.1"–"Extra.4") whose holes load and play (the ones tried, on a stand-in layout), ★ a switched-off on-screen check,
+show on screen, ★ four extra classes ("Extra.1"–"Extra.4") whose holes load and play, every one an old copy of WELCOME except the
+attract demo's hole, with the main classes' overviews shifted by a row, ★ a switched-off on-screen check,
 and ★ the soft reset, which here returns to the class select.
 
 Codes page: `index.html` (works offline and installs as an app; built by `python tools/build_codes.py` then `python tools/build_page.py`).
