@@ -96,7 +96,8 @@ game VITAL UPDOWN (`$88FC2D`) and VITAL SUPER (`$88FC8C`) both set `$D7F2` anywh
 two-player game VITAL SUPER shows dashes and VITAL UPDOWN instead splits twelve tomatoes between the players (player 1
 gets 1–11, player 2 the rest, `$D7F4`). Run in Mesen in a one-player game (`tools/tests/jp_vital.lua`): VITAL SUPER
 took the count from 4 to 14 and VITAL UPDOWN from 4 to 10. The HUD draws at most four, so the extra ones do not
-show, and what they do in play was not tested.
+show. ★ They do count in play: on the US cart with the count set to 9 (`tools/tests/tomato.lua`), each shot took one,
+the ninth shot emptied them and cost a life, and the count went back to 4.
 
 ![VITAL SUPER at 14](img/jp_vital_super.png)
 
@@ -188,6 +189,26 @@ above and leave the protection checksum alone. Each was booted in Mesen once.
 | `kdc_unlock_all.ips` | Kirby's Dream Course (USA), (Europe), Switch Online | Every medal unlock and every course open |
 | `kirbybowl_unlock_all.ips` | Kirby Bowl (Japan), Switch Online | The same |
 | `kirbybowl_debug.ips` | Kirby Bowl (Japan), Switch Online | Start opens the debug menu; the course select is the map select and sound test |
+| ★ `kdc_debug_mapselect.ips` | Kirby's Dream Course (USA) only | The Japanese debug map select and sound test, ported; the course select opens it (see below) |
+
+### ★ The debug map select on the US cart
+
+`tools/port_mapsel.py` ports the Japanese map select and sound test (`$88E141`–`$88F217`, code plus its sound name
+lists) to the US cart. There is no room for it at its own addresses, so the ROM grows to 2 MB and the code goes to a
+new bank `$A0` at the same offsets, which keeps its local jumps, jump tables and DMA list pointers valid. Then it
+retargets 57 operands: the calls into banks `$80`/`$81` (each Japanese routine found in the US cart by its bytes), the
+RAM that moved (course and hole words, tomatoes and the menu's start flag are 2 lower in the US cart; the two-player
+flag is `$17FF` instead of `$182B`), its own data reads and DMA records in bank `$88`, the screen's graphics, tile map
+and palette (the US cart's own leftover copies), and the exit to the course start (`$80F256`). The US cart has no
+OPENING DEMO track, so that name is dropped from the music list and the limit drops by one. The course select call at
+`$80F1E3` opens it, as the Japanese debug patch does.
+
+Run in Mesen on the patched US cart (`tools/tests/us_mapsel_port.lua`): it opens from a two-player game's course
+select, the cursor highlight follows the rows, CLASS and HOLE NUM change, SOUND names effect 5 (BOUND S) and A requests it,
+MUSIC 4 is TITLE (the US track number), and Start began ONE PLAYER MAP 3, hole 2. Only the US cart: the European one keeps
+the screen at other addresses.
+
+![the ported map select on a US cart](img/us_mapsel_port.png)
 
 ## Copy protection and codes
 
@@ -199,9 +220,19 @@ those bytes, and `$3798` read 0 in every run.
 ★ The second check is at `$878000`, the same address in all three carts. If `$3798` is not 0, or the words at
 `$818000`–`$81801A` (the first check's own code and the low byte of its constant) do not add up to the word at
 `$878039` (US `$A164`, Europe `$8164`, Japan `$A366`; recomputed and matching), it clears all 8 KB of battery RAM and
-hangs. Its one caller is `JSL $878000` at `$85BCDF` (Japan `$85C776`), in an object handler at `$85BC6C`. In the
-coverage runs it ran during the title-menu run, which played courses from MAP SELECT; which screen spawns that object
-was not traced. Nothing guards the second check. From the code; the failing path was not run.
+hangs. Nothing guards the second check.
+
+Its one caller is `JSL $878000` at `$85BCDF` (Japan `$85C776`), in the handler of object type `$8E` (Japan `$91`):
+Kirby rising onto the dance screen. When he arrives, the dance starts and the check runs, once per Kirby. The dance
+screen (`$83BF57`, Japan `$83BD99`) comes after a cleared course (`$80F524` one player, `$80F549` two players) and from
+DANCE SELECT (`$80F14A`). In the coverage runs it ran only through DANCE SELECT, since no run cleared a course.
+
+Tripped on purpose in Mesen (`tools/tests/chk2.lua`): with the stored sum changed by one (`878039:65`), a member made
+and a dance started from DANCE SELECT, the check took its failing path, battery RAM went from 6,092 non-zero bytes to
+none, and the game hung on a garbled screen. Unchanged, the check ran, the save stayed, and the dance went back to the
+title.
+
+![unchanged; tripped; hung](img/chk2.png)
 
 ## Medal editor (known) and how it is gated
 
@@ -221,9 +252,12 @@ on a US cart reset without the change.
 During the fight an invisible object that times Dedede's minions (`$878A2C`; `$899EF6` is the same test in Japan)
 checks controller 2 every frame: a new press of X flips its field `$5B1C`. In Mesen the flag does flip on each press,
 but in about 1,700 frames of play nothing else in RAM changed and nothing read the flag: a leftover switch with
-nothing behind it. Later phases of the fight and a won fight were not covered. The fight was reached by writing 8 to `$D7BC` and
-`$D7BE` and 16 to `$D7C0` on the course map of a save that already had a member; the same writes on a blank save
-did not start it, so no helper for it is kept.
+nothing behind it. Later phases of the fight and a won fight were not covered. The fight is reached by writing 8 to
+`$D7BC` and `$D7BE` and 16 to `$D7C0` on the course map of a member loaded from the save; the same writes, or the
+every-course-open code, on a new member only fly Kirby toward DEDEDE and stop there. `tools/emu/cov.lua` with
+`MODE="dedede"` makes a member, resets, loads it and does the writes.
+
+![the fight](img/dedede.png)
 
 ## ★ Routines nothing reaches
 
@@ -233,13 +267,19 @@ coverage runs of the US cart (`tools/emu/cov.lua`):
   the attract demos left alone (60,000 frames each);
 - three runs from the course map with everything unlocked;
 - DEMO PLAY, MAP SELECT, SOUND ROOM and DANCE SELECT in turn;
-- every normal and extra course 1–8 started from MAP SELECT and played with random input.
+- every normal and extra course 1–8 started from MAP SELECT and played with random input;
+- the King Dedede fight (two runs);
+- the ending, reached by pointing the course select call at it (below);
+- the SOUND ROOM playing every effect `$01`–`$7D` and every track in turn;
+- DANCE SELECT with a member saved (its dance list and dances).
 
 The two title runs went to a black screen early, and the three course-map runs added 46 code bytes between them (they
-never got past the first course). The menu run added 8,687 code bytes and the course run 7,245; together they took six
-DEMO PLAY pieces off the list and nothing else. 67 pieces are left; most are the tracer misreading code that follows
-data. The ones that are real, from the code only (no call or jump to them anywhere in the ROM, and no pointer in their
-bank):
+never got past the first course). The menu run added 8,687 code bytes, the course run 7,245, DANCE SELECT 7,617, the
+ending 1,161, the Dedede runs 155 and 426 (the first went to a black screen within the run), and the scripted sound room 2.
+Together they took seven pieces off the list. 66 pieces are left; most are the tracer misreading code that follows
+data, or normal screens no run reached (the medal reward message at `$83F985`, the course ranking, the game-over
+screen's NO). The ones that are real, from the code only (no call or jump to them anywhere in the ROM, and no pointer
+in their bank):
 
 | Address (US / Europe; Japan) | What it is |
 |---|---|
@@ -247,10 +287,18 @@ bank):
 | `$82F302` (`$82C688`) | Fills some twenty of the shot's working values with `$9999`, the game's "nothing here" marker. No caller |
 | `$80F79F` (`$81874A`) | Copies the shot's working values back into the current player's slots. No caller |
 | `$808EDD` | Builds a list of the numbers 0 to A−1 in random order at `$379A`. No caller |
+| `$809DA9` (`$809DAB`) | A background auto-scroll: adds a speed to the position of each of the four layers and copies them to the scroll registers' shadows, unless `$0FFE` is set (nothing sets it). It is shaped for the per-frame hook `$087C`, but only the empty default `$809DA8` is ever installed there |
+| `$82E5B1` (`$82E361`) | An unused tail of the course-block lookup `$82E01B`: for one block shape it moves `$56` up or down by one against the slope, where the tail in use sets `$54`. No entry in the shape table points at it |
 
-Not covered by the runs: the King Dedede fight, the endings and staff roll (never attempted), DANCE SELECT (it asks for
-a member first, and the run stopped at the name entry), and most of the SOUND ROOM (the random pad barely moved its
-numbers). A routine used only there would still be listed. Nothing like the prototype's tile viewer turned up.
+Not covered by the runs: a won Dedede fight and its later phases, a cleared course (so the dance and ranking screens
+after it), and game over. Nothing like the prototype's tile viewer turned up.
+
+★ **The ending** is `$84FB26`: it plays EPILOGUE and starts the ending objects (`$E7`–`$E9`), then waits forever. Its
+one caller is `$87E8B7`, in the boss code. With the course select call at `$80F1E3` pointed at it (`80F1E4:26`,
+`80F1E5:FB`, `80F1E6:84`) a two-player game's course select goes straight into it and it plays through to END. That
+is a way to watch the ending without the fight, nothing hidden.
+
+![the ending's last screen](img/ending.png)
 
 ★ **The read-out works.** With the in-play frame routine's `JSL $808866` (`$808F8F`) pointed at a stub in free ROM that
 calls `$83B190` and `$83B1A1` (saving the direct-page words they use), it draws a white three-digit number at each top
@@ -261,16 +309,24 @@ known; none of the Japanese debug code calls it.
 ![read-out at both top corners](img/readout.png)
 
 **Japanese cart.** The same kinds of run (one- and two-player, attract demos, title with everything unlocked, course
-map, the title menus) leave 112 pieces. The ones read were tracer noise: branch targets and fall-throughs of code the
-tracer lost, and one normal screen (`$87DBD3`, called from `$80ED8E`, read as data). Beyond the known debug menu and
-map select nothing new was found, but the list was not fully sorted: `$809DB3`, `$88DFFD`, `$88D76A`, `$85B473`,
-`$88E09C`, `$82E361` and `$80CD59` have no raw reference and were not looked at.
+map, the title menus) leave 112 pieces. Most are tracer noise: branch targets and fall-throughs of code the tracer
+lost, and normal screens read as data or never reached:
+- `$87DBD3`, called from `$80ED8E`;
+- the course ranking (`$88DFFD`, from `$80F132`);
+- the erase-file branch of the course select (`$88D76A`, through the jump table at `$88DFDB`);
+- the game-over screen's NO answer (`$85B3A8`);
+- a DMA list (`$80CD59`).
+
+The two that really have no reference are the auto-scroll and the slope tail in the table above (Japan `$809DAB`,
+`$82E361`). Beyond those and the known debug menu and map select, nothing new.
 
 ## ★ Sounds
 
 Read from the code, not run. Sound effects are requested through `$80B542` (Japan `$80B721`) with a number from `$01`
 to `$7D`; music through `$80B4AC` (`$80B68B`) with `$7E` and up. The SOUND ROOM passes its number straight to the
-same routines, so it can play every effect and every track; nothing is hidden from it.
+same routines, so it can play every effect and every track; nothing is hidden from it. ★ A scripted run (`tools/emu/cov.lua`
+with `MODE="sound"`) had the SOUND ROOM request every effect `$01`–`$7D` and all 33 tracks, the five below included;
+the sound itself was not recorded or listened to.
 
 Five effects have no request anywhere that was found, in any cart: no load before a call, no entry in the sound
 tables that were identified, and none in the bank `$87` scripts. Names are from the Japanese sound test's table
@@ -315,8 +371,11 @@ Track names in the Japanese sound test, by number: `7E` MUON, `7F` MEDAL, `80` E
   ![the twelve faces, slot 1 second](img/hud_faces.png) ![slot 1 on the HUD](img/hud_face.png)
 - The Mix icon (`$8CE278`) is the known one. From the code: the HUD table has an entry for ability `$0B`, but the
   roulette only ever stores 0–10, so the icon is never drawn.
-- Four more frames of a background tile animation sit after the four that are used (US `$94DE28`, Japan `$97818E`,
-  `$180` bytes, no pointer). What they show is not clear.
+- Four more frames of the tee mat's flashing border sit after the four that are used (US `$94DE28`, Japan `$97818E`,
+  `$180` bytes, no pointer). Written over the used frame in VRAM on course 1's tee (`tools/tests/anim_tail.lua`), they
+  give the border four more colours: green, yellow-green, orange and red-orange (left: the frame in use).
+
+  ![tee mat with the used frame, then the four unused ones](img/tee_mat_frames.png)
 
 The text and data below were read from the data, not shown in an emulator.
 
@@ -354,6 +413,7 @@ Python 3. `MESEN` = a portable Mesen 2 `Mesen.exe`, `SCRATCH` = a scratch folder
   `tools/seqs.py rom` button-sequence sweep; `tools/unset.py ver rom` flags tested but never set
 - `tools/port.py ADDR…` finds a US code address in the other carts; `tools/gg.py` Game Genie encode/decode
 - `tools/orphans.py rom disasmdir [cov.cdl…]` routines nothing reaches; `tools/emu/cov.lua` makes the coverage logs
-- `tools/make_ips.py` writes and checks the patches in `patches/`
+- `tools/make_ips.py` writes and checks the patches in `patches/`; `tools/port_mapsel.py us.sfc jp.sfc out.sfc` builds the
+  US cart with the ported map select
 - `tools/emu/run.sh script.lua [us|eu|jp|tee]` runs a test headless from a blank save; `tools/emu/lib.lua` has the menu
   walks (`to_game1p`, `to_game2p`) and a savestate shot search (`shot_search`); `tools/tests/*.lua` are the checks above

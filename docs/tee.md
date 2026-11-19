@@ -63,13 +63,26 @@ screen that was still black 500 frames later.
 
 - **Holes 9 and 10 of every class** behave like Beginner's: the intro prints the name with par 0 (`Pro. :9 Par :0 "EE"`,
   `Master :A Par :0 "DD"`, `Extra.1 :9 Par :0 "BONUS1"`, `Extra.4 :A Par :0 "BONUS2"`), then the screen goes black. They are empty slots.
-- **The four extra classes are real.** The menu offers only the four main classes, but classes 4–7 print as
-  "Extra.1" to "Extra.4" and their first holes are par 5 and load. Extra.1, Extra.2 and Extra.3 hole 1 (all named
-  HOLEXA) are one layout with three different backdrops and palettes; Extra.4 hole 1 is a different, larger hole, and
-  it went on to the tee with a HUD reading "EX4.1 PAR5". Only hole 1 of each was run, and none was played.
+- **The four extra classes load and play.** The menu offers only the four main classes, but classes 4–7 print as
+  "Extra.1" to "Extra.4", and all 32 of their holes 1–8 (HOLEXA to HOLEXH) were run:
+  - **Intros:** every one shows "Par :5" and an overview of the hole. Extra.1 and Extra.2 show the same eight
+    layouts with different backdrops, and Extra.1 hole 1 is the same layout as Beginner hole 1 (WELCOME). Extra.3's
+    overviews come out as scrambled tiles. Extra.4 has eight other layouts.
+  - **Play:** each hole goes on to the tee with a HUD naming it ("EX1.5 PAR4", "EX3.2 PAR4", "EX4.3 PAR3": the HUD's
+    par is not the intro's), and a shot counts. The backdrop and palette change with the class and the hole number
+    (daytime, sunset and night versions).
+  - **Not their own layouts:** in play, Extra.1 hole 5, Extra.3 hole 2 and Extra.4 hole 3 all start on the same tee
+    area (a mat in front of a ramp with red steps), where their overviews differ; Extra.4 hole 1 has a tee of its
+    own, and Beginner hole 2 plays its own layout. (200 frames after any intro, Beginner hole 1 included, the game
+    shows that same ramp, so only the later shots of those holes count here.) The extra holes look like slots wired
+    to a stand-in, but only those few were played.
+
+![every extra class's holes 1-8: intros](img/tee_extra_intros.png)
 
 ![Pro hole 9](img/tee_pro9.png) ![Extra.1 hole 1](img/tee_extra_c4_h1.png) ![Extra.2 hole 1](img/tee_extra_c5_h1.png)
 ![Extra.4 hole 1](img/tee_extra_c7_h1.png) ![Extra.4 hole 1 on the tee](img/tee_extra4_play.png)
+
+![in play: Extra.1 hole 5, Extra.4 hole 3, Extra.3 hole 2 (rows), before and after a shot](img/tee_extra_play.png)
 
 ## ★ Code that never runs
 
