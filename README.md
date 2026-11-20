@@ -33,7 +33,12 @@ Full notes: [docs/kdc.md](docs/kdc.md). Codes as data: [docs/kdc_codes.json](doc
 - ★ Controller 2's X button is read during the King Dedede fight and flips a flag nothing uses.
 - ★ **A cleared course, the score screens and game over** run in Mesen: CONTINUE / GAME END, and what each does.
 - ★ **King Dedede's health** is `$7EED2D` (24 at the start); 0 wins the fight at the next shot and plays the ending.
-- ★ **Three more routines nothing calls**, one a ball wobble switched off by a call aimed one byte short.
+- ★ **Routines nothing calls**, two of them switched off by calls aimed one byte short; one, a ball wobble, works
+  when wired back in (Kirby drifts at random and the shot never ends).
+- ★ **A graphics viewer left in the Japanese cart**: `4687-44D0` `CC87-4400` `6D87-4460` make Start open it (four
+  pages of video RAM, recolour, scroll).
+- ★ **Every US / European difference** explained: 50 Hz re-timing of the dances and scripts (music untouched), the
+  region test, the copier warning's wording, and a few small graphics.
 
 **Special Tee Shot prototype** ([docs/tee.md](docs/tee.md)), the game Dream Course grew out of: ★ a tile viewer nothing
 calls, ★ an input recorder switched by the first ROM byte, ★ placeholder hole names (MAP0A, EE, DD, HOLEXA…) that

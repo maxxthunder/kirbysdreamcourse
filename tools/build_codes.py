@@ -27,6 +27,9 @@ add("6D29-3437", "Every course open on the course map, King Dedede included", ["
     "kirbybowl_unlock_all.ips")
 add("A487-44D0 + E787-4400 + 6687-4460", "Start during play opens the debug menu instead of pausing", ["JP"], "new", "mesen",
     "81B038:C2 81B039:F3 81B03A:88. Add Action Replay 7EED3D17 before opening page 3. Start closes it. The patch also has the map select", "Debug", "jp_debug1.png", "kirbybowl_debug.ips")
+add("4687-44D0 + CC87-4400 + 6D87-4460", "Start during play opens a leftover viewer of the graphics in video RAM", ["JP"], "new", "mesen",
+    "81B038:28 81B039:AA 81B03A:80 (JSL $80AA28). A/B page, R/X and L/Y recolour, Up/Down scroll; reset to leave. tools/tests/jp_viewer.lua",
+    "Debug", "jp_viewer.png")
 add("0F3E-1F67 + 3F3E-1FA7", "The course select becomes the map select and sound test", ["JP"], "new", "mesen", "80EDF6:41 80EDF7:E1", "Debug", "jp_mapselect.png",
     "kirbybowl_debug.ips")
 G = "Game Genie"

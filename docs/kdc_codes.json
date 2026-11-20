@@ -106,6 +106,18 @@
   "patch": "kirbybowl_debug.ips"
  },
  {
+  "code": "4687-44D0 + CC87-4400 + 6D87-4460",
+  "effect": "Start during play opens a leftover viewer of the graphics in video RAM",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "81B038:28 81B039:AA 81B03A:80 (JSL $80AA28). A/B page, R/X and L/Y recolour, Up/Down scroll; reset to leave. tools/tests/jp_viewer.lua",
+  "section": "Debug",
+  "img": "jp_viewer.png"
+ },
+ {
   "code": "0F3E-1F67 + 3F3E-1FA7",
   "effect": "The course select becomes the map select and sound test",
   "versions": [

@@ -97,7 +97,13 @@ and comparing them:
 - **The overviews belong to the main classes.** Each extra slot's data also stores the overview of the same hole one
   row up (class − 4), but the overview pointers (`$85D782`, 4 bytes a slot) for classes 5–7 point at the previous
   class's copies: Extra.1 and Extra.2 show Beginner's overviews, Extra.3 Amateur's, Extra.4 Pro's, and the stored copies
-  of Master's overviews are never used. The marker positions (`$85D8E9`, `$85D989`) follow the stored order, so they
+  of Master's overviews are never used. ★ Those copies are byte for byte the same as Master's own overviews (Master hole h's block at
+  `$8DA742`, `$8F87B3`, `$8F90E0`, `$8F9AD3`, `$8FA485`, `$8FAE36`, `$8FB79E`, `$8FC051`), so nothing new is hidden in
+  them. With Extra.4 hole 2's pointer set to its copy (`tools/tests/tee_holes.lua`, `CLASS=7 HOLE=2`,
+  `POKE="85D89E:B3,85D89F:87,85D8A0:8F"`) the intro shows Master hole 2's picture, placed by Extra.4's own coordinates.
+
+![Master hole 2; Extra.4 hole 2; Extra.4 hole 2 showing the stored copy](img/tee_master_copy.png)
+ The marker positions (`$85D8E9`, `$85D989`) follow the stored order, so they
   sit wrong on Extra.2–4.
 - **Why Extra.3's overviews are scrambled:** the overview's tile graphics are chosen by class (`$8484BD` reads
   `$8484CB`): classes 0, 1, 4, 5 get one set and 2, 3, 6, 7 the other. Extra.3 (6) shows Amateur's pictures (which

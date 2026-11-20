@@ -64,7 +64,7 @@ and the map select at `$88E141`, and nothing calls either.
 
 | Game Genie | Address:value | Effect |
 |---|---|---|
-| `A487-44D0` `E787-4400` `6687-4460` | `81B038:C2` `81B039:F3` `81B03A:88` | Start during play opens the debug menu instead of pausing (the pause call `JSL $83AE27` becomes `JSL $88F3C2`). L/R change page, Up/Down move, Left/Right change a value, Start leaves. In a two-player game the Start must come from the player whose turn it is |
+| `A487-44D0` `E787-4400` `6687-4460` | `81B038:C2` `81B039:F3` `81B03A:88` | Start during play opens the debug menu instead of pausing (the pause call `JSL $83AE27` becomes `JSL $88F3C2`). L/R change page, Up/Down move, Left/Right change a value (★ by 1; holding Y, B, A or X makes the step 10, 100, 1000 or 10000, or `$10`, `$100`, `$1000`, `$1000` on hex values: table `$88F563`), Start leaves. In a two-player game the Start must come from the player whose turn it is |
 | `0F3E-1F67` `3F3E-1FA7` | `80EDF6:41` `80EDF7:E1` | The course select becomes the map select and sound test (`JSL $88DFAD` becomes `JSL $88E141`) |
 | Action Replay `7EED3D17` | RAM | Use with the debug menu: page 3 writes its TM SELECT value to the screen-layer register, and that value starts at 0 (a blank blue screen) because the loader below never runs |
 
@@ -309,7 +309,11 @@ in the ROM, and no pointer in their bank):
 | `$82E5B1` (`$82E361`) | An unused tail of the course-block lookup `$82E01B`: for one block shape it moves `$56` up or down by one against the slope, where the tail in use sets `$54`. No entry in the shape table points at it |
 | `$8193A5` (`$819C63`) | Every 16th call (counter `$D9EA`) adds a random −`$7F`…+`$80` to `$D9D4` and `$D9D6` (they look like the ball's speed): a wobble. The stub just above it, `$8193A0` (also uncalled), does `JSR $93A4`, the lone `RTS` one byte before it, so it looks switched off by pointing the call one byte short. In Japan the stub at `$819C5E` does the same |
 | `$87E9F2` (`$89CA13`) | Dedede fight: queues the DMA of all three of `$ED4B`/`$ED4D`/`$ED4F` at once through `$87EA11`; the fight code at `$878EFA` does them one a frame |
-| `$80D67C` | Entry 2 of the jump table at `$80D622`: loads graphics from `$90D59C` and `$938800`. Its four callers (`$81ED74`, `$81FC6D`, `$83C8F0`, `$83D415`) pass only 0 or 1 |
+| `$80D67C` (`$80D238`) | Entry 2 of the jump table at `$80D622`: loads graphics from `$90D59C` and `$938800`. Its four callers (`$81ED74`, `$81FC6D`, `$83C8F0`, `$83D415`) pass only 0 or 1 |
+| `$818D53` (`$819611`) | While `$D9B8` is 0, takes (`$D9D0` / 64) + 1 off `$D9D0` and clears `$D9CE`/`$D9D0`/`$D9D2` once it is under `$40`. ★ Switched off like the wobble: its two callers, `$818107` and `$818113` (Japan `$8189C5`, `$8189D1`), both `JSL $818D52`, the `RTL` one byte before it. Pointed at it (`818108:53`, `818114:53`, `tools/tests/slowdown.lua`) it ran every rolling frame, but on a ground shot and a fly shot those words stayed 0, so nothing visible changed |
+| `$85F307` (`$89AF3F`) | After the table at `$85F2EE`: four rounds through three palettes (`$98CB26`, `$98CB42`, `$98CB5E`), then loads `$98CB7A` and ends. A palette flash nothing starts |
+| `$859E44` (`$85A8DB`) | An object script fragment after a table: sets a sprite, waits 15 frames, ends. No pointer |
+| `$81A40A`, `$80948F`, `$80B5CA`, `$83AEDA` (`$81ACC8`, `$809491`, `$80B7A9`, `$83AD5A`) | Small leftovers: a sprite-object setup wrapper, a second entry to the object creator, an APU port 1 clear joining the sound tail, and a cut-down twin of the pause opener |
 
 The auto-scroll `$809DA9` is not on the tool's list: the bytes `A9 9D 00` (an `LDA #$009D` in untraced code at
 `$87E899`) pass for a 24-bit pointer to it. It is in the table because nothing calls it.
@@ -329,7 +333,7 @@ The auto-scroll `$809DA9` is not on the tool's list: the bytes `A9 9D 00` (an `L
   message and the ranking), `$82CA95`, `$82DCF7`, `$828589`, `$809B4C`, `$80D663`, `$808288`, `$82E158`, `$829CAB`,
   `$81F0FA`, `$81F91F`, `$81DFD1`, `$80CFF8`, `$81EECA`, `$859B87`.
 
-Nothing like the prototype's tile viewer turned up.
+Nothing like the prototype's tile viewer turned up in the US cart (the Japanese cart has one, below).
 
 ### ★ A cleared course, the ranking and game over
 
@@ -363,17 +367,43 @@ known; none of the Japanese debug code calls it.
 
 ![read-out at both top corners](img/readout.png)
 
-**Japanese cart.** The same kinds of run (one- and two-player, attract demos, title with everything unlocked, course
-map, the title menus) leave 112 pieces. Most are tracer noise: branch targets and fall-throughs of code the tracer
-lost, and normal screens read as data or never reached:
-- `$87DBD3`, called from `$80ED8E`;
-- the course ranking (`$88DFFD`, from `$80F132`);
-- the erase-file branch of the course select (`$88D76A`, through the jump table at `$88DFDB`);
-- the game-over screen's GAME END answer (`$85B3A8`);
-- a DMA list (`$80CD59`).
+★ **The ball wobble works too.** Pointing the stub's call at the routine (`8193A1:A5`) and calling the stub from the
+rolling ball's per-frame code (`$818A5F`'s `JSL $81980B` becomes a JSL to free ROM at `$80F950` that calls `$8193A0`
+then `$81980B`) gives the ball a random push every frame from the 16th of a shot on (`tools/tests/wobble.lua`, US
+cart). The same shot that stops after about 190 frames unchanged kept Kirby drifting at random, never stopping, for
+the 400 frames watched: the shot never ends. It needs a new stub, so it cannot be a Game Genie code.
 
-The two that really have no reference are the auto-scroll and the slope tail in the table above (Japan `$809DAB`,
-`$82E361`). Beyond those and the known debug menu and map select, nothing new.
+**Japanese cart.** The same kinds of run (one- and two-player, attract demos, title with everything unlocked, course
+map, the title menus) leave 112 pieces, ★ all sorted:
+- **14 are the known debug menu** (`$88F3C2` on; `$88F356` saves its settings when it closes).
+- **52 are real code with no reference**, and all but five are the US pieces above at their Japanese addresses (Japan in
+  brackets in the table).
+- ★ **One is Japanese only:** `$82EE3C` is a second copy of the course-span lookup `$82EDF3` that reads its list of
+  byte ranges from `$A3B2` instead of `$A3B4`. The Japanese cart builds that list at `$A3B4` (`$81CE93`); the US cart
+  builds and reads it at `$A3B2` and has only the one copy. It looks like the old address left behind when the list
+  moved.
+- **20 are normal screens no Japanese run reached:** DANCE SELECT (`$87DBD3`, from `$80ED8E`), the course ranking
+  (`$88DFFD`), the erase-file branch of the course select (`$88D744`-`$88D8EF`), the game-over scripts (`$85B39D`, and
+  GAME END `$85B3A8`; entry `$15` of that object's table, `$85B47E`, is a byte-for-byte second copy of GAME END), the
+  Needle entry `$82C85E`, script op `$0F` (`$809B56`).
+- **32 are tracer noise:** lost M flags, DMA lists and tables read as code, and a dead tail after an endless loop
+  (`$85B831`).
+
+## ★ A VRAM viewer in the Japanese cart
+
+`$80AA28`–`$80AC00` in Kirby Bowl is a viewer of the graphics already in video RAM. It sets BG mode 1, a tile map at
+VRAM `$5000`, and shows one of four pages (`$20`, jump table `$80AA64`): BG1 tiles from VRAM `$0000`, `$2000` and
+`$6000`, and BG3 tiles from `$4000`. On controller 1, A and B step the page, R or X and L or Y rotate the 16 palettes
+of the colour buffer `$0400` one way or the other, and Up/Down scroll the screen 4 pixels a frame. It loops forever.
+No code or table points at it, and the US and European carts do not have it (it is not the prototype's viewer
+either, which is other code at `$858000`).
+
+Run in Mesen (`tools/tests/jp_viewer.lua`) by pointing the pause call at it: `81B038:28` `81B039:AA` `81B03A:80`,
+Game Genie ★ `4687-44D0` `CC87-4400` `6D87-4460`, then Start during play. It showed the course tiles, the backdrop,
+the font and the HUD pieces of the hole being played, recoloured with R and scrolled with Down. There is no way back:
+reset to leave.
+
+![pages 0-3, then page 3 with the palettes rotated](img/jp_viewer.png)
 
 ## ★ Sounds
 
@@ -440,6 +470,14 @@ The text and data below were read from the data, not shown in an emulator.
 - **Japanese cart, draft medal messages.** After the six medal messages in use (table `$84F05E`), `$84F383`–`$84F4E5`
   holds more with no pointer: one about watching Kirby's dances, and one saying gold medals on every course make
   EXTRA playable in MAP SELECT.
+- ★ **Japanese cart, a spare copy of the intro's last lines** at `$89D7D1`-`$89D820` ("...goes after the king" and
+  "the goal is the king's castle in the sky / go for it, Kirby!"), the same 80 bytes as `$89D781`, with no pointer.
+- ★ Internal tags that never reach the screen: `*Ver S1.20*` (US `$80B3C9`, Japan `$80B5A8`), next to the sound
+  driver; and `ninten` / `halken` (`$808ECC`), copied to `$7E0000` and `$7EFFFA` and summed at boot (`$808178`) to tell
+  a reset from a power-on.
+- A search of all three carts for other text with no reader (menus, medal messages, demo texts, staff roll, the
+  Japanese intro and debug strings) found none, and a search for graphics no loader names found nothing beyond the
+  items above.
 - **Japanese cart, spare course data.** Bank `$A5` has a second copy of 32 course headers (MAP00–MAP37, `$A5F347`)
   and their data, the same bytes as the ones in use; the course tables never point there.
 
@@ -453,6 +491,27 @@ The text and data below were read from the data, not shown in an emulator.
   `$80BAA9`). `$80BA55` moves the camera (`$38AC`/`$38AE`, the scroll) toward its target by an eighth of the distance
   plus one, at most 4 pixels a frame on each axis; Europe allows 5. 5 at 50 Hz is close to 4 at 60 Hz, which is
   probably why (a guess). From the code.
+- ★ **Every difference between the US and European carts**, from a byte comparison (only about 8.6 KB of the European
+  cart is not somewhere in the US one; the rest is the same data moved, with its pointers):
+  - **Header and boot:** region byte 1 to 2, checksum; the boot's PAL test (`$80813B`) is `BEQ` in one and `BNE` in the
+    other, so each cart shows the "not designed for your Super Famicom" screen (`$868000`) on the other system. That
+    one byte is why both protection checks' stored sums differ (`$81801A`, `$878039`).
+  - **Re-timed for 50 Hz, music untouched:** the sound banks `$95`-`$97` are the same, so the game's own waits were
+    shortened instead: the cleared-course waits (`$80F5E5`, `$80F642`, `$80F670`, `$80F6AA`: 30/60/60/16 become
+    25/50/50/13, exactly 5/6); about 260 waits in the course-clear dances (`$83DFFE` on), where two loops of 12 steps of
+    5 frames become steps of 4, 3, 4, 3 ... frames to stay on the beat (this is what pushes bank `$83` 507 bytes on, so
+    the medal message `$83F985` is at `$83FB80`); the between-holes countdown (`$83C753`/`$83C78F`: 15 to 11, 90 to
+    60); object scripts in bank `$84` (speeds x1.2, times x5/6) and bank `$85` (one "wait 0" dropped); the Dedede
+    fight scripts (waits about x0.8); and the camera limit above.
+  - **The copier warning** at `$848000` says "ACCORDING TO COPYRIGHT LAW." where the US one cites "18 USC 2319"
+    (graphics US `$93CB31`, Europe `$90F4FC`, and its palette).
+  - **Pause menu** case, as above.
+  - **Small graphics differences, screen not found:** ten tiles of the block at `$8AF2F9` (loaded from `$80CD19`) lose
+    small marks or letters in Europe; three dot tiles in the block loaded from `$80D278` are recoloured; one sprite
+    frame's palette bits (`$899247`-`$899251`) and an eight-colour palette at `$98F1E8` changed.
+  - **Not explained:** a table at `$83CEE7` (steps of 18 become 13, used as an offset), and a background scroll at
+    `$81EBB5` that steps every 2nd frame in Europe instead of every 4th.
+  - Nothing else (courses, music, other text) is in one cart only.
 
 ## Switch Online dumps
 
