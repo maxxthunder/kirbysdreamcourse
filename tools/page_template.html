@@ -4,106 +4,293 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kirby's Dream Course Codes</title>
+<title>Kirby's Dream Course Codes and Secrets</title>
+<meta name="description" content="Codes, secrets, debug menus, unused content and region differences in Kirby's Dream Course, Kirby Bowl and the Special Tee Shot prototype (Super NES): read from the games' own code and tested in an emulator.">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#b8327a">
-<link rel="icon" type="image/png" href="docs/img/favicon.png">
+<meta name="theme-color" content="#17121c">
 <link rel="apple-touch-icon" href="docs/img/icon-192.png">
-<meta name="description" content="Game Genie codes, button codes and the Japanese debug menu for Kirby's Dream Course / Kirby Bowl (Super NES), read from the game's code and tested in an emulator.">
+<link rel="icon" type="image/png" href="docs/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+1+Code:wght@600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/css/flag-icons.min.css" integrity="sha384-aQuvIWWIbpu/mSqULLDiUveyYiPoJzPKAWjUmGJ+Elm+N/LJhzfZqsutsfw870JS" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/fontawesome.min.css" integrity="sha384-5t0634b3BeTSoxIIgd8lhUy22xY2BGs89gw0vReAMGcfJXXfA7fblIRGVkRFWRDL" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/solid.min.css" integrity="sha384-+CMpNM/Tv3YfWmU43LPsvXlIdOUnxSooWv5fY/Tkap65JU4QTLBHp8nMrEkIEb3u" crossorigin="anonymous">
 <style>
 :root {
-  --bg: #f6f4ef; --panel: #fff; --ink: #1d1b16; --muted: #6b665c; --line: #ddd8cc;
-  --accent: #b8327a; --accent-ink: #fff; --code-bg: #fbe9f2; --bad: #a33;
+  /* a night sky over the course, Kirby pink for controls, warp-star gold for New */
+  --bg: #17121c; --panel: #221a29; --panel-2: #2c2235; --line: #3d3048; --ink: #f6f0f4; --muted: #b0a4b8;
+  --pink: #ff8fc4; --pink-soft: #3d1f31; --star: #ffd23f; --ok: #5ee08b; --bad: #ff6f6f; --cheat: #6fb4ff; --debug: #8f86a0;
+  --plate: #fff3f8; --plate-ink: #2a1222;
+  --display: "Mochiy Pop One", system-ui, sans-serif; --body: "Zen Maru Gothic", system-ui, sans-serif;
+  --mono: "M PLUS 1 Code", ui-monospace, Consolas, monospace; color-scheme: dark;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #17131a; --panel: #221c26; --ink: #eceadf; --muted: #a29d8e; --line: #3a3040;
-    --accent: #ff8ec4; --accent-ink: #17131a; --code-bg: #3a1f2e; --bad: #f08080;
-  }
+@media (prefers-color-scheme: light) {
+  :root { --bg: #fbf6f2; --panel: #ffffff; --panel-2: #f3ebe8; --line: #e2d5d6; --ink: #22161e; --muted: #6e5f69;
+    --pink: #c42d77; --pink-soft: #fde4f0; --star: #b07a00; --ok: #12864a; --bad: #c62828; --cheat: #1f6fd6; --debug: #7d748a;
+    color-scheme: light; }
 }
-:root[data-theme="dark"] {
-  --bg: #17131a; --panel: #221c26; --ink: #eceadf; --muted: #a29d8e; --line: #3a3040;
-  --accent: #ff8ec4; --accent-ink: #17131a; --code-bg: #3a1f2e; --bad: #f08080;
-}
+[hidden] { display: none !important; }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
-main { max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; }
-h1 { font-size: 1.6rem; margin: 0 0 4px; }
-h2 { font-size: 1.2rem; margin: 32px 0 12px; }
-p.lede { color: var(--muted); margin: 0 0 20px; }
-.tabs { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
-.tabs button { font: inherit; background: none; border: 0; border-bottom: 3px solid transparent; padding: 8px 12px; color: var(--muted); cursor: pointer; }
-.logo { display: block; margin: 0 auto 16px; max-width: 100%; height: auto; image-rendering: pixelated; }
-.tabs button[aria-selected="true"] { color: var(--ink); border-color: var(--accent); font-weight: 600; }
-.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
-.tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-label { display: block; font-size: .85rem; color: var(--muted); margin: 0 0 4px; }
-select, input { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; width: 100%; }
-input { font-family: ui-monospace, Consolas, monospace; text-transform: uppercase; letter-spacing: .15em; }
-.row { display: flex; gap: 8px; margin-bottom: 10px; }
-.row > div { flex: 1; }
-.big { font: 700 1.35rem/1.3 ui-monospace, Consolas, monospace; letter-spacing: .06em; color: var(--accent); margin-top: 6px; }
-.result { min-height: 1.5em; margin-top: 8px; }
-.result.bad { color: var(--bad); }
-code, .pw { font-family: ui-monospace, Consolas, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
-.card h3 { margin: 0 0 6px; font-size: 1rem; }
-.card p { margin: 6px 0 0; }
-.card select.pick { margin-top: 8px; width: auto; }
-.shot { display: block; width: 100%; height: auto; margin-top: 10px; border-radius: 6px; image-rendering: pixelated; }
-.tag { display: inline-block; font-size: .75rem; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); margin-right: 4px; }
-.tag.new { border-color: var(--accent); color: var(--accent); }
-.scroll { overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; font-size: .9rem; }
-th, td { border-bottom: 1px solid var(--line); padding: 5px 6px; text-align: left; white-space: nowrap; }
-th { color: var(--muted); font-weight: 600; }
-td.pw-cell { font-family: ui-monospace, Consolas, monospace; }
-td.hit { background: var(--code-bg); color: var(--accent); font-weight: 700; }
-footer { margin-top: 40px; color: var(--muted); font-size: .85rem; }
-a { color: var(--accent); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 var(--body); font-weight: 500; }
+main { max-width: 1000px; margin: 0 auto; padding: 24px 16px 48px; display: grid; gap: 18px; }
+main > *, #game > * { min-width: 0; }
+a { color: var(--pink); }
+header { position: relative; overflow: hidden; padding: 20px 170px 18px 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
+/* Kirby from the title screen (79 x 78, drawn at 2x) */
+#mascot { position: absolute; right: 10px; bottom: -6px; width: 158px; height: 156px; image-rendering: pixelated; pointer-events: none; }
+@media (max-width: 600px) { header { padding-right: 104px; } #mascot { width: 92px; height: 91px; right: 4px; bottom: -4px; } }
+#theme { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; display: grid; place-items: center; background: var(--panel-2);
+  border: 1px solid var(--line); border-radius: 10px; color: var(--ink); cursor: pointer; z-index: 1; }
+#theme:hover { border-color: var(--pink); }
+#theme i { font-size: 18px; }
+h1 { font: 400 clamp(25px, 6vw, 42px)/1.1 var(--display); margin: 0; }
+h1 span { color: var(--pink); }
+h2 { font: 400 clamp(19px, 4.4vw, 25px)/1.2 var(--display); margin: 8px 0 0; }
+h3 { margin: 0; }
+.sub { color: var(--muted); margin: 6px 0 0; max-width: 64ch; }
+.hint { color: var(--muted); font-size: 15px; margin: 0; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--star); outline-offset: 2px; }
+
+/* cart picker: one card per cart; once one is open, a slim sticky bar that drops them down */
+#picker { display: grid; gap: 14px; }
+.gcards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.gcard { background: var(--panel); border: 2px solid var(--line); border-radius: 12px; padding: 8px 8px 10px; display: grid; gap: 6px;
+  justify-items: center; align-content: start; font: 800 15px/1.2 var(--body); text-align: center; min-width: 0; }
+.gcard img { width: 100%; aspect-ratio: 8 / 7; object-fit: cover; image-rendering: pixelated; border-radius: 6px; background: #000; }
+.gcard small { color: var(--muted); font: 700 13px var(--body); }
+.gcard:hover { border-color: var(--muted); }
+.gcard[aria-pressed=true] { border-color: var(--pink); background: color-mix(in srgb, var(--pink) 18%, var(--panel)); }
+@media (max-width: 600px) { .gcards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+#pbar { display: none; }
+#picker.compact { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 8px 0; border-bottom: 1px solid var(--line); margin: -8px 0 0; }
+#picker.compact #pbar { display: flex; align-items: center; gap: 10px; min-width: 0; }
+#pbar img { height: 34px; width: 39px; object-fit: cover; image-rendering: pixelated; border-radius: 4px; flex: none; }
+#pname { flex: 1; min-width: 0; font-weight: 800; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#pname small { display: block; color: var(--muted); font: 700 13px var(--body); }
+#pbtn { display: inline-flex; align-items: center; gap: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; font-weight: 800; flex: none; }
+#pbtn:hover, #pbtn[aria-expanded=true] { border-color: var(--pink); }
+#picker.compact .gcards { display: none; }
+#picker.compact.open .gcards { display: grid; margin-top: 10px; padding: 12px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; }
+
+/* the cart's header band: name, what it is, and its title screen */
+.ghead { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center; background: var(--panel);
+  border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.gtext { display: grid; gap: 8px; min-width: 0; }
+.ghead h2 { margin: 0; }
+#ghero { height: 168px; width: auto; aspect-ratio: 8 / 7; image-rendering: pixelated; border: 1px solid var(--line); border-radius: 8px; background: #000; }
+@media (max-width: 600px) { #ghero { height: 96px; } .ghead { padding: 12px; gap: 10px; } }
+.stats { display: flex; flex-wrap: wrap; gap: 6px; }
+.stats span { font: 700 13px var(--body); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 10px; }
+.field { display: grid; gap: 4px; font-size: 14px; color: var(--muted); font-weight: 700; }
+input[type=search] { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; color: var(--ink); width: 100%; }
+/* section jump chips */
+#toc { display: flex; flex-wrap: wrap; gap: 6px; }
+#toc a { font: 700 14px var(--body); text-decoration: none; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; }
+#toc a:hover { border-color: var(--pink); }
+#toc a span { color: var(--muted); margin-left: 4px; }
+
+/* codes and findings */
+.vi { font-size: 14px; width: 1.25em; text-align: center; color: var(--muted); flex: none; }
+.sect { display: grid; gap: 10px; scroll-margin-top: 64px; }
+.sect > h2 i { color: var(--pink); margin-right: 10px; font-size: .8em; width: 1.2em; text-align: center; }
+.code-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 10px; }
+.code-card { position: relative; min-width: 0; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 6px; align-content: start; }
+.code-card[data-kind=pw] { border-left-color: var(--pink); }
+.code-card[data-kind=secret] { border-left-color: var(--star); }
+.code-card[data-kind=cheat] { border-left-color: var(--cheat); }
+.code-card[data-kind=debug] { border-left-color: var(--debug); }
+.code-card[data-kind=patch] { border-left-color: var(--ok); }
+.code-card h3 { font: 800 17px/1.3 var(--body); overflow-wrap: anywhere; }
+.code-card h3.gg { font: 600 21px/1.25 var(--mono); letter-spacing: .06em; }
+.code-card h3.gg span { display: inline-block; background: var(--plate); color: var(--plate-ink); border: 1px solid var(--plate-ink); border-radius: 6px; padding: 0 .35em; margin: 0 4px 4px 0; }
+.code-card p { margin: 0; overflow-wrap: anywhere; }
+.code-card .note { color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+.code-card .note summary { cursor: pointer; font-size: 13px; width: max-content; }
+.meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+.meta .ver { border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; }
+.fi { border-radius: 2px; margin-right: 5px; vertical-align: -1px; box-shadow: 0 0 0 1px rgb(0 0 0 / .25); }
+.dl { font-weight: 800; text-decoration: none; display: inline-flex; gap: 6px; align-items: center; }
+.dl:hover { text-decoration: underline; }
+.thumb { all: unset; cursor: zoom-in; display: block; border-radius: 6px; line-height: 0; }
+.thumb img { display: block; width: 100%; height: auto; max-height: 230px; object-fit: contain; background: #000; border: 1px solid var(--line); border-radius: 6px; image-rendering: pixelated; }
+.thumb:focus-visible { outline: 3px solid var(--star); outline-offset: 2px; }
+.badge { font: 800 11px var(--body); letter-spacing: .1em; text-transform: uppercase; border-radius: 0 0 5px 5px; padding: 3px 9px;
+  position: absolute; top: 0; right: 14px; background: var(--star); color: var(--plate-ink); }
+.code-card:has(.badge) { padding-top: 18px; }
+.code-card:has(.badge) h3 { padding-right: 64px; }
+.empty { color: var(--muted); }
+#shot { padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink); max-width: 96vw; max-height: 94vh; }
+#shot::backdrop { background: rgb(0 0 0 / .8); }
+#shot figure { margin: 0; display: grid; gap: 8px; padding: 12px; }
+#shot img { display: block; max-width: calc(96vw - 26px); max-height: calc(94vh - 80px); width: auto; height: auto; image-rendering: pixelated; justify-self: center; }
+#shot figcaption { font-weight: 700; text-align: center; padding-right: 36px; }
+#shot_close { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel-2); font-weight: 800; }
+details.about { color: var(--muted); font-size: 15px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+details.about summary { cursor: pointer; color: var(--ink); font-weight: 800; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; }
+footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 14px; color: var(--muted); flex-wrap: wrap; }
+footer a { text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+footer a:hover { text-decoration: underline; }
 </style>
+<script>
+// the light theme's prefers-color-scheme rules; a saved choice forces them on or off before the first paint
+const LIGHT_RULES = [...document.styleSheets].flatMap(sh => { try { return [...sh.cssRules]; } catch (e) { return []; } })
+  .filter(r => r.media && /prefers-color-scheme:\s*light/.test(r.media.mediaText));
+try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) for (const r of LIGHT_RULES) r.media.mediaText = t === "light" ? "all" : "not all"; } catch (e) {}
+</script>
 </head>
 <body>
 <main>
-<h1>Kirby's Dream Course Codes</h1>
-<p class="lede">Game Genie codes, button codes and the Japanese debug menu for Kirby's Dream Course / Kirby Bowl on the Super NES, read from the game's own code.</p>
-<div class="tabs" role="tablist" id="tabs"></div>
-<div id="game"></div>
-<footer>
-  <p><em>Kirby's Dream Course</em> is by HAL Laboratory and Nintendo. Research notes and tools are in this repo's <code>docs/</code> and <code>tools/</code>.</p>
-</footer>
+  <header>
+    <img id="mascot" src="docs/img/kirby.png" alt="">
+    <button type="button" id="theme"></button>
+    <h1>Kirby's Dream Course <span>Codes</span></h1>
+    <p class="sub">Codes, secrets, debug menus, unused content and region differences in Kirby's Dream Course, Kirby Bowl and the
+      Special Tee Shot prototype on the Super NES, read from each cart's own code and tested in an emulator.</p>
+  </header>
+
+  <nav id="picker" aria-label="Cart">
+    <div id="pbar"><img id="pcur" alt=""><span id="pname"></span>
+      <button type="button" id="pbtn" aria-expanded="false" aria-controls="cards"><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i>Change cart</button></div>
+    <div class="gcards" id="cards"></div>
+  </nav>
+
+  <div id="game" hidden style="display:grid;gap:18px">
+    <section aria-labelledby="gname" style="display:grid;gap:10px">
+      <div class="ghead"><div class="gtext"><h2 id="gname"></h2><p class="hint" id="gintro"></p><div class="stats" id="gstats"></div></div><img id="ghero" alt=""></div>
+    </section>
+    <label class="field"><span>Find on this cart</span><input type="search" id="filter" placeholder="debug, Dedede, unused, wobble&hellip;" autocomplete="off" spellcheck="false"></label>
+    <nav id="toc" aria-label="Sections"></nav>
+    <div id="codes" style="display:grid;gap:22px"></div>
+    <p class="empty" id="nohit" hidden>Nothing on this cart matches.</p>
+  </div>
+
+  <details class="about">
+    <summary>Where these come from</summary>
+    <p>Each cart was disassembled and its code read; the codes and most findings were then run in an emulator (Mesen 2),
+      often with test scripts that drive the game. Cards marked ★ New are not in the saved prior art.</p>
+    <p>Addresses, method and more screenshots are in the research notes: <a href="docs/kdc.md">docs/kdc.md</a> (the retail carts) and
+      <a href="docs/tee.md">docs/tee.md</a> (the prototype). IPS patches are in <a href="patches/">patches/</a>.</p>
+    <p class="hint legend" id="legend"></p>
+  </details>
+  <p class="hint">Fan research. Kirby is a trademark of Nintendo and HAL Laboratory; this site is not affiliated with them.</p>
+  <footer><span>Kirby's Dream Course research notes</span><a href="README.md"><i class="fa-solid fa-book" aria-hidden="true"></i>README</a></footer>
 </main>
+<dialog id="shot" aria-label="Screenshot"><figure><img id="shot_img" alt=""><figcaption id="shot_cap"></figcaption></figure>
+  <button type="button" id="shot_close" aria-label="Close">✕</button></dialog>
+
 <script>
+"use strict";
 const DATA = /*DATA*/null;
-const CARTS = { US: "USA", EU: "Europe", JP: "Japan (Kirby Bowl)", TEE: "Special Tee Shot (prototype)" };
-const TESTED = { mesen: "tested in emulator", code: "from code" };
-const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-function render(v) {
-  const rows = DATA.filter(c => c.versions.includes(v)), sections = [...new Set(rows.map(c => c.section))];
-  document.getElementById("game").innerHTML = sections.map(s => `<h2>${esc(s)}</h2><div class="cards">` +
-    rows.filter(c => c.section === s).map(c => `<div class="panel card"><h3>${esc(c.effect)}</h3>
-      ${c.status === "new" ? `<span class="tag new">new</span>` : ""}<span class="tag">${TESTED[c.verified]}</span>
-      ${(/^[0-9A-F]{4}-[0-9A-F]{4}( \+ |$)/.test(c.code) ? c.code.split(" + ") : [c.code]).map(x => `<div class="big">${esc(x)}</div>`).join("")}
-      ${c.note ? `<p>${esc(c.note)}</p>` : ""}
-      ${c.patch ? `<p><a href="patches/${c.patch}" download>Download the IPS patch</a></p>` : ""}
-      ${c.img ? `<img class="shot" src="docs/img/${c.img}" alt="${esc(c.effect)}" loading="lazy">` : ""}</div>`).join("") + `</div>`).join("");
-}
+const CARTS = {
+  US: { name: "Kirby's Dream Course", small: "USA, 1995", flag: "us", hero: "title_us.png",
+    intro: "The US release. Most codes and findings are shared with the European cart; the region notes say where they differ." },
+  EU: { name: "Kirby's Dream Course", small: "Europe, 1995", flag: "eu", hero: "title_eu.png",
+    intro: "The European release: the US game re-timed for 50 Hz, with the controller pictures recoloured for the European pad." },
+  JP: { name: "Kirby Bowl", small: "Japan, 1994", flag: "jp", hero: "title_jp.png",
+    intro: "The Japanese original. It keeps a full debug menu, a map select and a video RAM viewer that the later carts dropped." },
+  TEE: { name: "Special Tee Shot", small: "Prototype, 1992", flag: "us", hero: "tee_title.png",
+    intro: "The golf game Dream Course was built from: a 1992 prototype with its own classes, placeholder holes, a tile viewer and an input recorder." },
+};
+const ORDER = ["Button codes", "Unlocks", "Secrets", "Hidden screens", "Abilities", "How it plays", "Game Genie", "Debug features",
+  "Region differences", "Unused content", "Patches"];
+const SECT_ICON = { "Button codes": "fa-gamepad", Unlocks: "fa-lock-open", Secrets: "fa-star", "Hidden screens": "fa-eye-slash",
+  Abilities: "fa-wand-magic-sparkles", "How it plays": "fa-golf-ball-tee", "Game Genie": "fa-bolt", "Debug features": "fa-bug",
+  Debug: "fa-bug", "Region differences": "fa-earth-europe", "Unused content": "fa-scissors", Patches: "fa-file-code" };
+const KIND = s => s === "Game Genie" ? "cheat" : s === "Patches" ? "patch"
+  : ["Debug features", "Debug", "Unused content", "Region differences", "How it plays"].includes(s) ? "debug"
+  : /code|Unlock|Abilit/.test(s) ? "pw" : "secret";
+const VERIFIED = { mesen: ["fa-gamepad", "Tested in an emulator (Mesen 2)"], code: ["fa-microchip", "Read from the cart's code"] };
+const icon = (k, label) => `<i class="vi fa-solid ${k}" role="img" aria-label="${esc(label)}" title="${esc(label)}"></i>`;
+const flag = v => `<span class="fi fi-${CARTS[v].flag}" aria-hidden="true"></span>`;
+const GG = /^[0-9A-F]{4}-[0-9A-F]{4}( \+ [0-9A-F]{4}-[0-9A-F]{4})*$/;
 
-const tabs = document.getElementById("tabs");
-function select(v) {
-  tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.v === v));
-  render(v);
-  try { history.replaceState(null, "", "#" + v); } catch (e) {}
+const store = {
+  get() { try { return JSON.parse(localStorage.getItem("kdc")) || {}; } catch (e) { return {}; } },
+  set(o) { try { localStorage.setItem("kdc", JSON.stringify(o)); } catch (e) {} },
+};
+const saved = store.get();
+const OS_LIGHT = matchMedia("(prefers-color-scheme: light)");
+function applyTheme() {
+  const t = saved.theme, light = t ? t === "light" : OS_LIGHT.matches;
+  for (const r of LIGHT_RULES) r.media.mediaText = t ? (light ? "all" : "not all") : "(prefers-color-scheme: light)";
+  $("theme").innerHTML = `<i class="fa-solid ${light ? "fa-sun" : "fa-moon"}" aria-hidden="true"></i>`;
+  $("theme").setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
+  $("theme").title = $("theme").getAttribute("aria-label");
 }
-for (const v of Object.keys(CARTS)) {
-  const b = document.createElement("button");
-  b.role = "tab"; b.dataset.v = v; b.textContent = CARTS[v];
-  b.onclick = () => select(v);
-  tabs.appendChild(b);
-}
-select(CARTS[location.hash.slice(1)] ? location.hash.slice(1) : "US");
+$("theme").onclick = () => { const light = saved.theme ? saved.theme === "light" : OS_LIGHT.matches; saved.theme = light ? "dark" : "light"; store.set(saved); applyTheme(); };
+OS_LIGHT.addEventListener("change", applyTheme);
+applyTheme();
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
+
+let cart = null;
+const forCart = v => DATA.filter(e => e.versions.includes(v));
+const secName = s => s === "Debug" ? "Debug features" : s;
+
+// ---------- cart picker ----------
+$("cards").innerHTML = Object.entries(CARTS).map(([v, c]) => `<button type="button" class="gcard" data-v="${v}" aria-pressed="false">
+  <img src="docs/img/${c.hero}" alt="" loading="lazy">${esc(c.name)}<small>${flag(v)}${esc(c.small)} · ${forCart(v).length} cards</small></button>`).join("");
+$("cards").onclick = e => { const b = e.target.closest(".gcard"); if (b) pick(b.dataset.v, true); };
+$("pbtn").onclick = () => { const open = !$("picker").classList.contains("open"); $("picker").classList.toggle("open", open); $("pbtn").setAttribute("aria-expanded", open); };
+
+function pick(v, scroll) {
+  cart = v; const c = CARTS[v];
+  document.querySelectorAll(".gcard").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v));
+  $("picker").classList.add("compact"); $("picker").classList.remove("open"); $("pbtn").setAttribute("aria-expanded", "false");
+  $("pcur").src = $("ghero").src = "docs/img/" + c.hero;
+  $("pname").innerHTML = `${esc(c.name)}<small>${flag(v)}${esc(c.small)}</small>`;
+  $("gname").textContent = c.name; $("gintro").textContent = c.intro;
+  $("ghero").alt = c.name + " title screen";
+  const list = forCart(v), n = list.filter(e => e.status === "new").length, m = list.filter(e => e.verified === "mesen").length;
+  $("gstats").innerHTML = `<span>${list.length} cards</span><span>★ ${n} new</span><span>${m} tested in an emulator</span>`;
+  $("game").hidden = false; $("filter").value = "";
+  render();
+  try { history.replaceState(null, "", "#" + v.toLowerCase()); } catch (e) {}
+  saved.cart = v; store.set(saved);
+  if (scroll) $("game").scrollIntoView({ block: "start" });
+}
+
+// ---------- cards ----------
+const thumb = e => e.img ? `<button type="button" class="thumb" data-img="${esc(e.img)}" data-cap="${esc(e.effect)}"><img src="docs/img/${esc(e.img)}" alt="${esc(e.effect)}" loading="lazy"></button>` : "";
+function card(e) {
+  const s = secName(e.section), badge = e.status === "new" ? '<span class="badge">★ New</span>' : "";
+  const title = GG.test(e.code) ? `<h3 class="gg">${e.code.split(" + ").map(x => `<span>${esc(x)}</span>`).join("")}</h3>` : `<h3>${esc(e.code)}</h3>`;
+  const vf = VERIFIED[e.verified], others = e.versions.filter(x => x !== cart);
+  const also = others.length ? `<span class="ver">also ${others.map(x => flag(x) + esc(x === "TEE" ? "prototype" : x)).join(" ")}</span>` : `<span class="ver">${esc(cart === "TEE" ? "prototype" : cart)} only</span>`;
+  return `<article class="code-card" data-kind="${KIND(s)}">${badge}${title}<p>${esc(e.effect)}</p>
+    ${e.note ? `<details class="note"><summary>Details</summary>${esc(e.note)}</details>` : ""}${thumb(e)}
+    ${e.patch ? `<a class="dl" href="patches/${esc(e.patch)}" download><i class="fa-solid fa-download" aria-hidden="true"></i>${esc(e.patch)}</a>` : ""}
+    <p class="meta">${vf ? icon(vf[0], vf[1]) + esc(vf[1]) : ""}${also}</p></article>`;
+}
+const text = e => [e.code, e.effect, e.note, e.section, e.patch || ""].join(" ").toLowerCase();
+function render() {
+  const q = $("filter").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const list = forCart(cart).filter(e => q.every(w => text(e).includes(w)));
+  const names = [...new Set([...ORDER, ...list.map(e => secName(e.section))])].filter(s => list.some(e => secName(e.section) === s));
+  const id = s => "s-" + s.toLowerCase().replace(/[^a-z]+/g, "-");
+  $("toc").innerHTML = names.map(s => `<a href="#${id(s)}">${esc(s)}<span>${list.filter(e => secName(e.section) === s).length}</span></a>`).join("");
+  $("codes").innerHTML = names.map(s => `<section class="sect" id="${id(s)}"><h2>${SECT_ICON[s] ? `<i class="fa-solid ${SECT_ICON[s]}" aria-hidden="true"></i>` : ""}${esc(s)}</h2>
+    <div class="code-list">${list.filter(e => secName(e.section) === s).map(card).join("")}</div></section>`).join("");
+  $("nohit").hidden = list.length > 0;
+}
+$("filter").oninput = render;
+$("toc").onclick = e => { const a = e.target.closest("a"); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute("href")).scrollIntoView({ behavior: "smooth" }); };
+
+// ---------- screenshots ----------
+$("codes").onclick = e => { const b = e.target.closest(".thumb"); if (!b) return;
+  $("shot_img").src = "docs/img/" + b.dataset.img; $("shot_img").alt = b.dataset.cap; $("shot_cap").textContent = b.dataset.cap; $("shot").showModal(); };
+$("shot_close").onclick = () => $("shot").close();
+$("shot").onclick = e => { if (e.target === $("shot")) $("shot").close(); };
+
+$("legend").innerHTML = Object.values(VERIFIED).map(([k, l]) => `<span>${icon(k, l)}${esc(l)}</span>`).join("") + "<span>★ New: not in the saved prior art</span>";
+const h = location.hash.slice(1).toUpperCase();
+if (CARTS[h]) pick(h, false); else if (saved.cart && CARTS[saved.cart]) pick(saved.cart, false);
 </script>
 </body>
 </html>

@@ -101,7 +101,7 @@
   "status": "new",
   "verified": "mesen",
   "note": "81B038:C2 81B039:F3 81B03A:88. Add Action Replay 7EED3D17 before opening page 3. Start closes it. The patch also has the map select",
-  "section": "Debug",
+  "section": "Debug features",
   "img": "jp_debug1.png",
   "patch": "kirbybowl_debug.ips"
  },
@@ -114,7 +114,7 @@
   "status": "new",
   "verified": "mesen",
   "note": "81B038:28 81B039:AA 81B03A:80 (JSL $80AA28). A/B page, R/X and L/Y recolour, Up/Down scroll; L + R + Select + Start leaves it for the title. tools/tests/jp_viewer.lua",
-  "section": "Debug",
+  "section": "Debug features",
   "img": "jp_viewer.png"
  },
  {
@@ -126,7 +126,7 @@
   "status": "new",
   "verified": "mesen",
   "note": "80EDF6:41 80EDF7:E1",
-  "section": "Debug",
+  "section": "Debug features",
   "img": "jp_mapselect.png",
   "patch": "kirbybowl_debug.ips"
  },
@@ -560,7 +560,7 @@
   "status": "new",
   "verified": "mesen",
   "note": "A debug flag left from the Japanese cart (ANG-DIR). tools/tests/angdir.lua",
-  "section": "Debug",
+  "section": "Debug features",
   "img": "angdir.png"
  },
  {
@@ -573,7 +573,7 @@
   "status": "new",
   "verified": "mesen",
   "note": "80F1E4:26 80F1E5:FB 80F1E6:84 (JSL $84FB26). Start a two-player game; run on the US cart",
-  "section": "Debug",
+  "section": "Debug features",
   "img": "ending.png"
  },
  {
@@ -585,7 +585,7 @@
   "status": "new",
   "verified": "mesen",
   "note": "The ROM grows to 2 MB. tools/port_mapsel.py, tools/tests/us_mapsel_port.lua",
-  "section": "Debug",
+  "section": "Patches",
   "img": "us_mapsel_port.png",
   "patch": "kdc_debug_mapselect.ips"
  },
@@ -598,7 +598,7 @@
   "status": "new",
   "verified": "mesen",
   "note": "The ROM grows to 2 MB. tools/port_mapsel.py --eu, tools/tests/us_mapsel_port.lua",
-  "section": "Debug",
+  "section": "Patches",
   "img": "eu_mapsel_port.png",
   "patch": "kdc_debug_mapselect_eu.ips"
  },
@@ -612,7 +612,978 @@
   "status": "new",
   "verified": "mesen",
   "note": "Needs a stub in free ROM, so no Game Genie code. tools/tests/wobble.lua",
-  "section": "Debug",
+  "section": "Patches",
   "patch": "kdc_wobble.ips"
+ },
+ {
+  "code": "IPS patch",
+  "effect": "Every medal unlock and every course open",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Same bytes as the unlock codes; the protection checksum is left alone. Made and checked by tools/make_ips.py; works on the US, European and Switch Online dumps. Booted in Mesen",
+  "section": "Patches",
+  "img": "unlock_map.png",
+  "patch": "kdc_unlock_all.ips"
+ },
+ {
+  "code": "IPS patch",
+  "effect": "Every medal unlock and every course open",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Same bytes as the unlock codes; also for the Switch Online dump. Made and checked by tools/make_ips.py. Booted in Mesen",
+  "section": "Patches",
+  "img": "jp_unlock_map.png",
+  "patch": "kirbybowl_unlock_all.ips"
+ },
+ {
+  "code": "IPS patch",
+  "effect": "Start opens the debug menu; the course select is the map select and sound test",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Same bytes as the Game Genie codes for the menu and the map select; also for the Switch Online dump. Made and checked by tools/make_ips.py",
+  "section": "Patches",
+  "img": "jp_debug2.png",
+  "patch": "kirbybowl_debug.ips"
+ },
+ {
+  "code": "Hold L or R, press A on a file (members list)",
+  "effect": "Rename a member",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "known",
+  "verified": "code",
+  "note": "$81F2FB tests $0030, so only L or R is needed; L + R + A is the version usually given. Not re-tested",
+  "section": "Button codes"
+ },
+ {
+  "code": "Hold Select + X (Japanese debug settings loader)",
+  "effect": "Resets the debug settings kept in the save file",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "$88F218, which nothing calls, loads the settings; Select + X held, or any value out of range, resets them all: JOY2 USE on, the rest off, FULLSHOTLEVEL $3F, TM SELECT $17",
+  "section": "Button codes"
+ },
+ {
+  "code": "Hold L + R + Select + Start on controller 1 (title, sign-in, in a game)",
+  "effect": "A full restart to the Nintendo logo",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "A second check that jumps to $808004 whenever $0000 is not 0. Run on the title and during sign-in; it does nothing on SELECT CLASS, where $0000 is 0. In a one-player game the soft reset wins; on player 2's turn of a two-player game it should be this one (from the code)",
+  "section": "Button codes",
+  "img": "tee_title.png"
+ },
+ {
+  "code": "Start on any hole",
+  "effect": "MAP SELECT on the title menu picks the course (normal or extra), course number and hole",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mesen",
+  "note": "No code is needed beyond the unlock codes, which add MAP SELECT to the title menu. Checked in Mesen on the US cart",
+  "section": "Secrets"
+ },
+ {
+  "code": "Reach the King Dedede fight from the course map",
+  "effect": "Kirby flies to DEDEDE and the fight starts",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Write 8 to $D7BC and $D7BE and 16 to $D7C0 (Japan two higher) on the course map of a member loaded from the save. On a new member the same writes, or the every-course-open code, only fly Kirby toward DEDEDE. tools/emu/cov.lua with MODE=\"dedede\"",
+  "section": "Secrets",
+  "img": "dedede.png"
+ },
+ {
+  "code": "Extra tomatoes past four",
+  "effect": "A tomato count set above four (debug menu or RAM) counts in play, though the HUD shows at most four",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "On the US cart with the count $D7F2 set to 9 (tools/tests/tomato.lua), each shot took one, the ninth emptied them and cost a life, and the count went back to 4",
+  "section": "Secrets"
+ },
+ {
+  "code": "RAM for Action Replay",
+  "effect": "Lives, tomatoes, shot counter and course picked on the map",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Japan is two higher: lives $7ED7F4, tomatoes $7ED7F0, shot counter $7ED82A (starts at 1), course picked $7ED7BE (0-based; 8 is the Dedede fight), highest course $7ED7BC. From code only: course and hole being played $7E6A5A and $7E6A5E",
+  "section": "Secrets"
+ },
+ {
+  "code": "Medals won under the unlock codes",
+  "effect": "A course finished saves its medal, but the member's progress only moves on for the next course in order",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "The medal is saved at $81C6A5 if better than the one kept; progress $700010,X moves on at $81C6BC only when the course is the next one. So a member can win medals ahead of its progress without opening those courses. Not played",
+  "section": "How it plays"
+ },
+ {
+  "code": "The ability roulette",
+  "effect": "An enemy of type $57 starts a roulette; A stops it on the ability showing",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "$828DD2 steps the ability every 3 frames with sound $43 (MIX); left alone it stops after 100 steps (300 frames). Table $82B6EB gives each enemy type its ability. The roulette is in the normal game; how it works is new. tools/tests/roulette.lua",
+  "section": "How it plays",
+  "img": "roulette.png"
+ },
+ {
+  "code": "Ability values $0C-$15",
+  "effect": "Not abilities: Kirby stays plain and the HUD shows a Kirby face instead of an icon",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "$80C840 treats $0E and $10 as special states and ignores the rest; the table at $849E07 uses $0C-$17 for faces. $16 and up hang the game on purpose ($80C843). Run through the Stone demo with each value (tools/tests/ability.lua); $12 shows the same face as $0C",
+  "section": "How it plays",
+  "img": "hud_faces.png"
+ },
+ {
+  "code": "Copy protection, first check",
+  "effect": "A checksum of the boot's region and battery RAM tests; anything but 0 in $3798 switches on the crippling effects",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "known",
+  "verified": "code",
+  "note": "Sums $808117-$80814B (Japan $808119-$80814D) against the word at $81801A; redone at $81BED1 and $83B5D4 (Japan $81C78F, $83B48F). No code or patch here touches those bytes, and $3798 read 0 in every run",
+  "section": "How it plays"
+ },
+ {
+  "code": "Copy protection, second check",
+  "effect": "When Kirby rises onto the dance screen, a failed check clears all 8 KB of battery RAM and hangs",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "$878000 in all carts, called from $85BCDF (Japan $85C776). Fails if $3798 is not 0 or $818000-$81801A do not sum to the word at $878039. Tripped with 878039:65 and a dance from DANCE SELECT: 6,092 non-zero save bytes went to none and the game hung (tools/tests/chk2.lua)",
+  "section": "How it plays",
+  "img": "chk2.png"
+ },
+ {
+  "code": "Winning the King Dedede fight",
+  "effect": "Dedede has 24 health; at 0 the next shot wins and the ending plays",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Health $ED2D set to 24 at $87E6B4; a hit takes $ED49 off ($878783); after each shot $87E7ED goes to the win $87E86D at 0 and $87E8B7 starts the ending. Health set to 0 in Mesen: the next shot won and the ending played to END (tools/tests/dedede.lua)",
+  "section": "How it plays",
+  "img": "dedede_win.png"
+ },
+ {
+  "code": "What hurts King Dedede",
+  "effect": "Only the ball coming down on him from the air; damage grows with height above the floor (0, 2, 4, 6 or 8)",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "$87EEEE checks the ball against a box round him every frame; damage from height ($87EF36, table $87EF88), halved if $EAB9 is set (not run). Ground shots did nothing; all 15 fly shots tried took 6, so four good fly shots win. tools/tests/sd_dd.lua, sd_ddfly.lua",
+  "section": "How it plays",
+  "img": "dedede_hit.png"
+ },
+ {
+  "code": "A cleared course",
+  "effect": "The course-clear dance, the medal message, BEST SCORE / YOUR SCORE, then the next course opens on the map",
+  "versions": [
+   "US"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "tools/tests/clear.lua MODE=\"clear\", US cart: the ball really dropped in ($82AE2B sets $DA4A) on hole 8 ($6A62 set). The dance ran the second protection check, which passed. Setting $D956 at the end of a shot is not enough: HOLE IN ONE shows, then the game hangs",
+  "section": "How it plays",
+  "img": "course_clear.png"
+ },
+ {
+  "code": "Game over",
+  "effect": "The score card, then CONTINUE / GAME END: CONTINUE restarts the course with three lives, GAME END plays a star animation and leaves",
+  "versions": [
+   "US"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "tools/tests/clear.lua MODE=\"over\": lives 0 and one tomato. Down or Select moves the hand ($85A0A0; $6980 = 1 for GAME END), A picks",
+  "section": "How it plays",
+  "img": "game_over.png"
+ },
+ {
+  "code": "The attract demo is a recording",
+  "effect": "The prototype's demo replays recorded pad input on the extra class 4 hole 1",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "$84B2ED starts playback ($808351) on 254 bytes at $84B39E after 600 idle title frames ($81F17C): 357 idle frames, about 25 taps of Right to DIR 91°, Y held about 260 frames, then three presses of A. tools/tests/tee_demo.lua",
+  "section": "How it plays"
+ },
+ {
+  "code": "Two par numbers",
+  "effect": "The prototype's hole intro and its HUD take par from different places",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Intro par is $85D691 by slot (5 for every extra hole, 0 for holes 9 and 10). The HUD's is an 8-byte copy at $EAAD filled by $84AECD at the start of a round, so with the class forced later it shows Beginner's pars (EX1.5 PAR4 is Beginner hole 5)",
+  "section": "How it plays"
+ },
+ {
+  "code": "VITAL SUPER (Japanese debug menu page 3)",
+  "effect": "The one-player row for tomatoes: sets the count anywhere from 0 to 1000",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "VITAL UPDOWN ($88FC2D) and VITAL SUPER ($88FC8C) both set $D7F2 in a one-player game; in two-player VITAL SUPER shows dashes and VITAL UPDOWN splits twelve tomatoes. Run: 4 to 14 and 4 to 10 (tools/tests/jp_vital.lua)",
+  "section": "Debug features",
+  "img": "jp_vital_super.png"
+ },
+ {
+  "code": "Japanese debug menu page 3",
+  "effect": "STOCK, SHOT and VITAL UPDOWN edit lives, the shot counter and tomatoes; holding Y, B, A or X makes a step 10, 100, 1000 or 10000",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "mesen",
+  "note": "Lives $D7F6, shot counter $D9B4, tomatoes $D7F2. The bigger steps (table $88F563; $10, $100, $1000 on hex values) are new. tools/tests/jp_debug.lua",
+  "section": "Debug features",
+  "img": "jp_debug3.png"
+ },
+ {
+  "code": "Debug menu flags",
+  "effect": "Every flag on the Japanese debug menu does nothing in play",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "With every flag and SLOWMOTION held at 1 from power-on, a one-player game and a shot (tools/tests/jp_flags.lua): no instruction read any of them beyond the power-on RAM sweep. ANG-DIR is read only when a demo starts. The flags are saved in battery RAM $701B2E-$701B48 by $88F356",
+  "section": "Debug features"
+ },
+ {
+  "code": "The input recorder",
+  "effect": "The prototype can record controller 1 and play it back; set up for it, the game signs in, picks a class and plays a shot by itself",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "When $6F is set the pad routine logs each change with its frame count through $75; $808351 sets up playback. ROM byte $808000 picks record (0, to $40:0000, nothing there) or playback. Pointed at $7F:F000 it recorded 184 bytes that replayed frame for frame (tools/tests/tee_recorder.lua)",
+  "section": "Debug features",
+  "img": "tee_recorder.png"
+ },
+ {
+  "code": "Tile viewer at $858000",
+  "effect": "A graphics viewer in the prototype: a 16 x 16 grid of tiles on one layer",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "No code or table points at it, and none of the Kirby carts has it. Run by rewriting the frame interrupt's return address once the title was up (tools/tests/tee_viewer.lua); not reachable with a code",
+  "section": "Hidden screens",
+  "img": "tee_viewer1.png"
+ },
+ {
+  "code": "Tile viewer controls",
+  "effect": "Up/Down page through the graphics $1000 bytes at a time, Left/Right pick one of eight palettes",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Loops on controller 1 with no way out. tools/tests/tee_viewer.lua",
+  "section": "Hidden screens",
+  "img": "tee_viewer2.png"
+ },
+ {
+  "code": "Holes 9 and 10 of each class",
+  "effect": "Placeholder names (MAP0A, MAP0B, GATAGATA, RIGHTTABLE, EE, DD, BONUS1, BONUS2) with par 0, then a black screen",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Each class plays ten holes; names from $85D475 (offsets $85D3D3), class lists $85C793. Reached by setting the hole counter $9E0D when it is looked up (tools/tests/tee_holes.lua): \"Beginner :9 Par :0 MAP0A\"; hole 10 prints as A",
+  "section": "Hidden screens",
+  "img": "tee_map0a.png"
+ },
+ {
+  "code": "Holes 9 and 10 of the other classes",
+  "effect": "The same intro with par 0 and a placeholder name, then a black screen",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Class $9E07 set at the same moment as the hole (tools/tests/tee_holes.lua, CLASS=): Pro. :9 \"EE\", Master :A \"DD\", Extra.1 :9 \"BONUS1\", Extra.4 :A \"BONUS2\"",
+  "section": "Hidden screens",
+  "img": "tee_pro9.png"
+ },
+ {
+  "code": "Four extra classes",
+  "effect": "Classes 4-7 load and play as Extra.1 to Extra.4, eight holes each (HOLEXA to HOLEXH), though the menu offers only four classes",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "All 32 holes 1-8 run with tools/tests/tee_holes.lua CLASS=4..7. Every intro shows Par :5 and an overview; the backdrop and palette change with class and hole (daytime, sunset, night); a shot counts",
+  "section": "Hidden screens",
+  "img": "tee_extra_intros.png"
+ },
+ {
+  "code": "Extra.1 hole 1",
+  "effect": "Its overview is Beginner hole 1's (WELCOME) layout",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "tools/tests/tee_holes.lua CLASS=4 HOLE=1",
+  "section": "Hidden screens",
+  "img": "tee_extra_c4_h1.png"
+ },
+ {
+  "code": "Extra.1 and Extra.2",
+  "effect": "Both show the same eight overviews with different backdrops",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "The overview pointers $85D782 (4 bytes a slot) for class 5 point at Beginner's overviews. tools/tests/tee_holes.lua",
+  "section": "Hidden screens",
+  "img": "tee_extra_c5_h1.png"
+ },
+ {
+  "code": "Extra.4",
+  "effect": "Eight overviews of its own (Pro's), and hole 1 has a tee of its own",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Overview pointers for classes 5-7 point at the previous class's copies: Extra.3 shows Amateur's, Extra.4 Pro's. tools/tests/tee_holes.lua CLASS=7",
+  "section": "Hidden screens",
+  "img": "tee_extra_c7_h1.png"
+ },
+ {
+  "code": "Extra.4 hole 1 is the demo hole",
+  "effect": "The attract demo plays class 7 hole 1, which is why it is the one extra hole with its own tee",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "After 600 idle frames on the title ($81F17C), $84B2ED sets class 7, hole 0 and plays it",
+  "section": "Hidden screens",
+  "img": "tee_extra4_play.png"
+ },
+ {
+  "code": "Extra holes in play",
+  "effect": "Extra.1 hole 5, Extra.3 hole 2 and Extra.4 hole 3 all start on the same tee area, a mat in front of a ramp with red steps",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "The HUD names the hole (EX1.5 PAR4, EX3.2 PAR4, EX4.3 PAR3). 200 frames after any intro the game shows that ramp, so only later shots count. tools/tests/tee_holes.lua",
+  "section": "Hidden screens",
+  "img": "tee_extra_play.png"
+ },
+ {
+  "code": "$EDEF",
+  "effect": "A debug flag nothing sets in the US and European carts: the Japanese ANG-DIR flag at a new address",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Tested at $80F1B5 as a demo starts (Japan $ED35 at $80EDCB); when set, the controller picture task $849426 and its graphics are skipped. Found with tools/unset.py; the Japanese cart has none beyond the debug menu's own flags",
+  "section": "Unused content"
+ },
+ {
+  "code": "Debug settings in the save file",
+  "effect": "The Japanese debug menu's settings were kept in battery RAM",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "$88F218 (no caller) loads thirteen settings from $701B2E-$701B48; $88F356 writes them back when the menu closes. Only ANG-DIR and USER DEMO are read by the game",
+  "section": "Unused content"
+ },
+ {
+  "code": "Controller 2 X in the Dedede fight",
+  "effect": "Flips a flag nothing reads",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "An invisible object that times Dedede's minions ($878A2C; Japan $899EF6) flips $5B1C on each new press of X on controller 2. In about 1,700 frames of play nothing else in RAM changed and nothing read the flag",
+  "section": "Unused content"
+ },
+ {
+  "code": "Three-digit read-out",
+  "effect": "Uncalled routines that draw a white three-digit number in sprites at the top left or top right of the screen",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "$83B190 / $83B1A1 / $83B1B2 (Japan $83B017...). Wired up through a stub called in place of $808F8F's JSL $808866 (tools/tests/orphan_num.lua): shot counter $D82A left, lives $D7F4 right. What it was meant to show is not known",
+  "section": "Unused content",
+  "img": "readout.png"
+ },
+ {
+  "code": "Ball wobble",
+  "effect": "An uncalled routine that gives the rolling ball a random push every 16th call; wired in, the shot never ends",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "$8193A5 (Japan $819C63) adds a random -$7F..+$80 to $D9D4/$D9D6. The stub $8193A0 calls $93A4, the RTS one byte short: switched off. With 8193A1:A5 and a call from the rolling ball's frame code, Kirby drifted for the 400 frames watched (tools/tests/wobble.lua)",
+  "section": "Unused content"
+ },
+ {
+  "code": "Spin decay",
+  "effect": "A switched-off routine that would wear off the curve of a ground shot; with it on, a curved roll goes straight",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "$818D53 (Japan $819611). Callers $818107/$818113 JSL $818D52, the RTL one byte before it. With 818108:53 818114:53 the curve clears on the first frame (the up/down spin $D9CE is 0 on ground shots); with $D9CE poked non-zero it drained over about 145 frames. tools/tests/sd_spin.lua",
+  "section": "Unused content",
+  "img": "spin_decay.png"
+ },
+ {
+  "code": "Background auto-scroll",
+  "effect": "An uncalled routine that scrolls all four layers at set speeds",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "$809DA9 (Japan $809DAB), unless $0FFE is set (nothing sets it). Shaped for the per-frame hook $087C, but only the empty default $809DA8 is ever installed there",
+  "section": "Unused content"
+ },
+ {
+  "code": "Palette flash",
+  "effect": "An uncalled routine that cycles three palettes four times, then loads a fourth",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "$85F307 (Japan $89AF3F), after the table at $85F2EE: palettes $98CB26, $98CB42, $98CB5E, then $98CB7A. Nothing starts it",
+  "section": "Unused content"
+ },
+ {
+  "code": "Shot value helpers",
+  "effect": "Uncalled routines: one fills the shot's working values with $9999 (\"nothing here\"), one copies them back to the player's slots, one makes a random order list",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "$82F302 (Japan $82C688), $80F79F (Japan $81874A), and $808EDD (list of 0 to A-1 at $379A). No caller for any",
+  "section": "Unused content"
+ },
+ {
+  "code": "Other uncalled leftovers",
+  "effect": "A course-block lookup tail, a Dedede DMA routine, a graphics loader entry and a few small pieces nothing reaches",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "$82E5B1 (moves $56 against a slope; no shape-table entry), $87E9F2 (all three Dedede DMAs at once), $80D67C (entry 2 of $80D622; callers pass only 0 or 1), $859E44 (script fragment), $81A40A, $80948F, $80B5CA, $83AEDA. Found with tools/orphans.py",
+  "section": "Unused content"
+ },
+ {
+  "code": "Japan only: old course-span lookup",
+  "effect": "A second copy of the course-span lookup that reads its list from the old address",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "$82EE3C copies $82EDF3 but reads $A3B2 instead of $A3B4. The Japanese cart builds the list at $A3B4 ($81CE93); the US cart builds and reads it at $A3B2 and has one copy",
+  "section": "Unused content"
+ },
+ {
+  "code": "Japan only: a second GAME END",
+  "effect": "Entry $15 of the game-over object's table is a byte-for-byte copy of GAME END",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "$85B47E, a copy of $85B3A8",
+  "section": "Unused content"
+ },
+ {
+  "code": "Sound effects nothing requests",
+  "effect": "Five effects have no request anywhere: BUTUKAR2, DE TOBI, SELECT STOP, SPIN Y and SPIN Y2",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "Effects $0A, $12, $56, $5D, $5E (names from the Japanese sound test, $88E818). The SOUND ROOM can still play them; a scripted run requested every effect and track (tools/emu/cov.lua MODE=\"sound\"), not listened to. A missed table is not ruled out",
+  "section": "Unused content"
+ },
+ {
+  "code": "Title jingle BYOON",
+  "effect": "Track $81 has no request in the US and European carts",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "known",
+  "verified": "code",
+  "note": "The Japanese cart requests it at $889D18",
+  "section": "Unused content"
+ },
+ {
+  "code": "Debug map select screen",
+  "effect": "The US and European carts still hold the Japanese debug map select's screen, though its code is gone",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Tile map US $949CFF / EU $949F64, tiles US $94EBAB / EU $94EF59, palette US $98CDA4: the same bytes as Japan's. No pointer. Shown on a US cart by a stub in place of the course select (tools/tests/us_mapsel.lua); no cursor or values",
+  "section": "Unused content",
+  "img": "us_mapsel.png"
+ },
+ {
+  "code": "Unused HUD face",
+  "effect": "One of the twelve HUD Kirby faces, frowning with a round open mouth, is never loaded",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Slot 1 at $8CB678 (the faces are at $8EB478 in Japan). Picture value $12 was probably meant for it but points at slot 0's list. Found by a sweep of every graphics loader and DMA list; put on the HUD with tools/tests/hud_face.lua",
+  "section": "Unused content",
+  "img": "hud_face.png"
+ },
+ {
+  "code": "Mix icon",
+  "effect": "The ability icon for the roulette is never drawn",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "known",
+  "verified": "code",
+  "note": "$8CE278. From the code: the HUD table has an entry for $0B, but the roulette only stores 0-10",
+  "section": "Unused content"
+ },
+ {
+  "code": "Tee mat border frames",
+  "effect": "Four more frames of the tee mat's flashing border: green, yellow-green, orange and red-orange",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "US $94DE28, Japan $97818E, $180 bytes after the four used, no pointer. Written over the used frame in VRAM on course 1's tee (tools/tests/anim_tail.lua)",
+  "section": "Unused content",
+  "img": "tee_mat_frames.png"
+ },
+ {
+  "code": "Japan only: a \"closed\" notice",
+  "effect": "A message saying the place is closed for refurbishment, please come again",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "code",
+  "note": "$83BBEC, for a menu entry at $83B7D9 right after MAP SELECT that nothing points at. Read from the data",
+  "section": "Unused content"
+ },
+ {
+  "code": "Japan only: draft medal messages",
+  "effect": "Medal messages with no pointer: one about watching Kirby's dances, one saying gold medals everywhere make EXTRA playable in MAP SELECT",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "code",
+  "note": "$84F383-$84F4E5, after the six in use (table $84F05E). Read from the data",
+  "section": "Unused content"
+ },
+ {
+  "code": "Japan only: spare intro lines",
+  "effect": "A spare copy of the intro's last lines, \"...goes after the king\" and the castle in the sky",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "$89D7D1-$89D820, the same 80 bytes as $89D781, no pointer",
+  "section": "Unused content"
+ },
+ {
+  "code": "Internal tags",
+  "effect": "Text that never reaches the screen: *Ver S1.20* by the sound driver, and ninten / halken used to tell a reset from a power-on",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "*Ver S1.20* at US $80B3C9, Japan $80B5A8. ninten / halken ($808ECC) are copied to $7E0000 and $7EFFFA and summed at boot ($808178)",
+  "section": "Unused content"
+ },
+ {
+  "code": "Japan only: spare course data",
+  "effect": "Bank $A5 has a second copy of 32 course headers (MAP00-MAP37) and their data",
+  "versions": [
+   "JP"
+  ],
+  "status": "known",
+  "verified": "code",
+  "note": "$A5F347, the same bytes as the ones in use; the course tables never point there",
+  "section": "Unused content"
+ },
+ {
+  "code": "Holes 9 and 10 have layouts but no tee",
+  "effect": "The prototype's placeholder holes unpack to small layouts of their own; with no tee the game crashes to black",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "No tee code $4C/$CC: $82B924 reads 0, $82B945 makes $FF68, $848540 hands $8182F3 a bad pointer, DMA lists copy 64 KB over low RAM and the interrupts nest. With 82B93E forced to $4C, Beginner 9 and 10 load a tee and HUD (BEG.9 PAR0), then garbage tiles",
+  "section": "Unused content",
+  "img": "tee_hole9_10.png"
+ },
+ {
+  "code": "Older WELCOME in every extra hole",
+  "effect": "Each extra hole stores its own copy of Beginner hole 1 (WELCOME) in an older state; only Extra.4 hole 1 differs",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Slot = class x 10 + hole ($80FDA7, $85C793). Of ten tables two differ: in the feature map ($85CD43) the copy lacks the two $82 cells, and the tile map ($85D103) lacks 50 bytes. In play the red step strip is one block long, not three (tools/tests/tee_holes.lua)",
+  "section": "Unused content",
+  "img": "tee_welcome_old.png"
+ },
+ {
+  "code": "The older WELCOME plays differently",
+  "effect": "A shot up the steps stops at their top on WELCOME but rolls about two squares further on the copy",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "tools/tests/tee_shot.lua AIM=8; aimed beside the steps (AIM=0) the two runs match frame for frame",
+  "section": "Unused content",
+  "img": "tee_welcome_play.png"
+ },
+ {
+  "code": "Master's overview copies",
+  "effect": "The extra slots store copies of Master's overviews that nothing shows",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "The copies match Master's own (from $8DA742) byte for byte, so nothing new is in them. With POKE=\"85D89E:B3,85D89F:87,85D8A0:8F\" (CLASS=7 HOLE=2, tools/tests/tee_holes.lua) the intro shows Master hole 2. Marker positions ($85D8E9, $85D989) follow the stored order, so they sit wrong on Extra.2-4",
+  "section": "Unused content",
+  "img": "tee_master_copy.png"
+ },
+ {
+  "code": "Extra.3's scrambled overviews",
+  "effect": "Extra.3 shows Amateur's overview pictures with the wrong tile set",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "$8484BD picks tiles by class from $8484CB: classes 0, 1, 4, 5 one set, 2, 3, 6, 7 the other. With POKE=\"8484D7:DB\" (tools/tests/tee_holes.lua) Extra.3 holes 2 and 5 show clean overviews",
+  "section": "Unused content",
+  "img": "tee_extra3_tiles.png"
+ },
+ {
+  "code": "Point rotation",
+  "effect": "An uncalled prototype routine that rotates a point by an angle",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "$809B28 rotates $9F39/$9F3B with sine and cosine from $859DC9. Nothing calls it",
+  "section": "Unused content"
+ },
+ {
+  "code": "Camera dead zone",
+  "effect": "A switched-off check that would stop the camera once the slowing ball is 32 pixels or more inside the screen",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "$83A044, skipped by BNE/BRA $83A077 just before it. With POKE=\"83A042:EA,83A043:EA\" (tools/tests/tee_shot.lua) the camera stopped dead once the ball slowed, where the game as shipped keeps panning",
+  "section": "Unused content",
+  "img": "tee_camera_check.png"
+ },
+ {
+  "code": "Medal editor Up/Down",
+  "effect": "Up/Down in the medal editor erase file 5 on the next start, on the US and European carts only",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Up/Down add to file 5's first word ($700018 / $700008) without fixing the checksum. The US/EU file checksum ($81C4B7) includes that word; the Japanese one ($88A878) does not. tools/tests/medal_erase.lua: gone after a reset on US and EU, kept on JP",
+  "section": "Region differences"
+ },
+ {
+  "code": "Pause menu",
+  "effect": "Japan's second entry is \"give up\"; the US cart shows COURSE SELECT SCREEN in both places. US text is all capitals, the European mixed case",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "known",
+  "verified": "code",
+  "note": "$83AFE4, $83B01B",
+  "section": "Region differences"
+ },
+ {
+  "code": "SPECIAL THANKS page",
+  "effect": "The US and European staff roll add a SPECIAL THANKS page (JIM WORNELL, DAN OWSEN)",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "known",
+  "verified": "code",
+  "note": "Staff roll data",
+  "section": "Region differences"
+ },
+ {
+  "code": "OPENING DEMO track",
+  "effect": "The Japanese cart has 34 tracks; the others lack OPENING DEMO ($83), so later numbers are one lower",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "The other 33 tracks are byte for byte the same. Japanese sound test names run 7E MUON to 9F GAME OVER",
+  "section": "Region differences"
+ },
+ {
+  "code": "Region check",
+  "effect": "Each cart shows the \"not designed for your Super Famicom\" screen on the other system",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "The boot's PAL test at $80813B is BEQ in one cart and BNE in the other (screen $868000). That one byte is why both protection checks' stored sums differ ($81801A, $878039). Header region byte 1 becomes 2",
+  "section": "Region differences"
+ },
+ {
+  "code": "Re-timed for 50 Hz",
+  "effect": "The European cart shortens the game's own waits, since the music is unchanged",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "Cleared-course waits ($80F5E5...) 30/60/60/16 become 25/50/50/13; about 260 waits in the dances from $83DFFE (steps of 5 frames become 4, 3, 4, 3); between-holes countdown $83C753/$83C78F; bank $84 scripts (x1.2 speed, x5/6 time), bank $85 and the Dedede scripts",
+  "section": "Region differences"
+ },
+ {
+  "code": "Camera speed",
+  "effect": "The European camera moves at most 5 pixels a frame instead of 4",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "$80BA55 moves the camera ($38AC/$38AE) toward its target by an eighth plus one; limit at $80BA75, $80BA7A, $80BAA4, $80BAA9. 5 at 50 Hz is close to 4 at 60 Hz (a guess at why)",
+  "section": "Region differences"
+ },
+ {
+  "code": "Copier warning",
+  "effect": "The European warning says \"ACCORDING TO COPYRIGHT LAW.\" where the US one cites 18 USC 2319",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "Screen $848000; graphics US $93CB31, Europe $90F4FC, and its palette",
+  "section": "Region differences"
+ },
+ {
+  "code": "NAME ENTRY controller",
+  "effect": "Recoloured to the European pad's buttons (blue X, green Y, red A, yellow B), without the Nintendo lettering and captions",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Ten tiles of the block at $8AF2F9 (entry 4 of $80CC81) and the eight colours at $98F1E8. tools/tests/eu_menus.lua",
+  "section": "Region differences",
+  "img": "eu_nameentry_pad.png"
+ },
+ {
+  "code": "DEMO PLAY controller",
+  "effect": "The demo's controller picture has red A, yellow B and green Y in Europe; X stays teal",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Attribute bytes of its button sprites at $899247-$899251 (object 6, $849444), plus three dot tiles recoloured. tools/tests/eu_demo.lua",
+  "section": "Region differences",
+  "img": "eu_demo_pad.png"
+ },
+ {
+  "code": "RESULT card count-up",
+  "effect": "The European course result card counts up about 13% faster",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "$83CEE7: 18 frames per hole in the US cart, 13 in Europe (5/6 would be 15). tools/tests/eu_card.lua",
+  "section": "Region differences",
+  "img": "eu_card.png"
+ },
+ {
+  "code": "Members-list stars",
+  "effect": "The star background of MEMBERS LIST and NAME ENTRY scrolls faster in Europe: 25 px/s against 15",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "$81EBB5 steps 1 pixel every 4th frame (US, Japan, Switch Online) and every 2nd in Europe. tools/tests/eu_scroll.lua",
+  "section": "Region differences"
+ },
+ {
+  "code": "Switch Online dumps",
+  "effect": "Differ from the original carts only in colours",
+  "versions": [
+   "US",
+   "JP"
+  ],
+  "status": "known",
+  "verified": "code",
+  "note": "76 runs of palette data ($98D4C8-$98E7FD in the US cart) and the header checksum",
+  "section": "Region differences"
  }
 ]

@@ -51,6 +51,6 @@ ball roll further, except the attract demo's hole, with the main classes' overvi
 with small layouts but no tee, which crash, ★ a switched-off camera dead zone, ★ a second L + R + Select + Start that
 fully restarts the game, and ★ the soft reset, which here returns to the class select.
 
-Codes page: `index.html` (works offline and installs as an app; built by `python tools/build_codes.py` then `python tools/build_page.py`).
+Codes page: `index.html`, one card per code or finding for each cart (US, Europe, Japan, prototype) with screenshots, a search box and patch downloads (works offline and installs as an app; built by `python tools/build_codes.py` then `python tools/build_page.py`).
 
 ROMs are not included: put them in `roms/`. Tools are described at the end of the notes.
