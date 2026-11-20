@@ -84,11 +84,25 @@ JOY2 USE on, the rest off, FULLSHOTLEVEL `$3F`, TM SELECT `$17`.
 | Flag (RAM) | Save | Read by the game? |
 |---|---|---|
 | JOY2 USE `$ED2B` | `$701B2E` | no |
-| ABILITY `$ED2D`, FULLSHOT `$ED2F`, STOCKVITAL `$ED31`, MAPSELECT `$ED33`, TEE SET `$ED37`, ANGLE FREE `$ED41`, PROC OVER `$ED39`, FLIGHT REC. `$ED3F` | `$701B30`–`$701B48` | no: only the loader and saver touch them |
+| ABILITY `$ED2D`, FULLSHOT `$ED2F`, STOCKVITAL `$ED31`, MAPSELECT `$ED33`, TEE SET `$ED37`, ANGLE FREE `$ED41`, PROC OVER `$ED39` | `$701B30`–`$701B46` | no: only the loader and saver touch them (★ also checked for indexed, long and battery-copy reads in all three carts) |
+| FLIGHT REC. `$ED3F` | `$701B48` | ★ yes, through the battery copy, but only by uncalled code: a recorder for user demos (below) |
 | ANG-DIR `$ED35` | `$701B40` | yes, `$80EDCB` |
-| USER DEMO `$ED47` | `$701B3C` | yes, but it is the game's own "a demo is playing" flag |
+| USER DEMO `$ED47` | `$701B3C` | ★ by the uncalled demo start `$81D7C9` (play the user's recording) and at `$80F344`/`$80F364` (not traced) |
 | SLOWMOTION `$000A` | `$701B3E` | set by the soft reset too; its readers were not traced |
 | FULLSHOTLEVEL `$ED3B`, TM SELECT `$ED3D` | `$701B44`, `$701B46` | by the menu |
+
+★ **FLIGHT REC. records a demo.** `$81D65C`–`$81D80D` in Kirby Bowl is an older twin of the demo player with a
+recorder, and nothing calls it. With `$701B48` set, `$81D65C` saves the 20 start words (course, hole, lives,
+tomatoes ...) to battery RAM `$70:2000`, `$81D724` adds a (frames, buttons) pair each time the pad changes, and
+`$81D695` ends the list; `$81D7C9` then plays it back when USER DEMO is on, or else picks a built-in demo from an older
+table (`$89B549`). Two things show it was left behind: its list of start words still has the US-layout addresses
+(`$6A58`/`$6A5A`/`$6A5E`, from before Japan's course words moved up by 2), and the cart's 8 KB of battery RAM mirrors
+`$70:2000` onto `$70:0000`, so a recording overwrites the member files (it was made for a board with more RAM). The US
+and European carts have only the player. Wired up in Mesen (`tools/tests/sv_flightrec.lua`: a frame hook, a hole-start
+hook and the demo start pointed at `$81D7C9`), a two-player shot was recorded; with the four stale bytes fixed
+(`FIX=1`) the replay matched the shot frame for frame, and without the fix it played on the wrong course.
+
+![the recorded shot; its replay, with the demo controller; the replay without the fix](img/flightrec_jp.png)
 
 Page 3's STOCK, SHOT and VITAL UPDOWN edit lives `$D7F6`, the shot counter `$D9B4` and tomatoes `$D7F2` directly.
 ★ **VITAL SUPER**, which the saved prior art leaves unexplained, is the one-player row for tomatoes. In a one-player
@@ -121,6 +135,21 @@ at the Japanese address.
 | Never gain tomatoes | `82CD-4D0E` (official) | ★ `82C6-CD03` (`83AA81:BD`) | Japan new, verified; the official code too. Both also stop the refill to 4 after a lost life |
 | No life lost out of bounds | `82E2-4DD4` (official, `80F8D0:BD`) | ★ `C265-44A1` (`81887B:AD`) | Japan new, verified: a fly shot off the first hole cost a life on the plain cart and none with the code (`tools/tests/oob.lua`) |
 | Start with 1 / 2 / 3 tomatoes ("strawberries" in the official list) | `DFAD-1F0D` `D4AD-1F0D` `D7AD-1F0D` (official) | ★ `DF8B-44A7` `D48B-44A7` `D78B-44A7` | Japan new; all three verified in Japan, 1 tomato on the US cart |
+| ★ Low gravity: fly shots go higher and stay up longer | `3D21-3704` (`80DB6D:E0`) | `3D24-340F` (`80D729:E0`) | new, verified on all three: the same fly shot topped at 1.64 instead of 1.01 and stayed up 377 frames instead of 203. The gravity word is also read by some objects and the UFO landing |
+| ★ High gravity | `6D21-3704` (`80DB6D:80`) | `6D24-340F` (`80D729:80`) | new, verified on US and Japan: top 0.69, 95 frames in the air |
+| ★ Super bounce (the shot still ends) | `5D2F-1D67` (`80DD12:70`) | `5D2A-4764` (`80D8CE:70`) | new, verified on all three: 413 frames in the air instead of 203 |
+| ★ Near-endless bounce | `5E2F-1D67` (`80DD12:7F`) | `5E2A-4764` (`80D8CE:7F`) | new, verified on US: bounced for about 40 seconds |
+| ★ No bounce: the ball stops dead where it lands | `EE2E-4707` (`80DCFD:FF`) | `EE28-4404` (`80D8B9:FF`) | new, verified on all three |
+| ★ No rolling friction: a ground ball never stops (both codes) | `6D6A-CF61` + `6D67-3701` (`818AC6:80`, `818B3D:80`) | `6DB6-3FD0` + `6DBE-34A0` (`819384:80`, `8193FB:80`) | new, verified on all three: still rolling after 700 frames, so the shot never ends by itself |
+| ★ Max power on every shot, wherever the gauge stops | `7AA3-CFA0` (`81C2E7:3C`) | `73AB-CFD1` (`81CA94:3E`) | new, verified on all three: the power lookup reads the gauge's maximum instead of its position |
+| ★ Keep your copy ability when a life is lost | `C2EA-3D0D` (`80F3C1:AD`) | `C23A-34A7` (`80EFCB:AD`) | new, verified on US and Japan (`tools/tests/gg_ability.lua`). The ability already survives being used; only a lost life clears it |
+| ★ UFO fuel never runs down | `C228-440B` (`82D4B9:AD`) | `C221-C406` (`82D269:AD`) | new; on US the fuel `$D762` (615 frames) stopped counting, but the UFO still came down on contact, so a longer flight was not shown |
+
+The new physics codes were run with `tools/tests/gg_phys.lua` (one shot from a savestate, with and without).
+A one-byte "bigger cup" (`82ADBC:80`, skipping the cup's centre test) made no difference, and none was found for
+holing out from anywhere.
+
+![the tee after a lost life: as is, and with the keep-ability code](img/gg_keep_ability.png)
 
 The official codes are for the US cart; the European cart has the same bytes at the same addresses, and the three
 run there (9 lives, tomatoes-out, shot counter) worked. The lives value is one less than the lives shown.
@@ -503,7 +532,91 @@ The text and data below were read from the data, not shown in an emulator.
   Japanese intro and debug strings) found none, and a search for graphics no loader names found nothing beyond the
   items above.
 - **Japanese cart, spare course data.** Bank `$A5` has a second copy of 32 course headers (MAP00–MAP37, `$A5F347`)
-  and their data, the same bytes as the ones in use; the course tables never point there.
+  and their data, the same bytes as the ones in use; the course tables never point there. ★ Pointed at in Mesen, the
+  copy plays exactly like MAP00 (`tools/tests/co_hole.lua`). Bank `$A7` is a second such copy (layer 8 of 42 holes).
+
+## ★ The save file
+
+8 KB of battery RAM; US and European offsets (Kirby Bowl has no `$10`-byte gap at the start, so most are `$10` lower):
+
+| Offset | What |
+|---|---|
+| `$0010` + 2f | File f's progress: next course 0–15 (8–15 the extra game); `$9999` no file |
+| `$001A` + 2f | Bits: map intros seen (`$01` normal, `$02` extra), eight courses done (`$04`, Dedede open), extra done (`$08`) |
+| `$0024` + 2f | Place on the members list |
+| `$002E` + `$60`f | The drawn name |
+| `$020E` + 2f | File checksum |
+| `$0218` + `$40`f | 16 courses × (times played, up to 999; medal 0–3, bronze to gold) |
+| `$0358`–`$1937` | Rankings: 16 courses × 25 records of 14 bytes |
+| `$1958`–`$1B37` | Ranking order per course (25 records and 5 built-in ones) |
+| `$1B38`–`$1B3C` | Members count, a count of files past course 8 (★ written, never read), next member number |
+| `$1B3E`–`$1B56` | DANCE SELECT: dances seen, cursor, and a check word (sum XOR `$EEFE`) |
+
+The file checksum (`$81C4B7`) adds the file's course block, its flags, its progress and every ranking record of that
+file, plus `$1357`. Nothing else is hidden there: past a full set of gold medals there are no more bits.
+
+★ **A complete save.** `tools/sv_save.py us|eu|jp in.srm out.srm` completes file 1 (every course and the extra game
+done, gold on all 16) and fixes the checksum; `tools/tests/sv_complete.lua` does the same in Mesen. On all three carts
+the title then had MAP SELECT, SOUND ROOM, DANCE SELECT and PLAY EXTRA COURSE, the members list COURSE 8 with eight
+gold medals, and the map opened at Dedede. With the checksum off by one, the file was wiped instead. As Action Replay
+codes, for a freshly made file 1 only (boot once with them, then take them off):
+- US / Europe: `7000100F 70001100 70001A0F 70001B00 70021A03 70021E03 70022203 70022603 70022A03 70022E03 70023203
+  70023603 70023A03 70023E03 70024203 70024603 70024A03 70024E03 70025203 70025603 70020EA5 70020F13`
+- Japan: `7000000F 70000100 70000A0F 70000B00 70020A03 70020E03 70021203 70021603 70021A03 70021E03 70022203 70022603
+  70022A03 70022E03 70023203 70023603 70023A03 70023E03 70024203 70024603 7001FE96 7001FF13`
+
+![a completed file 1: the title, the members list, the map at Dedede](img/complete_save.png)
+
+## ★ Holes, objects and demos
+
+**How a hole is stored.** `$82B0A4` makes an index from the course and hole (`$6A5A`/`$6A5E`; Japan `$81CCCE`) and
+eleven tables of long pointers (`$88A770` on, `$300` apart; Japan `$8AA670`) give the hole's header (size and a
+"MAPnn" name) and ten packed layers: shape, objects, height, edges and so on. Indexes 0–63 are the eight courses,
+64–127 the extra game (only the object layer differs), 128–159 the 2P courses, 160–179 the DEMO PLAY holes, 184 the
+Dedede room, 192–223 the 2P extras and 224–255 slots only the Japanese debug map select reaches. `tools/holes.py`
+lists them.
+
+**★ Older enemy layouts for five 2P holes** (Japan only, indexes 224–238 hold the object layers). Five of them fit a
+current 2P hole exactly and agree on its rails, rotating tiles and tee, but place other enemies; loaded in Mesen in
+place of the real ones (`tools/tests/co_hole.lua`), each hole plays:
+
+| Old layer | Hole | Difference |
+|---|---|---|
+| `$A48A51` | 2P course 3 hole 7 (MAPA6) | Gordos on rails instead of the UFO, and the always-turning tiles `70`/`71` instead of `74`/`75` |
+| `$A3FA40` | 2P course 4 hole 4 (MAPB3) | A Gordo code no reachable hole uses (`8D`), on a rail row |
+| `$A3F463` | 2P course 3 hole 3 (MAPA2) | Other enemies and no Kracko |
+| `$A4A6DA` | 2P course 4 hole 2 (MAPB1) | Other enemy placement |
+| `$A4A6FA` | 2P course 1 hole 4 (MAP83) | Other enemy placement |
+
+The other ten fit no current hole's size: layouts of holes whose ground is gone (read from the data only). The US and
+European carts have none of this; their spare slots repeat the Dedede room or hold a lone tee.
+
+![MAPA6 as it is (top) and with its old object layer (bottom), across the hole](img/jp_old2p_a6.png)
+
+![MAPB3 as it is (top) and with its old object layer (bottom)](img/jp_old2p_b3.png)
+
+**★ Every object code.** `$82BDBC` turns each object-layer code into an object type (the same table in all carts):
+`40`–`4F` and `57` are enemies, `80`–`97` Gordos, `70`–`7B` rotating tiles, `98`–`A2` rail pieces, `B0`–`B9` warps,
+`AC`–`AE` the big flyers. The enemy codes and what each gives, hit in Mesen (`tools/tests/co_obj.lua`): `40` Cappy
+(nothing), `41` Stone, `42` Parasol, `43` Fireball, `44` Needle, `45` Tornado, `46` Wheel, `47` Freeze, `48` Hi-Jump,
+`49` Spark, `4A`–`4E` nothing, `4F` UFO, `57` the roulette (`50`–`52` are moving copies of `4D`–`4F`). Unused:
+- `53`–`56` are empty enemy slots: placed as they are nothing appears; forced to an enemy, only a shadow shows, the
+  ball passes through and nothing is given.
+- Gordo codes `82`, `88`, `8A`, `8B`, `8D`, `8F`, `97` each make a normal Gordo with another start direction or path.
+- The always-turning tiles `70`/`71` are used after all, in 2P course 2 hole 7 and a demo hole (from the data).
+
+![enemy codes 40-57 by hole 1's tee, then 53-56 forced](img/enemy_codes.png)
+
+![Gordos from codes in use (80, 94) and unused ones](img/gordo_codes.png)
+
+**★ Two old demo endings.** The demo table (`$88C870`, 24 entries: 4 title demos, 20 in DEMO PLAY) is all in use,
+but between its records sit two tails with no pointer, the same in all three carts: `$88D47A`–`$88D53B` (192 bytes,
+about 860 frames, holding L + R with taps of Y, which no demo does) is the end of a longer, earlier take of demo 16,
+and `$88D712`–`$88D733` the end of an earlier demo 20. Their starts were overwritten. Replayed in Mesen from demo 16's
+start (`tools/tests/pr_orphan_demo.lua`) the first drives Kirby through a few shot set-ups and then waits: out of step
+with the hole, as a tail would be.
+
+![the demo 16 tail replayed](img/demo_tail.png)
 
 ## Regional differences found on the way
 

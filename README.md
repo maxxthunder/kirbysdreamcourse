@@ -19,8 +19,8 @@ Full notes: [docs/kdc.md](docs/kdc.md). Codes as data: [docs/kdc_codes.json](doc
 - ★ **An unused HUD Kirby face** (frowning, open mouth) that no list loads, in every cart.
 - ★ **The second copy-protection check** (`$878000`): it checksums the first check when a dance starts, and wipes the
   save and hangs if either fails (tripped on purpose in Mesen).
-- ★ **VITAL SUPER** in the Japanese debug menu is the one-player tomato setting (0–1000); the other debug flags are
-  read by nothing in play. Ability values `$0C`–`$15` show the HUD's Kirby faces.
+- ★ **VITAL SUPER** in the Japanese debug menu is the one-player tomato setting (0–1000); FLIGHT REC. drives an uncalled demo recorder
+  that, wired up, records a shot and replays it; the other debug flags are read by nothing in play. Ability values `$0C`–`$15` show the HUD's Kirby faces.
 - ★ **The uncalled number read-out works** when wired into the frame routine. The European cart's 4 → 5 is the
   camera's speed limit.
 - ★ **IPS patches** in `patches/`: unlock everything (US/Europe and Japan) and the Japanese debug menu.
@@ -42,6 +42,12 @@ Full notes: [docs/kdc.md](docs/kdc.md). Codes as data: [docs/kdc_codes.json](doc
 - ★ **Every US / European difference** explained: 50 Hz re-timing of the dances and scripts (music untouched), the
   region test, the copier warning's wording, controller pictures recoloured to the European pad's coloured buttons, a
   faster result-card count-up and faster members-list stars.
+- ★ **More Game Genie codes:** low or high gravity, super bounce, no bounce, no rolling friction, max power every
+  shot, keep your ability after a lost life, UFO fuel that never runs down (US/Europe and Japan).
+- ★ **The save file mapped**, with a complete save (every course, gold everywhere) as Action Replay codes and
+  `tools/sv_save.py`.
+- ★ **Kirby Bowl keeps older enemy layouts for five 2P holes**; every object code was hit in Mesen (four empty enemy
+  slots, seven unused Gordo paths); two old demo endings sit between the demos with no pointer.
 
 **Special Tee Shot prototype** ([docs/tee.md](docs/tee.md)), the game Dream Course grew out of: ★ a tile viewer nothing
 calls, ★ an input recorder switched by the first ROM byte that replays a recorded game exactly (the attract demo is
@@ -49,7 +55,8 @@ such a recording), ★ placeholder hole names (MAP0A, EE, DD, HOLEXA…) that sh
 ("Extra.1"–"Extra.4") whose holes load and play, every one an old copy of WELCOME whose shorter step strip lets the
 ball roll further, except the attract demo's hole, with the main classes' overviews shifted by a row, ★ holes 9 and 10
 with small layouts but no tee, which crash, ★ a switched-off camera dead zone, ★ a second L + R + Select + Start that
-fully restarts the game, and ★ the soft reset, which here returns to the class select.
+fully restarts the game, ★ the soft reset, which here returns to the class select, and ★ codes for max power and any
+class. None of its 80 holes made it into Dream Course.
 
 Codes page: `index.html`, one card per code or finding for each cart (US, Europe, Japan, prototype) with screenshots, a search box and patch downloads (works offline and installs as an app; built by `python tools/build_codes.py` then `python tools/build_page.py`).
 

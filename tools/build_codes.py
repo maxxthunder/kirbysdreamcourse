@@ -270,6 +270,47 @@ add("Members-list stars", "The star background of MEMBERS LIST and NAME ENTRY sc
 add("Switch Online dumps", "Differ from the original carts only in colours", ["US", "JP"], "known", "code",
     "76 runs of palette data ($98D4C8-$98E7FD in the US cart) and the header checksum", R)
 
+# new Game Genie codes (tools/tests/gg_phys.lua, gg_ability.lua, gg_tee.lua)
+for us, jp, e, n, vus, vjp, im in [
+    ("3D21-3704", "3D24-340F", "Low gravity: fly shots go higher and stay up longer", "80DB6D:E0 (Japan 80D729). The same fly shot topped at 1.64 instead of 1.01, 377 frames in the air instead of 203. Some objects and the UFO landing read the same gravity word", "mesen", "mesen", None),
+    ("6D21-3704", "6D24-340F", "High gravity", "80DB6D:80 (Japan 80D729). Top 0.69, 95 frames in the air", "mesen", "mesen", None),
+    ("5D2F-1D67", "5D2A-4764", "Super bounce; the shot still ends", "80DD12:70 (Japan 80D8CE). 413 frames in the air instead of 203", "mesen", "mesen", None),
+    ("5E2F-1D67", "5E2A-4764", "Near-endless bounce", "80DD12:7F (Japan 80D8CE). Bounced for about 40 seconds on the US cart; Japan not run", "mesen", "code", None),
+    ("EE2E-4707", "EE28-4404", "No bounce: the ball stops dead where it lands", "80DCFD:FF (Japan 80D8B9), the minimum air time before a bounce", "mesen", "mesen", None),
+    ("6D6A-CF61 + 6D67-3701", "6DB6-3FD0 + 6DBE-34A0", "No rolling friction: a ground ball never stops", "818AC6:80 818B3D:80 (Japan 819384, 8193FB). Still rolling after 700 frames, so the shot never ends by itself", "mesen", "mesen", None),
+    ("7AA3-CFA0", "73AB-CFD1", "Max power on every shot, wherever the gauge stops", "81C2E7:3C (Japan 81CA94:3E): the power lookup reads the gauge's maximum instead of its position", "mesen", "mesen", None),
+    ("C2EA-3D0D", "C23A-34A7", "Keep your copy ability when a life is lost", "80F3C1:AD (Japan 80EFCB). The ability already survives being used; only a lost life clears it. tools/tests/gg_ability.lua", "mesen", "mesen", "gg_keep_ability.png"),
+    ("C228-440B", "C221-C406", "UFO fuel never runs down", "82D4B9:AD (Japan 82D269). The fuel $D762 stopped counting on the US cart, but the UFO still came down on contact, so a longer flight was not shown; Japan not run", "mesen", "code", None)]:
+    add(us, e, ["US", "EU"], "new", vus, n, G, im)
+    add(jp, e, ["JP"], "new", vjp, n, G, im)
+add("0DAA-3FDE + 7E26-47DA", "The power gauge fills at once and stays full: max power", ["TEE"], "new", "mesen", "83CFC4:40 83D08C:3F. tools/tests/gg_tee.lua", G, "gg_tee_power.png")
+add("CB88-1D27 + DD88-1F97 + DD88-1FF7", "Play any class, the extra ones included (last code: DD Beginner, DF Amateur, D4 Pro, D7 Master, D0/D9/D1/D5 Extra.1-4)",
+    ["TEE"], "new", "mesen", "84BDB3:A9 00 0X: the class cursor starts there and a new member can't move it. Only Extra.2 (D988-1FF7) was played", G, "gg_tee_class.png")
+
+# holes, objects and demos (tools/holes.py, tools/tests/co_hole.lua, co_obj.lua, pr_orphan_demo.lua)
+add("Old enemy layouts for five 2P holes", "Kirby Bowl keeps older object layers of five 2P holes in slots only the debug map select reaches; each loads and plays", ["JP"], "new", "mesen",
+    "Indexes 224-238. MAPA6 ($A48A51) had Gordos on rails instead of the UFO; MAPB3 ($A3FA40) an unused Gordo code; MAPA2, MAPB1, MAP83 other enemies. Ten more fit no current hole. tools/tests/co_hole.lua", "Unused content", "jp_old2p_a6.png")
+add("MAPB3's old layout", "2P course 4 hole 4 with its older object layer: a Gordo code no reachable hole uses, on a rail row", ["JP"], "new", "mesen", "$A3FA40 in place of the real layer. tools/tests/co_hole.lua", "Unused content", "jp_old2p_b3.png")
+add("Enemy codes 53-56", "Four empty enemy slots: nothing appears, and forced to an enemy only a shadow shows, which gives nothing", ALL, "new", "mesen",
+    "Object table $82BDBC has $FFFF for them, ability $FF. Every other enemy code was hit in Mesen: 41-49 give Stone to Spark, 4F the UFO, 57 the roulette, the rest nothing. tools/tests/co_obj.lua", "Unused content", "enemy_codes.png")
+add("Unused Gordo codes", "Codes 82, 88, 8A, 8B, 8D, 8F and 97 each make a normal Gordo with another start direction or path", ALL, "new", "mesen",
+    "$84DD34 takes the direction from the low bits and the path set from bits 2-3. tools/tests/co_obj.lua", "Unused content", "gordo_codes.png")
+add("Two old demo endings", "The ends of earlier takes of demos 16 and 20, with no pointer: one holds L + R with taps of Y, which no demo does", ["US", "EU", "JP"], "new", "mesen",
+    "$88D47A-$88D53B (192 bytes) and $88D712-$88D733 in the US cart. Replayed from demo 16's start they drive Kirby out of step with the hole. tools/tests/pr_orphan_demo.lua", "Unused content", "demo_tail.png")
+add("Spare course copy", "Bank $A5 holds courses 1-4 again; pointed at, it plays exactly like the real holes", ["JP"], "known", "mesen",
+    "Bank $A7 is a second partial copy. tools/tests/co_hole.lua", "Unused content")
+add("No hole kept from the prototype", "None of the prototype's 80 hole layouts is in Dream Course or Kirby Bowl, not even reworked", ["TEE"], "new", "mesen",
+    "Shape and height maps compared in every rotation and offset; the nearest pairs are plainly different in Mesen. Shared: slope tables, a sine table, some course-edge tiles, the decompressor; no music", "Unused content", "tee_vs_retail.png")
+
+add("FLIGHT REC. (debug menu)", "Turns on a demo recorder left in uncalled code: wired up, it records a shot to battery RAM and USER DEMO replays it", ["JP"], "new", "mesen",
+    "$81D65C-$81D80D, reading $701B48. Its start-word list has stale US addresses (fixed with 81D6F8:5C 81D6FA:60 81D700:5A 81D7D5:43 81D7D6:D4) and its buffer $70:2000 mirrors onto the member files. tools/tests/sv_flightrec.lua", "Debug features", "flightrec_jp.png")
+add("Action Replay 7000100F 70001100 70001A0F 70001B00 70021A03 ... 70020EA5 70020F13 (22 codes)", "A complete save: every course and the extra game done, gold on all 16, so every unlock shows", ["US", "EU"], "new", "mesen",
+    "For a freshly made file 1 only; boot once with them, then take them off. Full list in docs/kdc.md; tools/sv_save.py writes the same into a .srm. tools/tests/sv_complete.lua", "Unlocks", "complete_save.png")
+add("Action Replay 7000000F 70000100 70000A0F 70000B00 70020A03 ... 7001FE96 7001FF13 (22 codes)", "A complete save: every course and the extra game done, gold on all 16, so every unlock shows", ["JP"], "new", "mesen",
+    "For a freshly made file 1 only; boot once with them, then take them off. Full list in docs/kdc.md; tools/sv_save.py writes the same into a .srm. tools/tests/sv_complete.lua", "Unlocks")
+add("A save counter nothing reads", "The save keeps a count of files past course 8 at $1B3A (Japan $1B2A); it is written and never read", ALL, "new", "code",
+    "Empty files count too, since $9999 is past 8. The save's full layout is in docs/kdc.md", "Unused content")
+
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "kdc_codes.json")
 json.dump(C, open(out, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 print(len(C), "codes")

@@ -160,6 +160,39 @@ from the title, 60,000 frames each) leaves 63 pieces, mostly data the tracer rea
 
 ![the camera as shipped (top) and with the check on (bottom)](img/tee_camera_check.png)
 
+## ★ What reached Dream Course
+
+**No hole.** All 80 slots were unpacked and compared with every US and Japanese hole (shape and height maps, every
+rotation, flip and offset): none is the same or close; the best scores sit among those of unrelated retail holes. The
+three nearest pairs, looked at in Mesen, are plainly different holes.
+
+![nearest pairs: prototype overview, prototype tee, retail hole (RIB / US 5-1, DOWN_HILL / US 3-7, TWIN_PARK / US 4-5)](img/tee_vs_retail.png)
+
+**Shared bytes:** the course-block and slope tables (`$858CE8` = US `$88938F`, 4321 bytes; `$85B259` = `$888990`), a
+sine table (`$83BAF9` = `$888000`), about 770 bytes of course-edge tiles (`$9584EA` = `$91EE13`), part of the sound
+driver, and code such as the decompressor. No music is shared. Kirby Bowl's free space at the bank ends also holds many
+small fragments of prototype data.
+
+**Nothing else hidden.** The demo at `$84B39E` is the only recording in the ROM. Every pad read on every screen (title,
+menus, sign-in, SELECT CLASS, play, pause) was logged in Mesen with buttons pressed (`tools/tests/pr_tee_padreads.lua`):
+all are single buttons or "any of" tests besides the two soft resets. There is no sound test or option screen, and
+all 14 song blocks (`$8480B4`, table `$8480C9`) are requested by some screen (blocks 8 and 11, and 9 and 13, are the
+same bytes).
+
+## ★ Game Genie codes
+
+Run in Mesen (`tools/tests/gg_tee.lua`).
+
+| Effect | Codes |
+|---|---|
+| The power gauge fills at once and stays full (max power) | `0DAA-3FDE` + `7E26-47DA` (`83CFC4:40`, `83D08C:3F`) |
+| Play any class, the four extra ones included: the class cursor starts there and a new member can't move it | `CB88-1D27` + `DD88-1F97` + one of `DD88-1FF7` (Beginner), `DF88-1FF7` (Amateur), `D488-1FF7` (Pro), `D788-1FF7` (Master), `D088-1FF7` / `D988-1FF7` / `D188-1FF7` / `D588-1FF7` (Extra.1–4) (`84BDB3:A9 00 0X`) |
+
+Only Extra.2 was played with the class codes: SELECT CLASS showed the extra page with EXTRA 2 lit, and the hole read
+"EX2.1 PAR5".
+
+![the gauge after the same 20 frames, as is and with the codes](img/gg_tee_power.png) ![Extra.2 picked with the class codes](img/gg_tee_class.png)
+
 ## Playing it in Mesen
 
 `tools/emu/run.sh script.lua tee`. `to_tee_member()` in `tools/emu/lib.lua` gets from power-on to SELECT CLASS: the
