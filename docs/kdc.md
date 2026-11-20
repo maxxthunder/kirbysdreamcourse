@@ -191,6 +191,7 @@ above and leave the protection checksum alone. Each was booted in Mesen once.
 | `kirbybowl_debug.ips` | Kirby Bowl (Japan), Switch Online | Start opens the debug menu; the course select is the map select and sound test |
 | ★ `kdc_debug_mapselect.ips` | Kirby's Dream Course (USA) only | The Japanese debug map select and sound test, ported; the course select opens it (see below) |
 | ★ `kdc_debug_mapselect_eu.ips` | Kirby's Dream Course (Europe) only | The same |
+| ★ `kdc_wobble.ips` | Kirby's Dream Course (USA), (Europe), Switch Online | The uncalled ball wobble wired back in (see below) |
 
 ### ★ The debug map select on the US and European carts
 
@@ -267,15 +268,31 @@ every-course-open code, on a new member only fly Kirby toward DEDEDE and stop th
 ![the fight](img/dedede.png)
 
 ★ **Winning it** (`tools/tests/dedede.lua`): the fight sets Dedede's health `$ED2D` to 24 (`$87E6B4`). A hit takes
-`$ED49` off it (`$878783`), a damage level read from a table by how much power the ball still has (`$87EF36`); after
-each shot `$87E7ED` goes to the win (`$87E86D`) once it is 0, and `$87E8B7` starts the ending. With the health set to
-0 in Mesen, the next shot won the fight and the ending played through to END. Which of Dedede's behaviours runs is
-picked from his health ÷ 4 (`$878AFD`). Starting at 16, 8 and 4 showed nothing different in the first shots, each
-followed by the fight's own GAME OVER screen and a restart at 24. A real hit was not found: 40 shot variations from
-the start in a savestate search never lowered the health, and a longer search ran out of time. Controller 2's X was
+`$ED49` off it (`$878783`), and ★ after each shot `$87E7ED` goes to the win (`$87E86D`) once it is 0, and `$87E8B7`
+starts the ending. With the health set to 0 in Mesen, the next shot won the fight and the ending played through to END.
+Which of Dedede's behaviours runs is picked from his health ÷ 4 (`$878AFD`); starting at 16, 8 and 4 showed nothing
+different in the first shots.
+
+★ **What hurts him.** Only the ball itself, and only from the air. `$87EEEE` runs every frame after the ball physics
+(from `$82C05A`) and checks the ball (`$D9F0`/`$D9F4`/`$D9F8`) against a box round Dedede (`$ED2F`/`$ED33`/`$ED37`). The
+damage comes from the ball's height above the floor under it (`$87EF36`, table `$87EF88`), not from its power:
+
+| Height above the floor | Damage | Hits from 24 |
+|---|---|---|
+| under `$4000` (rolling) | 0 | - |
+| under `$10000` | 2 | 12 |
+| under `$16000` | 4 | 6 |
+| under `$1D000` | 6 | 4 |
+| higher (only over a lower floor) | 8 | 3 |
+
+The damage is halved when `$EAB9` is set (copied from the menu choice `$ED99`; from the code, not run). In Mesen
+(`tools/tests/sd_dd.lua`, the ball placed on him at each height) the bands took 24 to 24, 22, 20 and 18. Played shots
+(`tools/tests/sd_ddfly.lua`): a ground shot that ran into him did nothing (which is why the earlier search, all ground
+shots, never found a hit), and all 15 fly shots tried came down on him for 6. So a fight takes four good fly shots.
+Four hits in a row were not played: Dedede moved out of the way of the next shots. Controller 2's X was
 pressed through these runs; nothing new.
 
-![the fight; the ending after the win](img/dedede_win.png)
+![the fight; the ending after the win](img/dedede_win.png) ![a fly shot coming down on him: 6 off](img/dedede_hit.png)
 
 ## ★ Routines nothing reaches
 
@@ -310,7 +327,7 @@ in the ROM, and no pointer in their bank):
 | `$8193A5` (`$819C63`) | Every 16th call (counter `$D9EA`) adds a random −`$7F`…+`$80` to `$D9D4` and `$D9D6` (they look like the ball's speed): a wobble. The stub just above it, `$8193A0` (also uncalled), does `JSR $93A4`, the lone `RTS` one byte before it, so it looks switched off by pointing the call one byte short. In Japan the stub at `$819C5E` does the same |
 | `$87E9F2` (`$89CA13`) | Dedede fight: queues the DMA of all three of `$ED4B`/`$ED4D`/`$ED4F` at once through `$87EA11`; the fight code at `$878EFA` does them one a frame |
 | `$80D67C` (`$80D238`) | Entry 2 of the jump table at `$80D622`: loads graphics from `$90D59C` and `$938800`. Its four callers (`$81ED74`, `$81FC6D`, `$83C8F0`, `$83D415`) pass only 0 or 1 |
-| `$818D53` (`$819611`) | While `$D9B8` is 0, takes (`$D9D0` / 64) + 1 off `$D9D0` and clears `$D9CE`/`$D9D0`/`$D9D2` once it is under `$40`. ★ Switched off like the wobble: its two callers, `$818107` and `$818113` (Japan `$8189C5`, `$8189D1`), both `JSL $818D52`, the `RTL` one byte before it. Pointed at it (`818108:53`, `818114:53`, `tools/tests/slowdown.lua`) it ran every rolling frame, but on a ground shot and a fly shot those words stayed 0, so nothing visible changed |
+| `$818D53` (`$819611`) | ★ **A spin decay.** On a ground shot (`$D9B6` = 0) with spin set (`$D9D0`), moves `$D9CE` toward 0 by (|`$D9CE`| / 64) + 1 each call and clears the spin words `$D9CC`/`$D9CE`/`$D9D0` once it crosses 0 or is under `$40`. Switched off like the wobble: its two callers, `$818107` and `$818113` (Japan `$8189C5`, `$8189D1`), both `JSL $818D52`, the `RTL` one byte before it. The spin panel (`$81C1D5`) sets `$D9CC`, the side spin that curves a ground roll (`$818D17`), from the panel's left/right and `$D9CE` from its up/down axis times the power, but on a ground shot that axis never moves, so `$D9CE` is 0. Pointed at it (`818108:53`, `818114:53`) the routine therefore clears the curve on its first frame: in Mesen (`tools/tests/sd_spin.lua`, Right on the panel) the ball that loops round unchanged rolls straight with the fix. With `$D9CE` poked non-zero it drained over about 145 frames while the ball kept curving, then the ball went straight: the curve was meant to wear off |
 | `$85F307` (`$89AF3F`) | After the table at `$85F2EE`: four rounds through three palettes (`$98CB26`, `$98CB42`, `$98CB5E`), then loads `$98CB7A` and ends. A palette flash nothing starts |
 | `$859E44` (`$85A8DB`) | An object script fragment after a table: sets a sprite, waits 15 frames, ends. No pointer |
 | `$81A40A`, `$80948F`, `$80B5CA`, `$83AEDA` (`$81ACC8`, `$809491`, `$80B7A9`, `$83AD5A`) | Small leftovers: a sprite-object setup wrapper, a second entry to the object creator, an APU port 1 clear joining the sound tail, and a cut-down twin of the pause opener |
@@ -371,7 +388,13 @@ known; none of the Japanese debug code calls it.
 rolling ball's per-frame code (`$818A5F`'s `JSL $81980B` becomes a JSL to free ROM at `$80F950` that calls `$8193A0`
 then `$81980B`) gives the ball a random push every frame from the 16th of a shot on (`tools/tests/wobble.lua`, US
 cart). The same shot that stops after about 190 frames unchanged kept Kirby drifting at random, never stopping, for
-the 400 frames watched: the shot never ends. It needs a new stub, so it cannot be a Game Genie code.
+the 400 frames watched: the shot never ends. It needs a new stub, so it cannot be a Game Genie code; ★
+`patches/kdc_wobble.ips` makes these changes (run on the patched European ROM too: the wobble ran every rolling frame).
+
+★ **The spin decay, switched back on** (`$818D53` above): the same curved ground shot without and with the fix
+(`tools/tests/sd_spin.lua`). The curve is gone after one frame and the ball rolls straight.
+
+![a curved ground shot (top) and the same shot with the spin decay on (bottom)](img/spin_decay.png)
 
 **Japanese cart.** The same kinds of run (one- and two-player, attract demos, title with everything unlocked, course
 map, the title menus) leave 112 pieces, ★ all sorted:
@@ -400,8 +423,9 @@ either, which is other code at `$858000`).
 
 Run in Mesen (`tools/tests/jp_viewer.lua`) by pointing the pause call at it: `81B038:28` `81B039:AA` `81B03A:80`,
 Game Genie ★ `4687-44D0` `CC87-4400` `6D87-4460`, then Start during play. It showed the course tiles, the backdrop,
-the font and the HUD pieces of the hole being played, recoloured with R and scrolled with Down. There is no way back:
-reset to leave.
+the font and the HUD pieces of the hole being played, recoloured with R and scrolled with Down. There is no way back
+to the hole, but ★ the game's own soft reset still works inside it: holding L + R + Select + Start goes to the title
+(`EXIT=1` in the same script).
 
 ![pages 0-3, then page 3 with the palettes rotated](img/jp_viewer.png)
 
@@ -506,11 +530,31 @@ The text and data below were read from the data, not shown in an emulator.
   - **The copier warning** at `$848000` says "ACCORDING TO COPYRIGHT LAW." where the US one cites "18 USC 2319"
     (graphics US `$93CB31`, Europe `$90F4FC`, and its palette).
   - **Pause menu** case, as above.
-  - **Small graphics differences, screen not found:** ten tiles of the block at `$8AF2F9` (loaded from `$80CD19`) lose
-    small marks or letters in Europe; three dot tiles in the block loaded from `$80D278` are recoloured; one sprite
-    frame's palette bits (`$899247`-`$899251`) and an eight-colour palette at `$98F1E8` changed.
-  - **Not explained:** a table at `$83CEE7` (steps of 18 become 13, used as an offset), and a background scroll at
-    `$81EBB5` that steps every 2nd frame in Europe instead of every 4th.
+  - ★ **The controller pictures are recoloured** to the European pad's coloured buttons (US left, Europe right; run in
+    Mesen with `tools/tests/eu_menus.lua` and `eu_demo.lua`):
+    - **NAME ENTRY's controller:** ten tiles (`$74`-`$76`, `$7D`-`$80`, `$90`-`$92`) of the block at `$8AF2F9`, loaded by
+      entry 4 of `$80CC81` from the members-list set-up (`$81ED48`), lose the small "Nintendo" lettering and the captions
+      under SELECT/START. The eight colours at `$98F1E8` (BG palette 4) turn from lavender and purple to blue X, green Y,
+      red A and yellow B.
+    - **DEMO PLAY's controller** (object 6, drawn by `$849444`): the attribute bytes of its four button sprites
+      (`$899247`-`$899251`) pick red A, yellow B and green Y instead of teal, while X stays teal. Three dot tiles in its
+      sprite graphics (loaded by `$80D278`, entry `$14` of `$80CE45`, from `$80F1C1`) are recoloured to match.
+
+![NAME ENTRY's controller, US and Europe](img/eu_nameentry_pad.png)
+
+![DEMO PLAY's controller, US and Europe; below, with A pressed](img/eu_demo_pad.png)
+  - ★ **The course result card's count-up** (`$83CEE7`): each hole score on the RESULT card (`$83CE12`, after a cleared
+    course) appears after the wait in the table's high byte. In the US cart that is 18 frames per hole (up to 126, then
+    158 and TOTAL at 196); in the European cart it is 13 (up to 91, then 117 and 148). That was measured in Mesen
+    (`tools/tests/eu_card.lua`). The last gaps keep their real time, but the per-hole step is shorter than 5/6 (15), so
+    the European count-up runs about 13% faster.
+
+![RESULT card at the same real time: 0.9 s, and about 2 s (US left)](img/eu_card.png)
+  - ★ **The members-list stars scroll faster** (`$81EBB5`): the star background of MEMBERS LIST and NAME ENTRY steps
+    1 pixel every 4th frame in the US cart (15 px/s) and every 2nd in Europe (25 px/s), measured in Mesen
+    (`tools/tests/eu_scroll.lua`). The Japanese cart and the Switch Online dump step every 4th frame, as the US cart
+    does. Keeping the speed would need a step every 3.3 frames, so this one is faster on purpose, or a rounding choice,
+    not a match.
   - Nothing else (courses, music, other text) is in one cart only.
 
 ## Switch Online dumps

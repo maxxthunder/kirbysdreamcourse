@@ -33,18 +33,23 @@ Full notes: [docs/kdc.md](docs/kdc.md). Codes as data: [docs/kdc_codes.json](doc
 - ★ Controller 2's X button is read during the King Dedede fight and flips a flag nothing uses.
 - ★ **A cleared course, the score screens and game over** run in Mesen: CONTINUE / GAME END, and what each does.
 - ★ **King Dedede's health** is `$7EED2D` (24 at the start); 0 wins the fight at the next shot and plays the ending.
+  Only the ball from the air hurts him, by its height: a fly shot coming down on him takes 6, so four win the fight.
 - ★ **Routines nothing calls**, two of them switched off by calls aimed one byte short; one, a ball wobble, works
-  when wired back in (Kirby drifts at random and the shot never ends).
+  when wired back in (Kirby drifts at random and the shot never ends; `patches/kdc_wobble.ips`). The other is a spin
+  decay that would have made a ground shot's curve wear off.
 - ★ **A graphics viewer left in the Japanese cart**: `4687-44D0` `CC87-4400` `6D87-4460` make Start open it (four
-  pages of video RAM, recolour, scroll).
+  pages of video RAM, recolour, scroll; L + R + Select + Start leaves it for the title).
 - ★ **Every US / European difference** explained: 50 Hz re-timing of the dances and scripts (music untouched), the
-  region test, the copier warning's wording, and a few small graphics.
+  region test, the copier warning's wording, controller pictures recoloured to the European pad's coloured buttons, a
+  faster result-card count-up and faster members-list stars.
 
 **Special Tee Shot prototype** ([docs/tee.md](docs/tee.md)), the game Dream Course grew out of: ★ a tile viewer nothing
-calls, ★ an input recorder switched by the first ROM byte, ★ placeholder hole names (MAP0A, EE, DD, HOLEXA…) that
-show on screen, ★ four extra classes ("Extra.1"–"Extra.4") whose holes load and play, every one an old copy of WELCOME (a shorter
-step strip) except the attract demo's hole, with the main classes' overviews shifted by a row, ★ a switched-off on-screen check,
-and ★ the soft reset, which here returns to the class select.
+calls, ★ an input recorder switched by the first ROM byte that replays a recorded game exactly (the attract demo is
+such a recording), ★ placeholder hole names (MAP0A, EE, DD, HOLEXA…) that show on screen, ★ four extra classes
+("Extra.1"–"Extra.4") whose holes load and play, every one an old copy of WELCOME whose shorter step strip lets the
+ball roll further, except the attract demo's hole, with the main classes' overviews shifted by a row, ★ holes 9 and 10
+with small layouts but no tee, which crash, ★ a switched-off camera dead zone, ★ a second L + R + Select + Start that
+fully restarts the game, and ★ the soft reset, which here returns to the class select.
 
 Codes page: `index.html` (works offline and installs as an app; built by `python tools/build_codes.py` then `python tools/build_page.py`).
 

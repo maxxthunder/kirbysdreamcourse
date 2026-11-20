@@ -113,7 +113,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "81B038:28 81B039:AA 81B03A:80 (JSL $80AA28). A/B page, R/X and L/Y recolour, Up/Down scroll; reset to leave. tools/tests/jp_viewer.lua",
+  "note": "81B038:28 81B039:AA 81B03A:80 (JSL $80AA28). A/B page, R/X and L/Y recolour, Up/Down scroll; L + R + Select + Start leaves it for the title. tools/tests/jp_viewer.lua",
   "section": "Debug",
   "img": "jp_viewer.png"
  },
@@ -601,5 +601,18 @@
   "section": "Debug",
   "img": "eu_mapsel_port.png",
   "patch": "kdc_debug_mapselect_eu.ips"
+ },
+ {
+  "code": "IPS patch",
+  "effect": "The uncalled ball wobble wired back in: Kirby drifts at random and the shot never ends",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Needs a stub in free ROM, so no Game Genie code. tools/tests/wobble.lua",
+  "section": "Debug",
+  "patch": "kdc_wobble.ips"
  }
 ]

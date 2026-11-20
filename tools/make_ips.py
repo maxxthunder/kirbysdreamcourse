@@ -10,6 +10,9 @@ Genie codes in docs/kdc.md, which were run in Mesen; the game's own checksum ($8
                             ($81B038-$81B03A 27 AE 83 -> C2 F3 88) and the course select is the map select and sound
                             test ($80EDF6-$80EDF7 AD DF -> 41 E1). Page 3 of the menu shows a blank screen until its
                             TM SELECT value is set (Action Replay 7EED3D17).
+  kdc_wobble.ips            Kirby's Dream Course (USA), (Europe) and the Switch Online dump: the uncalled ball wobble
+                            $8193A5 wired back in (stub at free $80F950: JSL $8193A0, JSL $81980B, RTL; $8193A1
+                            A4->A5; the rolling ball's $818A5F JSL $81980B -> JSL $80F950). tools/tests/wobble.lua.
   kdc_debug_mapselect.ips   Kirby's Dream Course (USA) only: the Japanese debug map select and sound test, ported by
                             tools/port_mapsel.py into a new bank $A0 (the ROM grows to 2 MB); the course select opens it.
   kdc_debug_mapselect_eu.ips  The same for Kirby's Dream Course (Europe) only.
@@ -29,6 +32,8 @@ PATCHES = {
     "kirbybowl_unlock_all": ([(0x88ABC6, 0xB0, 0x80), (0x88ABEF, 0xB0, 0x80), (0x88DF5B, 0xD0, 0x80)], JP),
     "kirbybowl_debug": ([(0x81B038, 0x27, 0xC2), (0x81B039, 0xAE, 0xF3), (0x81B03A, 0x83, 0x88),
                          (0x80EDF6, 0xAD, 0x41), (0x80EDF7, 0xDF, 0xE1)], JP),
+    "kdc_wobble": ([(0x80F950 + i, 0xFF, v) for i, v in enumerate([0x22, 0xA0, 0x93, 0x81, 0x22, 0x0B, 0x98, 0x81, 0x6B])]
+                   + [(0x8193A1, 0xA4, 0xA5), (0x818A60, 0x0B, 0x50), (0x818A61, 0x98, 0xF9), (0x818A62, 0x81, 0x80)], US),
 }
 
 os.makedirs(os.path.join(ROOT, "patches"), exist_ok=True)

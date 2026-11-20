@@ -28,7 +28,7 @@ add("6D29-3437", "Every course open on the course map, King Dedede included", ["
 add("A487-44D0 + E787-4400 + 6687-4460", "Start during play opens the debug menu instead of pausing", ["JP"], "new", "mesen",
     "81B038:C2 81B039:F3 81B03A:88. Add Action Replay 7EED3D17 before opening page 3. Start closes it. The patch also has the map select", "Debug", "jp_debug1.png", "kirbybowl_debug.ips")
 add("4687-44D0 + CC87-4400 + 6D87-4460", "Start during play opens a leftover viewer of the graphics in video RAM", ["JP"], "new", "mesen",
-    "81B038:28 81B039:AA 81B03A:80 (JSL $80AA28). A/B page, R/X and L/Y recolour, Up/Down scroll; reset to leave. tools/tests/jp_viewer.lua",
+    "81B038:28 81B039:AA 81B03A:80 (JSL $80AA28). A/B page, R/X and L/Y recolour, Up/Down scroll; L + R + Select + Start leaves it for the title. tools/tests/jp_viewer.lua",
     "Debug", "jp_viewer.png")
 add("0F3E-1F67 + 3F3E-1FA7", "The course select becomes the map select and sound test", ["JP"], "new", "mesen", "80EDF6:41 80EDF7:E1", "Debug", "jp_mapselect.png",
     "kirbybowl_debug.ips")
@@ -71,6 +71,8 @@ add("IPS patch", "The Japanese debug map select and sound test, ported; the cour
 add("IPS patch", "The Japanese debug map select and sound test, ported; the course select opens it", ["EU"], "new", "mesen",
     "The ROM grows to 2 MB. tools/port_mapsel.py --eu, tools/tests/us_mapsel_port.lua", "Debug", "eu_mapsel_port.png",
     "kdc_debug_mapselect_eu.ips")
+add("IPS patch", "The uncalled ball wobble wired back in: Kirby drifts at random and the shot never ends", ["US", "EU"], "new", "mesen",
+    "Needs a stub in free ROM, so no Game Genie code. tools/tests/wobble.lua", "Debug", patch="kdc_wobble.ips")
 
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "kdc_codes.json")
 json.dump(C, open(out, "w", encoding="utf-8"), indent=1, ensure_ascii=False)

@@ -10,3 +10,5 @@ for i = 1, 3 do press({a=true}) wait(40) S('page' .. i) end
 press({a=true}) wait(40) press({r=true}) wait(30) S('pal1') press({r=true}) wait(30) S('pal2')
 press({down=true}, 40) wait(10) S('scroll') press({b=true}) wait(40) S('back')
 at(function() print('viewer entered', hits[0x80AA28]) end)
+-- EXIT=1: then hold L + R + Select + Start (the soft reset combo) inside the viewer
+if EXIT then press({l=true, r=true, select=true, start=true}, 20) wait(200) S('exit') wait(300) S('exit2') end
