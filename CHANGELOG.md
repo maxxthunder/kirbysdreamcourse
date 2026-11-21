@@ -3,6 +3,19 @@
 Changes to the Kirby's Dream Course codes page and research notes.
 
 ## Unreleased
+- Every difference between Kirby Bowl and the US cart: the game plays the same (holes, rules, tables, demos, timings);
+  the title, intro, Japanese sentences and one track differ. The Japanese pause menu read correctly.
+- Every terrain code: sand, spikes, arrows, dash tiles, jump strips, trampolines, walls, conveyors, switches, water;
+  27 unused codes, and three unused water codes (60, 62, 63) that freeze the game.
+- Scoring: no par, a score of 98 never shows, the medal thresholds and built-in rankings of all 16 courses, ranking
+  ties, the hole-in-one life, and a 2P give-up that should count as a draw.
+- Patches for Kirby Bowl: the five old 2P enemy layouts, and a working FLIGHT REC. recorder that keeps off the save.
+  IPS files now put neighbouring bytes in one record.
+- `tools/check_page.mjs` runs the built page's script against a fake page: every cart renders, every screenshot, clip
+  and patch it names exists, every Game Genie code round-trips, and the save editor and patcher work (on the dumps in
+  `roms/` when present).
+
+## 0.12.0 (2026-11-21)
 - Tools on the page, all in the browser: a save editor (open a .srm, see each member's progress and medals, download
   a copy with one member completed and the checksum redone), an IPS patcher (recognises the dump by CRC32 and offers
   only its patches, which can be combined), and a Game Genie converter (code to address:byte and back, the byte in
@@ -12,7 +25,7 @@ Changes to the Kirby's Dream Course codes page and research notes.
   stars or bubbles come with them; the Kirby Bowl and prototype logos cut out by colour (`tools/logos.py`).
 - Play buttons on cards with recordings: the five sound effects nothing requests and the BYOON jingle (US cart), and
   the prototype's twelve songs, recorded in BizHawk (`tools/emu/record_audio.py`).
-- This changelog; the page footer shows the version and links here.
+- This changelog; the page footer shows the version and links here. The ending code is two Game Genie codes, not three.
 
 ## 0.11.0 (2026-11-20)
 - Kirby Bowl: FLIGHT REC. in the debug menu drives a demo recorder left in uncalled code. Wired up in Mesen it

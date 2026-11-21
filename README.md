@@ -46,6 +46,11 @@ Full notes: [docs/kdc.md](docs/kdc.md). Codes as data: [docs/kdc_codes.json](doc
   shot, keep your ability after a lost life, UFO fuel that never runs down (US/Europe and Japan).
 - ★ **The save file mapped**, with a complete save (every course, gold everywhere) as Action Replay codes and
   `tools/sv_save.py`.
+- ★ **Kirby Bowl against the US cart:** the game plays the same; the title, intro, Japanese sentences and one track
+  differ. ★ **Scoring:** no par, the medal limits and built-in rankings of every course. ★ **Every terrain code**, with
+  three unused water codes that freeze the game.
+- ★ **Patches for Kirby Bowl:** the old 2P enemy layouts (`kirbybowl_old2p.ips`) and a working FLIGHT REC. demo
+  recorder (`kirbybowl_flightrec.ips`).
 - ★ **Kirby Bowl keeps older enemy layouts for five 2P holes**; every object code was hit in Mesen (four empty enemy
   slots, seven unused Gordo paths); two old demo endings sit between the demos with no pointer.
 
@@ -59,6 +64,6 @@ fully restarts the game, ★ the soft reset, which here returns to the class sel
 class. None of its 80 holes made it into Dream Course.
 
 Codes page: `index.html`, one card per code or finding for each cart (US, Europe, Japan, prototype) with screenshots, a search box and patch downloads, plus a save editor, an IPS patcher and a Game Genie converter that
-run in the browser (works offline and installs as an app; built by `python tools/build_codes.py` then `python tools/build_page.py`).
+run in the browser (works offline and installs as an app; built by `python tools/build_codes.py` then `python tools/build_page.py`; `node tools/check_page.mjs` checks it).
 
 ROMs are not included: put them in `roms/`. Tools are described at the end of the notes.

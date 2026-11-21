@@ -104,6 +104,18 @@ hook and the demo start pointed at `$81D7C9`), a two-player shot was recorded; w
 
 ![the recorded shot; its replay, with the demo controller; the replay without the fix](img/flightrec_jp.png)
 
+★ **`patches/kirbybowl_flightrec.ips` makes it work** (with `kirbybowl_debug.ips` for the menu; the two share no bytes).
+It hooks the recorder into the frame routine and the hole start, fixes the stale words, and records into work RAM
+(`$7F:E000`–`$7F:F7FF`, which nothing else uses and the boot never clears) instead of the save. It keeps one recording per
+hole, so a 2P turn change doesn't restart it, reads USER DEMO from its saved copy so it survives the reset, and plays
+the buffer only when its mark word (`$4652` at `$7F:F800`) is there, so power-on garbage never plays. To use it: turn
+FLIGHT REC. and USER DEMO on (debug menu page 2), play a hole, soft-reset, and leave the title alone; the first idle
+plays the intro, the next one your recording. In Mesen (`tools/tests/kp_flightrec.lua`) a 2P shot was recorded and
+replayed sample for sample, the save's 8 KB were unchanged byte for byte, and with nothing recorded the title played
+its own demo (`kp_fr_nomark.lua`). The recording lasts until power-off.
+
+![a recorded 2P shot (top) and its replay as the title's demo (bottom), with the patch](img/jp_flightrec_patch.png)
+
 Page 3's STOCK, SHOT and VITAL UPDOWN edit lives `$D7F6`, the shot counter `$D9B4` and tomatoes `$D7F2` directly.
 ★ **VITAL SUPER**, which the saved prior art leaves unexplained, is the one-player row for tomatoes. In a one-player
 game VITAL UPDOWN (`$88FC2D`) and VITAL SUPER (`$88FC8C`) both set `$D7F2` anywhere from 0 to 1000. In a
@@ -221,6 +233,8 @@ above and leave the protection checksum alone. Each was booted in Mesen once.
 | ★ `kdc_debug_mapselect.ips` | Kirby's Dream Course (USA) only | The Japanese debug map select and sound test, ported; the course select opens it (see below) |
 | ★ `kdc_debug_mapselect_eu.ips` | Kirby's Dream Course (Europe) only | The same |
 | ★ `kdc_wobble.ips` | Kirby's Dream Course (USA), (Europe), Switch Online | The uncalled ball wobble wired back in (see below) |
+| ★ `kirbybowl_old2p.ips` | Kirby Bowl (Japan), Switch Online | The five older enemy layouts in their 2P holes (see "Holes, objects and demos") |
+| ★ `kirbybowl_flightrec.ips` | Kirby Bowl (Japan), Switch Online | A working FLIGHT REC. demo recorder (see the debug settings); needs `kirbybowl_debug.ips` too |
 
 ### ★ The debug map select on the US and European carts
 
@@ -538,6 +552,57 @@ The text and data below were read from the data, not shown in an emulator.
   and their data, the same bytes as the ones in use; the course tables never point there. ★ Pointed at in Mesen, the
   copy plays exactly like MAP00 (`tools/tests/co_hole.lua`). Bank `$A7` is a second such copy (layer 8 of 42 holes).
 
+## ★ Scoring, medals and ranking
+
+From the code, run in Mesen on the US cart (`tools/tests/sc_score.lua`, `sc_tomato.lua`, `sc_giveup.lua`); the tables are
+the same bytes in all three carts (Japan's addresses in brackets).
+
+- **There is no par.** A hole's score is the shots taken: `$83D4F6` [`$83D338`] stores the shot counter `$D82A` less one.
+  The counter stops at 99 and 99 is stored as it is, so ★ a score of 98 never appears (98 shots and more store 99).
+  The course total (`$81C66D`) adds the eight; continues cost nothing.
+- **Medals** (`$81C775`, table `$81C735` [`$88AAED`], 4 bytes a course): bronze, silver and gold are total-shot limits,
+  always 12 and 5 above gold; the medal is kept only if better than the one saved. Run on course 1 (26 / 19 / 14): totals
+  14 gold, 15 and 19 silver, 20 and 26 bronze, 27 none.
+- **Ranking** (`$81C8C6`): 25 saved records per course and 5 built-in ones; lower totals first, ★ ties go to the member
+  who has played the course fewer times, and a new record beats a built-in one on a full tie (run: total 19 after 5
+  plays took first place from course 1's built-in 19). The built-in entries are named by pictures (`$81E856` on):
+  they look like Poppy Bros. Jr., Gordo, Bomber, Kirby and Meta Knight. The best of them sits at the silver line;
+  none reaches gold.
+- **Lives and tomatoes, one player:** a course starts with at least 2 lives and 4 tomatoes; a shot costs a tomato,
+  each enemy knocked out and each hole cleared give one back (at most 4); a shot that ends with none left costs a life.
+  ★ A hole in one is the only way to gain a life (`$80F615`, up to 99), checked by forcing the shot counter before a
+  real cup-in.
+- **Two players** (from the code): 6 tomatoes each and no lives; the first to knock out an enemy takes its star, and
+  hitting one in the other player's colour steals it; the player who holes out gets 2 tomatoes and tees off first;
+  more stars over the course wins. ★ Giving up from the 2P pause menu (COURSE SELECT SCREEN, `$81BE24`) counts as a
+  win for the other player when player 2 gives up (run), but the same code makes player 1 giving up a draw (read from
+  the code, not run).
+
+| Course | Medal at a total of: bronze / silver / gold or fewer | Built-in ranking entries: picture (what it looks like), total (times played, medal) |
+|---|---|---|
+| 1 | 26 / 19 / 14 | Poppy Bros. Jr. 19 (5, silver), Gordo 23 (8, bronze), Bomber 27 (12, -), Kirby 31 (13, -), Meta Knight 35 (17, -) |
+| 2 | 26 / 19 / 14 | Bomber 19 (7, silver), Poppy Bros. Jr. 23 (9, bronze), Kirby 27 (10, -), Gordo 31 (12, -), Meta Knight 35 (14, -) |
+| 3 | 29 / 22 / 17 | Meta Knight 22 (6, silver), Kirby 26 (10, bronze), Bomber 30 (14, -), Poppy Bros. Jr. 34 (16, -), Gordo 38 (17, -) |
+| 4 | 29 / 22 / 17 | Gordo 22 (8, silver), Poppy Bros. Jr. 26 (10, bronze), Meta Knight 30 (11, -), Kirby 34 (13, -), Bomber 38 (16, -) |
+| 5 | 30 / 23 / 18 | Kirby 22 (10, silver), Meta Knight 26 (13, bronze), Bomber 31 (14, -), Poppy Bros. Jr. 34 (17, -), Gordo 38 (19, -) |
+| 6 | 28 / 21 / 16 | Meta Knight 20 (9, silver), Kirby 24 (10, bronze), Gordo 29 (12, -), Bomber 32 (15, -), Poppy Bros. Jr. 36 (17, -) |
+| 7 | 26 / 19 / 14 | Poppy Bros. Jr. 18 (7, silver), Kirby 22 (9, bronze), Gordo 27 (10, -), Meta Knight 30 (12, -), Bomber 34 (13, -) |
+| 8 | 30 / 23 / 18 | Kirby 22 (11, silver), Gordo 26 (13, bronze), Bomber 31 (14, -), Meta Knight 34 (16, -), Poppy Bros. Jr. 38 (18, -) |
+| extra 1 | 25 / 18 / 13 | Gordo 18 (7, silver), Poppy Bros. Jr. 22 (10, bronze), Meta Knight 26 (14, -), Kirby 30 (15, -), Bomber 34 (19, -) |
+| extra 2 | 27 / 20 / 15 | Bomber 20 (9, silver), Kirby 24 (11, bronze), Poppy Bros. Jr. 28 (12, -), Meta Knight 32 (14, -), Gordo 36 (16, -) |
+| extra 3 | 29 / 22 / 17 | Poppy Bros. Jr. 22 (8, silver), Meta Knight 26 (12, bronze), Gordo 31 (16, -), Kirby 34 (18, -), Bomber 38 (19, -) |
+| extra 4 | 29 / 22 / 17 | Gordo 22 (10, silver), Bomber 26 (12, bronze), Poppy Bros. Jr. 30 (13, -), Kirby 34 (15, -), Meta Knight 38 (18, -) |
+| extra 5 | 27 / 20 / 15 | Meta Knight 20 (8, silver), Bomber 24 (10, bronze), Kirby 28 (11, -), Gordo 32 (13, -), Poppy Bros. Jr. 36 (16, -) |
+| extra 6 | 28 / 21 / 16 | Bomber 21 (12, silver), Poppy Bros. Jr. 25 (15, bronze), Gordo 29 (16, -), Kirby 33 (18, -), Meta Knight 37 (19, -) |
+| extra 7 | 28 / 21 / 16 | Kirby 21 (9, silver), Bomber 25 (11, bronze), Meta Knight 30 (12, -), Poppy Bros. Jr. 34 (14, -), Gordo 38 (15, -) |
+| extra 8 | 27 / 20 / 15 | Meta Knight 20 (13, silver), Kirby 24 (15, bronze), Bomber 28 (16, -), Gordo 32 (17, -), Poppy Bros. Jr. 36 (18, -) |
+
+`python tools/scoring.py us|eu|jp` prints this table from a ROM.
+
+![the five built-in ranking pictures](img/ranking_pictures.png)
+
+![HOLE IN ONE; the life it gives (x03); an ordinary cup-in (x02)](img/hole_in_one.png)
+
 ## ★ The save file
 
 8 KB of battery RAM; US and European offsets (Kirby Bowl has no `$10`-byte gap at the start, so most are `$10` lower):
@@ -598,6 +663,13 @@ European carts have none of this; their spare slots repeat the Dedede room or ho
 
 ![MAPB3 as it is (top) and with its old object layer (bottom)](img/jp_old2p_b3.png)
 
+★ `patches/kirbybowl_old2p.ips` points the five holes' object layers at the old ones (10 bytes in the table at
+`$8AAC70`), so a normal 2P game plays them; the 2P extra holes keep theirs, since each old layer is much closer to the
+normal hole's. All five were played with the patched cart (`tools/tests/kp_old2p.lua`) and the copy-protection result
+stayed 0.
+
+![MAPA6, MAPB3 and MAPA2 in a 2P game with the patch](img/jp_old2p_patch.png)
+
 **★ Every object code.** `$82BDBC` turns each object-layer code into an object type (the same table in all carts):
 `40`–`4F` and `57` are enemies, `80`–`97` Gordos, `70`–`7B` rotating tiles, `98`–`A2` rail pieces, `B0`–`B9` warps,
 `AC`–`AE` the big flyers. The enemy codes and what each gives, hit in Mesen (`tools/tests/co_obj.lua`): `40` Cappy
@@ -612,6 +684,40 @@ European carts have none of this; their spare slots repeat the Dedede room or ho
 
 ![Gordos from codes in use (80, 94) and unused ones](img/gordo_codes.png)
 
+**★ Every terrain code.** Codes below `$40` (and `$58`–`$6F`) in the same layer are the ground itself: `$819479` reads
+the cell under the ball and `$81811B` (landing) and `$818436` (rolling) jump through two 256-entry tables
+(`$818136`, `$818451`; Japan groups every code the same way). `tools/terrain.py us|jp` lists the handlers and the holes
+using each code; each was written into hole 1's cells in Mesen and shot over (`tools/tests/tr_terrain.lua`):
+
+| Code | What it is |
+|---|---|
+| `00` | ground; `0C` the tee mark, `0D` the Dedede room's tee |
+| `02` | bumper post |
+| `04` | sand: the ball stops dead |
+| `05` | spikes: Kirby is thrown up and loses tomatoes |
+| `08` | the cup: in no hole's data, written when the last enemy is beaten (`$828BC0`); a slow ball drops in, a fast one rolls over |
+| `10`–`13` | a gentle push one way |
+| `14`–`17` | arrows: the ball's speed is set one way in the middle of the cell |
+| `18`–`1B` | dash tiles (not for Stone or Needle) |
+| `1C`, `1D` | a jump strip down the middle of the cell (not for Stone, Needle or UFO) |
+| `20`–`24` | trampoline: a landing bounces |
+| `28`–`2D` | guard-rail walls |
+| `30`–`3B` | conveyors, three codes per direction |
+| `58`, `59` | landing counters (2P only) |
+| `5A`, `5B` | switch: a landing flips the rotating tiles |
+| `5C`, `5D` | hold the rolling ball still for about a second, twice; placed beside warps; not settled |
+| `61`, `64`–`6F` | water and its edges: Kirby sinks and loses a tomato |
+
+★ **Unused:** `01`, `03`, `06`, `07`, `09`–`0B`, `0E`, `0F`, `1E`, `1F`, `25`–`27`, `2E`, `2F`, `3C`–`3F`, `5E`, `5F` are
+plain ground; `35`, `39`, `3B` are conveyors like the ones used and `59` a counter like `58`. ★ **Water codes `60`, `62`
+and `63` freeze the game:** their edge table entry (`$8283EE`) points at `$82840E`, a branch to itself, so the moment
+the ball reaches the cell everything stops (run: the ball held still, the loop ran 8 million times). `03`, `09`, `0E`,
+`0F`, `35` and `39` appear only in the Japanese test courses; MAPE5 has a tee in each corner (`0C`–`0F`), though only
+`0C` and `0D` are read by any code. The shape layer is a full set of slopes (`00`–`1B`); only the dimple `03` is unused
+(the ball keeps rocking in it), and shapes past `1B` read into other data.
+
+![water code 61 (top), and unused code 62 freezing the game: the same picture 150 frames apart (bottom)](img/terrain_water_hang.png)
+
 **★ Two old demo endings.** The demo table (`$88C870`, 24 entries: 4 title demos, 20 in DEMO PLAY) is all in use,
 but between its records sit two tails with no pointer, the same in all three carts: `$88D47A`–`$88D53B` (192 bytes,
 about 860 frames, holding L + R with taps of Y, which no demo does) is the end of a longer, earlier take of demo 16,
@@ -623,8 +729,9 @@ with the hole, as a tail would be.
 
 ## Regional differences found on the way
 
-- Pause menu: Japan's second entry is "give up"; the US cart shows COURSE SELECT SCREEN in both places (`$83AFE4`,
-  `$83B01B`). The US text is all capitals, the European mixed case.
+- Pause menu: ★ Japan's one-player pause menu reads やっぱり つづける / コースセレクトに もどる / タイトルに もどる
+  (continue after all / back to course select / back to title; seen in Mesen, where an earlier note here read the second
+  entry as "give up"); the US cart shows CONTINUE / COURSE SELECT SCREEN / QUIT (`$83AFE4`, `$83B01B`). The US text is all capitals, the European mixed case.
 - Staff roll data: the US and European carts add a SPECIAL THANKS page (JIM WORNELL, DAN OWSEN).
 - Europe against US, beyond the header: the PAL/NTSC branch in the boot check (`$80813B`), re-timed scripts in bank
   `$83`, a longer boot warning screen, and ★ a camera speed limit raised from 4 to 5 (`$80BA75`, `$80BA7A`, `$80BAA4`,
@@ -672,6 +779,34 @@ with the hole, as a tail would be.
     does. Keeping the speed would need a step every 3.3 frames, so this one is faster on purpose, or a rounding choice,
     not a match.
   - Nothing else (courses, music, other text) is in one cart only.
+- ★ **Every difference between Kirby Bowl and the US cart.** The game plays the same: all ten layers of every hole,
+  the starting lives and tomatoes, the medal and ranking tables, the demo recordings (4,125 bytes) and every timing are
+  the same. What differs is around play (`tools/jpdiff.py` for the bytes, `tools/codediff.py` for the code;
+  `tools/tests/jd_screens.lua`, `jd_menus.lua`, `jd_hole.lua` in Mesen):
+  - **The cart:** 10 Mbit against 8 Mbit; the data banks moved as whole blocks (Japan `$8C`–`$97` is US `$8A`–`$94`,
+    sound `$99`–`$9B` is `$95`–`$97`, courses `$9C`–`$A5` are `$98`–`$9F`), and the code banks were rearranged (the
+    members, save and ranking code of Japan's bank `$88` is in the US bank `$81`). RAM for the course, hole, lives,
+    tomatoes and ball is 2 bytes higher in Japan. Object types 3–8 differ (Japan's title has more objects), and music
+    tracks from `$84` on are one lower in the US cart.
+  - **Title and attract:** the kana logo on a star field with Kirby popping out of the cup to BYOON, against the US logo
+    on its checker panel; ©1994 against ©1994 1995. Japan's attract mode alternates the Japanese intro story with the
+    demos; the US one plays demos only. OPENING DEMO (track `$83`) is Japan's only extra music.
+  - **Sentences in Japanese, menus in English on both:** the pause menu (above), the DEMO PLAY captions (きほん ルール
+    against Basic Rule) and the medal messages. Every other screen has the same layout and the same English text.
+  - **Two holes are stored differently but play the same:** 8-2 sits four columns further right in a grid of the same
+    size, and 8-6 is the same 10 × 5 hole padded to 44 × 12 in Japan and 12 × 8 in the US. A shot traced on 8-2 every
+    frame moved the same way on both carts, and the screenshots match pixel for pixel.
+  - **Japan only:** the debug menu, map select and sound test, the VRAM viewer, the FLIGHT REC. recorder, the second
+    course lookup, the spare course copies, the test courses, the old 2P enemy layouts and one more stray object layer
+    (slot 248, Dedede's room with a layer too big for it). The US only has its title graphics and the US copier text.
+  - **Not identified:** a block of pointers and records next to DANCE SELECT (Japan `$87DF1C`, 3,806 bytes; US
+    `$88D8EC`, 4,551 bytes) was not compared.
+
+![Kirby Bowl and the US cart: title, and the title menu](img/jp_us_title.png)
+
+![the one-player pause menu](img/jp_us_pause.png) ![a DEMO PLAY caption](img/jp_us_demo_caption.png)
+
+![hole 8-2 on both carts: stored four columns apart, played the same](img/jp_us_hole82.png)
 
 ## Switch Online dumps
 

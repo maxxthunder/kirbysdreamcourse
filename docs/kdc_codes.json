@@ -656,6 +656,32 @@
   "patch": "kirbybowl_debug.ips"
  },
  {
+  "code": "IPS patch",
+  "effect": "Five 2P holes get the older enemy layouts left in the cart (2P course 1 hole 4, course 3 holes 3 and 7, course 4 holes 2 and 4)",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Repoints five object-layer pointers (10 bytes); the 2P extra game keeps its own layouts. Also for the Switch Online dump; the protection checksums are not touched. Made and checked by tools/make_ips.py, played in Mesen: tools/tests/kp_old2p.lua",
+  "section": "Patches",
+  "img": "jp_old2p_patch.png",
+  "patch": "kirbybowl_old2p.ips"
+ },
+ {
+  "code": "IPS patch",
+  "effect": "FLIGHT REC. works: each hole is recorded and USER DEMO plays it back as the title demo",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Apply with kirbybowl_debug.ips (no shared bytes) and set USER DEMO and FLIGHT REC. on page 2 of the menu. The recording goes to work RAM $7F:E000, never the save, and lasts until power-off: a soft reset keeps it. Also for the Switch Online dump. tools/tests/kp_flightrec.lua",
+  "section": "Patches",
+  "img": "jp_flightrec_patch.png",
+  "patch": "kirbybowl_flightrec.ips"
+ },
+ {
   "code": "Hold L or R, press A on a file (members list)",
   "effect": "Rename a member",
   "versions": [
@@ -1991,5 +2017,127 @@
   "verified": "code",
   "note": "Empty files count too, since $9999 is past 8. The save's full layout is in docs/kdc.md",
   "section": "Unused content"
+ },
+ {
+  "code": "No par, and a score of 98 never shows",
+  "effect": "A hole's score is the shots taken; the counter stops at 99 and 98 shots or more store 99",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "$83D4F6 stores the shot counter $D82A less one, except 99. There is no par field and nothing compares against one: the medals are the only targets. tools/tests/sc_score.lua",
+  "section": "How it plays"
+ },
+ {
+  "code": "Medal thresholds",
+  "effect": "Each course's bronze, silver and gold are total-shot limits, 12 and 5 above gold (course 1: 26 / 19 / 14 or fewer)",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Table $81C735 (Japan $88AAED), the same in all three carts; all 16 courses in docs/kdc.md. tools/scoring.py prints them",
+  "section": "How it plays"
+ },
+ {
+  "code": "Ranking ties",
+  "effect": "A tie goes to the member who has played the course fewer times, and a new record beats a built-in entry on a full tie",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "$81C9A9. The five built-in entries per course are named by pictures that look like Poppy Bros. Jr., Gordo, Bomber, Kirby and Meta Knight; none reaches gold",
+  "section": "How it plays",
+  "img": "ranking_pictures.png"
+ },
+ {
+  "code": "Hole in one",
+  "effect": "The only way to gain a life (up to 99)",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "$80F615 (Japan $80F21B). Tomatoes come back one per enemy knocked out and one per hole cleared, at most 4",
+  "section": "How it plays",
+  "img": "hole_in_one.png"
+ },
+ {
+  "code": "Player 1 gives up a 2P course",
+  "effect": "From the code it counts as a draw, where player 2 giving up counts as player 1's win",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "The 2P pause menu's COURSE SELECT SCREEN ($81BE24) adds to $D7FE + ((turn x 2) XOR 2): player 2 giving up was run and gave P1 WIN; player 1's case lands on the draw tally",
+  "section": "How it plays"
+ },
+ {
+  "code": "Kirby Bowl against the US cart",
+  "effect": "The game plays the same: every hole, rule, medal table, demo and timing match; the title, intro, Japanese sentences and one track differ",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Byte and code comparison (tools/jpdiff.py, tools/codediff.py) and Mesen screens. Holes 8-2 and 8-6 are stored differently but play the same. Full list in docs/kdc.md",
+  "section": "Region differences",
+  "img": "jp_us_title.png"
+ },
+ {
+  "code": "The pause menu in Japanese",
+  "effect": "Kirby Bowl: continue after all / back to course select / back to title, where the US cart has CONTINUE / COURSE SELECT SCREEN / QUIT",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Seen in Mesen (tools/tests/jd_menus.lua). The DEMO PLAY captions are Japanese too (kihon ruuru against Basic Rule)",
+  "section": "Region differences",
+  "img": "jp_us_pause.png"
+ },
+ {
+  "code": "Terrain codes 60, 62, 63",
+  "effect": "Three unused water codes freeze the game the moment the ball reaches them",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Their entry in the water-edge table $8283EE points at $82840E, a branch to itself. Written into hole 1's cells and shot over: the ball held still and the loop ran 8 million times. tools/tests/tr_terrain.lua",
+  "section": "Unused content",
+  "img": "terrain_water_hang.png"
+ },
+ {
+  "code": "Every terrain code",
+  "effect": "Sand, spikes, bumpers, arrows, dash tiles, jump strips, trampolines, walls, conveyors, switches, water; 27 codes no hole uses are plain ground",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Handlers through $818136 (landing) and $818451 (rolling). The cup (08) is in no hole's data: it is written when the last enemy is beaten. Table in docs/kdc.md; tools/terrain.py",
+  "section": "How it plays"
  }
 ]

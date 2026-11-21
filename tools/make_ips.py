@@ -16,6 +16,12 @@ Genie codes in docs/kdc.md, which were run in Mesen; the game's own checksum ($8
   kdc_debug_mapselect.ips   Kirby's Dream Course (USA) only: the Japanese debug map select and sound test, ported by
                             tools/port_mapsel.py into a new bank $A0 (the ROM grows to 2 MB); the course select opens it.
   kdc_debug_mapselect_eu.ips  The same for Kirby's Dream Course (Europe) only.
+  kirbybowl_old2p.ips       Kirby Bowl (Japan) and its Switch Online dump: the five older 2P enemy layouts in place of
+                            the real ones (object-layer pointers of indexes 131, 146, 150, 153, 155; the 2P extras keep
+                            theirs). 10 bytes.
+  kirbybowl_flightrec.ips   Kirby Bowl (Japan) and its Switch Online dump: FLIGHT REC. records each hole into work RAM
+                            $7F:E000 and USER DEMO plays it as the title demo. Needs kirbybowl_debug.ips for the menu
+                            (no shared bytes). Stubs at free $89E000.
 
     python tools/make_ips.py
 """
@@ -36,9 +42,50 @@ PATCHES = {
                    + [(0x8193A1, 0xA4, 0xA5), (0x818A60, 0x0B, 0x50), (0x818A61, 0x98, 0xF9), (0x818A62, 0x81, 0x80)], US),
 }
 
+def seq(a, old, new):
+    """(addr, old, new) per byte for hex strings old/new; bytes that stay the same are left out"""
+    return [(a + i, o, n) for i, (o, n) in enumerate(zip(bytes.fromhex(old), bytes.fromhex(new))) if o != n]
+
+# the five older 2P enemy layouts (object-layer pointers, table 2 at $8AAC70, index 128 + course*8 + hole)
+PATCHES["kirbybowl_old2p"] = (sum((seq(0x8AAC70 + i * 3, old, new) for i, old, new in [
+    (146, "E2FAA3", "63F4A3"), (150, "9C80A4", "518AA4"), (153, "CAA0A4", "DAA6A4"),
+    (155, "A081A4", "40FAA3"), (131, "FAA2A4", "FAA6A4")]), []), JP)
+
+# FLIGHT REC.: the uncalled recorder wired in (as tools/tests/sv_flightrec.lua FIX=1) and its buffer moved from battery
+# $70:2000 (a mirror of the member files on this 8 KB cart) to work RAM $7F:E000-$7F:F7FF, which the boot does not clear
+BUF = "00E0", "7F"
+FR = [
+    # per-frame hook in the frame wait: LDA $00C2 / BEQ / JSL $81D4AC -> JSL $89E000
+    (0x80848E, "ADC200F01D22ACD481", "2200E089EAEAEAEAEA"),
+    # $89E000: demo playing -> live player $81D4AC; else recorder $81D724, then a 0 word at the write position (end mark)
+    (0x89E000, "FF" * 37, "ADC200D01BDA5A2224D7810BF400002BA5BEF007A4C8A9000097CE2B7AFA186B22ACD4816B"),
+    # hole ready: LDA $00C2 / BEQ -> JML $89E030
+    (0x81CF06, "ADC200F009", "5C30E089EA"),
+    # $89E030: demo -> the live lines (STZ $67/$6B, INC $C0) and disarm ($BE = 0). Else, unless already recording this
+    # hole (hole ready comes again on every turn change; the hole index $ABB4 is kept at $7F:F802): snapshot $81D65C
+    # and, if FLIGHT REC. is on, arm ($BE = 1) and set the mark word $4652 at $7F:F800 that USER DEMO checks
+    (0x89E030, "FF" * 65, "ADC200F00D9C67009C6B00EEC0009CBE006B" "ADBE00F00AAFB4AB7ECF02F87FF01F"
+     "225CD681AF481B70F015A901008DBE00A952468F00F87FAFB4AB7E8F02F87F6B"),
+    # the attract demo starts at $81D7C9 (USER DEMO test) instead of $81D512
+    (0x80EDA9, "12D5", "C9D7"),
+    # $81D7C9: USER DEMO read from its battery copy $701B3C (like FLIGHT REC., so it outlasts a reset) and the mark checked; the user demo
+    # played from the buffer through the live loader $81D443; USER DEMO off -> JML $81D512, the attract demo as before
+    (0x81D7C9, "AD47EDF00AA20020A070005CBBD681AD45EDAA1A2903008D45ED8A0A0A",
+     "AF3C1B70F013AF00F87FC95246D00AA2" + BUF[0] + "A0" + BUF[1] + "005C43D4815C12D581"),
+    # the snapshot $81D65C writes to the buffer
+    (0x81D663, "0020A07000", BUF[0] + "A0" + BUF[1] + "00"),
+    # the snapshot list's stale words $6A5A/$6A5E/$6A58 -> $6A5C/$6A60/$6A5A
+    (0x81D6F8, "5A6A5E6A79007B00586A", "5C6A606A79007B005A6A"),
+]
+PATCHES["kirbybowl_flightrec"] = (sum((seq(a, o, n) for a, o, n in FR), []), JP)
+
 os.makedirs(os.path.join(ROOT, "patches"), exist_ok=True)
 for name, (edits, roms) in PATCHES.items():
-    p = ips([(off(a), bytes([new])) for a, old, new in edits])
+    runs = []                                  # neighbouring bytes go in one record
+    for a, old, new in sorted(edits):
+        if runs and runs[-1][0] + len(runs[-1][1]) == off(a): runs[-1][1].append(new)
+        else: runs.append((off(a), bytearray([new])))
+    p = ips([(o, bytes(d)) for o, d in runs])
     for r in roms:
         path = os.path.join(ROOT, "roms", r)
         if not os.path.exists(path):

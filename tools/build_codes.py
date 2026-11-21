@@ -84,6 +84,12 @@ add("IPS patch", "Every medal unlock and every course open", ["JP"], "new", "mes
 add("IPS patch", "Start opens the debug menu; the course select is the map select and sound test", ["JP"], "new", "mesen",
     "Same bytes as the Game Genie codes for the menu and the map select; also for the Switch Online dump. Made and checked by tools/make_ips.py", P,
     "jp_debug2.png", "kirbybowl_debug.ips")
+add("IPS patch", "Five 2P holes get the older enemy layouts left in the cart (2P course 1 hole 4, course 3 holes 3 and 7, course 4 holes 2 and 4)", ["JP"], "new", "mesen",
+    "Repoints five object-layer pointers (10 bytes); the 2P extra game keeps its own layouts. Also for the Switch Online dump; the protection checksums are not touched. Made and checked by tools/make_ips.py, played in Mesen: tools/tests/kp_old2p.lua", P,
+    "jp_old2p_patch.png", "kirbybowl_old2p.ips")
+add("IPS patch", "FLIGHT REC. works: each hole is recorded and USER DEMO plays it back as the title demo", ["JP"], "new", "mesen",
+    "Apply with kirbybowl_debug.ips (no shared bytes) and set USER DEMO and FLIGHT REC. on page 2 of the menu. The recording goes to work RAM $7F:E000, never the save, and lasts until power-off: a soft reset keeps it. Also for the Switch Online dump. tools/tests/kp_flightrec.lua", P,
+    "jp_flightrec_patch.png", "kirbybowl_flightrec.ips")
 
 # --- Button codes
 B = "Button codes"
@@ -315,6 +321,27 @@ add("Action Replay 7000000F 70000100 70000A0F 70000B00 70020A03 ... 7001FE96 700
     "For a freshly made file 1 only; boot once with them, then take them off. Full list in docs/kdc.md; tools/sv_save.py writes the same into a .srm. tools/tests/sv_complete.lua", "Unlocks")
 add("A save counter nothing reads", "The save keeps a count of files past course 8 at $1B3A (Japan $1B2A); it is written and never read", ALL, "new", "code",
     "Empty files count too, since $9999 is past 8. The save's full layout is in docs/kdc.md", "Unused content")
+
+add("No par, and a score of 98 never shows", "A hole's score is the shots taken; the counter stops at 99 and 98 shots or more store 99", ALL, "new", "mesen",
+    "$83D4F6 stores the shot counter $D82A less one, except 99. There is no par field and nothing compares against one: the medals are the only targets. tools/tests/sc_score.lua", "How it plays")
+add("Medal thresholds", "Each course's bronze, silver and gold are total-shot limits, 12 and 5 above gold (course 1: 26 / 19 / 14 or fewer)", ALL, "new", "mesen",
+    "Table $81C735 (Japan $88AAED), the same in all three carts; all 16 courses in docs/kdc.md. tools/scoring.py prints them", "How it plays")
+add("Ranking ties", "A tie goes to the member who has played the course fewer times, and a new record beats a built-in entry on a full tie", ALL, "new", "mesen",
+    "$81C9A9. The five built-in entries per course are named by pictures that look like Poppy Bros. Jr., Gordo, Bomber, Kirby and Meta Knight; none reaches gold", "How it plays", "ranking_pictures.png")
+add("Hole in one", "The only way to gain a life (up to 99)", ALL, "new", "mesen",
+    "$80F615 (Japan $80F21B). Tomatoes come back one per enemy knocked out and one per hole cleared, at most 4", "How it plays", "hole_in_one.png")
+add("Player 1 gives up a 2P course", "From the code it counts as a draw, where player 2 giving up counts as player 1's win", ALL, "new", "code",
+    "The 2P pause menu's COURSE SELECT SCREEN ($81BE24) adds to $D7FE + ((turn x 2) XOR 2): player 2 giving up was run and gave P1 WIN; player 1's case lands on the draw tally", "How it plays")
+
+add("Kirby Bowl against the US cart", "The game plays the same: every hole, rule, medal table, demo and timing match; the title, intro, Japanese sentences and one track differ", ["US", "EU", "JP"], "new", "mesen",
+    "Byte and code comparison (tools/jpdiff.py, tools/codediff.py) and Mesen screens. Holes 8-2 and 8-6 are stored differently but play the same. Full list in docs/kdc.md", "Region differences", "jp_us_title.png")
+add("The pause menu in Japanese", "Kirby Bowl: continue after all / back to course select / back to title, where the US cart has CONTINUE / COURSE SELECT SCREEN / QUIT", ["US", "EU", "JP"], "new", "mesen",
+    "Seen in Mesen (tools/tests/jd_menus.lua). The DEMO PLAY captions are Japanese too (kihon ruuru against Basic Rule)", "Region differences", "jp_us_pause.png")
+
+add("Terrain codes 60, 62, 63", "Three unused water codes freeze the game the moment the ball reaches them", ALL, "new", "mesen",
+    "Their entry in the water-edge table $8283EE points at $82840E, a branch to itself. Written into hole 1's cells and shot over: the ball held still and the loop ran 8 million times. tools/tests/tr_terrain.lua", "Unused content", "terrain_water_hang.png")
+add("Every terrain code", "Sand, spikes, bumpers, arrows, dash tiles, jump strips, trampolines, walls, conveyors, switches, water; 27 codes no hole uses are plain ground", ALL, "new", "mesen",
+    "Handlers through $818136 (landing) and $818451 (rolling). The cup (08) is in no hole's data: it is written when the last enemy is beaten. Table in docs/kdc.md; tools/terrain.py", "How it plays")
 
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "kdc_codes.json")
 json.dump(C, open(out, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
