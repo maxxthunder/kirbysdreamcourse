@@ -564,7 +564,7 @@
   "img": "angdir.png"
  },
  {
-  "code": "41E3-1FDD + E8E3-1F0D + 60E3-1F6D",
+  "code": "41E3-1FDD + 60E3-1F6D",
   "effect": "The course select plays the ending instead",
   "versions": [
    "US",
@@ -572,7 +572,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "80F1E4:26 80F1E5:FB 80F1E6:84 (JSL $84FB26). Start a two-player game; run on the US cart",
+  "note": "80F1E4:26 80F1E6:84 (JSL $81FBF5 becomes JSL $84FB26). Start a two-player game; run on the US cart",
   "section": "Debug features",
   "img": "ending.png"
  },

@@ -400,7 +400,7 @@ Nothing like the prototype's tile viewer turned up in the US cart (the Japanese 
 
 ★ **The ending** is `$84FB26`: it plays EPILOGUE and starts the ending objects (`$E7`–`$E9`), then waits forever. Its
 one caller is `$87E8B7`, in the boss code. With the course select call at `$80F1E3` pointed at it (`80F1E4:26`,
-`80F1E5:FB`, `80F1E6:84`) a two-player game's course select goes straight into it and it plays through to END. That
+`80F1E6:84`; the middle byte is already `FB`) a two-player game's course select goes straight into it and it plays through to END. That
 is a way to watch the ending without the fight, nothing hidden.
 
 ![the ending's last screen](img/ending.png)

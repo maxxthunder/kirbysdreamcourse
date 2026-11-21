@@ -62,9 +62,9 @@ add(" + ".join(encode(a, v) for a, v in [(0x828A4F, 0xA9), (0x828A50, 0x0B), (0x
     ALL, "new", "mesen", "828A50:0B. Press A to stop it on the ability showing; left alone it stops after 5 seconds. tools/tests/roulette.lua", "Abilities", "roulette.png")
 add("Action Replay 7EEDEF01", "The demos in DEMO PLAY run without the controller picture", ["US", "EU"], "new", "mesen",
     "A debug flag left from the Japanese cart (ANG-DIR). tools/tests/angdir.lua", "Debug features", "angdir.png")
-add(" + ".join(encode(a, v) for a, v in [(0x80F1E4, 0x26), (0x80F1E5, 0xFB), (0x80F1E6, 0x84)]),
+add(" + ".join(encode(a, v) for a, v in [(0x80F1E4, 0x26), (0x80F1E6, 0x84)]),
     "The course select plays the ending instead", ["US", "EU"], "new", "mesen",
-    "80F1E4:26 80F1E5:FB 80F1E6:84 (JSL $84FB26). Start a two-player game; run on the US cart", "Debug features", "ending.png")
+    "80F1E4:26 80F1E6:84 (JSL $81FBF5 becomes JSL $84FB26). Start a two-player game; run on the US cart", "Debug features", "ending.png")
 add("IPS patch", "The Japanese debug map select and sound test, ported; the course select opens it", ["US"], "new", "mesen",
     "The ROM grows to 2 MB. tools/port_mapsel.py, tools/tests/us_mapsel_port.lua", "Patches", "us_mapsel_port.png",
     "kdc_debug_mapselect.ips")

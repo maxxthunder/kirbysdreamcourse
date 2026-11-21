@@ -14,7 +14,7 @@ Full notes: [docs/kdc.md](docs/kdc.md). Codes as data: [docs/kdc_codes.json](doc
 - ★ **The debug map select screen** (tilemap, letters and palette) is still in the US and European carts, with no
   code left to show it. `patches/kdc_debug_mapselect.ips` and `kdc_debug_mapselect_eu.ips` port the Japanese map
   select and sound test to the US and European carts, working. The Japanese cart has unused text, and five sound effects have no request in any cart.
-- ★ **The ending** can be started from the course select with three bytes (`80F1E4:26 80F1E5:FB 80F1E6:84`).
+- ★ **The ending** can be started from the course select with two bytes (`80F1E4:26 80F1E6:84`).
 - ★ **Four unused colours** for the tee mat's flashing border.
 - ★ **An unused HUD Kirby face** (frowning, open mouth) that no list loads, in every cart.
 - ★ **The second copy-protection check** (`$878000`): it checksums the first check when a dance starts, and wipes the
