@@ -1054,6 +1054,31 @@
   "img": "tee_extra_play.png"
  },
  {
+  "code": "The prototype's songs",
+  "effect": "Twelve songs, none shared with Dream Course: the title, the members list, three more and seven hole songs picked by class and hole",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Song blocks 1-14 of the loader $8480B4 (table $8480C9); 8 = 11 and 9 = 13. Each clip boots with block N in place of the title's block 1, the title's demo countdown and effects NOPed, recorded in BizHawk (tools/emu/record_audio.py). Which screen asks for each is in docs/tee.md",
+  "section": "Secrets",
+  "audio": [
+   "tee/song_01.mp3",
+   "tee/song_02.mp3",
+   "tee/song_03.mp3",
+   "tee/song_04.mp3",
+   "tee/song_05.mp3",
+   "tee/song_06.mp3",
+   "tee/song_07.mp3",
+   "tee/song_08.mp3",
+   "tee/song_09.mp3",
+   "tee/song_10.mp3",
+   "tee/song_12.mp3",
+   "tee/song_14.mp3"
+  ]
+ },
+ {
   "code": "$EDEF",
   "effect": "A debug flag nothing sets in the US and European carts: the Japanese ANG-DIR flag at a new address",
   "versions": [
@@ -1214,8 +1239,15 @@
   ],
   "status": "new",
   "verified": "code",
-  "note": "Effects $0A, $12, $56, $5D, $5E (names from the Japanese sound test, $88E818). The SOUND ROOM can still play them; a scripted run requested every effect and track (tools/emu/cov.lua MODE=\"sound\"), not listened to. A missed table is not ruled out",
-  "section": "Unused content"
+  "note": "Effects $0A, $12, $56, $5D, $5E (names from the Japanese sound test, $88E818). The SOUND ROOM can still play them; a scripted run requested every effect and track (tools/emu/cov.lua MODE=\"sound\"), not listened to. A missed table is not ruled out. Clips: recorded from the US cart in BizHawk, each requested through $80B542 by a stub in place of the title's music request (tools/emu/record_audio.py)",
+  "section": "Unused content",
+  "audio": [
+   "kdc/butukar2.mp3",
+   "kdc/de_tobi.mp3",
+   "kdc/select_stop.mp3",
+   "kdc/spin_y.mp3",
+   "kdc/spin_y2.mp3"
+  ]
  },
  {
   "code": "Title jingle BYOON",
@@ -1227,8 +1259,11 @@
   ],
   "status": "known",
   "verified": "code",
-  "note": "The Japanese cart requests it at $889D18",
-  "section": "Unused content"
+  "note": "The Japanese cart requests it at $889D18. Clip: the US cart's title asking for $81 instead of $82, recorded in BizHawk (tools/emu/record_audio.py)",
+  "section": "Unused content",
+  "audio": [
+   "kdc/byoon.mp3"
+  ]
  },
  {
   "code": "Debug map select screen",

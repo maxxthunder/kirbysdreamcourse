@@ -1,6 +1,6 @@
 // Offline copy of the page: the page itself is fetched fresh when online (cached for offline), everything else
 // (screenshots, icons, patches) comes from the cache once it has been seen, and is refreshed when online.
-const CACHE = "kdc-v2";
+const CACHE = "kdc-v3";
 const CORE = ["./", "index.html", "manifest.webmanifest", "docs/img/icon-192.png", "docs/img/favicon.png"];
 
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE))); self.skipWaiting(); });

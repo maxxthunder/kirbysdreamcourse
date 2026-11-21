@@ -1,0 +1,115 @@
+"""Record the page's sound clips in BizHawk (WAV dump) and make docs/audio/<game>/<name>.mp3 with ffmpeg.
+
+Usage (inside the emulator lock): python tools/emu/record_audio.py [name ...]   (default: every clip)
+SCRATCH = scratch folder (patched ROMs, WAVs, BizHawk config copy). Each clip runs on a patched copy of the ROM:
+- US effects: the title's music request (LDA #$82; JSL $80B4AC at $83B623) calls a stub at $80F950 (free ROM) doing
+  what the SOUND ROOM does ($83BA11): request track $7E (MUON), then the effect through $80B542.
+- US BYOON: the same title request asks for track $81 instead of $82.
+- Prototype: the boot request (block 0 = driver, then falls into block 1 at $8480FC) branches to block N's entry
+  instead; the title then starts it (port 0 = $10). The title's 600-frame countdown to the attract demo ($81F187 DEX)
+  is NOPed so the song runs on, and so are its four effect requests ($8085B1 at $81F075, $81F084, $81F113, $81F122). The clip starts at the first sound after 6 s (the logo's jingle comes before).
+Prints peak / RMS (dBFS) of each trimmed clip.
+"""
+import array, json, math, os, subprocess, sys, time, wave
+T = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+S = os.environ.get("SCRATCH", "D:/tmp/claude/kirbysdreamcourse/agent_au")
+BH = "K:/Emulators/Bizhawk"
+US, TEE = "Kirby's Dream Course (USA).sfc", "Special Tee Shot (USA) (Proto).sfc"
+
+
+def off(a): return (a >> 16 & 0x7F) * 0x8000 + (a & 0x7FFF)  # LoROM
+
+
+def put(rom, a, old, new):
+    o = off(a)
+    if old is not None: assert rom[o:o + len(old)] == bytes(old), (hex(a), rom[o:o + len(old)].hex())
+    rom[o:o + len(new)] = bytes(new)
+
+
+def us_effect(n):
+    def f(rom):
+        put(rom, 0x83B623, [0xA9, 0x82, 0, 0x22, 0xAC, 0xB4, 0x80], [0x22, 0x50, 0xF9, 0x80, 0xEA, 0xEA, 0xEA])
+        put(rom, 0x80F950, [0xFF] * 15, [0xA9, 0x7E, 0, 0x22, 0xAC, 0xB4, 0x80, 0xA9, n, 0, 0x22, 0x42, 0xB5, 0x80, 0x6B])
+    return f
+
+
+def us_byoon(rom): put(rom, 0x83B624, [0x82], [0x81])
+
+
+def tee_block(n):
+    def f(rom):
+        t = off(0x8480C9) + 2 * n; target = rom[t] | rom[t + 1] << 8  # jump-table entry, bank $84
+        if n != 1: put(rom, 0x8480FC, [0xA9, 0xF3, 0xD8], [0x80, target - 0x80FE, 0xEA])  # BRA block n
+        put(rom, 0x81F187, [0xCA], [0xEA])
+        for a in (0x81F075, 0x81F084, 0x81F113, 0x81F122): put(rom, a, [0x22, 0xB1, 0x85, 0x80], [0xEA] * 4)
+    return f
+
+
+CLIPS = {  # name: (rom, patch, frames to dump, kind)
+    "kdc/butukar2": (US, us_effect(0x0A), 1500, "sfx"), "kdc/de_tobi": (US, us_effect(0x12), 1500, "sfx"),
+    "kdc/select_stop": (US, us_effect(0x56), 1500, "sfx"), "kdc/spin_y": (US, us_effect(0x5D), 1500, "sfx"),
+    "kdc/spin_y2": (US, us_effect(0x5E), 1500, "sfx"), "kdc/byoon": (US, us_byoon, 1500, "sfx"),
+    **{"tee/song_%02d" % n: (TEE, tee_block(n), 2700, "song") for n in range(1, 15) if n not in (11, 13)},  # 11 = 8, 13 = 9
+}
+
+
+def config():
+    p = S + "/../bizhawk/config.ini"
+    if not os.path.exists(p):  # a copy with the SNES paths moved off the emulator folder
+        c = json.load(open(BH + "/config.ini", encoding="utf-8-sig"))
+        for e in c["PathEntries"]["Paths"]:
+            if e["System"] == "SNES" and e["Type"] == "Base": e["Path"] = os.path.abspath(S + "/../bizhawk/SNES").replace("\\", "/")
+        os.makedirs(os.path.dirname(p), exist_ok=True); json.dump(c, open(p, "w"), indent=2)
+    return os.path.abspath(p)
+
+
+def db(x): return 20 * math.log10(x / 32768) if x else -999
+
+
+def trim(wav, kind):
+    """-> (mono samples of the clip, rate). sfx: first sound to the first 0.7 s of quiet (6 s at most); song: 28 s from the first sound after 6 s."""
+    w = wave.open(wav); rate, ch = w.getframerate(), w.getnchannels()
+    a = array.array("h", w.readframes(w.getnframes())); m = [(a[i] + a[i + 1]) // 2 for i in range(0, len(a), 2)] if ch == 2 else list(a)
+    win = rate // 100; loud = [max(map(abs, m[i:i + win])) > 100 for i in range(0, len(m), win)]  # 10 ms windows, -50 dBFS
+    if kind == "song": loud[:600] = [False] * 600
+    if True not in loud: return [], rate
+    s = loud.index(True)
+    if kind == "song": e = s + 2800
+    else:
+        e, q = s, 0
+        for i in range(s, min(len(loud), s + 600)):
+            q = 0 if loud[i] else q + 1
+            if loud[i]: e = i + 1
+            if q >= 70: break
+        e += 10
+    return m[max(0, s - 2) * win:e * win], rate
+
+
+def main(names):
+    cfg = config()
+    for name in names:
+        romname, patch, frames, kind = CLIPS[name]
+        o = os.path.join(S, "audio", name.replace("/", "_")); os.makedirs(o, exist_ok=True)
+        rom = bytearray(open(os.path.join(T, "roms", romname), "rb").read()); patch(rom)
+        open(o + "/rom.sfc", "wb").write(rom); open(o + "/body.lua", "w").write("client.speedmode(800)\n")
+        wav = o + "/dump.wav"
+        if os.path.exists(wav): os.remove(wav)
+        env = dict(os.environ, DUMP=wav, DUMPLEN=str(frames), CONFIG=cfg)
+        for _ in range(3):  # a launch right after the last EmuHawk closed sometimes dumps nothing
+            subprocess.run([sys.executable, os.path.join(T, "tools/emu/bizhawk.py"), o + "/body.lua", o + "/rom.sfc"], env=env, capture_output=True)
+            if os.path.exists(wav) and os.path.getsize(wav) > 1000: break
+            time.sleep(3)
+        m, rate = trim(wav, kind)
+        if not m: print(name, "SILENT"); continue
+        cw = wave.open(o + "/clip.wav", "wb"); cw.setnchannels(1); cw.setsampwidth(2); cw.setframerate(rate)
+        cw.writeframes(array.array("h", m).tobytes()); cw.close()
+        d = len(m) / rate; fd = 3 if kind == "song" else 0.5 if d >= 6 else 0  # a looping effect cut at 6 s fades too
+        af = ["-af", "afade=t=out:st=%.2f:d=%g" % (d - fd, fd)] if fd else []
+        mp3 = os.path.join(T, "docs/audio", name + ".mp3"); os.makedirs(os.path.dirname(mp3), exist_ok=True)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", o + "/clip.wav", *af, "-ac", "1", "-b:a", "96k", mp3], check=True)
+        print("%-16s %5.2f s  peak %6.1f dBFS  RMS %6.1f dBFS  %d bytes" % (name, d, db(max(map(abs, m))),
+              db(math.sqrt(sum(x * x for x in m) / len(m))), os.path.getsize(mp3)))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:] or list(CLIPS))

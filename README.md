@@ -58,6 +58,7 @@ with small layouts but no tee, which crash, ★ a switched-off camera dead zone,
 fully restarts the game, ★ the soft reset, which here returns to the class select, and ★ codes for max power and any
 class. None of its 80 holes made it into Dream Course.
 
-Codes page: `index.html`, one card per code or finding for each cart (US, Europe, Japan, prototype) with screenshots, a search box and patch downloads (works offline and installs as an app; built by `python tools/build_codes.py` then `python tools/build_page.py`).
+Codes page: `index.html`, one card per code or finding for each cart (US, Europe, Japan, prototype) with screenshots, a search box and patch downloads, plus a save editor, an IPS patcher and a Game Genie converter that
+run in the browser (works offline and installs as an app; built by `python tools/build_codes.py` then `python tools/build_page.py`).
 
 ROMs are not included: put them in `roms/`. Tools are described at the end of the notes.

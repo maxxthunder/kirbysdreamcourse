@@ -37,9 +37,9 @@ main { max-width: 1000px; margin: 0 auto; padding: 24px 16px 48px; display: grid
 main > *, #game > * { min-width: 0; }
 a { color: var(--pink); }
 header { position: relative; overflow: hidden; padding: 20px 170px 18px 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
-/* Kirby from the title screen (79 x 78, drawn at 2x) */
-#mascot { position: absolute; right: 10px; bottom: -6px; width: 158px; height: 156px; image-rendering: pixelated; pointer-events: none; }
-@media (max-width: 600px) { header { padding-right: 104px; } #mascot { width: 92px; height: 91px; right: 4px; bottom: -4px; } }
+/* Kirby from the title screen's logo layer (78 x 78, drawn at 2x; 1x on a phone) */
+#mascot { position: absolute; right: 12px; bottom: 6px; width: 156px; height: 156px; image-rendering: pixelated; pointer-events: none; }
+@media (max-width: 600px) { header { padding-right: 96px; } #mascot { width: 78px; height: 78px; right: 8px; bottom: 6px; } }
 #theme { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; display: grid; place-items: center; background: var(--panel-2);
   border: 1px solid var(--line); border-radius: 10px; color: var(--ink); cursor: pointer; z-index: 1; }
 #theme:hover { border-color: var(--pink); }
@@ -59,7 +59,10 @@ button { cursor: pointer; }
 .gcards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .gcard { background: var(--panel); border: 2px solid var(--line); border-radius: 12px; padding: 8px 8px 10px; display: grid; gap: 6px;
   justify-items: center; align-content: start; font: 800 15px/1.2 var(--body); text-align: center; min-width: 0; }
-.gcard img { width: 100%; aspect-ratio: 8 / 7; object-fit: cover; image-rendering: pixelated; border-radius: 6px; background: #000; }
+.gcard img { width: 100%; height: 76px; object-fit: contain; image-rendering: pixelated; }
+#glogo { height: 64px; max-width: 100%; width: auto; justify-self: start; image-rendering: pixelated; }
+@media (max-width: 600px) { .gcard img { height: 54px; } #glogo { height: 46px; } }
+@media (prefers-color-scheme: light) { .gcard img, #glogo, #pcur { filter: drop-shadow(0 0 1px #22161e) drop-shadow(0 0 1px #22161e); } }
 .gcard small { color: var(--muted); font: 700 13px var(--body); }
 .gcard:hover { border-color: var(--muted); }
 .gcard[aria-pressed=true] { border-color: var(--pink); background: color-mix(in srgb, var(--pink) 18%, var(--panel)); }
@@ -67,7 +70,7 @@ button { cursor: pointer; }
 #pbar { display: none; }
 #picker.compact { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 8px 0; border-bottom: 1px solid var(--line); margin: -8px 0 0; }
 #picker.compact #pbar { display: flex; align-items: center; gap: 10px; min-width: 0; }
-#pbar img { height: 34px; width: 39px; object-fit: cover; image-rendering: pixelated; border-radius: 4px; flex: none; }
+#pbar img { height: 30px; width: 64px; object-fit: contain; image-rendering: pixelated; flex: none; }
 #pname { flex: 1; min-width: 0; font-weight: 800; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #pname small { display: block; color: var(--muted); font: 700 13px var(--body); }
 #pbtn { display: inline-flex; align-items: center; gap: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; font-weight: 800; flex: none; }
@@ -134,6 +137,37 @@ details.about summary { cursor: pointer; color: var(--ink); font-weight: 800; }
 footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 14px; color: var(--muted); flex-wrap: wrap; }
 footer a { text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
 footer a:hover { text-decoration: underline; }
+/* tools: save editor, IPS patcher, Game Genie */
+#tools { display: grid; gap: 12px; }
+#tools > h2 i { color: var(--pink); margin-right: 10px; font-size: .8em; }
+#ttabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.ttab { background: var(--panel); border: 2px solid var(--line); border-radius: 999px; padding: 6px 14px; font: 800 14px var(--body); color: var(--muted); }
+.ttab[aria-selected=true] { border-color: var(--pink); color: var(--ink); background: color-mix(in srgb, var(--pink) 18%, var(--panel)); }
+.tool { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 12px; min-width: 0; }
+.tool .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+.tool select, .tool input[type=text] { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; color: var(--ink); max-width: 100%; }
+.tool input[type=text] { font: 600 20px var(--mono); letter-spacing: .08em; text-transform: uppercase; width: 22ch; }
+.tool input[type=file] { color: var(--muted); max-width: 100%; }
+.btn { background: var(--pink); color: var(--plate-ink); border: 0; border-radius: 8px; padding: 8px 14px; font-weight: 800; }
+.btn:disabled { opacity: .45; cursor: default; }
+.out-msg { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+.out-msg.ok { color: var(--ok); } .out-msg.bad { color: var(--bad); }
+.tscroll { overflow-x: auto; }
+.files { width: 100%; border-collapse: collapse; font-size: 15px; }
+.files th, .files td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--line); }
+.files th { color: var(--muted); font-size: 13px; }
+.medals { font: 600 15px var(--mono); letter-spacing: .05em; white-space: nowrap; }
+.checks { display: grid; gap: 6px; }
+.checks label { display: flex; gap: 8px; align-items: baseline; }
+.checks input { accent-color: var(--pink); }
+.ggres { display: grid; gap: 6px; }
+.ggres a { cursor: pointer; }
+/* sound clips on a card: one button each */
+.clips { display: flex; flex-wrap: wrap; gap: 6px; }
+.clip { font: 600 13px var(--mono); padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel-2); color: inherit; }
+.clip:hover { border-color: var(--pink); }
+.clip i { font-size: 11px; margin-right: 4px; }
+.clip[aria-pressed=true] { background: var(--pink); border-color: var(--pink); color: var(--plate-ink); }
 </style>
 <script>
 // the light theme's prefers-color-scheme rules; a saved choice forces them on or off before the first paint
@@ -160,13 +194,46 @@ try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) fo
 
   <div id="game" hidden style="display:grid;gap:18px">
     <section aria-labelledby="gname" style="display:grid;gap:10px">
-      <div class="ghead"><div class="gtext"><h2 id="gname"></h2><p class="hint" id="gintro"></p><div class="stats" id="gstats"></div></div><img id="ghero" alt=""></div>
+      <div class="ghead"><div class="gtext"><img id="glogo" alt=""><h2 id="gname"></h2><p class="hint" id="gintro"></p><div class="stats" id="gstats"></div></div><img id="ghero" alt=""></div>
     </section>
     <label class="field"><span>Find on this cart</span><input type="search" id="filter" placeholder="debug, Dedede, unused, wobble&hellip;" autocomplete="off" spellcheck="false"></label>
     <nav id="toc" aria-label="Sections"></nav>
     <div id="codes" style="display:grid;gap:22px"></div>
     <p class="empty" id="nohit" hidden>Nothing on this cart matches.</p>
   </div>
+
+  <section id="tools" aria-labelledby="tools_h">
+    <h2 id="tools_h"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>Tools</h2>
+    <p class="hint">These run in your browser: your save and ROM files are not uploaded anywhere.</p>
+    <div id="ttabs" role="tablist">
+      <button type="button" class="ttab" role="tab" data-t="save" aria-selected="true">Save editor</button>
+      <button type="button" class="ttab" role="tab" data-t="ips" aria-selected="false">Patch a ROM</button>
+      <button type="button" class="ttab" role="tab" data-t="gg" aria-selected="false">Game Genie</button>
+    </div>
+    <div class="tool" id="t_save">
+      <p class="hint">Open a battery save (.srm, 8 KB) to see each member's progress and medals, and download a copy with one
+        member completed: every course and the extra game done and gold on all 16, so every unlock shows. The member must
+        already exist; make it in the game first.</p>
+      <div class="row"><label class="field"><span>Cart</span><select id="s_reg"><option value="us">Dream Course (US or Europe)</option><option value="jp">Kirby Bowl (Japan)</option></select></label>
+        <label class="field"><span>Save file</span><input type="file" id="s_file" accept=".srm,.sav,application/octet-stream"></label></div>
+      <p class="out-msg" id="s_msg" aria-live="polite"></p>
+      <div id="s_table" class="tscroll"></div>
+    </div>
+    <div class="tool" id="t_ips" hidden>
+      <p class="hint">Open your ROM (.sfc or .smc), tick the patches and download the patched copy. The ROM is recognised by
+        its checksum, so only the patches made for that dump are offered.</p>
+      <div class="row"><label class="field"><span>ROM</span><input type="file" id="i_file" accept=".sfc,.smc,application/octet-stream"></label></div>
+      <p class="out-msg" id="i_msg" aria-live="polite"></p>
+      <div class="checks" id="i_list"></div>
+      <div class="row"><button type="button" class="btn" id="i_go" disabled>Download patched ROM</button></div>
+    </div>
+    <div class="tool" id="t_gg" hidden>
+      <p class="hint">Turn a Game Genie code into the ROM address and byte it changes, or an address and byte into a code
+        (<code>80F876:AD</code>); join several with +. A ROM opened under "Patch a ROM" also shows the byte there now.</p>
+      <div class="row"><label class="field"><span>Code or address:byte</span><input type="text" id="g_in" placeholder="C2E5-4F64" autocomplete="off" spellcheck="false"></label></div>
+      <div class="ggres" id="g_out" aria-live="polite"></div>
+    </div>
+  </section>
 
   <details class="about">
     <summary>Where these come from</summary>
@@ -189,13 +256,13 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
 const CARTS = {
-  US: { name: "Kirby's Dream Course", small: "USA, 1995", flag: "us", hero: "title_us.png",
+  US: { name: "Kirby's Dream Course", small: "USA, 1995", flag: "us", hero: "title_us.png", logo: "kdc",
     intro: "The US release. Most codes and findings are shared with the European cart; the region notes say where they differ." },
-  EU: { name: "Kirby's Dream Course", small: "Europe, 1995", flag: "eu", hero: "title_eu.png",
+  EU: { name: "Kirby's Dream Course", small: "Europe, 1995", flag: "eu", hero: "title_eu.png", logo: "kdc",
     intro: "The European release: the US game re-timed for 50 Hz, with the controller pictures recoloured for the European pad." },
-  JP: { name: "Kirby Bowl", small: "Japan, 1994", flag: "jp", hero: "title_jp.png",
+  JP: { name: "Kirby Bowl", small: "Japan, 1994", flag: "jp", hero: "title_jp.png", logo: "kirbybowl",
     intro: "The Japanese original. It keeps a full debug menu, a map select and a video RAM viewer that the later carts dropped." },
-  TEE: { name: "Special Tee Shot", small: "Prototype, 1992", flag: "us", hero: "tee_title.png",
+  TEE: { name: "Special Tee Shot", small: "Prototype, 1992", flag: "us", hero: "tee_title.png", logo: "tee",
     intro: "The golf game Dream Course was built from: a 1992 prototype with its own classes, placeholder holes, a tile viewer and an input recorder." },
 };
 const ORDER = ["Button codes", "Unlocks", "Secrets", "Hidden screens", "Abilities", "How it plays", "Game Genie", "Debug features",
@@ -206,7 +273,7 @@ const SECT_ICON = { "Button codes": "fa-gamepad", Unlocks: "fa-lock-open", Secre
 const KIND = s => s === "Game Genie" ? "cheat" : s === "Patches" ? "patch"
   : ["Debug features", "Debug", "Unused content", "Region differences", "How it plays"].includes(s) ? "debug"
   : /code|Unlock|Abilit/.test(s) ? "pw" : "secret";
-const VERIFIED = { mesen: ["fa-gamepad", "Tested in an emulator (Mesen 2)"], code: ["fa-microchip", "Read from the cart's code"] };
+const VERIFIED = { mesen: ["fa-gamepad", "Tested in an emulator"], code: ["fa-microchip", "Read from the cart's code"] };
 const icon = (k, label) => `<i class="vi fa-solid ${k}" role="img" aria-label="${esc(label)}" title="${esc(label)}"></i>`;
 const flag = v => `<span class="fi fi-${CARTS[v].flag}" aria-hidden="true"></span>`;
 const GG = /^[0-9A-F]{4}-[0-9A-F]{4}( \+ [0-9A-F]{4}-[0-9A-F]{4})*$/;
@@ -235,7 +302,7 @@ const secName = s => s === "Debug" ? "Debug features" : s;
 
 // ---------- cart picker ----------
 $("cards").innerHTML = Object.entries(CARTS).map(([v, c]) => `<button type="button" class="gcard" data-v="${v}" aria-pressed="false">
-  <img src="docs/img/${c.hero}" alt="" loading="lazy">${esc(c.name)}<small>${flag(v)}${esc(c.small)} · ${forCart(v).length} cards</small></button>`).join("");
+  <img src="docs/img/logos/${c.logo}.png" alt="" loading="lazy">${esc(c.name)}<small>${flag(v)}${esc(c.small)} · ${forCart(v).length} cards</small></button>`).join("");
 $("cards").onclick = e => { const b = e.target.closest(".gcard"); if (b) pick(b.dataset.v, true); };
 $("pbtn").onclick = () => { const open = !$("picker").classList.contains("open"); $("picker").classList.toggle("open", open); $("pbtn").setAttribute("aria-expanded", open); };
 
@@ -243,7 +310,7 @@ function pick(v, scroll) {
   cart = v; const c = CARTS[v];
   document.querySelectorAll(".gcard").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v));
   $("picker").classList.add("compact"); $("picker").classList.remove("open"); $("pbtn").setAttribute("aria-expanded", "false");
-  $("pcur").src = $("ghero").src = "docs/img/" + c.hero;
+  $("ghero").src = "docs/img/" + c.hero; $("pcur").src = $("glogo").src = "docs/img/logos/" + c.logo + ".png";
   $("pname").innerHTML = `${esc(c.name)}<small>${flag(v)}${esc(c.small)}</small>`;
   $("gname").textContent = c.name; $("gintro").textContent = c.intro;
   $("ghero").alt = c.name + " title screen";
@@ -258,18 +325,26 @@ function pick(v, scroll) {
 
 // ---------- cards ----------
 const thumb = e => e.img ? `<button type="button" class="thumb" data-img="${esc(e.img)}" data-cap="${esc(e.effect)}"><img src="docs/img/${esc(e.img)}" alt="${esc(e.effect)}" loading="lazy"></button>` : "";
+// recordings (docs/audio/<path>.mp3), one button each, labelled by file name
+const clips = e => e.audio ? `<div class="clips">${e.audio.map(f => `<button type="button" class="clip" data-src="docs/audio/${esc(f)}" aria-pressed="false">` +
+  `<i class="fa-solid fa-play" aria-hidden="true"></i>${esc(f.split("/").pop().replace(/\.mp3$/, "").replace(/_/g, " "))}</button>`).join("")}</div>` : "";
+const player = new Audio();
+let playing = null;
+const stopClip = () => { player.pause(); if (playing) { playing.setAttribute("aria-pressed", "false"); playing.querySelector("i").className = "fa-solid fa-play"; } playing = null; };
+player.onended = stopClip;
 function card(e) {
   const s = secName(e.section), badge = e.status === "new" ? '<span class="badge">★ New</span>' : "";
   const title = GG.test(e.code) ? `<h3 class="gg">${e.code.split(" + ").map(x => `<span>${esc(x)}</span>`).join("")}</h3>` : `<h3>${esc(e.code)}</h3>`;
   const vf = VERIFIED[e.verified], others = e.versions.filter(x => x !== cart);
   const also = others.length ? `<span class="ver">also ${others.map(x => flag(x) + esc(x === "TEE" ? "prototype" : x)).join(" ")}</span>` : `<span class="ver">${esc(cart === "TEE" ? "prototype" : cart)} only</span>`;
   return `<article class="code-card" data-kind="${KIND(s)}">${badge}${title}<p>${esc(e.effect)}</p>
-    ${e.note ? `<details class="note"><summary>Details</summary>${esc(e.note)}</details>` : ""}${thumb(e)}
+    ${e.note ? `<details class="note"><summary>Details</summary>${esc(e.note)}</details>` : ""}${thumb(e)}${clips(e)}
     ${e.patch ? `<a class="dl" href="patches/${esc(e.patch)}" download><i class="fa-solid fa-download" aria-hidden="true"></i>${esc(e.patch)}</a>` : ""}
     <p class="meta">${vf ? icon(vf[0], vf[1]) + esc(vf[1]) : ""}${also}</p></article>`;
 }
 const text = e => [e.code, e.effect, e.note, e.section, e.patch || ""].join(" ").toLowerCase();
 function render() {
+  stopClip();
   const q = $("filter").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const list = forCart(cart).filter(e => q.every(w => text(e).includes(w)));
   const names = [...new Set([...ORDER, ...list.map(e => secName(e.section))])].filter(s => list.some(e => secName(e.section) === s));
@@ -283,12 +358,161 @@ $("filter").oninput = render;
 $("toc").onclick = e => { const a = e.target.closest("a"); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute("href")).scrollIntoView({ behavior: "smooth" }); };
 
 // ---------- screenshots ----------
-$("codes").onclick = e => { const b = e.target.closest(".thumb"); if (!b) return;
+$("codes").onclick = e => {
+  const c = e.target.closest(".clip");
+  if (c) { const again = playing === c; stopClip(); if (!again) { player.src = c.dataset.src; player.play().catch(() => {}); playing = c; c.setAttribute("aria-pressed", "true"); c.querySelector("i").className = "fa-solid fa-stop"; } return; }
+  const b = e.target.closest(".thumb"); if (!b) return;
   $("shot_img").src = "docs/img/" + b.dataset.img; $("shot_img").alt = b.dataset.cap; $("shot_cap").textContent = b.dataset.cap; $("shot").showModal(); };
 $("shot_close").onclick = () => $("shot").close();
 $("shot").onclick = e => { if (e.target === $("shot")) $("shot").close(); };
 
 $("legend").innerHTML = Object.values(VERIFIED).map(([k, l]) => `<span>${icon(k, l)}${esc(l)}</span>`).join("") + "<span>★ New: not in the saved prior art</span>";
+// ---------- tools ----------
+document.querySelectorAll(".ttab").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".ttab").forEach(x => x.setAttribute("aria-selected", x === b));
+  for (const t of ["save", "ips", "gg"]) $("t_" + t).hidden = t !== b.dataset.t;
+});
+const readFile = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(new Uint8Array(r.result)); r.onerror = no; r.readAsArrayBuffer(f); });
+const download = (bytes, name) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([bytes])); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
+const msg = (id, text, ok) => { $(id).textContent = text; $(id).className = "out-msg" + (ok === undefined ? "" : ok ? " ok" : " bad"); };
+const hex = (n, w) => n.toString(16).toUpperCase().padStart(w, "0");
+const renamed = (name, tag, ext) => (name.replace(/\.\w+$/, "") || "kirby") + tag + (ext || (name.match(/\.\w+$/) || [""])[0]);
+
+// save editor: the layout of tools/sv_save.py (US/Europe offsets are $10 above Kirby Bowl's)
+const SAVE = {
+  base: reg => reg === "jp" ? 0 : 0x10,
+  w: (b, a) => b[a] | b[a + 1] << 8,
+  put: (b, a, v) => { b[a] = v & 255; b[a + 1] = v >> 8 & 255; },
+  sum(b, reg, f) {
+    const o = this.base(reg); let s = 0;
+    for (let i = 0; i < 32; i++) s += this.w(b, o + 0x208 + f * 0x40 + i * 2);
+    s += this.w(b, o + 0x0A + f * 2);
+    if (reg !== "jp") s += this.w(b, o + f * 2);   // Kirby Bowl leaves the progress word out
+    for (let r = 0; r < 400; r++) { const a = o + 0x348 + r * 14; if (b[a] === f) for (let k = 0; k < 14; k += 2) s += this.w(b, a + k); }
+    return s + 0x1357 & 0xFFFF;
+  },
+  files(b, reg) {
+    const o = this.base(reg);
+    return [0, 1, 2, 3, 4].map(f => {
+      const p = this.w(b, o + f * 2);
+      if (p === 0x9999) return { f, empty: true };
+      return { f, progress: p, flags: this.w(b, o + 0x0A + f * 2), ok: this.sum(b, reg, f) === this.w(b, o + 0x1FE + f * 2),
+        medals: Array.from({ length: 16 }, (_, c) => "-BSG"[this.w(b, o + 0x20A + f * 0x40 + c * 4) & 3]).join("") };
+    });
+  },
+  complete(b, reg, f) {
+    const o = this.base(reg); b = b.slice();
+    this.put(b, o + f * 2, 15);
+    this.put(b, o + 0x0A + f * 2, this.w(b, o + 0x0A + f * 2) | 0x0F);
+    for (let c = 0; c < 16; c++) { const a = o + 0x20A + f * 0x40 + c * 4; this.put(b, a, this.w(b, a) & 0xFFFC | 3); }
+    this.put(b, o + 0x1FE + f * 2, this.sum(b, reg, f));
+    return b;
+  },
+};
+let srm = null, srmName = "";
+function showSave() {
+  if (!srm) return;
+  const reg = $("s_reg").value, fs = SAVE.files(srm, reg), used = fs.filter(x => !x.empty);
+  if (!used.length || used.some(x => x.progress > 15)) {
+    msg("s_msg", "No member found, or values out of range: check the cart choice, or make a member in the game first.", false); $("s_table").innerHTML = ""; return; }
+  const bad = used.filter(x => !x.ok).length;
+  msg("s_msg", `${used.length} member${used.length > 1 ? "s" : ""}` + (bad ? `; ${bad} with a checksum the game would reject (wrong cart picked?)` : "; checksums match."), !bad);
+  const course = p => p >= 8 ? `extra course ${p - 7}` : `course ${p + 1}`;
+  $("s_table").innerHTML = `<table class="files"><tr><th>File</th><th>Next</th><th>Medals: courses 1-8, extra 1-8</th><th></th></tr>${fs.map(x => x.empty
+    ? `<tr><td>${x.f + 1}</td><td colspan="3" class="hint">empty</td></tr>`
+    : `<tr><td>${x.f + 1}</td><td>${course(x.progress)}${x.flags & 8 ? " (all done)" : ""}</td><td class="medals">${x.medals.slice(0, 8)} ${x.medals.slice(8)}</td>
+      <td><button type="button" class="btn" data-f="${x.f}">Complete</button></td></tr>`).join("")}</table><p class="hint">G gold, S silver, B bronze, - none.</p>`;
+}
+$("s_file").onchange = async e => { const f = e.target.files[0]; if (!f) return;
+  srm = await readFile(f); srmName = f.name;
+  if (srm.length !== 8192) { msg("s_msg", `This file is ${srm.length} bytes; the cart's save is 8192.`, false); srm = null; $("s_table").innerHTML = ""; return; }
+  showSave(); };
+$("s_reg").onchange = showSave;
+$("s_table").onclick = e => { const b = e.target.closest("button[data-f]"); if (!b || !srm) return;
+  download(SAVE.complete(srm, $("s_reg").value, +b.dataset.f), renamed(srmName, "_complete"));
+  msg("s_msg", `File ${+b.dataset.f + 1} completed. Rename the download to your ROM's save name and put it where your emulator keeps saves.`, true); };
+
+// IPS patcher: the dumps each patch was made and checked for (CRC32 of the ROM without a copier header)
+const DUMPS = {
+  DF8153D9: ["Kirby's Dream Course (USA)", ["kdc_unlock_all", "kdc_debug_mapselect", "kdc_wobble"]],
+  "995CC0A3": ["Kirby's Dream Course (Europe)", ["kdc_unlock_all", "kdc_debug_mapselect_eu", "kdc_wobble"]],
+  C593EB79: ["Kirby's Dream Course (USA, Europe) (Switch Online)", ["kdc_unlock_all", "kdc_wobble"]],
+  "2A24FC9B": ["Kirby Bowl (Japan)", ["kirbybowl_unlock_all", "kirbybowl_debug"]],
+  E8559141: ["Kirby Bowl (Japan) (Switch Online)", ["kirbybowl_unlock_all", "kirbybowl_debug"]],
+};
+const UNLOCK = "Unlock everything: map select, sound room, dance select, extra courses, every course open";
+const MAPSEL = "The Japanese debug map select and sound test, ported; the course select opens it (the ROM grows to 2 MB)";
+const PATCH_INFO = { kdc_unlock_all: UNLOCK, kirbybowl_unlock_all: UNLOCK, kdc_debug_mapselect: MAPSEL, kdc_debug_mapselect_eu: MAPSEL,
+  kirbybowl_debug: "Start during play opens the debug menu; the course select is the map select and sound test",
+  kdc_wobble: "The uncalled ball wobble wired back in: Kirby drifts at random and the shot never ends" };
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ c >>> 1 : c >>> 1; t[n] = c >>> 0; }
+  return b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = t[(c ^ b[i]) & 255] ^ c >>> 8; return (c ^ 0xFFFFFFFF) >>> 0; }; })();
+function applyIPS(rom, p) {
+  if (String.fromCharCode(...p.subarray(0, 5)) !== "PATCH") throw new Error("not an IPS file");
+  let out = rom, i = 5;
+  const grow = n => { if (n > out.length) { const b = new Uint8Array(n); b.set(out); out = b; } };
+  while (i + 3 <= p.length && String.fromCharCode(p[i], p[i + 1], p[i + 2]) !== "EOF") {
+    const off = p[i] << 16 | p[i + 1] << 8 | p[i + 2], n = p[i + 3] << 8 | p[i + 4];
+    if (n === 0) { const m = p[i + 5] << 8 | p[i + 6]; grow(off + m); out.fill(p[i + 7], off, off + m); i += 8; }
+    else { grow(off + n); out.set(p.subarray(i + 5, i + 5 + n), off); i += 5 + n; }
+  }
+  return out;
+}
+let rom = null, romName = "", romKind = null;
+$("i_file").onchange = async e => { const f = e.target.files[0]; if (!f) return;
+  let b = await readFile(f); romName = f.name;
+  if (b.length % 1024 === 512) b = b.slice(512);   // a copier header
+  rom = b; const crc = hex(CRC(b), 8); romKind = DUMPS[crc];
+  if (!romKind) { msg("i_msg", `Not a dump the patches were made for (CRC32 ${crc}). The patcher knows the US, European and Japanese carts and their Switch Online dumps.`, false);
+    $("i_list").innerHTML = ""; $("i_go").disabled = true; }
+  else { msg("i_msg", `${romKind[0]} (CRC32 ${crc}).`, true);
+    $("i_list").innerHTML = romKind[1].map(p => `<label><input type="checkbox" value="${p}"> <span><b>${p}.ips</b>: ${esc(PATCH_INFO[p])}</span></label>`).join("");
+    $("i_go").disabled = false; }
+  ggRun(); };
+$("i_go").onclick = async () => {
+  const picks = [...$("i_list").querySelectorAll("input:checked")].map(x => x.value);
+  if (!picks.length) { msg("i_msg", "Tick at least one patch.", false); return; }
+  try {
+    let out = rom.slice();
+    for (const p of picks) { const r = await fetch("patches/" + p + ".ips"); if (!r.ok) throw new Error(p + ".ips: " + r.status); out = applyIPS(out, new Uint8Array(await r.arrayBuffer())); }
+    download(out, renamed(romName, "_patched", ".sfc"));
+    msg("i_msg", `Patched with ${picks.join(", ")}.`, true);
+  } catch (err) { msg("i_msg", "Couldn't load a patch (the page must be opened from the web, not from a file): " + err.message, false); }
+};
+
+// Game Genie: tools/gg.py in the page
+const GG_T = "DF4709156BC8A23E", GG_SRC = "ijklqrstopabcduvwxefghmn", GG_ABC = "abcdefghijklmnopqrstuvwx";
+function ggDecode(code) {
+  const n = [...code].map(c => GG_T.indexOf(c)), s = n.slice(2).map(x => x.toString(2).padStart(4, "0")).join(""), m = {};
+  [...GG_SRC].forEach((c, i) => m[c] = s[i]);
+  return [parseInt([...GG_ABC].map(c => m[c]).join(""), 2), n[0] << 4 | n[1]];
+}
+function ggEncode(addr, val) {
+  const a = {}, bits = addr.toString(2).padStart(24, "0"); [...GG_ABC].forEach((c, i) => a[c] = bits[i]);
+  const c = [...(hex(val, 2) + hex(parseInt([...GG_SRC].map(x => a[x]).join(""), 2), 6))].map(x => GG_T[parseInt(x, 16)]).join("");
+  return c.slice(0, 4) + "-" + c.slice(4);
+}
+const romOff = a => (a >> 16 & 0x7F) * 0x8000 + (a & 0x7FFF);
+function ggRun() {
+  const v = $("g_in").value.trim().toUpperCase().replace(/\s+/g, ""); if (!v) { $("g_out").innerHTML = ""; return; }
+  const pairs = [];
+  for (const part of v.split(/[+,]/).filter(Boolean)) {
+    let m;
+    if ((m = /^\$?([0-9A-F]{6}):\$?([0-9A-F]{2})$/.exec(part))) pairs.push([parseInt(m[1], 16), parseInt(m[2], 16)]);
+    else if (/^[0-9A-F]{4}-?[0-9A-F]{4}$/.test(part)) pairs.push(ggDecode(part.replace("-", "")));
+    else { $("g_out").innerHTML = `<p class="out-msg bad">"${esc(part)}" is neither a code (like C2E5-4F64) nor address:byte (like 80F876:AD).</p>`; return; }
+  }
+  $("g_out").innerHTML = pairs.map(([a, val]) => {
+    const code = ggEncode(a, val), hx = hex(a, 6), o = romOff(a);
+    const now = rom && o < rom.length ? `; in your ROM now ${hex(rom[o], 2)}${rom[o] === val ? ", already that value" : ""}` : "";
+    const cards = DATA.filter(e => e.code.toUpperCase().includes(code) || e.note.toUpperCase().includes(hx + ":"));
+    return `<p class="out-msg"><code>${code}</code> = <code>${hx}:${hex(val, 2)}</code> <span class="hint">(ROM offset ${hex(o, 6)}${now})</span></p>` +
+      (cards.length ? `<p class="hint">On the page: ${cards.slice(0, 4).map(e => `<a data-v="${e.versions[0]}" data-q="${esc(e.code.split(" + ")[0])}">${esc(e.effect)} (${e.versions.join("/")})</a>`).join("; ")}</p>` : "");
+  }).join("");
+}
+$("g_in").oninput = ggRun;
+$("g_out").onclick = e => { const a = e.target.closest("a[data-v]"); if (!a) return; pick(a.dataset.v, true); $("filter").value = a.dataset.q; render(); };
+
 const h = location.hash.slice(1).toUpperCase();
 if (CARTS[h]) pick(h, false); else if (saved.cart && CARTS[saved.cart]) pick(saved.cart, false);
 </script>

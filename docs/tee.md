@@ -179,6 +179,23 @@ all are single buttons or "any of" tests besides the two soft resets. There is n
 all 14 song blocks (`$8480B4`, table `$8480C9`) are requested by some screen (blocks 8 and 11, and 9 and 13, are the
 same bytes).
 
+**★ Who asks for each song block.** A request uploads the block; the screen then starts it with `$10` on APU port 0.
+Logged in Mesen (`tools/tests/pr_tee_music.lua`) for the title, the attract demo, sign-in and a Beginner hole, the
+rest read from the code. Block 0 uploads the sound driver (`$9A8000`) and falls into block 1. Clips of the 12
+distinct songs are in `docs/audio/tee/song_NN.mp3`, recorded in BizHawk (`tools/emu/record_audio.py`: each boots with
+block N in place of block 1 and the title's demo countdown and effects NOPed).
+
+| Block | Requested by |
+|---|---|
+| 0 | Boot (`$8089CE`): driver, then block 1 |
+| 1 | The title (loaded at boot), and again when the attract demo hands back to it (`$84B392`) |
+| 2 | Seen on the way from the title into sign-in and SELECT CLASS; from the code `$84BD8F` (called at `$80DBD3`) and `$83F37E` |
+| 3 | `$84C8D0`, called at `$80DDA6` once a hole is over: the hole-end path (`$80DD61`) writes the score and sets `$FC98` (not run) |
+| 4 | `$83D6F0`, on the eighth hole (`$9E0D` = 7; screen not identified) |
+| 5 | `$83B25B`, after a wait on `$EA75` (screen not identified) |
+| 6–13 | The hole intro (`$8286EE`, table `$828716`) by class: Beginner and Extra.1 6 / 7, Amateur and Extra.2 8 / 9, Pro and Extra.3 10 / 11, Master and Extra.4 12 / 13; the first on holes 1, 3, 5, 7, the second on 2, 4, 6. Seen: Beginner hole 1 asks for 6, the attract demo (Extra.4 hole 1) for 12 |
+| 14 | The same request on the eighth hole of any class (`$9E11`, set when `$9E0D` = 7) |
+
 ## ★ Game Genie codes
 
 Run in Mesen (`tools/tests/gg_tee.lua`).

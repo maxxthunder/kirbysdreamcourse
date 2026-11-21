@@ -479,6 +479,9 @@ tables that were identified, and none in the bank `$87` scripts. Names are from 
 
 A table or computed number that was missed is not ruled out. The unused title jingle (track `$81`, BYOON in Japan)
 is known; in the US and European carts no request for it was found, while the Japanese cart has one at `$889D18`.
+★ The five effects and BYOON were recorded from the US cart in BizHawk (`tools/emu/record_audio.py`: a stub in place of
+the title's music request asks for track `$7E` and then the effect through `$80B542`, as the SOUND ROOM does; BYOON is
+the title asking for `$81`), in `docs/audio/kdc/`.
 The Japanese cart has 34 tracks, the others 33
 (Japan's OPENING DEMO, `$83`, is missing, so later numbers are one lower); the other 33 are byte for byte the same.
 

@@ -3,6 +3,15 @@
 Changes to the Kirby's Dream Course codes page and research notes.
 
 ## Unreleased
+- Tools on the page, all in the browser: a save editor (open a .srm, see each member's progress and medals, download
+  a copy with one member completed and the checksum redone), an IPS patcher (recognises the dump by CRC32 and offers
+  only its patches, which can be combined), and a Game Genie converter (code to address:byte and back, the byte in
+  your ROM, and the cards that use it).
+- The carts' logos on the cart cards and in the header band: the US logo and the header's Kirby drawn from the title
+  screen's own logo layer in video RAM (`tools/layer_cut.py`, `tools/tests/title_sprites.lua`), so no checker panel,
+  stars or bubbles come with them; the Kirby Bowl and prototype logos cut out by colour (`tools/logos.py`).
+- Play buttons on cards with recordings: the five sound effects nothing requests and the BYOON jingle (US cart), and
+  the prototype's twelve songs, recorded in BizHawk (`tools/emu/record_audio.py`).
 - This changelog; the page footer shows the version and links here.
 
 ## 0.11.0 (2026-11-20)

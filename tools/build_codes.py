@@ -5,9 +5,10 @@ from gg import encode
 C = []
 
 
-def add(code, effect, versions, status, verified, note, section, img=None, patch=None):
+def add(code, effect, versions, status, verified, note, section, img=None, patch=None, audio=None):
+    """audio: clip paths relative to docs/audio, e.g. ["kdc/byoon.mp3"]"""
     C.append(dict(code=code, effect=effect, versions=versions, status=status, verified=verified, note=note, section=section,
-                  **({"img": img} if img else {}), **({"patch": patch} if patch else {})))
+                  **({"img": img} if img else {}), **({"patch": patch} if patch else {}), **({"audio": audio} if audio else {})))
 
 
 ALL = ["US", "EU", "JP"]
@@ -175,6 +176,9 @@ add("Extra holes in play", "Extra.1 hole 5, Extra.3 hole 2 and Extra.4 hole 3 al
     "The HUD names the hole (EX1.5 PAR4, EX3.2 PAR4, EX4.3 PAR3). 200 frames after any intro the game shows that ramp, so only later shots count. tools/tests/tee_holes.lua", X, "tee_extra_play.png")
 
 # --- Unused content
+add("The prototype's songs", "Twelve songs, none shared with Dream Course: the title, the members list, three more and seven hole songs picked by class and hole", ["TEE"], "new", "mesen",
+    "Song blocks 1-14 of the loader $8480B4 (table $8480C9); 8 = 11 and 9 = 13. Each clip boots with block N in place of the title's block 1, the title's demo countdown and effects NOPed, recorded in BizHawk (tools/emu/record_audio.py). Which screen asks for each is in docs/tee.md", S,
+    audio=["tee/song_%02d.mp3" % n for n in range(1, 15) if n not in (11, 13)])
 N = "Unused content"
 add("$EDEF", "A debug flag nothing sets in the US and European carts: the Japanese ANG-DIR flag at a new address", ["US", "EU"], "new", "mesen",
     "Tested at $80F1B5 as a demo starts (Japan $ED35 at $80EDCB); when set, the controller picture task $849426 and its graphics are skipped. Found with tools/unset.py; the Japanese cart has none beyond the debug menu's own flags", N)
@@ -202,9 +206,10 @@ add("Japan only: old course-span lookup", "A second copy of the course-span look
     "$82EE3C copies $82EDF3 but reads $A3B2 instead of $A3B4. The Japanese cart builds the list at $A3B4 ($81CE93); the US cart builds and reads it at $A3B2 and has one copy", N)
 add("Japan only: a second GAME END", "Entry $15 of the game-over object's table is a byte-for-byte copy of GAME END", ["JP"], "new", "code", "$85B47E, a copy of $85B3A8", N)
 add("Sound effects nothing requests", "Five effects have no request anywhere: BUTUKAR2, DE TOBI, SELECT STOP, SPIN Y and SPIN Y2", ALL, "new", "code",
-    "Effects $0A, $12, $56, $5D, $5E (names from the Japanese sound test, $88E818). The SOUND ROOM can still play them; a scripted run requested every effect and track (tools/emu/cov.lua MODE=\"sound\"), not listened to. A missed table is not ruled out", N)
+    "Effects $0A, $12, $56, $5D, $5E (names from the Japanese sound test, $88E818). The SOUND ROOM can still play them; a scripted run requested every effect and track (tools/emu/cov.lua MODE=\"sound\"), not listened to. A missed table is not ruled out. Clips: recorded from the US cart in BizHawk, each requested through $80B542 by a stub in place of the title's music request (tools/emu/record_audio.py)", N,
+    audio=["kdc/butukar2.mp3", "kdc/de_tobi.mp3", "kdc/select_stop.mp3", "kdc/spin_y.mp3", "kdc/spin_y2.mp3"])
 add("Title jingle BYOON", "Track $81 has no request in the US and European carts", ALL, "known", "code",
-    "The Japanese cart requests it at $889D18", N)
+    "The Japanese cart requests it at $889D18. Clip: the US cart's title asking for $81 instead of $82, recorded in BizHawk (tools/emu/record_audio.py)", N, audio=["kdc/byoon.mp3"])
 add("Debug map select screen", "The US and European carts still hold the Japanese debug map select's screen, though its code is gone", ["US", "EU"], "new", "mesen",
     "Tile map US $949CFF / EU $949F64, tiles US $94EBAB / EU $94EF59, palette US $98CDA4: the same bytes as Japan's. No pointer. Shown on a US cart by a stub in place of the course select (tools/tests/us_mapsel.lua); no cursor or values",
     N, "us_mapsel.png")
