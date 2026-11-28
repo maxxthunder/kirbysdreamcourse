@@ -1353,8 +1353,9 @@
   ],
   "status": "known",
   "verified": "code",
-  "note": "$83BBEC, for a menu entry at $83B7D9 right after MAP SELECT that nothing points at. Read from the data",
-  "section": "Unused content"
+  "note": "$83BBEC, for a menu entry at $83B7D9 right after MAP SELECT that nothing points at. ★ Shown in Mesen with the unlock codes and 83B790:D9: MAP SELECT on the title shows it, A goes on to the map select (tools/tests/tx_screens.lua MODE=\"closed\")",
+  "section": "Unused content",
+  "img": "jp_closed_notice.png"
  },
  {
   "code": "Japan only: draft medal messages",
@@ -2100,8 +2101,8 @@
   "img": "jp_us_title.png"
  },
  {
-  "code": "The pause menu in Japanese",
-  "effect": "Kirby Bowl: continue after all / back to course select / back to title, where the US cart has CONTINUE / COURSE SELECT SCREEN / QUIT",
+  "code": "The pause menus in Japanese",
+  "effect": "Kirby Bowl's 1P menu: continue after all / back to course select / back to title; the 2P one says \"give up\". The US cart has CONTINUE / COURSE SELECT SCREEN / QUIT for both",
   "versions": [
    "US",
    "EU",
@@ -2139,5 +2140,60 @@
   "verified": "mesen",
   "note": "Handlers through $818136 (landing) and $818451 (rolling). The cup (08) is in no hole's data: it is written when the last enemy is beaten. Table in docs/kdc.md; tools/terrain.py",
   "section": "How it plays"
+ },
+ {
+  "code": "Kirby Bowl's text in English",
+  "effect": "Every Japanese sentence translated, side by side with the US wording: the intro, all twenty DEMO PLAY lessons, the pause menus, medal messages, drafts and the closed notice",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Decoded with tools/tx_text.py (the font is $93886C). The US captions cut details: Stone on fly shots, how the spin marker works, the UFO's energy (became time); Burning became Fireball. Full tables in docs/kdc.md",
+  "section": "Region differences",
+  "img": "jp_us_demo_titles.png"
+ },
+ {
+  "code": "DEMO PLAY captions",
+  "effect": "The twenty lessons' titles and captions are one table, read by the caption object; the US one is longer only because English takes more bytes",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "$88D8EC (Japan $87DF1C): a pointer per demo, a first wait, then pages with their timings. Europe's is the US one: not re-timed for 50 Hz. The DEMO PLAY menu marks each demo once watched (save $1B3E-$1B56)",
+  "section": "Hidden screens",
+  "img": "demo_captions.png"
+ },
+ {
+  "code": "Every dance is used",
+  "effect": "Twelve course-clear dances, each a different pairing of three openings and four finishes; every step ran in Mesen",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "$83C04E picks by course (1P 1-8, 2P 1-4); 26 step scripts at $83DFFE-$83EFAF. A medal segment plays before the dance after a clear that won a better medal; DANCE SELECT never shows it. tools/tests/dn_dances.lua",
+  "section": "How it plays",
+  "img": "dance_medal.png"
+ },
+ {
+  "code": "What opens DANCE SELECT and SOUND ROOM",
+  "effect": "DANCE SELECT needs silver or better on every extra course; SOUND ROOM only a medal on each",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "The title list $83B7A7 gates on the medal flags from $81C7E8: MAP SELECT gold on every normal course, PLAY EXTRA COURSE silver on every normal course. The saved prior art has SOUND ROOM needing silver",
+  "section": "Unlocks"
  }
 ]

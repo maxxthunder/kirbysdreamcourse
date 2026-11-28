@@ -5,7 +5,7 @@ python tools/sv_save.py us|eu|jp save.srm out.srm [file]  -> copy with that file
 Layout (US/Europe offsets; Japan is $10 lower up to $195F, see the report): progress $10+2f ($9999 = no file), flags
 $1A+2f, members-list place $24+2f, name $2E+[$81F1C9 table], checksum $20E+2f, course block $218+$40f (16 x: play count,
 medal in bits 0-1), rankings $358 (16 courses x 25 records x 14 bytes), ranking order $1958, counts $1B38-$1B3C,
-dance list $1B3E-$1B51, its cursor $1B52/$1B54 and check $1B56."""
+DEMO PLAY's watched list $1B3E-$1B51, its cursor $1B52/$1B54 and check $1B56."""
 import struct, sys
 
 def offs(reg): return 0 if reg == "jp" else 0x10

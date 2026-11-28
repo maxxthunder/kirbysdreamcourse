@@ -226,7 +226,7 @@ add("Mix icon", "The ability icon for the roulette is never drawn", ALL, "known"
 add("Tee mat border frames", "Four more frames of the tee mat's flashing border: green, yellow-green, orange and red-orange", ALL, "new", "mesen",
     "US $94DE28, Japan $97818E, $180 bytes after the four used, no pointer. Written over the used frame in VRAM on course 1's tee (tools/tests/anim_tail.lua)", N, "tee_mat_frames.png")
 add("Japan only: a \"closed\" notice", "A message saying the place is closed for refurbishment, please come again", ["JP"], "known", "code",
-    "$83BBEC, for a menu entry at $83B7D9 right after MAP SELECT that nothing points at. Read from the data", N)
+    "$83BBEC, for a menu entry at $83B7D9 right after MAP SELECT that nothing points at. ★ Shown in Mesen with the unlock codes and 83B790:D9: MAP SELECT on the title shows it, A goes on to the map select (tools/tests/tx_screens.lua MODE=\"closed\")", N, "jp_closed_notice.png")
 add("Japan only: draft medal messages", "Medal messages with no pointer: one about watching Kirby's dances, one saying gold medals everywhere make EXTRA playable in MAP SELECT", ["JP"], "known", "code",
     "$84F383-$84F4E5, after the six in use (table $84F05E). Read from the data", N)
 add("Japan only: spare intro lines", "A spare copy of the intro's last lines, \"...goes after the king\" and the castle in the sky", ["JP"], "new", "code",
@@ -335,13 +335,22 @@ add("Player 1 gives up a 2P course", "From the code it counts as a draw, where p
 
 add("Kirby Bowl against the US cart", "The game plays the same: every hole, rule, medal table, demo and timing match; the title, intro, Japanese sentences and one track differ", ["US", "EU", "JP"], "new", "mesen",
     "Byte and code comparison (tools/jpdiff.py, tools/codediff.py) and Mesen screens. Holes 8-2 and 8-6 are stored differently but play the same. Full list in docs/kdc.md", "Region differences", "jp_us_title.png")
-add("The pause menu in Japanese", "Kirby Bowl: continue after all / back to course select / back to title, where the US cart has CONTINUE / COURSE SELECT SCREEN / QUIT", ["US", "EU", "JP"], "new", "mesen",
+add("The pause menus in Japanese", "Kirby Bowl's 1P menu: continue after all / back to course select / back to title; the 2P one says \"give up\". The US cart has CONTINUE / COURSE SELECT SCREEN / QUIT for both", ["US", "EU", "JP"], "new", "mesen",
     "Seen in Mesen (tools/tests/jd_menus.lua). The DEMO PLAY captions are Japanese too (kihon ruuru against Basic Rule)", "Region differences", "jp_us_pause.png")
 
 add("Terrain codes 60, 62, 63", "Three unused water codes freeze the game the moment the ball reaches them", ALL, "new", "mesen",
     "Their entry in the water-edge table $8283EE points at $82840E, a branch to itself. Written into hole 1's cells and shot over: the ball held still and the loop ran 8 million times. tools/tests/tr_terrain.lua", "Unused content", "terrain_water_hang.png")
 add("Every terrain code", "Sand, spikes, bumpers, arrows, dash tiles, jump strips, trampolines, walls, conveyors, switches, water; 27 codes no hole uses are plain ground", ALL, "new", "mesen",
     "Handlers through $818136 (landing) and $818451 (rolling). The cup (08) is in no hole's data: it is written when the last enemy is beaten. Table in docs/kdc.md; tools/terrain.py", "How it plays")
+
+add("Kirby Bowl's text in English", "Every Japanese sentence translated, side by side with the US wording: the intro, all twenty DEMO PLAY lessons, the pause menus, medal messages, drafts and the closed notice", ["US", "EU", "JP"], "new", "mesen",
+    "Decoded with tools/tx_text.py (the font is $93886C). The US captions cut details: Stone on fly shots, how the spin marker works, the UFO's energy (became time); Burning became Fireball. Full tables in docs/kdc.md", "Region differences", "jp_us_demo_titles.png")
+add("DEMO PLAY captions", "The twenty lessons' titles and captions are one table, read by the caption object; the US one is longer only because English takes more bytes", ["US", "EU", "JP"], "new", "mesen",
+    "$88D8EC (Japan $87DF1C): a pointer per demo, a first wait, then pages with their timings. Europe's is the US one: not re-timed for 50 Hz. The DEMO PLAY menu marks each demo once watched (save $1B3E-$1B56)", "Hidden screens", "demo_captions.png")
+add("Every dance is used", "Twelve course-clear dances, each a different pairing of three openings and four finishes; every step ran in Mesen", ALL, "new", "mesen",
+    "$83C04E picks by course (1P 1-8, 2P 1-4); 26 step scripts at $83DFFE-$83EFAF. A medal segment plays before the dance after a clear that won a better medal; DANCE SELECT never shows it. tools/tests/dn_dances.lua", "How it plays", "dance_medal.png")
+add("What opens DANCE SELECT and SOUND ROOM", "DANCE SELECT needs silver or better on every extra course; SOUND ROOM only a medal on each", ALL, "new", "code",
+    "The title list $83B7A7 gates on the medal flags from $81C7E8: MAP SELECT gold on every normal course, PLAY EXTRA COURSE silver on every normal course. The saved prior art has SOUND ROOM needing silver", "Unlocks")
 
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "kdc_codes.json")
 json.dump(C, open(out, "w", encoding="utf-8"), indent=1, ensure_ascii=False)

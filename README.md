@@ -49,6 +49,8 @@ Full notes: [docs/kdc.md](docs/kdc.md). Codes as data: [docs/kdc_codes.json](doc
 - ★ **Kirby Bowl against the US cart:** the game plays the same; the title, intro, Japanese sentences and one track
   differ. ★ **Scoring:** no par, the medal limits and built-in rankings of every course. ★ **Every terrain code**, with
   three unused water codes that freeze the game.
+- ★ **Kirby Bowl's text in English**, next to the US wording: the intro, the twenty DEMO PLAY lessons (the US captions
+  cut several details), the pause menus, medal messages and leftovers.
 - ★ **Patches for Kirby Bowl:** the old 2P enemy layouts (`kirbybowl_old2p.ips`) and a working FLIGHT REC. demo
   recorder (`kirbybowl_flightrec.ips`).
 - ★ **Kirby Bowl keeps older enemy layouts for five 2P holes**; every object code was hit in Mesen (four empty enemy

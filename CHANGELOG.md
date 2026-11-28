@@ -3,6 +3,13 @@
 Changes to the Kirby's Dream Course codes page and research notes.
 
 ## Unreleased
+- Kirby Bowl's text in English: the intro, all twenty DEMO PLAY lessons (with what the US captions cut), the pause
+  menus, medal messages, the drafts, the closed notice (now shown in Mesen), the copier warning and the sound-test
+  names. `tools/tx_text.py` decodes the Japanese text.
+- The block left unidentified beside DEMO PLAY is its caption table. DEMO PLAY, not DANCE SELECT, owns the menu at
+  `$82F5BA` and the save bytes `$1B3E`-`$1B56` (the notes had them mixed up).
+- The dances: twelve, each a different pairing of openings and finishes, all used; the medal segment; what opens DANCE
+  SELECT and SOUND ROOM.
 - Every difference between Kirby Bowl and the US cart: the game plays the same (holes, rules, tables, demos, timings);
   the title, intro, Japanese sentences and one track differ. The Japanese pause menu read correctly.
 - Every terrain code: sand, spikes, arrows, dash tiles, jump strips, trampolines, walls, conveyors, switches, water;
