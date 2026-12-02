@@ -196,6 +196,40 @@ block N in place of block 1 and the title's demo countdown and effects NOPed).
 | 6–13 | The hole intro (`$8286EE`, table `$828716`) by class: Beginner and Extra.1 6 / 7, Amateur and Extra.2 8 / 9, Pro and Extra.3 10 / 11, Master and Extra.4 12 / 13; the first on holes 1, 3, 5, 7, the second on 2, 4, 6. Seen: Beginner hole 1 asks for 6, the attract demo (Extra.4 hole 1) for 12 |
 | 14 | The same request on the eighth hole of any class (`$9E11`, set when `$9E0D` = 7) |
 
+## ★ Ball physics against Dream Course
+
+**The same physics, a few numbers changed.** Both games keep the ball as 16-bit positions with a fraction, add the
+velocity each update and use the same fixed-point multiply. The prototype's ball is at `$9F2D`–`$9FC5` (update
+`$80DF07`, constants `$828608`–`$8286DB`); the US cart's in `$D9xx`/`$DAxx` (constants `$80DB6D`–`$80DD4D`, copied to RAM
+by `$80C688`). The prototype's bounce and wall factors come from one of three 5-word sets (`$808E4D`, by `$C855`); in
+play the middle one, `$82864E`, is used. What would pick the other two was not found.
+
+| | Prototype | Dream Course (US) | |
+|---|---|---|---|
+| Gravity per update | `$828608` −64 | `$80DB6D` −64 | same |
+| Rolling friction, flat / slope | `0C00` / `$82860C` `07B0` | `$80DC49` `0C00` / `07B0` | same; the US adds a row per ability |
+| Slope pull | `$82860A` `FF7A`, 5 slope shapes | `FF7A`, 9 slope shapes | same value; the US varies it per ability |
+| Ground bounce, along / up | 0.98 / 0.65 | 0.98 / 0.65 (`$80DD0F`) | same |
+| Wall bounce | 0.5 (`3FFF`) | 0.65 (`$80DD13`) | changed (US value from the code; not seen in a run) |
+| Bouncing ends when a hop is shorter than | 5 updates (`$828632`) | 16 (`$80DCFD`) | changed: US bounces die sooner |
+| Shot power | gauge table `$83D1A6` × `1300` | `$88A670` × `1300`, plus a fly-shot table `$88A6F0` | same curve but its first entry; the fly table is new |
+| Spin | a sideways push added each update and run down by 1 per update (`$80E814`, `$80E834`) | the velocity turned each frame (`$818D17`), its decay switched off | changed |
+
+★ **Traced in Mesen** (`tools/tests/ph_trace.lua`, `us` and `tee`): a ground roll on flat ground started at the same
+speed (3337) loses 12 per update and moves the same distance, down to the fraction, for all 50 updates compared. One
+difference in timing: early in a shot the prototype runs 4 to 15 physics updates in one video frame, then one per
+frame, while the US cart always runs one, so the same roll takes 4 frames in the prototype and 50 in the US cart. Why
+was not found.
+
+★ **The older WELCOME is the layout, not the physics:** both holes run on the same ROM with the same constants, and the
+two traces (`AIM=8`) match until update 66, where the ball comes over cell code `$82` on WELCOME and plain ground (0)
+on the copy. The step-strip cells (`$80`–`$82`, handlers `$80A1F9` landing and `$80A266` rolling) roughly halve the
+speed at each landing (2320 → 1221, then 1160 → 534), while plain ground keeps most of it (2346 → 2289). WELCOME stops
+after 270 updates; the copy rolls on for 373, about two squares further.
+
+Not checked: the speed caps (`$82869E`–`$8286B0`) and special-terrain words against the US cart, the power gauge's
+range and speed in the US cart, and a spin shot on either.
+
 ## ★ Game Genie codes
 
 Run in Mesen (`tools/tests/gg_tee.lua`).

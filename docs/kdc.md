@@ -155,6 +155,8 @@ at the Japanese address.
 | ★ No rolling friction: a ground ball never stops (both codes) | `6D6A-CF61` + `6D67-3701` (`818AC6:80`, `818B3D:80`) | `6DB6-3FD0` + `6DBE-34A0` (`819384:80`, `8193FB:80`) | new, verified on all three: still rolling after 700 frames, so the shot never ends by itself |
 | ★ Max power on every shot, wherever the gauge stops | `7AA3-CFA0` (`81C2E7:3C`) | `73AB-CFD1` (`81CA94:3E`) | new, verified on all three: the power lookup reads the gauge's maximum instead of its position |
 | ★ Keep your copy ability when a life is lost | `C2EA-3D0D` (`80F3C1:AD`) | `C23A-34A7` (`80EFCB:AD`) | new, verified on US and Japan (`tools/tests/gg_ability.lua`). The ability already survives being used; only a lost life clears it |
+| ★ No life lost in the King Dedede fight | `3C3A-4F23` (`87E8C7:EA`) | `3CA3-4441` (`89C8E8:EA`) | new, verified on all three: the fight's own life loss (`$87E8C4`) kept 2 lives (`tools/tests/pr2_lives.lua`). With the two codes above that is every life loss in the game. A separate event in the fight (`$8788C2`) still empties the lives and ends it |
+| ★ Retry the hole: the 1P pause menu's COURSE SELECT SCREEN restarts the hole (all four codes) | `8CEE-1D0D` `60EE-1D6D` `6DEE-1FDD` `0BEE-1F0D` (`80F1F1:BA 80F1F2:84 80F1F4:80 80F1F5:49`) | `8A3D-CDA7` `603D-CFD7` `6D3D-CF67` `093D-CFA7` (`80EE03:BC 80EE04:84 80EE06:80 80EE07:45`) | new, verified on US and Japan (`tools/tests/pr2_retry.lua`): back on the tee of the same hole, shot 1, enemies reset; lives and tomatoes stay as they were, earlier holes keep their scores. The option's return (`$80F1F0`) skips the lives reset and the course map and goes to the course start (`$80F23F`). The course's play count in the save goes up each retry; from the code, a 2P give-up restarts the hole too |
 | ★ UFO fuel never runs down | `C228-440B` (`82D4B9:AD`) | `C221-C406` (`82D269:AD`) | new; on US the fuel `$D762` (615 frames) stopped counting, but the UFO still came down on contact, so a longer flight was not shown |
 
 The new physics codes were run with `tools/tests/gg_phys.lua` (one shot from a savestate, with and without).
@@ -162,6 +164,8 @@ A one-byte "bigger cup" (`82ADBC:80`, skipping the cup's centre test) made no di
 holing out from anywhere.
 
 ![the tee after a lost life: as is, and with the keep-ability code](img/gg_keep_ability.png)
+
+![retry the hole: the pause menu, and back on the tee of hole 3](img/retry_hole.png)
 
 The official codes are for the US cart; the European cart has the same bytes at the same addresses, and the three
 run there (9 lives, tomatoes-out, shot counter) worked. The lives value is one less than the lives shown.
@@ -214,6 +218,52 @@ Kirby and ignores the rest. ★ On screen they are HUD pictures: the table at `$
 icons and `$0C`–`$17` for Kirby faces. Run through the Stone demo with each value from `$0C` to `$15`
 (`tools/tests/ability.lua`): Kirby stayed plain, nothing hung, and the HUD showed a different face for each one
 (`$12` the same face as `$0C`).
+
+### ★ What each ability does
+
+Read from the code, the main numbers traced in Mesen with each ability given by the every-enemy code and used on a
+rolling ball on US hole 1-1 (`tools/tests/ab_phys.lua`). B uses the ability once per pickup (`$82C875`, Japan `$82C62E`),
+only while the ball moves. On use, `$82C90A` runs the ability's start routine; then each frame `$82CDE8` (in the air)
+or `$82D572` (on the ground). Every ability but Freeze clears the spin. Per-ability tables in bank `$80` (Japan has the
+same bytes 1,092 lower, from `$80D729`): slope pull `$80DB6D`, gravity `$80DC1D`, rolling friction `$80DC49`, and which
+terrain each ability ignores (`$80DD8B`–`$80DED1`). Speeds are in 1/65536 of a unit per frame; a plain ball has gravity
+−64 and friction `0C00` (−12 per frame).
+
+| Ability | Start (US) | What it does |
+|---|---|---|
+| Stone | `$82C921` | In the air: stops dead and drops (z `F800`), one small rebound on landing. On the ground: stops at once (friction `7800`, ten times the plain one). Ignores sand, jump strips and arrows |
+| Parasol | `$82C965` | In the air: horizontal speed × 0.51, rises 24 a frame, then falls no faster than 448, Left/Right steer. Closes near the ground. Ground friction `4000` |
+| Fireball | `$82C9D4` | A dash at 8000 along the aim (traced: 7999) with no gravity or friction for 20 frames, then 10 frames of braking by 256. A wall ends it with a hop |
+| Needle | `$82CAA5` | Stops the ball and pins it to the ground (traced: 893 → 0); gravity −96, friction `2C00` |
+| Tornado | `$82CB01` | Lifts the ball (+640) at speed 3000, gravity −32, low friction; airborne 42 frames, about 392 frames in all. On the ground Left/Right curve it; a wall gives four times the speed for 8 frames |
+| Wheel | `$82CB77` | Speed 6000 (5000 on conveyors) with no friction (traced: 5999, held). A wall gives a hop and the ability ends on landing |
+| Freeze | `$82CC0E` | Plain physics (traced −12 a frame); freezes enemies and water instead: Freeze, Stone and UFO do not sink in water (`$828681`) |
+| Hi-Jump | `$82CC43` | A new launch at power `11A9`, steep (traced: up 4097, along 1909, 2 units higher, 337 frames in the air) |
+| Spark | `$82CCAE` | Makes the spark field (object `$1B`); friction `0A00` (−10 a frame); the cup check has its own Spark path (`$828039`) |
+| UFO | `$82CCE5` | Holds speed 1800 at a fixed height, Left/Right turn; fuel 615 frames (`$82CD28`). B drops it (z `FD00` for 60 frames). |
+
+Japan's routines are the same bytes (Stone `$82C6DA` … UFO `$82CA9E`). ★ Two slips in all three carts, from the code: Needle in
+the air (`$82CACF`) stores the ground's height into the fraction word `$D9F8` instead of `$D9FA`, and the UFO's height
+test (`$82D257`) subtracts `$DA06` where its siblings use `$DA08`. Freeze's ground routine is a bare `RTL`. The rows for
+values `$0B`–`$15` copy the plain ball's, except `$10` (one of the two special Kirby states), which is Stone-like.
+The bank `$80` gravity word `$80DB6D` is also the plain ball's slope pull, so the low-gravity code changes both.
+
+### ★ Random numbers
+
+One routine, `$8087DD` (Japan `$8087DF`): a multiply of the byte `$7B` by `$79`, `$7B` stepped by `$6D` each call,
+the state then rotated; it returns a byte. Boot and soft reset seed `$79` = `$0701`, `$7B` = `$0001` (`$80BF90`,
+`$80BFD3`), so the first values are always `00 70 44 F0 F3 77 FA DC`. It steps only when called: no frame counter or
+input stirs it, and in a played 1P game in Mesen most frames had no call at all (`tools/tests/rn_calls.lua`). The callers
+seen were the star and particle bursts (`$84B119`, `$84B86D`) and the map screen (`$839338`); 31 call sites in all
+(37 in Japan), mostly enemy and object movement in banks `$84`/`$85` and King Dedede (`$878A66`, `$879194`). Each
+DEMO PLAY and title demo stores its own random state with the recording (restored by `$83DA41`), which is how the demos
+replay exactly; the title picks its demos in turn, not at random.
+
+★ **The ability roulette uses no random numbers:** it counts from the ability it started on, one step every 3 frames,
+so the result is fixed by the frame A is pressed: (start + 1 + frames ÷ 3) mod 11. Four replays of the same shots
+gave the same objects every 100 frames, with the state changed and with the routine frozen
+(`tools/tests/rn_ctrl.lua`); those shots made no random call. No code was made: a frozen routine would likely hang
+the loops that retry until they draw a free slot (`$83DBD1`, `$808F2F`).
 
 ### Start on any hole
 
@@ -386,7 +436,8 @@ The auto-scroll `$809DA9` is not on the tool's list: the bytes `A9 9D 00` (an `L
   argument readers `$809D87`, `$809D8E`, `$809D93`; an object handler `$809E7F` (the default one without the scroll);
   a shift `$80A4A4`; empty or wrapper entries `$82E6A0`, `$82E6A7`, `$82C852`, `$82D965`, `$82D981`, `$809C75`,
   `$80BBAA`, `$80BBBF`; and `$81A2A7`, a dispatch whose three entries are all a bare `RTL`.
-- **Normal code the runs did not reach:** `$82CAD7` and the Needle entry `$82CAA5` of the per-ability table `$82C90A`;
+- **Normal code the runs did not reach:** `$82CAD7` (the in-air half of Needle; ★ its entry `$82CAA5` has since run,
+  `tools/tests/ab_phys.lua`) of the per-ability table `$82C90A`;
   the tile-type `$60`–`$6F` handler `$82858D` (`$8285AF`, `$8285CB`); entries 2 and 3 of the script sub-op table
   `$809B10` (`$809B26`, `$809B2E`) and script op `$0F` (`$809B54`).
 - **Tracer noise**, data read as code or code after data: `$83FA24` and `$81FC95` (lost M flag inside the medal
@@ -498,6 +549,12 @@ the title's music request asks for track `$7E` and then the effect through `$80B
 the title asking for `$81`), in `docs/audio/kdc/`.
 The Japanese cart has 34 tracks, the others 33
 (Japan's OPENING DEMO, `$83`, is missing, so later numbers are one lower); the other 33 are byte for byte the same.
+★ Checked track by track: each track is one block uploaded to APU RAM `$6502`, found through the pointer tables
+(Japan `$80B924`, 34 entries; US `$80B745`, 33), and all 33 shared upload streams match byte for byte, as do the driver
+and sample uploads (Japan `$80B908`, US `$80B729`); only their places in the ROM moved. OPENING DEMO is requested by the
+intro story (`$89D237`) and plays once: its order list ends without a jump back, and the last note comes about 77 s in.
+Recorded from the Japanese intro in BizHawk with the intro's own sound effects stubbed (`docs/audio/kirbybowl/opening_demo.mp3`,
+the first 60 s); in Mesen the song in APU RAM matched its ROM data.
 
 Track names in the Japanese sound test, by number: `7E` MUON, `7F` MEDAL, `80` EPILOGUE, `81` BYOON, `82` TITLE,
 `83` OPENING DEMO, `84` PRESENT FOR YOU, `85` YAMAYAMA, `86` ISHIKAWA, `87` DAMEDAME, `88` SAWAYAKA, `89` NIGIYAKA,
@@ -528,12 +585,30 @@ pairings, each used once; there is no thirteenth. In a 2P game the winner dances
 its own dance. The music is CDANCE for every win dance and MEDAL for the medal segment: after a clear that won a better
 medal, the medal comes down and Kirby catches it before dancing (DANCE SELECT never shows it). Every byte of the step
 scripts ran in Mesen across the thirteen DANCE SELECT entries and a forced medal (`tools/tests/dn_dances.lua`), so no
-dance, step or dance music is unused. Not checked: Kirby's pose frames, which play shares. The 2PLAY DANCE entries always
+dance, step or dance music is unused. Kirby's poses are below. The 2PLAY DANCE entries always
 show player 2 winning 99–0; the player 1 win comes only from real play.
 
 ![DANCE01, 06 and 08](img/dance_1p.png) ![2PLAY DANCE01 and DRAW DANCE](img/dance_2p_win_draw.png)
 
 ![the medal coming down before the dance](img/dance_medal.png)
+
+**★ Kirby's poses.** Kirby is drawn two ways. In play a script (`$809564`) steps a frame number through tables of sprite
+layouts in bank `$89`: 47 frames for player 1 (`$899295`), the same 47 on other tiles for player 2 (`$8992F3`), and two
+shadow tables. Outside play (dances, the medal catch, other scenes) poses come from ten pose groups (`$87DB32`, looked up
+at `$87DACA`), each pose a layout plus one of 130 graphics lists (`$87DDE2`–`$87E553`); every list has a pointer.
+Walked in full (`tools/tests/ps_poses.lua`; Japan's are the same data at `$87D1B1`, bank `$8B`):
+- ★ **A seven-frame animation no caller asks for:** Kirby seen from behind, turning and swaying (group 4, poses 0 and 2
+  and the first set of 1 and 3; graphics `$8EAFC6`–`$8EB7A6`). The only caller of group 4, the dances (`$85CDDC`), asks
+  for poses 1 and 3 in sets 1–6 only. Drawn in Mesen in place of DANCE01's first pose (`tools/tests/ps_render.lua`). The
+  same graphics are in two lists in bank `$86` (`$86C25C`, `$86DCDE`) that no run read; who uses those was not traced.
+- ★ **A sprite layout no table points to,** `$899684` (Japan `$8B9CC0`), between player 1's frames 8 and 9: player 2's
+  frame 8 byte for byte, but reading player 1's priority word. Not drawn, since it would show player 2's tiles.
+- Group 0's second set, a plain round ball, cannot be asked for (its one caller passes 0); the same picture is used in play.
+- 64 of the 130 lists were never loaded in any run (the dances, the medal catch and all the coverage runs), and many
+  play frames (2–5, 8–10, 19–42 of player 1) were never seen. Their graphics are also in the play lists, and the frame
+  numbers are set by scripts and code that were not traced, so they are not shown unused.
+
+![the normal pose, then the seven unused frames](img/pose_unused.png)
 
 ## ★ Leftover screens, text and graphics
 
@@ -762,7 +837,8 @@ with the hole, as a tail would be.
 Every sentence Kirby Bowl puts on screen in Japanese, and the Japanese text left in it that nothing shows, translated, with
 the US wording where the US cart has the same screen. Menus, the members list, name entry, the course map, score cards,
 the debug menu and the staff roll are in English on both carts. The reachable screens were all seen in Mesen on both
-carts (`tools/tests/tx_intro.lua`, `tx_screens.lua`); the medal messages and drafts were read from the data.
+carts (`tools/tests/tx_intro.lua`, `tx_screens.lua`); ★ the medal messages and the long draft were shown too
+(`tools/tests/md_medal.lua`).
 
 **How the text is stored.** One byte per character, `$FE` a new line, `$FF` the end. The font is the packed block
 `$93886C` (192 two-colour tiles; code n draws tile n): `$01`–`$3A` are ASCII less `$20`, `$3B`–`$3F` the only kanji
@@ -896,7 +972,9 @@ loss (or, for player 1, a draw: see Scoring).
 
 ### Medal messages
 
-At `$84F05E` (US `$83FADA`), after a cleared course once every course has the medal named; read from the data. Each
+At `$84F05E` (US `$83FADA`), after a cleared course once every course has the medal named. ★ All six were shown in Mesen
+on both carts (`tools/tests/md_medal.lua`: a real clear of course 1 with the medal test forced to each message,
+`83F98B:80` and `83F990:A9 0i 00 80 50`, Japan `$84EF0F`/`$84EF14`); the lines break as stored and nothing overflows. Each
 Japanese message runs おめでとう！ / すべての(エキストラ)コースで / …メダルを とった あなたには / すてきな プレゼントが
 あります / タイトルに もどり メニューを みてください: "Congratulations! You who have won [a medal / silver or better /
 gold] on every [extra] course get a lovely present. Go back to the title and look at the menu."
@@ -925,6 +1003,13 @@ present.
 | `$84F46D` on | | shorter and shorter copies of the end of that one |
 
 The full draft has EXTRA played through MAP SELECT; the game as shipped gives it its own title entry, PLAY EXTRA COURSE.
+★ Pointed to by the first message's entry (`84F05E:A7 84F05F:F3`), it shows whole in the same box: seven lines, one
+row higher than the messages in use (three line feeds before it, not four), its long second line nearly reaching the
+right edge.
+
+![the six US medal messages](img/medal_msgs_us.png)
+
+![the six Japanese medal messages, then the draft](img/medal_msgs_jp.png)
 
 ### ★ The "closed" notice
 

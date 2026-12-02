@@ -51,6 +51,12 @@ Full notes: [docs/kdc.md](docs/kdc.md). Codes as data: [docs/kdc_codes.json](doc
   three unused water codes that freeze the game.
 - ★ **Kirby Bowl's text in English**, next to the US wording: the intro, the twenty DEMO PLAY lessons (the US captions
   cut several details), the pause menus, medal messages and leftovers.
+- ★ **Practice codes:** retry the hole from the pause menu, and no life lost in the King Dedede fight (with the two
+  older codes, no life is ever lost).
+- ★ **What each ability does**, with its numbers; **random numbers** from a fixed seed, and the ability roulette uses none.
+- ★ **Kirby seen from behind:** a seven-frame turning animation nothing asks for, and a sprite layout nothing points to.
+- ★ **OPENING DEMO** (Japan only) as a clip; the other 33 tracks are byte for byte the same. The medal messages and
+  the long draft shown on screen.
 - ★ **Patches for Kirby Bowl:** the old 2P enemy layouts (`kirbybowl_old2p.ips`) and a working FLIGHT REC. demo
   recorder (`kirbybowl_flightrec.ips`).
 - ★ **Kirby Bowl keeps older enemy layouts for five 2P holes**; every object code was hit in Mesen (four empty enemy
@@ -63,7 +69,8 @@ such a recording), ★ placeholder hole names (MAP0A, EE, DD, HOLEXA…) that sh
 ball roll further, except the attract demo's hole, with the main classes' overviews shifted by a row, ★ holes 9 and 10
 with small layouts but no tee, which crash, ★ a switched-off camera dead zone, ★ a second L + R + Select + Start that
 fully restarts the game, ★ the soft reset, which here returns to the class select, and ★ codes for max power and any
-class. None of its 80 holes made it into Dream Course.
+class. ★ Its ball physics are Dream Course's (a traced roll matches to the fraction) except the wall bounce, how bouncing
+ends and the spin; the older WELCOME rolls further because of its layout. None of its 80 holes made it into Dream Course.
 
 Codes page: `index.html`, one card per code or finding for each cart (US, Europe, Japan, prototype) with screenshots, a search box and patch downloads, plus a save editor, an IPS patcher and a Game Genie converter that
 run in the browser (works offline and installs as an app; built by `python tools/build_codes.py` then `python tools/build_page.py`; `node tools/check_page.mjs` checks it).

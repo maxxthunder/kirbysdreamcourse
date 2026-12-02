@@ -36,6 +36,10 @@ add("0F3E-1F67 + 3F3E-1FA7", "The course select becomes the map select and sound
 G = "Game Genie"
 add("C2E5-4F64", "No life lost when the tomatoes run out", ["US", "EU"], "new", "mesen", "80F876:AD", G)
 add("C264-4D01", "No life lost when the tomatoes run out", ["JP"], "new", "mesen", "818821:AD", G)
+add("3C3A-4F23", "No life lost in the King Dedede fight", ["US", "EU"], "new", "mesen", "87E8C7:EA, the fight's own life loss. With C2E5-4F64 and the official 82E2-4DD4, no life is ever lost. A separate event in the fight ($8788C2) still empties the lives. tools/tests/pr2_lives.lua", G)
+add("3CA3-4441", "No life lost in the King Dedede fight", ["JP"], "new", "mesen", "89C8E8:EA. With C264-4D01 and C265-44A1, no life is ever lost. tools/tests/pr2_lives.lua", G)
+add("8CEE-1D0D + 60EE-1D6D + 6DEE-1FDD + 0BEE-1F0D", "Retry the hole: the one-player pause menu's COURSE SELECT SCREEN restarts the hole", ["US", "EU"], "new", "mesen", "80F1F1:BA 80F1F2:84 80F1F4:80 80F1F5:49: the option's return skips the lives reset and the course map. Shot 1 again, enemies reset, lives and tomatoes kept, earlier holes keep their scores; the course's play count goes up. tools/tests/pr2_retry.lua", G, "retry_hole.png")
+add("8A3D-CDA7 + 603D-CFD7 + 6D3D-CF67 + 093D-CFA7", "Retry the hole: the one-player pause menu's \"back to course select\" restarts the hole", ["JP"], "new", "mesen", "80EE03:BC 80EE04:84 80EE06:80 80EE07:45. tools/tests/pr2_retry.lua", G)
 add("82AD-14AF", "The shot counter never goes up", ["US", "EU"], "new", "mesen", "80C50B:BD. Two shots run; a finished hole was not played", G)
 add("82AC-4D0D", "The shot counter never goes up", ["JP"], "new", "mesen", "80C0A1:BD. Two shots run; a finished hole was not played", G)
 for c, n, v in [("D083-37D4", 5, "code"), ("D183-37D4", 7, "code"), ("D683-37D4", 9, "mesen")]:
@@ -120,6 +124,10 @@ add("Medals won under the unlock codes", "A course finished saves its medal, but
 add("The ability roulette", "An enemy of type $57 starts a roulette; A stops it on the ability showing", ALL, "new", "mesen",
     "$828DD2 steps the ability every 3 frames with sound $43 (MIX); left alone it stops after 100 steps (300 frames). Table $82B6EB gives each enemy type its ability. The roulette is in the normal game; how it works is new. tools/tests/roulette.lua",
     H, "roulette.png")
+add("What each ability does", "Speeds, gravity, friction and timers of all ten, from the code, traced in Mesen", ALL, "new", "mesen",
+    "Fireball dashes at 8000 for 20 frames; Wheel holds 6000 with no friction; UFO holds 1800 on 615 frames of fuel; Hi-Jump relaunches at power 11A9; Stone and Needle stop the ball; Tornado lifts it at 3000 with gravity -32; Spark lowers friction by a sixth; Freeze leaves the physics alone. Tables $80DB6D (slope), $80DC1D (gravity), $80DC49 (friction), $80DD8B-$80DED1 (terrain ignored). Two slips: Needle in the air $82CACF writes the height to the wrong word, the UFO height test $82D257 reads $DA06 for $DA08. tools/tests/ab_phys.lua", H)
+add("Random numbers", "One routine with a fixed seed; it steps only when called, and the roulette does not use it", ALL, "new", "mesen",
+    "$8087DD (Japan $8087DF), seeded $79=$0701 $7B=$0001 at boot and reset, first values 00 70 44 F0. Most game frames make no call (tools/tests/rn_calls.lua); bursts, the map, enemy movement and Dedede use it. Demos carry their own state. The roulette is a counter: the frame A is pressed decides it", H)
 add("Ability values $0C-$15", "Not abilities: Kirby stays plain and the HUD shows a Kirby face instead of an icon", ALL, "new", "mesen",
     "$80C840 treats $0E and $10 as special states and ignores the rest; the table at $849E07 uses $0C-$17 for faces. $16 and up hang the game on purpose ($80C843). Run through the Stone demo with each value (tools/tests/ability.lua); $12 shows the same face as $0C",
     H, "hud_faces.png")
@@ -214,6 +222,8 @@ add("Japan only: a second GAME END", "Entry $15 of the game-over object's table 
 add("Sound effects nothing requests", "Five effects have no request anywhere: BUTUKAR2, DE TOBI, SELECT STOP, SPIN Y and SPIN Y2", ALL, "new", "code",
     "Effects $0A, $12, $56, $5D, $5E (names from the Japanese sound test, $88E818). The SOUND ROOM can still play them; a scripted run requested every effect and track (tools/emu/cov.lua MODE=\"sound\"), not listened to. A missed table is not ruled out. Clips: recorded from the US cart in BizHawk, each requested through $80B542 by a stub in place of the title's music request (tools/emu/record_audio.py)", N,
     audio=["kdc/butukar2.mp3", "kdc/de_tobi.mp3", "kdc/select_stop.mp3", "kdc/spin_y.mp3", "kdc/spin_y2.mp3"])
+add("Kirby from behind", "A seven-frame animation of Kirby turning and swaying, seen from behind, that no dance or scene asks for", ALL, "new", "mesen",
+    "Pose group 4 (directory $87DB32, Japan $87D1B1), poses 0 and 2 and the first set of 1 and 3, graphics $8EAFC6-$8EB7A6; the dances ($85CDDC) ask only for poses 1 and 3, sets 1-6. Drawn in place of DANCE01's first pose (tools/tests/ps_render.lua). Also a sprite layout nothing points to, $899684 (Japan $8B9CC0): player 2's frame 8 reading player 1's priority word", N, "pose_unused.png")
 add("Title jingle BYOON", "Track $81 has no request in the US and European carts", ALL, "known", "code",
     "The Japanese cart requests it at $889D18. Clip: the US cart's title asking for $81 instead of $82, recorded in BizHawk (tools/emu/record_audio.py)", N, audio=["kdc/byoon.mp3"])
 add("Debug map select screen", "The US and European carts still hold the Japanese debug map select's screen, though its code is gone", ["US", "EU"], "new", "mesen",
@@ -228,7 +238,9 @@ add("Tee mat border frames", "Four more frames of the tee mat's flashing border:
 add("Japan only: a \"closed\" notice", "A message saying the place is closed for refurbishment, please come again", ["JP"], "known", "code",
     "$83BBEC, for a menu entry at $83B7D9 right after MAP SELECT that nothing points at. ★ Shown in Mesen with the unlock codes and 83B790:D9: MAP SELECT on the title shows it, A goes on to the map select (tools/tests/tx_screens.lua MODE=\"closed\")", N, "jp_closed_notice.png")
 add("Japan only: draft medal messages", "Medal messages with no pointer: one about watching Kirby's dances, one saying gold medals everywhere make EXTRA playable in MAP SELECT", ["JP"], "known", "code",
-    "$84F383-$84F4E5, after the six in use (table $84F05E). Read from the data", N)
+    "$84F383-$84F4E5, after the six in use (table $84F05E). The long one shown in Mesen (see Medal messages on screen)", N)
+add("Medal messages on screen", "All six medal messages shown on both carts, and the long Japanese draft in the same box", ["US", "JP"], "new", "mesen",
+    "A real clear of course 1 with the medal test forced to each message (83F98B:80, 83F990:A9 0i 00 80 50; Japan $84EF0F). The draft, pointed to by 84F05E:A7 84F05F:F3, shows whole, one row higher. tools/tests/md_medal.lua", N, "medal_msgs_jp.png")
 add("Japan only: spare intro lines", "A spare copy of the intro's last lines, \"...goes after the king\" and the castle in the sky", ["JP"], "new", "code",
     "$89D7D1-$89D820, the same 80 bytes as $89D781, no pointer", N)
 add("Internal tags", "Text that never reaches the screen: *Ver S1.20* by the sound driver, and ninten / halken used to tell a reset from a power-on", ALL, "new", "code",
@@ -243,6 +255,8 @@ add("Older WELCOME in every extra hole", "Each extra hole stores its own copy of
     N, "tee_welcome_old.png")
 add("The older WELCOME plays differently", "A shot up the steps stops at their top on WELCOME but rolls about two squares further on the copy", ["TEE"], "new", "mesen",
     "tools/tests/tee_shot.lua AIM=8; aimed beside the steps (AIM=0) the two runs match frame for frame", N, "tee_welcome_play.png")
+add("Ball physics against Dream Course", "The same physics: gravity, friction, slope pull and ground bounce are the same numbers, and a traced roll matches Dream Course to the fraction", ["TEE"], "new", "mesen",
+    "Changed: walls bounce at 0.5 (US 0.65), bouncing stops when a hop is under 5 updates (US 16), a different spin, no fly-shot power table, no per-ability rows. Early in a shot the prototype runs several physics updates per video frame. The older WELCOME's longer roll is its layout: its step-strip cells halve the speed at each landing. tools/tests/ph_trace.lua, docs/tee.md", N)
 add("Master's overview copies", "The extra slots store copies of Master's overviews that nothing shows", ["TEE"], "new", "mesen",
     "The copies match Master's own (from $8DA742) byte for byte, so nothing new is in them. With POKE=\"85D89E:B3,85D89F:87,85D8A0:8F\" (CLASS=7 HOLE=2, tools/tests/tee_holes.lua) the intro shows Master hole 2. Marker positions ($85D8E9, $85D989) follow the stored order, so they sit wrong on Extra.2-4",
     N, "tee_master_copy.png")
@@ -261,7 +275,8 @@ add("Pause menu", "Japan's second entry is \"give up\"; the US cart shows COURSE
     "$83AFE4, $83B01B", R)
 add("SPECIAL THANKS page", "The US and European staff roll add a SPECIAL THANKS page (JIM WORNELL, DAN OWSEN)", ["US", "EU"], "known", "code", "Staff roll data", R)
 add("OPENING DEMO track", "The Japanese cart has 34 tracks; the others lack OPENING DEMO ($83), so later numbers are one lower", ALL, "new", "code",
-    "The other 33 tracks are byte for byte the same. Japanese sound test names run 7E MUON to 9F GAME OVER", R)
+    "Plays once under the Japanese intro story ($89D237), no loop, about 77 s. The other 33 tracks are byte for byte the same, and so are the sound driver and samples (each track's upload stream from the pointer tables JP $80B924, US $80B745 compared). Clip: the first 60 s, recorded from the Japanese intro in BizHawk with its sound effects stubbed (tools/emu/record_audio.py). Japanese sound test names run 7E MUON to 9F GAME OVER", R,
+    audio=["kirbybowl/opening_demo.mp3"])
 add("Region check", "Each cart shows the \"not designed for your Super Famicom\" screen on the other system", ["US", "EU"], "new", "code",
     "The boot's PAL test at $80813B is BEQ in one cart and BNE in the other (screen $868000). That one byte is why both protection checks' stored sums differ ($81801A, $878039). Header region byte 1 becomes 2", R)
 add("Re-timed for 50 Hz", "The European cart shortens the game's own waits, since the music is unchanged", ["US", "EU"], "new", "code",

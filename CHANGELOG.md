@@ -3,6 +3,15 @@
 Changes to the Kirby's Dream Course codes page and research notes.
 
 ## Unreleased
+- Practice codes: retry the hole from the one-player pause menu (four codes, US/Europe and Japan), and no life lost in
+  the King Dedede fight.
+- What each of the ten abilities does, with its speeds, gravity, friction and timers, and two slips in the code. The
+  random-number routine, its fixed seed and its callers; the ability roulette uses none.
+- Kirby's poses: a seven-frame animation of Kirby from behind that nothing asks for, and a sprite layout nothing points to.
+- OPENING DEMO recorded from the Japanese intro; the other 33 tracks checked byte for byte. The six medal messages and
+  the long draft shown in Mesen on both carts.
+- Prototype: its ball physics against Dream Course (`tools/tests/ph_trace.lua`): the same but for the wall bounce, how
+  bouncing ends, the spin and the fly-shot table; the older WELCOME's longer roll is its layout.
 - Kirby Bowl's text in English: the intro, all twenty DEMO PLAY lessons (with what the US captions cut), the pause
   menus, medal messages, the drafts, the closed notice (now shown in Mesen), the copier warning and the sound-test
   names. `tools/tx_text.py` decodes the Japanese text.

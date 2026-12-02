@@ -154,6 +154,53 @@
   "section": "Game Genie"
  },
  {
+  "code": "3C3A-4F23",
+  "effect": "No life lost in the King Dedede fight",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "87E8C7:EA, the fight's own life loss. With C2E5-4F64 and the official 82E2-4DD4, no life is ever lost. A separate event in the fight ($8788C2) still empties the lives. tools/tests/pr2_lives.lua",
+  "section": "Game Genie"
+ },
+ {
+  "code": "3CA3-4441",
+  "effect": "No life lost in the King Dedede fight",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "89C8E8:EA. With C264-4D01 and C265-44A1, no life is ever lost. tools/tests/pr2_lives.lua",
+  "section": "Game Genie"
+ },
+ {
+  "code": "8CEE-1D0D + 60EE-1D6D + 6DEE-1FDD + 0BEE-1F0D",
+  "effect": "Retry the hole: the one-player pause menu's COURSE SELECT SCREEN restarts the hole",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "80F1F1:BA 80F1F2:84 80F1F4:80 80F1F5:49: the option's return skips the lives reset and the course map. Shot 1 again, enemies reset, lives and tomatoes kept, earlier holes keep their scores; the course's play count goes up. tools/tests/pr2_retry.lua",
+  "section": "Game Genie",
+  "img": "retry_hole.png"
+ },
+ {
+  "code": "8A3D-CDA7 + 603D-CFD7 + 6D3D-CF67 + 093D-CFA7",
+  "effect": "Retry the hole: the one-player pause menu's \"back to course select\" restarts the hole",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "80EE03:BC 80EE04:84 80EE06:80 80EE07:45. tools/tests/pr2_retry.lua",
+  "section": "Game Genie"
+ },
+ {
   "code": "82AD-14AF",
   "effect": "The shot counter never goes up",
   "versions": [
@@ -798,6 +845,32 @@
   "img": "roulette.png"
  },
  {
+  "code": "What each ability does",
+  "effect": "Speeds, gravity, friction and timers of all ten, from the code, traced in Mesen",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Fireball dashes at 8000 for 20 frames; Wheel holds 6000 with no friction; UFO holds 1800 on 615 frames of fuel; Hi-Jump relaunches at power 11A9; Stone and Needle stop the ball; Tornado lifts it at 3000 with gravity -32; Spark lowers friction by a sixth; Freeze leaves the physics alone. Tables $80DB6D (slope), $80DC1D (gravity), $80DC49 (friction), $80DD8B-$80DED1 (terrain ignored). Two slips: Needle in the air $82CACF writes the height to the wrong word, the UFO height test $82D257 reads $DA06 for $DA08. tools/tests/ab_phys.lua",
+  "section": "How it plays"
+ },
+ {
+  "code": "Random numbers",
+  "effect": "One routine with a fixed seed; it steps only when called, and the roulette does not use it",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "$8087DD (Japan $8087DF), seeded $79=$0701 $7B=$0001 at boot and reset, first values 00 70 44 F0. Most game frames make no call (tools/tests/rn_calls.lua); bursts, the map, enemy movement and Dedede use it. Demos carry their own state. The roulette is a counter: the frame A is pressed decides it",
+  "section": "How it plays"
+ },
+ {
   "code": "Ability values $0C-$15",
   "effect": "Not abilities: Kirby stays plain and the HUD shows a Kirby face instead of an icon",
   "versions": [
@@ -1276,6 +1349,20 @@
   ]
  },
  {
+  "code": "Kirby from behind",
+  "effect": "A seven-frame animation of Kirby turning and swaying, seen from behind, that no dance or scene asks for",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Pose group 4 (directory $87DB32, Japan $87D1B1), poses 0 and 2 and the first set of 1 and 3, graphics $8EAFC6-$8EB7A6; the dances ($85CDDC) ask only for poses 1 and 3, sets 1-6. Drawn in place of DANCE01's first pose (tools/tests/ps_render.lua). Also a sprite layout nothing points to, $899684 (Japan $8B9CC0): player 2's frame 8 reading player 1's priority word",
+  "section": "Unused content",
+  "img": "pose_unused.png"
+ },
+ {
   "code": "Title jingle BYOON",
   "effect": "Track $81 has no request in the US and European carts",
   "versions": [
@@ -1365,8 +1452,21 @@
   ],
   "status": "known",
   "verified": "code",
-  "note": "$84F383-$84F4E5, after the six in use (table $84F05E). Read from the data",
+  "note": "$84F383-$84F4E5, after the six in use (table $84F05E). The long one shown in Mesen (see Medal messages on screen)",
   "section": "Unused content"
+ },
+ {
+  "code": "Medal messages on screen",
+  "effect": "All six medal messages shown on both carts, and the long Japanese draft in the same box",
+  "versions": [
+   "US",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "A real clear of course 1 with the medal test forced to each message (83F98B:80, 83F990:A9 0i 00 80 50; Japan $84EF0F). The draft, pointed to by 84F05E:A7 84F05F:F3, shows whole, one row higher. tools/tests/md_medal.lua",
+  "section": "Unused content",
+  "img": "medal_msgs_jp.png"
  },
  {
   "code": "Japan only: spare intro lines",
@@ -1438,6 +1538,17 @@
   "note": "tools/tests/tee_shot.lua AIM=8; aimed beside the steps (AIM=0) the two runs match frame for frame",
   "section": "Unused content",
   "img": "tee_welcome_play.png"
+ },
+ {
+  "code": "Ball physics against Dream Course",
+  "effect": "The same physics: gravity, friction, slope pull and ground bounce are the same numbers, and a traced roll matches Dream Course to the fraction",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Changed: walls bounce at 0.5 (US 0.65), bouncing stops when a hop is under 5 updates (US 16), a different spin, no fly-shot power table, no per-ability rows. Early in a shot the prototype runs several physics updates per video frame. The older WELCOME's longer roll is its layout: its step-strip cells halve the speed at each landing. tools/tests/ph_trace.lua, docs/tee.md",
+  "section": "Unused content"
  },
  {
   "code": "Master's overview copies",
@@ -1534,8 +1645,11 @@
   ],
   "status": "new",
   "verified": "code",
-  "note": "The other 33 tracks are byte for byte the same. Japanese sound test names run 7E MUON to 9F GAME OVER",
-  "section": "Region differences"
+  "note": "Plays once under the Japanese intro story ($89D237), no loop, about 77 s. The other 33 tracks are byte for byte the same, and so are the sound driver and samples (each track's upload stream from the pointer tables JP $80B924, US $80B745 compared). Clip: the first 60 s, recorded from the Japanese intro in BizHawk with its sound effects stubbed (tools/emu/record_audio.py). Japanese sound test names run 7E MUON to 9F GAME OVER",
+  "section": "Region differences",
+  "audio": [
+   "kirbybowl/opening_demo.mp3"
+  ]
  },
  {
   "code": "Region check",
