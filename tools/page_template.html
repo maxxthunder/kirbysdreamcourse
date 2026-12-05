@@ -239,7 +239,7 @@ try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) fo
     <summary>Where these come from</summary>
     <p>Each cart was disassembled and its code read; the codes and most findings were then run in an emulator (Mesen 2),
       often with test scripts that drive the game. Cards marked ★ New are not in the saved prior art.</p>
-    <p>Addresses, method and more screenshots are in the research notes: <a href="docs/kdc.md">docs/kdc.md</a> (the retail carts) and
+    <p>Addresses, method and more screenshots are in the research notes: <a href="docs/kdc.md">docs/kdc.md</a> (the retail carts: codes, then <a href="docs/kdc_play.md">how it plays</a>, <a href="docs/kdc_hidden.md">debug and unused content</a>, <a href="docs/kdc_text.md">Kirby Bowl's text</a> and <a href="docs/kdc_regions.md">region differences</a>) and
       <a href="docs/tee.md">docs/tee.md</a> (the prototype). IPS patches are in <a href="patches/">patches/</a>.</p>
     <p class="hint legend" id="legend"></p>
   </details>
@@ -324,7 +324,7 @@ function pick(v, scroll) {
 }
 
 // ---------- cards ----------
-const thumb = e => e.img ? `<button type="button" class="thumb" data-img="${esc(e.img)}" data-cap="${esc(e.effect)}"><img src="docs/img/${esc(e.img)}" alt="${esc(e.effect)}" loading="lazy"></button>` : "";
+const thumb = e => e.img ? `<button type="button" class="thumb" data-img="${esc(e.img)}" data-cap="${esc(e.effect)}"><img src="docs/img/${esc(e.thumb || e.img)}" alt="${esc(e.effect)}" loading="lazy"></button>` : "";
 // recordings (docs/audio/<path>.mp3), one button each, labelled by file name
 const clips = e => e.audio ? `<div class="clips">${e.audio.map(f => `<button type="button" class="clip" data-src="docs/audio/${esc(f)}" aria-pressed="false">` +
   `<i class="fa-solid fa-play" aria-hidden="true"></i>${esc(f.split("/").pop().replace(/\.mp3$/, "").replace(/_/g, " "))}</button>`).join("")}</div>` : "";
@@ -434,11 +434,11 @@ $("s_table").onclick = e => { const b = e.target.closest("button[data-f]"); if (
 
 // IPS patcher: the dumps each patch was made and checked for (CRC32 of the ROM without a copier header)
 const DUMPS = {
-  DF8153D9: ["Kirby's Dream Course (USA)", ["kdc_unlock_all", "kdc_debug_mapselect", "kdc_wobble"]],
-  "995CC0A3": ["Kirby's Dream Course (Europe)", ["kdc_unlock_all", "kdc_debug_mapselect_eu", "kdc_wobble"]],
-  C593EB79: ["Kirby's Dream Course (USA, Europe) (Switch Online)", ["kdc_unlock_all", "kdc_wobble"]],
-  "2A24FC9B": ["Kirby Bowl (Japan)", ["kirbybowl_unlock_all", "kirbybowl_debug", "kirbybowl_old2p", "kirbybowl_flightrec"]],
-  E8559141: ["Kirby Bowl (Japan) (Switch Online)", ["kirbybowl_unlock_all", "kirbybowl_debug", "kirbybowl_old2p", "kirbybowl_flightrec"]],
+  DF8153D9: ["Kirby's Dream Course (USA)", ["kdc_unlock_all", "kdc_debug_mapselect", "kdc_wobble", "kdc_practice"]],
+  "995CC0A3": ["Kirby's Dream Course (Europe)", ["kdc_unlock_all", "kdc_debug_mapselect_eu", "kdc_wobble", "kdc_practice"]],
+  C593EB79: ["Kirby's Dream Course (USA, Europe) (Switch Online)", ["kdc_unlock_all", "kdc_wobble", "kdc_practice"]],
+  "2A24FC9B": ["Kirby Bowl (Japan)", ["kirbybowl_unlock_all", "kirbybowl_debug", "kirbybowl_old2p", "kirbybowl_flightrec", "kirbybowl_practice", "kirbybowl_draft_medal"]],
+  E8559141: ["Kirby Bowl (Japan) (Switch Online)", ["kirbybowl_unlock_all", "kirbybowl_debug", "kirbybowl_old2p", "kirbybowl_flightrec", "kirbybowl_practice", "kirbybowl_draft_medal"]],
 };
 const UNLOCK = "Unlock everything: map select, sound room, dance select, extra courses, every course open";
 const MAPSEL = "The Japanese debug map select and sound test, ported; the course select opens it (the ROM grows to 2 MB)";
@@ -446,6 +446,9 @@ const PATCH_INFO = { kdc_unlock_all: UNLOCK, kirbybowl_unlock_all: UNLOCK, kdc_d
   kirbybowl_debug: "Start during play opens the debug menu; the course select is the map select and sound test",
   kdc_wobble: "The uncalled ball wobble wired back in: Kirby drifts at random and the shot never ends",
   kirbybowl_old2p: "Five 2P holes get the older enemy layouts left in the cart",
+  kdc_practice: "Practice: no life is ever lost, and the pause menu's COURSE SELECT SCREEN restarts the hole",
+  kirbybowl_practice: "Practice: no life is ever lost, and the pause menu's back-to-course-select restarts the hole",
+  kirbybowl_draft_medal: "The long draft medal message shows for gold on every course",
   kirbybowl_flightrec: "FLIGHT REC. works: it records each hole into work RAM and USER DEMO plays it as the title demo; tick kirbybowl_debug too, for the menu" };
 const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ c >>> 1 : c >>> 1; t[n] = c >>> 0; }
   return b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = t[(c ^ b[i]) & 255] ^ c >>> 8; return (c ^ 0xFFFFFFFF) >>> 0; }; })();

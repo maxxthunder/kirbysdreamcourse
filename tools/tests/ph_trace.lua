@@ -18,7 +18,7 @@ emu.addMemoryCallback(function() if not on or n >= (LEN or 400) then return end
   local vx, vy = s16(rw(A.vx)), s16(rw(A.vy))
   if not done and (vx ~= 0 or vy ~= 0) then done = true
     print(string.format('launch v %d %d %d dir %d', vx, vy, s16(rw(A.vz)), rw(A.dir)),
-      tee and string.format('set C855 %d power C87B %04X spin 9F47 %04X %04X %04X C887 %d', rw(0xC855), rw(0xC87B), rw(0x9F47), rw(0x9F49), rw(0x9F4B), rw(0xC887))
+      tee and string.format('set C855 %d power C87B %04X spin 9F47 %04X %04X %04X C887 %d C919 %d', rw(0xC855), rw(0xC87B), rw(0x9F47), rw(0x9F49), rw(0x9F4B), rw(0xC887), rw(0xC919))
           or string.format('power 6ADC %04X spin D9CC %04X D9CE %04X D9D0 %04X', rw(0x6ADC), rw(0xD9CC), rw(0xD9CE), rw(0xD9D0)))
     if SPEED then local m = math.sqrt(vx * vx + vy * vy) vx, vy = math.floor(vx * SPEED / m + 0.5), math.floor(vy * SPEED / m + 0.5)
       emu.writeWord(A.vx, vx & 0xFFFF, W) emu.writeWord(A.vy, vy & 0xFFFF, W) emu.writeWord(A.vz, 0, W)
@@ -28,9 +28,18 @@ emu.addMemoryCallback(function() if not on or n >= (LEN or 400) then return end
   n = n + 1
   print(string.format('P %d f %d x %04X.%04X y %04X.%04X z %04X.%04X v %d %d %d sp %.0f shape %d terr %d fr %04X air %d',
     n, frame, rw(A.x), rw(A.xf), rw(A.y), rw(A.yf), rw(A.z), rw(A.zf), vx, vy, s16(rw(A.vz)), math.sqrt(vx * vx + vy * vy),
-    rw(A.shape), rw(A.terr), rw(A.fr), rw(A.air))) end,
+    rw(A.shape), rw(A.terr), rw(A.fr), rw(A.air)),
+    tee and string.format('buf %d shown %d stop %d', rw(0x9FC7), rw(0x9FC9), s16(rw(0xC7F3))) or '') end,
   emu.callbackType.exec, hook, hook, emu.cpuType.snes, P)
 if tee then
+  -- SPIN=0..4: the spin meter's stop ($C919: +20 +10 0 -10 -20 sideways, table $82861C) forced when $80F594 sets the spin
+  if SPIN then emu.addMemoryCallback(function() emu.writeWord(0xC919, SPIN, W) end,
+    emu.callbackType.exec, 0x075A1, 0x075A1, emu.cpuType.snes, P) end
+  -- SET=0..2: the physics set ($C855, $C857 = 2 * it) forced whenever $808DF4 loads it
+  if SET then emu.addMemoryCallback(function() emu.writeWord(0xC855, SET, W) emu.writeWord(0xC857, SET * 2, W) end,
+    emu.callbackType.exec, 0x00E06, 0x00E06, emu.cpuType.snes, P) end
+  emu.addMemoryCallback(function(a, v) print(string.format('C855 write %d at f %d pc %06X', v, frame, emu.getState()['cpu.k'] * 0x10000 + emu.getState()['cpu.pc'])) end,
+    emu.callbackType.write, 0x7EC855, 0x7EC855, emu.cpuType.snes)
   local hd = false
   emu.addMemoryCallback(function() if not hd then hd = true emu.writeWord(0x9E0D, (HOLE or 1) - 1, W)
     if CLASS then emu.writeWord(0x9E07, CLASS, W) end end end,

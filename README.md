@@ -1,7 +1,8 @@
 # Kirby's Dream Course / Kirby Bowl: codes and secrets
 
 Read from the code of the US, European and Japanese Super NES carts and tested in Mesen 2.
-Full notes: [docs/kdc.md](docs/kdc.md). Codes as data: [docs/kdc_codes.json](docs/kdc_codes.json).
+Full notes: [docs/kdc.md](docs/kdc.md) (codes, with links to the other parts: how it plays, debug and unused content,
+Kirby Bowl's text in English, region differences). Codes as data: [docs/kdc_codes.json](docs/kdc_codes.json).
 
 - ★ **Soft reset:** hold L + R + Select + Start during play (all three carts).
 - ★ **Unlock everything:** `6DAD-4761` `6DA7-4FA1` (map select, sound room, dance select, extra courses) and
@@ -23,7 +24,8 @@ Full notes: [docs/kdc.md](docs/kdc.md). Codes as data: [docs/kdc_codes.json](doc
   that, wired up, records a shot and replays it; the other debug flags are read by nothing in play. Ability values `$0C`–`$15` show the HUD's Kirby faces.
 - ★ **The uncalled number read-out works** when wired into the frame routine. The European cart's 4 → 5 is the
   camera's speed limit.
-- ★ **IPS patches** in `patches/`: unlock everything (US/Europe and Japan) and the Japanese debug menu.
+- ★ **IPS patches** in `patches/`: unlock everything (US/Europe and Japan), the Japanese debug menu, practice (no life
+  lost, retry the hole) and Kirby Bowl's long draft medal message.
 - ★ **Hold Y + B on OK** when naming a new member: saved, back to the members list instead of the course map.
 - ★ **Japanese debug menu without a patch:** `A487-44D0` `E787-4400` `6687-4460` make Start open it.
 - ★ **Japanese map select and sound test:** `0F3E-1F67` `3F3E-1FA7` replace the course select.
@@ -51,10 +53,13 @@ Full notes: [docs/kdc.md](docs/kdc.md). Codes as data: [docs/kdc_codes.json](doc
   three unused water codes that freeze the game.
 - ★ **Kirby Bowl's text in English**, next to the US wording: the intro, the twenty DEMO PLAY lessons (the US captions
   cut several details), the pause menus, medal messages and leftovers.
+- ★ **The European cart's ball was not re-timed for 50 Hz:** every shot takes 1.2 times as long in real time.
 - ★ **Practice codes:** retry the hole from the pause menu, and no life lost in the King Dedede fight (with the two
   older codes, no life is ever lost).
 - ★ **What each ability does**, with its numbers; **random numbers** from a fixed seed, and the ability roulette uses none.
-- ★ **Kirby seen from behind:** a seven-frame turning animation nothing asks for, and a sprite layout nothing points to.
+  King Dedede doesn't either (only his minions' order); a safe "counter random" code (a constant hangs the 2P dice).
+- ★ **A Kirby sprite layout nothing points to.** (Kirby seen from behind, which the dances never ask for, turned out to
+  be the course 3 and 5 intros.)
 - ★ **OPENING DEMO** (Japan only) as a clip; the other 33 tracks are byte for byte the same. The medal messages and
   the long draft shown on screen.
 - ★ **Patches for Kirby Bowl:** the old 2P enemy layouts (`kirbybowl_old2p.ips`) and a working FLIGHT REC. demo
@@ -70,7 +75,8 @@ ball roll further, except the attract demo's hole, with the main classes' overvi
 with small layouts but no tee, which crash, ★ a switched-off camera dead zone, ★ a second L + R + Select + Start that
 fully restarts the game, ★ the soft reset, which here returns to the class select, and ★ codes for max power and any
 class. ★ Its ball physics are Dream Course's (a traced roll matches to the fraction) except the wall bounce, how bouncing
-ends and the spin; the older WELCOME rolls further because of its layout. None of its 80 holes made it into Dream Course.
+ends and the spin; the older WELCOME rolls further because of its layout. ★ A hidden SELECT BALL row (NORMAL / SUPER) in the shot menu,
+reachable with `DD30-17A3`, and a 120-update look-ahead behind every shot. None of its 80 holes made it into Dream Course.
 
 Codes page: `index.html`, one card per code or finding for each cart (US, Europe, Japan, prototype) with screenshots, a search box and patch downloads, plus a save editor, an IPS patcher and a Game Genie converter that
 run in the browser (works offline and installs as an app; built by `python tools/build_codes.py` then `python tools/build_page.py`; `node tools/check_page.mjs` checks it).

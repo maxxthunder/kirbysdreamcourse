@@ -1,4 +1,4 @@
-"""Write docs/kdc_codes.json (the code list of docs/kdc.md as data).  python tools/build_codes.py"""
+"""Write docs/kdc_codes.json (the code list of the notes, docs/kdc*.md, as data).  python tools/build_codes.py"""
 import json, os
 from gg import encode
 
@@ -8,7 +8,8 @@ C = []
 def add(code, effect, versions, status, verified, note, section, img=None, patch=None, audio=None):
     """audio: clip paths relative to docs/audio, e.g. ["kdc/byoon.mp3"]"""
     C.append(dict(code=code, effect=effect, versions=versions, status=status, verified=verified, note=note, section=section,
-                  **({"img": img} if img else {}), **({"patch": patch} if patch else {}), **({"audio": audio} if audio else {})))
+                  **({"img": img} if img else {}),
+                  **({"thumb": "thumbs/" + img} if img and os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "img", "thumbs", img)) else {}), **({"patch": patch} if patch else {}), **({"audio": audio} if audio else {})))
 
 
 ALL = ["US", "EU", "JP"]
@@ -36,6 +37,13 @@ add("0F3E-1F67 + 3F3E-1FA7", "The course select becomes the map select and sound
 G = "Game Genie"
 add("C2E5-4F64", "No life lost when the tomatoes run out", ["US", "EU"], "new", "mesen", "80F876:AD", G)
 add("C264-4D01", "No life lost when the tomatoes run out", ["JP"], "new", "mesen", "818821:AD", G)
+add("C26D-4764 + 586D-47A4 + DD6F-4DD4 + 6D6F-4D04", "Counter random: the random numbers become a plain repeating sequence, and nothing hangs", ["US", "EU"], "new", "mesen",
+    "80880E:AD 80880F:7B 808810:00 808811:80: the routine returns its step byte $7B. A constant hangs the 2P ORDER screen ($83DBD1 draws forever for a free slot); this one passes every retry loop. Run on the title, 1P, the Dedede fight and 2P. Dice stopped on the same frame always tie. tools/tests/rn_sites.lua, rn_dice.lua", G)
+add("C26F-4DD4 + 586F-4D04 + DD6F-4D64 + 6D6F-4DA4", "Counter random: the random numbers become a plain repeating sequence, and nothing hangs", ["JP"], "new", "mesen",
+    "808810:AD 808811:7B 808812:00 808813:80. Run in a 1P game and a 2P game up to ORDER", G)
+add("CB61-C4B3", "King Dedede's right-hand minion always comes out first", ["US", "EU"], "new", "mesen",
+    "878A6A:A9: when both minion slots are empty the pick is no longer random. Dedede himself uses no random numbers: his path is the same whatever the state. tools/tests/rn_dd.lua", G, "rng_dedede.png")
+add("CBB8-CDC5", "King Dedede's right-hand minion always comes out first", ["JP"], "new", "code", "899EB2:A9, the same byte as the US code; not run", G)
 add("3C3A-4F23", "No life lost in the King Dedede fight", ["US", "EU"], "new", "mesen", "87E8C7:EA, the fight's own life loss. With C2E5-4F64 and the official 82E2-4DD4, no life is ever lost. A separate event in the fight ($8788C2) still empties the lives. tools/tests/pr2_lives.lua", G)
 add("3CA3-4441", "No life lost in the King Dedede fight", ["JP"], "new", "mesen", "89C8E8:EA. With C264-4D01 and C265-44A1, no life is ever lost. tools/tests/pr2_lives.lua", G)
 add("8CEE-1D0D + 60EE-1D6D + 6DEE-1FDD + 0BEE-1F0D", "Retry the hole: the one-player pause menu's COURSE SELECT SCREEN restarts the hole", ["US", "EU"], "new", "mesen", "80F1F1:BA 80F1F2:84 80F1F4:80 80F1F5:49: the option's return skips the lives reset and the course map. Shot 1 again, enemies reset, lives and tomatoes kept, earlier holes keep their scores; the course's play count goes up. tools/tests/pr2_retry.lua", G, "retry_hole.png")
@@ -79,6 +87,15 @@ add("IPS patch", "The Japanese debug map select and sound test, ported; the cour
 add("IPS patch", "The uncalled ball wobble wired back in: Kirby drifts at random and the shot never ends", ["US", "EU"], "new", "mesen",
     "Needs a stub in free ROM, so no Game Genie code. tools/tests/wobble.lua", "Patches", patch="kdc_wobble.ips")
 P = "Patches"
+add("IPS patch", "Practice: no life is ever lost, and the pause menu's COURSE SELECT SCREEN restarts the hole", ["US", "EU"], "new", "mesen",
+    "The no-life codes C2E5-4F64, 82E2-4DD4 and 3C3A-4F23 and the four retry codes in one patch; also for the Switch Online dump. Run together in Mesen (tools/tests/pr2_retry.lua)", P,
+    "retry_hole.png", "kdc_practice.ips")
+add("IPS patch", "Practice: no life is ever lost, and the pause menu's \"back to course select\" restarts the hole", ["JP"], "new", "mesen",
+    "C264-4D01, C265-44A1, 3CA3-4441 and the four retry codes; also for the Switch Online dump. Run together in Mesen (tools/tests/pr2_retry.lua)", P,
+    None, "kirbybowl_practice.ips")
+add("IPS patch", "The long draft medal message back in: it shows for gold on every course", ["JP"], "new", "mesen",
+    "Two bytes: table entry $84F062 points at the draft $84F3A7 (\"...EXTRA can now be played in MAP SELECT too\"). Also for the Switch Online dump. tools/tests/md_medal.lua with the patch bytes", P,
+    "medal_msgs_jp.png", "kirbybowl_draft_medal.ips")
 add("IPS patch", "Every medal unlock and every course open", ["US", "EU"], "new", "mesen",
     "Same bytes as the unlock codes; the protection checksum is left alone. Made and checked by tools/make_ips.py; works on the US, European and Switch Online dumps. Booted in Mesen", P,
     "unlock_map.png", "kdc_unlock_all.ips")
@@ -127,7 +144,7 @@ add("The ability roulette", "An enemy of type $57 starts a roulette; A stops it 
 add("What each ability does", "Speeds, gravity, friction and timers of all ten, from the code, traced in Mesen", ALL, "new", "mesen",
     "Fireball dashes at 8000 for 20 frames; Wheel holds 6000 with no friction; UFO holds 1800 on 615 frames of fuel; Hi-Jump relaunches at power 11A9; Stone and Needle stop the ball; Tornado lifts it at 3000 with gravity -32; Spark lowers friction by a sixth; Freeze leaves the physics alone. Tables $80DB6D (slope), $80DC1D (gravity), $80DC49 (friction), $80DD8B-$80DED1 (terrain ignored). Two slips: Needle in the air $82CACF writes the height to the wrong word, the UFO height test $82D257 reads $DA06 for $DA08. tools/tests/ab_phys.lua", H)
 add("Random numbers", "One routine with a fixed seed; it steps only when called, and the roulette does not use it", ALL, "new", "mesen",
-    "$8087DD (Japan $8087DF), seeded $79=$0701 $7B=$0001 at boot and reset, first values 00 70 44 F0. Most game frames make no call (tools/tests/rn_calls.lua); bursts, the map, enemy movement and Dedede use it. Demos carry their own state. The roulette is a counter: the frame A is pressed decides it", H)
+    "$8087DD (Japan $8087DF), seeded $79=$0701 $7B=$0001 at boot and reset, first values 00 70 44 F0. Most game frames make no call (tools/tests/rn_calls.lua); star bursts, the map, the 2P ORDER dice and which of Dedede's minions comes out use it, Dedede himself does not. Demos carry their own state. The roulette is a counter: the frame A is pressed decides it", H)
 add("Ability values $0C-$15", "Not abilities: Kirby stays plain and the HUD shows a Kirby face instead of an icon", ALL, "new", "mesen",
     "$80C840 treats $0E and $10 as special states and ignores the rest; the table at $849E07 uses $0C-$17 for faces. $16 and up hang the game on purpose ($80C843). Run through the Stone demo with each value (tools/tests/ability.lua); $12 shows the same face as $0C",
     H, "hud_faces.png")
@@ -222,8 +239,8 @@ add("Japan only: a second GAME END", "Entry $15 of the game-over object's table 
 add("Sound effects nothing requests", "Five effects have no request anywhere: BUTUKAR2, DE TOBI, SELECT STOP, SPIN Y and SPIN Y2", ALL, "new", "code",
     "Effects $0A, $12, $56, $5D, $5E (names from the Japanese sound test, $88E818). The SOUND ROOM can still play them; a scripted run requested every effect and track (tools/emu/cov.lua MODE=\"sound\"), not listened to. A missed table is not ruled out. Clips: recorded from the US cart in BizHawk, each requested through $80B542 by a stub in place of the title's music request (tools/emu/record_audio.py)", N,
     audio=["kdc/butukar2.mp3", "kdc/de_tobi.mp3", "kdc/select_stop.mp3", "kdc/spin_y.mp3", "kdc/spin_y2.mp3"])
-add("Kirby from behind", "A seven-frame animation of Kirby turning and swaying, seen from behind, that no dance or scene asks for", ALL, "new", "mesen",
-    "Pose group 4 (directory $87DB32, Japan $87D1B1), poses 0 and 2 and the first set of 1 and 3, graphics $8EAFC6-$8EB7A6; the dances ($85CDDC) ask only for poses 1 and 3, sets 1-6. Drawn in place of DANCE01's first pose (tools/tests/ps_render.lua). Also a sprite layout nothing points to, $899684 (Japan $8B9CC0): player 2's frame 8 reading player 1's priority word", N, "pose_unused.png")
+add("Kirby sprite layout nothing points to", "A layout between player 1's frames 8 and 9 that no frame table uses", ALL, "new", "code",
+    "$899684 (Japan $8B9CC0): player 2's frame 8 byte for byte, but reading player 1's priority word. Not drawn, since it would show player 2's tiles. Kirby's from-behind animation, which the pose groups never ask for, is used by the course 3 and 5 intros (tools/tests/ps_p86.lua)", N)
 add("Title jingle BYOON", "Track $81 has no request in the US and European carts", ALL, "known", "code",
     "The Japanese cart requests it at $889D18. Clip: the US cart's title asking for $81 instead of $82, recorded in BizHawk (tools/emu/record_audio.py)", N, audio=["kdc/byoon.mp3"])
 add("Debug map select screen", "The US and European carts still hold the Japanese debug map select's screen, though its code is gone", ["US", "EU"], "new", "mesen",
@@ -256,7 +273,11 @@ add("Older WELCOME in every extra hole", "Each extra hole stores its own copy of
 add("The older WELCOME plays differently", "A shot up the steps stops at their top on WELCOME but rolls about two squares further on the copy", ["TEE"], "new", "mesen",
     "tools/tests/tee_shot.lua AIM=8; aimed beside the steps (AIM=0) the two runs match frame for frame", N, "tee_welcome_play.png")
 add("Ball physics against Dream Course", "The same physics: gravity, friction, slope pull and ground bounce are the same numbers, and a traced roll matches Dream Course to the fraction", ["TEE"], "new", "mesen",
-    "Changed: walls bounce at 0.5 (US 0.65), bouncing stops when a hop is under 5 updates (US 16), a different spin, no fly-shot power table, no per-ability rows. Early in a shot the prototype runs several physics updates per video frame. The older WELCOME's longer roll is its layout: its step-strip cells halve the speed at each landing. tools/tests/ph_trace.lua, docs/tee.md", N)
+    "Changed: walls bounce at 0.5 (US 0.65), bouncing stops when a hop is under 5 updates (US 16), a different spin, no fly-shot power table, no per-ability rows. Early in a shot the prototype plays the ball ahead with no frame wait (a look-ahead for the camera). The older WELCOME's longer roll is its layout: its step-strip cells halve the speed at each landing. tools/tests/ph_trace.lua, docs/tee.md", N)
+add("DD30-17A3", "The shot menu opens on a hidden SELECT BALL row: NORMAL or SUPER, a ball that stops where it lands", ["TEE"], "new", "mesen",
+    "83E94F:00. The row stores $C855 (NORMAL 1, SUPER 0) but the cursor can never reach it: $83E948 clears $EAFC, which it needs. Needs a SPECIAL in hand (the menu opens on hole 1). SUPER: friction 1400, along-bounce 0.30. A third set nothing picks lands flat with no hop. tools/tests/ph_c855.lua, ph_trace.lua SET=0..2", G, "tee_select_ball.png")
+add("DFEA-3FAF", "No look-ahead: the ball moves from the first frame", ["TEE"], "new", "mesen",
+    "80F7C7:01. The prototype plays each shot 120 updates ahead with no frame wait (so the camera knows where the ball ends up), then shows it 120 behind; this makes the look-ahead 1. Every position is the same. tools/tests/ph_trace.lua", G)
 add("Master's overview copies", "The extra slots store copies of Master's overviews that nothing shows", ["TEE"], "new", "mesen",
     "The copies match Master's own (from $8DA742) byte for byte, so nothing new is in them. With POKE=\"85D89E:B3,85D89F:87,85D8A0:8F\" (CLASS=7 HOLE=2, tools/tests/tee_holes.lua) the intro shows Master hole 2. Marker positions ($85D8E9, $85D989) follow the stored order, so they sit wrong on Extra.2-4",
     N, "tee_master_copy.png")
@@ -277,6 +298,8 @@ add("SPECIAL THANKS page", "The US and European staff roll add a SPECIAL THANKS 
 add("OPENING DEMO track", "The Japanese cart has 34 tracks; the others lack OPENING DEMO ($83), so later numbers are one lower", ALL, "new", "code",
     "Plays once under the Japanese intro story ($89D237), no loop, about 77 s. The other 33 tracks are byte for byte the same, and so are the sound driver and samples (each track's upload stream from the pointer tables JP $80B924, US $80B745 compared). Clip: the first 60 s, recorded from the Japanese intro in BizHawk with its sound effects stubbed (tools/emu/record_audio.py). Japanese sound test names run 7E MUON to 9F GAME OVER", R,
     audio=["kirbybowl/opening_demo.mp3"])
+add("The ball was not re-timed for 50 Hz", "Every shot and ability takes 1.2 times as long in real time on the European cart", ["US", "EU"], "new", "mesen",
+    "The ball's per-frame physics are the US numbers (traced: same speeds, gravity and timers per frame), while the enemy scripts were sped up. UFO fuel lasts 12.3 s against 10.25 s. The abilities, practice codes, physics and tomato codes, medal messages and random numbers all run on the European cart as on the US one. tools/tests/ab_phys.lua", R)
 add("Region check", "Each cart shows the \"not designed for your Super Famicom\" screen on the other system", ["US", "EU"], "new", "code",
     "The boot's PAL test at $80813B is BEQ in one cart and BNE in the other (screen $868000). That one byte is why both protection checks' stored sums differ ($81801A, $878039). Header region byte 1 becomes 2", R)
 add("Re-timed for 50 Hz", "The European cart shortens the game's own waits, since the music is unchanged", ["US", "EU"], "new", "code",
@@ -331,16 +354,16 @@ add("No hole kept from the prototype", "None of the prototype's 80 hole layouts 
 add("FLIGHT REC. (debug menu)", "Turns on a demo recorder left in uncalled code: wired up, it records a shot to battery RAM and USER DEMO replays it", ["JP"], "new", "mesen",
     "$81D65C-$81D80D, reading $701B48. Its start-word list has stale US addresses (fixed with 81D6F8:5C 81D6FA:60 81D700:5A 81D7D5:43 81D7D6:D4) and its buffer $70:2000 mirrors onto the member files. tools/tests/sv_flightrec.lua", "Debug features", "flightrec_jp.png")
 add("Action Replay 7000100F 70001100 70001A0F 70001B00 70021A03 ... 70020EA5 70020F13 (22 codes)", "A complete save: every course and the extra game done, gold on all 16, so every unlock shows", ["US", "EU"], "new", "mesen",
-    "For a freshly made file 1 only; boot once with them, then take them off. Full list in docs/kdc.md; tools/sv_save.py writes the same into a .srm. tools/tests/sv_complete.lua", "Unlocks", "complete_save.png")
+    "For a freshly made file 1 only; boot once with them, then take them off. Full list in docs/kdc_play.md; tools/sv_save.py writes the same into a .srm. tools/tests/sv_complete.lua", "Unlocks", "complete_save.png")
 add("Action Replay 7000000F 70000100 70000A0F 70000B00 70020A03 ... 7001FE96 7001FF13 (22 codes)", "A complete save: every course and the extra game done, gold on all 16, so every unlock shows", ["JP"], "new", "mesen",
-    "For a freshly made file 1 only; boot once with them, then take them off. Full list in docs/kdc.md; tools/sv_save.py writes the same into a .srm. tools/tests/sv_complete.lua", "Unlocks")
+    "For a freshly made file 1 only; boot once with them, then take them off. Full list in docs/kdc_play.md; tools/sv_save.py writes the same into a .srm. tools/tests/sv_complete.lua", "Unlocks")
 add("A save counter nothing reads", "The save keeps a count of files past course 8 at $1B3A (Japan $1B2A); it is written and never read", ALL, "new", "code",
-    "Empty files count too, since $9999 is past 8. The save's full layout is in docs/kdc.md", "Unused content")
+    "Empty files count too, since $9999 is past 8. The save's full layout is in docs/kdc_play.md", "Unused content")
 
 add("No par, and a score of 98 never shows", "A hole's score is the shots taken; the counter stops at 99 and 98 shots or more store 99", ALL, "new", "mesen",
     "$83D4F6 stores the shot counter $D82A less one, except 99. There is no par field and nothing compares against one: the medals are the only targets. tools/tests/sc_score.lua", "How it plays")
 add("Medal thresholds", "Each course's bronze, silver and gold are total-shot limits, 12 and 5 above gold (course 1: 26 / 19 / 14 or fewer)", ALL, "new", "mesen",
-    "Table $81C735 (Japan $88AAED), the same in all three carts; all 16 courses in docs/kdc.md. tools/scoring.py prints them", "How it plays")
+    "Table $81C735 (Japan $88AAED), the same in all three carts; all 16 courses in docs/kdc_play.md. tools/scoring.py prints them", "How it plays")
 add("Ranking ties", "A tie goes to the member who has played the course fewer times, and a new record beats a built-in entry on a full tie", ALL, "new", "mesen",
     "$81C9A9. The five built-in entries per course are named by pictures that look like Poppy Bros. Jr., Gordo, Bomber, Kirby and Meta Knight; none reaches gold", "How it plays", "ranking_pictures.png")
 add("Hole in one", "The only way to gain a life (up to 99)", ALL, "new", "mesen",
@@ -349,17 +372,17 @@ add("Player 1 gives up a 2P course", "From the code it counts as a draw, where p
     "The 2P pause menu's COURSE SELECT SCREEN ($81BE24) adds to $D7FE + ((turn x 2) XOR 2): player 2 giving up was run and gave P1 WIN; player 1's case lands on the draw tally", "How it plays")
 
 add("Kirby Bowl against the US cart", "The game plays the same: every hole, rule, medal table, demo and timing match; the title, intro, Japanese sentences and one track differ", ["US", "EU", "JP"], "new", "mesen",
-    "Byte and code comparison (tools/jpdiff.py, tools/codediff.py) and Mesen screens. Holes 8-2 and 8-6 are stored differently but play the same. Full list in docs/kdc.md", "Region differences", "jp_us_title.png")
+    "Byte and code comparison (tools/jpdiff.py, tools/codediff.py) and Mesen screens. Holes 8-2 and 8-6 are stored differently but play the same. Full list in docs/kdc_regions.md", "Region differences", "jp_us_title.png")
 add("The pause menus in Japanese", "Kirby Bowl's 1P menu: continue after all / back to course select / back to title; the 2P one says \"give up\". The US cart has CONTINUE / COURSE SELECT SCREEN / QUIT for both", ["US", "EU", "JP"], "new", "mesen",
     "Seen in Mesen (tools/tests/jd_menus.lua). The DEMO PLAY captions are Japanese too (kihon ruuru against Basic Rule)", "Region differences", "jp_us_pause.png")
 
 add("Terrain codes 60, 62, 63", "Three unused water codes freeze the game the moment the ball reaches them", ALL, "new", "mesen",
     "Their entry in the water-edge table $8283EE points at $82840E, a branch to itself. Written into hole 1's cells and shot over: the ball held still and the loop ran 8 million times. tools/tests/tr_terrain.lua", "Unused content", "terrain_water_hang.png")
 add("Every terrain code", "Sand, spikes, bumpers, arrows, dash tiles, jump strips, trampolines, walls, conveyors, switches, water; 27 codes no hole uses are plain ground", ALL, "new", "mesen",
-    "Handlers through $818136 (landing) and $818451 (rolling). The cup (08) is in no hole's data: it is written when the last enemy is beaten. Table in docs/kdc.md; tools/terrain.py", "How it plays")
+    "Handlers through $818136 (landing) and $818451 (rolling). The cup (08) is in no hole's data: it is written when the last enemy is beaten. Table in docs/kdc_play.md; tools/terrain.py", "How it plays")
 
 add("Kirby Bowl's text in English", "Every Japanese sentence translated, side by side with the US wording: the intro, all twenty DEMO PLAY lessons, the pause menus, medal messages, drafts and the closed notice", ["US", "EU", "JP"], "new", "mesen",
-    "Decoded with tools/tx_text.py (the font is $93886C). The US captions cut details: Stone on fly shots, how the spin marker works, the UFO's energy (became time); Burning became Fireball. Full tables in docs/kdc.md", "Region differences", "jp_us_demo_titles.png")
+    "Decoded with tools/tx_text.py (the font is $93886C). The US captions cut details: Stone on fly shots, how the spin marker works, the UFO's energy (became time); Burning became Fireball. Full tables in docs/kdc_text.md", "Region differences", "jp_us_demo_titles.png")
 add("DEMO PLAY captions", "The twenty lessons' titles and captions are one table, read by the caption object; the US one is longer only because English takes more bytes", ["US", "EU", "JP"], "new", "mesen",
     "$88D8EC (Japan $87DF1C): a pointer per demo, a first wait, then pages with their timings. Europe's is the US one: not re-timed for 50 Hz. The DEMO PLAY menu marks each demo once watched (save $1B3E-$1B56)", "Hidden screens", "demo_captions.png")
 add("Every dance is used", "Twelve course-clear dances, each a different pairing of three openings and four finishes; every step ran in Mesen", ALL, "new", "mesen",

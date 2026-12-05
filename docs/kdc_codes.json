@@ -115,7 +115,8 @@
   "verified": "mesen",
   "note": "81B038:28 81B039:AA 81B03A:80 (JSL $80AA28). A/B page, R/X and L/Y recolour, Up/Down scroll; L + R + Select + Start leaves it for the title. tools/tests/jp_viewer.lua",
   "section": "Debug features",
-  "img": "jp_viewer.png"
+  "img": "jp_viewer.png",
+  "thumb": "thumbs/jp_viewer.png"
  },
  {
   "code": "0F3E-1F67 + 3F3E-1FA7",
@@ -151,6 +152,53 @@
   "status": "new",
   "verified": "mesen",
   "note": "818821:AD",
+  "section": "Game Genie"
+ },
+ {
+  "code": "C26D-4764 + 586D-47A4 + DD6F-4DD4 + 6D6F-4D04",
+  "effect": "Counter random: the random numbers become a plain repeating sequence, and nothing hangs",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "80880E:AD 80880F:7B 808810:00 808811:80: the routine returns its step byte $7B. A constant hangs the 2P ORDER screen ($83DBD1 draws forever for a free slot); this one passes every retry loop. Run on the title, 1P, the Dedede fight and 2P. Dice stopped on the same frame always tie. tools/tests/rn_sites.lua, rn_dice.lua",
+  "section": "Game Genie"
+ },
+ {
+  "code": "C26F-4DD4 + 586F-4D04 + DD6F-4D64 + 6D6F-4DA4",
+  "effect": "Counter random: the random numbers become a plain repeating sequence, and nothing hangs",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "808810:AD 808811:7B 808812:00 808813:80. Run in a 1P game and a 2P game up to ORDER",
+  "section": "Game Genie"
+ },
+ {
+  "code": "CB61-C4B3",
+  "effect": "King Dedede's right-hand minion always comes out first",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "878A6A:A9: when both minion slots are empty the pick is no longer random. Dedede himself uses no random numbers: his path is the same whatever the state. tools/tests/rn_dd.lua",
+  "section": "Game Genie",
+  "img": "rng_dedede.png"
+ },
+ {
+  "code": "CBB8-CDC5",
+  "effect": "King Dedede's right-hand minion always comes out first",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "899EB2:A9, the same byte as the US code; not run",
   "section": "Game Genie"
  },
  {
@@ -634,6 +682,7 @@
   "note": "The ROM grows to 2 MB. tools/port_mapsel.py, tools/tests/us_mapsel_port.lua",
   "section": "Patches",
   "img": "us_mapsel_port.png",
+  "thumb": "thumbs/us_mapsel_port.png",
   "patch": "kdc_debug_mapselect.ips"
  },
  {
@@ -661,6 +710,45 @@
   "note": "Needs a stub in free ROM, so no Game Genie code. tools/tests/wobble.lua",
   "section": "Patches",
   "patch": "kdc_wobble.ips"
+ },
+ {
+  "code": "IPS patch",
+  "effect": "Practice: no life is ever lost, and the pause menu's COURSE SELECT SCREEN restarts the hole",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "The no-life codes C2E5-4F64, 82E2-4DD4 and 3C3A-4F23 and the four retry codes in one patch; also for the Switch Online dump. Run together in Mesen (tools/tests/pr2_retry.lua)",
+  "section": "Patches",
+  "img": "retry_hole.png",
+  "patch": "kdc_practice.ips"
+ },
+ {
+  "code": "IPS patch",
+  "effect": "Practice: no life is ever lost, and the pause menu's \"back to course select\" restarts the hole",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "C264-4D01, C265-44A1, 3CA3-4441 and the four retry codes; also for the Switch Online dump. Run together in Mesen (tools/tests/pr2_retry.lua)",
+  "section": "Patches",
+  "patch": "kirbybowl_practice.ips"
+ },
+ {
+  "code": "IPS patch",
+  "effect": "The long draft medal message back in: it shows for gold on every course",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Two bytes: table entry $84F062 points at the draft $84F3A7 (\"...EXTRA can now be played in MAP SELECT too\"). Also for the Switch Online dump. tools/tests/md_medal.lua with the patch bytes",
+  "section": "Patches",
+  "img": "medal_msgs_jp.png",
+  "patch": "kirbybowl_draft_medal.ips"
  },
  {
   "code": "IPS patch",
@@ -867,7 +955,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "$8087DD (Japan $8087DF), seeded $79=$0701 $7B=$0001 at boot and reset, first values 00 70 44 F0. Most game frames make no call (tools/tests/rn_calls.lua); bursts, the map, enemy movement and Dedede use it. Demos carry their own state. The roulette is a counter: the frame A is pressed decides it",
+  "note": "$8087DD (Japan $8087DF), seeded $79=$0701 $7B=$0001 at boot and reset, first values 00 70 44 F0. Most game frames make no call (tools/tests/rn_calls.lua); star bursts, the map, the 2P ORDER dice and which of Dedede's minions comes out use it, Dedede himself does not. Demos carry their own state. The roulette is a counter: the frame A is pressed decides it",
   "section": "How it plays"
  },
  {
@@ -882,7 +970,8 @@
   "verified": "mesen",
   "note": "$80C840 treats $0E and $10 as special states and ignores the rest; the table at $849E07 uses $0C-$17 for faces. $16 and up hang the game on purpose ($80C843). Run through the Stone demo with each value (tools/tests/ability.lua); $12 shows the same face as $0C",
   "section": "How it plays",
-  "img": "hud_faces.png"
+  "img": "hud_faces.png",
+  "thumb": "thumbs/hud_faces.png"
  },
  {
   "code": "Copy protection, first check",
@@ -1349,18 +1438,17 @@
   ]
  },
  {
-  "code": "Kirby from behind",
-  "effect": "A seven-frame animation of Kirby turning and swaying, seen from behind, that no dance or scene asks for",
+  "code": "Kirby sprite layout nothing points to",
+  "effect": "A layout between player 1's frames 8 and 9 that no frame table uses",
   "versions": [
    "US",
    "EU",
    "JP"
   ],
   "status": "new",
-  "verified": "mesen",
-  "note": "Pose group 4 (directory $87DB32, Japan $87D1B1), poses 0 and 2 and the first set of 1 and 3, graphics $8EAFC6-$8EB7A6; the dances ($85CDDC) ask only for poses 1 and 3, sets 1-6. Drawn in place of DANCE01's first pose (tools/tests/ps_render.lua). Also a sprite layout nothing points to, $899684 (Japan $8B9CC0): player 2's frame 8 reading player 1's priority word",
-  "section": "Unused content",
-  "img": "pose_unused.png"
+  "verified": "code",
+  "note": "$899684 (Japan $8B9CC0): player 2's frame 8 byte for byte, but reading player 1's priority word. Not drawn, since it would show player 2's tiles. Kirby's from-behind animation, which the pose groups never ask for, is used by the course 3 and 5 intros (tools/tests/ps_p86.lua)",
+  "section": "Unused content"
  },
  {
   "code": "Title jingle BYOON",
@@ -1547,8 +1635,31 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "Changed: walls bounce at 0.5 (US 0.65), bouncing stops when a hop is under 5 updates (US 16), a different spin, no fly-shot power table, no per-ability rows. Early in a shot the prototype runs several physics updates per video frame. The older WELCOME's longer roll is its layout: its step-strip cells halve the speed at each landing. tools/tests/ph_trace.lua, docs/tee.md",
+  "note": "Changed: walls bounce at 0.5 (US 0.65), bouncing stops when a hop is under 5 updates (US 16), a different spin, no fly-shot power table, no per-ability rows. Early in a shot the prototype plays the ball ahead with no frame wait (a look-ahead for the camera). The older WELCOME's longer roll is its layout: its step-strip cells halve the speed at each landing. tools/tests/ph_trace.lua, docs/tee.md",
   "section": "Unused content"
+ },
+ {
+  "code": "DD30-17A3",
+  "effect": "The shot menu opens on a hidden SELECT BALL row: NORMAL or SUPER, a ball that stops where it lands",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "83E94F:00. The row stores $C855 (NORMAL 1, SUPER 0) but the cursor can never reach it: $83E948 clears $EAFC, which it needs. Needs a SPECIAL in hand (the menu opens on hole 1). SUPER: friction 1400, along-bounce 0.30. A third set nothing picks lands flat with no hop. tools/tests/ph_c855.lua, ph_trace.lua SET=0..2",
+  "section": "Game Genie",
+  "img": "tee_select_ball.png"
+ },
+ {
+  "code": "DFEA-3FAF",
+  "effect": "No look-ahead: the ball moves from the first frame",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "80F7C7:01. The prototype plays each shot 120 updates ahead with no frame wait (so the camera knows where the ball ends up), then shows it 120 behind; this makes the look-ahead 1. Every position is the same. tools/tests/ph_trace.lua",
+  "section": "Game Genie"
  },
  {
   "code": "Master's overview copies",
@@ -1650,6 +1761,18 @@
   "audio": [
    "kirbybowl/opening_demo.mp3"
   ]
+ },
+ {
+  "code": "The ball was not re-timed for 50 Hz",
+  "effect": "Every shot and ability takes 1.2 times as long in real time on the European cart",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "The ball's per-frame physics are the US numbers (traced: same speeds, gravity and timers per frame), while the enemy scripts were sped up. UFO fuel lasts 12.3 s against 10.25 s. The abilities, practice codes, physics and tomato codes, medal messages and random numbers all run on the European cart as on the US one. tools/tests/ab_phys.lua",
+  "section": "Region differences"
  },
  {
   "code": "Region check",
@@ -2059,7 +2182,8 @@
   "verified": "mesen",
   "note": "$88D47A-$88D53B (192 bytes) and $88D712-$88D733 in the US cart. Replayed from demo 16's start they drive Kirby out of step with the hole. tools/tests/pr_orphan_demo.lua",
   "section": "Unused content",
-  "img": "demo_tail.png"
+  "img": "demo_tail.png",
+  "thumb": "thumbs/demo_tail.png"
  },
  {
   "code": "Spare course copy",
@@ -2105,7 +2229,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "For a freshly made file 1 only; boot once with them, then take them off. Full list in docs/kdc.md; tools/sv_save.py writes the same into a .srm. tools/tests/sv_complete.lua",
+  "note": "For a freshly made file 1 only; boot once with them, then take them off. Full list in docs/kdc_play.md; tools/sv_save.py writes the same into a .srm. tools/tests/sv_complete.lua",
   "section": "Unlocks",
   "img": "complete_save.png"
  },
@@ -2117,7 +2241,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "For a freshly made file 1 only; boot once with them, then take them off. Full list in docs/kdc.md; tools/sv_save.py writes the same into a .srm. tools/tests/sv_complete.lua",
+  "note": "For a freshly made file 1 only; boot once with them, then take them off. Full list in docs/kdc_play.md; tools/sv_save.py writes the same into a .srm. tools/tests/sv_complete.lua",
   "section": "Unlocks"
  },
  {
@@ -2130,7 +2254,7 @@
   ],
   "status": "new",
   "verified": "code",
-  "note": "Empty files count too, since $9999 is past 8. The save's full layout is in docs/kdc.md",
+  "note": "Empty files count too, since $9999 is past 8. The save's full layout is in docs/kdc_play.md",
   "section": "Unused content"
  },
  {
@@ -2156,7 +2280,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "Table $81C735 (Japan $88AAED), the same in all three carts; all 16 courses in docs/kdc.md. tools/scoring.py prints them",
+  "note": "Table $81C735 (Japan $88AAED), the same in all three carts; all 16 courses in docs/kdc_play.md. tools/scoring.py prints them",
   "section": "How it plays"
  },
  {
@@ -2210,7 +2334,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "Byte and code comparison (tools/jpdiff.py, tools/codediff.py) and Mesen screens. Holes 8-2 and 8-6 are stored differently but play the same. Full list in docs/kdc.md",
+  "note": "Byte and code comparison (tools/jpdiff.py, tools/codediff.py) and Mesen screens. Holes 8-2 and 8-6 are stored differently but play the same. Full list in docs/kdc_regions.md",
   "section": "Region differences",
   "img": "jp_us_title.png"
  },
@@ -2252,7 +2376,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "Handlers through $818136 (landing) and $818451 (rolling). The cup (08) is in no hole's data: it is written when the last enemy is beaten. Table in docs/kdc.md; tools/terrain.py",
+  "note": "Handlers through $818136 (landing) and $818451 (rolling). The cup (08) is in no hole's data: it is written when the last enemy is beaten. Table in docs/kdc_play.md; tools/terrain.py",
   "section": "How it plays"
  },
  {
@@ -2265,9 +2389,10 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "Decoded with tools/tx_text.py (the font is $93886C). The US captions cut details: Stone on fly shots, how the spin marker works, the UFO's energy (became time); Burning became Fireball. Full tables in docs/kdc.md",
+  "note": "Decoded with tools/tx_text.py (the font is $93886C). The US captions cut details: Stone on fly shots, how the spin marker works, the UFO's energy (became time); Burning became Fireball. Full tables in docs/kdc_text.md",
   "section": "Region differences",
-  "img": "jp_us_demo_titles.png"
+  "img": "jp_us_demo_titles.png",
+  "thumb": "thumbs/jp_us_demo_titles.png"
  },
  {
   "code": "DEMO PLAY captions",

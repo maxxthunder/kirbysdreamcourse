@@ -202,7 +202,7 @@ block N in place of block 1 and the title's demo countdown and effects NOPed).
 velocity each update and use the same fixed-point multiply. The prototype's ball is at `$9F2D`–`$9FC5` (update
 `$80DF07`, constants `$828608`–`$8286DB`); the US cart's in `$D9xx`/`$DAxx` (constants `$80DB6D`–`$80DD4D`, copied to RAM
 by `$80C688`). The prototype's bounce and wall factors come from one of three 5-word sets (`$808E4D`, by `$C855`); in
-play the middle one, `$82864E`, is used. What would pick the other two was not found.
+play the middle one, `$82864E`, is used: the NORMAL ball of a hidden menu row (below).
 
 | | Prototype | Dream Course (US) | |
 |---|---|---|---|
@@ -218,8 +218,8 @@ play the middle one, `$82864E`, is used. What would pick the other two was not f
 ★ **Traced in Mesen** (`tools/tests/ph_trace.lua`, `us` and `tee`): a ground roll on flat ground started at the same
 speed (3337) loses 12 per update and moves the same distance, down to the fraction, for all 50 updates compared. One
 difference in timing: early in a shot the prototype runs 4 to 15 physics updates in one video frame, then one per
-frame, while the US cart always runs one, so the same roll takes 4 frames in the prototype and 50 in the US cart. Why
-was not found.
+frame, while the US cart always runs one, so the same roll takes 4 frames in the prototype and 50 in the US cart: the
+prototype's look-ahead (below).
 
 ★ **The older WELCOME is the layout, not the physics:** both holes run on the same ROM with the same constants, and the
 two traces (`AIM=8`) match until update 66, where the ball comes over cell code `$82` on WELCOME and plain ground (0)
@@ -227,10 +227,56 @@ on the copy. The step-strip cells (`$80`–`$82`, handlers `$80A1F9` landing and
 speed at each landing (2320 → 1221, then 1160 → 534), while plain ground keeps most of it (2346 → 2289). WELCOME stops
 after 270 updates; the copy rolls on for 373, about two squares further.
 
-Not checked: the speed caps (`$82869E`–`$8286B0`) and special-terrain words against the US cart, the power gauge's
-range and speed in the US cart, and a spin shot on either.
+Not checked: the speed caps (`$82869E`–`$8286B0`) and special-terrain words against the US cart, and the power gauge's
+range and speed in the US cart.
+
+### ★ A hidden SUPER ball
+
+The menu that opens before a shot while you hold a SPECIAL (`$83E93D`, entered when `$EA5F` is not 0; Start while aiming
+reopens it) has two rows. SELECT SHOT (NORMAL / SPECIAL) is the one seen. Above it is **SELECT BALL, NORMAL / SUPER**,
+which stores `$C855` (NORMAL 1, SUPER 0, `$83EA00`). The cursor starts on row `$EAFC` xor 1 and can only go back to the
+ball row when `$EAFC` is set, but `$83E948` clears `$EAFC` first, so the row never shows. (`$84CA83` sets it on the
+hole-end screen when `$EAB6` is −11 or less; what `$EAB6` is was not found.) With `83E94F:00` (`DD30-17A3`) the
+menu opens on SELECT BALL; in Mesen one press of Down chose SUPER and the SUPER set was loaded
+(`tools/tests/ph_c855.lua`). A third set, 2, is chosen by nothing.
+
+| | SUPER (0) | NORMAL (1) | unused (2) |
+|---|---|---|---|
+| Flat friction | `1400` | `0C00` | `1400` |
+| Ground bounce, along | 0.30 | 0.98 | 0.995 |
+| Ground bounce, up | 0.65 | 0.65 | 0.40 |
+| Slowed by 1/256 each update in the air (`$80E5AA`) | no | yes | no |
+| Speed caps `$8286AA` / `$8286B0` | `1800` / `2800` | `1500` / `2000` | `1800` / `2800` |
+
+Traced in Mesen (`tools/tests/ph_trace.lua`, `SET=0..2`, the default shot): NORMAL lands with a hop and stops after
+268 updates; SUPER loses nearly all its speed on landing (1780 → about 45) and stops after 153, a square and a half
+short: a ball that stops where it lands. Set 2 lands flat with no hop, keeps its speed (1757) and stops after 192.
+
+![the shot menu: as is (none while aiming), with 83E94F:00 (SELECT BALL), then SELECT SHOT](img/tee_select_ball.png)
+
+### ★ The look-ahead: why the prototype runs many updates in one frame
+
+Before the ball is shown, the shot is played ahead with no frame wait (`$80F7B8`–`$80F7C9`) into a 256-slot ring
+(`$9FC7`) until 120 updates are stored or the ball has rested for 30 updates (`$80F488` sets `$C7F3`, and `$C7F1`, where
+the ball began to slow, which the camera reads at `$83A16F`). The ball on screen then plays back one update a frame,
+120 behind (`$80F810`, shown slot `$9FC9`). So the camera can know where the ball ends up. In Mesen 122 updates ran in
+frames 2787–2806 while the shown ball stayed put. With `80F7C7:01` (`DFEA-3FAF`) the look-ahead is one update: one update
+a frame, every position the same as before, 300 updates in 300 frames instead of 198. What the camera does with it off
+was not checked.
+
+### ★ Spin
+
+After the power gauge a meter swings through 0, 1, 2, 3, 4, 3, 2, 1 (`$C919`, table `$83D043`, one step every `$C915`
+frames) and A stops it; a SPECIAL shot forces 2, no spin. `$80F594` turns it into a push sideways to the aim, (power ×
+3/4 + `04AD`) × 2 times +20, +10, 0, −10 or −20 (`$82861C`), run down by 1 each update (`$80E834`). Fly shots use
+`$828621` and Left/Right held at the stop (`$82862B`; not run). The default shot traced above stops the meter on 1; with
+`SPIN=0` (twice the push) it curved more and stopped after 285 updates instead of 268.
 
 ## ★ Game Genie codes
+
+★ New: `DD30-17A3` (`83E94F:00`) opens the shot menu on the hidden SELECT BALL row (needs a SPECIAL in hand); Down picks
+SUPER, a ball that stops where it lands. `DFEA-3FAF` (`80F7C7:01`) turns the look-ahead off, so the ball moves from the
+first frame. Both run in Mesen as ROM pokes.
 
 Run in Mesen (`tools/tests/gg_tee.lua`).
 

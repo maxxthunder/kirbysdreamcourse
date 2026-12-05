@@ -4,11 +4,12 @@
 -- the cup-in, each message is forced: the medal check ($83F985 [jp $84EF09]) has its first test made a BRA and its
 -- flag sums replaced by LDA #idx / BRA to its JSL of the message routine ($83F9EA [jp $84EF6E]), A is pressed every
 -- 150 frames until that routine's wait-for-button loop ($83FAA3 [jp $84F027]) runs, and the screen is taken 90 frames later.
--- ONLY="0,1,2,3,4,5" (default), "d" (jp) = the draft: index 0 with the pointer $84F05E made $F3A7.
+-- [eu $83FB80, loop $83FC9E]. ONLY="0,1,2,3,4,5" (default), "d" (jp) = the draft: index 0 with the pointer $84F05E made $F3A7.
 MAXF = 90000
 local jp = REG == "jp"
 local J = jp and 2 or 0
 local CHK, LOOP = jp and 0x84EF09 or 0x83F985, jp and 0x84F027 or 0x83FAA3
+if REG == "eu" then CHK, LOOP = 0x83FB80, 0x83FC9E end  -- bank $83 is 507 bytes on in Europe
 watch(LOOP)
 local function force(i)
   poke(string.format("%06X:80,%06X:A9,%06X:%02X,%06X:00,%06X:80,%06X:50", CHK + 6, CHK + 11, CHK + 12, i, CHK + 13, CHK + 14, CHK + 15))

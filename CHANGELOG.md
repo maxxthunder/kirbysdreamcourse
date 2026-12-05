@@ -3,15 +3,28 @@
 Changes to the Kirby's Dream Course codes page and research notes.
 
 ## Unreleased
+- The European cart run through the newer tests (abilities, practice codes, physics and tomato codes, medal messages,
+  random numbers): all as on the US cart, but the ball was not re-timed for 50 Hz, so shots take 1.2 times as long.
+- Random numbers in action: every call site, a changed state shown changing which of Dedede's minions comes out
+  (Dedede himself uses none), why a constant hangs the 2P dice, and a safe "counter random" code; a code for Dedede's
+  minion order.
+- Patches: practice (no life lost, retry the hole) for every cart, and Kirby Bowl's long draft medal message back in.
+- The notes split into five files: codes (`docs/kdc.md`, with a contents list), how it plays, debug and unused
+  content, Kirby Bowl's text in English, region differences.
+- A RAM address table, with Kirby Bowl's offsets checked against its code. Wide and tall screenshot strips get a
+  re-flowed card thumbnail (`tools/thumbs.py`).
 - Practice codes: retry the hole from the one-player pause menu (four codes, US/Europe and Japan), and no life lost in
   the King Dedede fight.
 - What each of the ten abilities does, with its speeds, gravity, friction and timers, and two slips in the code. The
   random-number routine, its fixed seed and its callers; the ability roulette uses none.
-- Kirby's poses: a seven-frame animation of Kirby from behind that nothing asks for, and a sprite layout nothing points to.
+- Kirby's poses: a sprite layout nothing points to. Kirby seen from behind, which the dances never ask for, is the
+  course 3 and 5 intros (shown in Mesen, `tools/tests/ps_p86.lua`).
 - OPENING DEMO recorded from the Japanese intro; the other 33 tracks checked byte for byte. The six medal messages and
   the long draft shown in Mesen on both carts.
 - Prototype: its ball physics against Dream Course (`tools/tests/ph_trace.lua`): the same but for the wall bounce, how
-  bouncing ends, the spin and the fly-shot table; the older WELCOME's longer roll is its layout.
+  bouncing ends, the spin and the fly-shot table; the older WELCOME's longer roll is its layout. A hidden SELECT BALL
+  row (NORMAL / SUPER) in the shot menu and a code to reach it; the 120-update look-ahead behind every shot and a code
+  to turn it off; how the spin meter works.
 - Kirby Bowl's text in English: the intro, all twenty DEMO PLAY lessons (with what the US captions cut), the pause
   menus, medal messages, the drafts, the closed notice (now shown in Mesen), the copier warning and the sound-test
   names. `tools/tx_text.py` decodes the Japanese text.

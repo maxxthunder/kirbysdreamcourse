@@ -22,6 +22,10 @@ Genie codes in docs/kdc.md, which were run in Mesen; the game's own checksum ($8
   kirbybowl_flightrec.ips   Kirby Bowl (Japan) and its Switch Online dump: FLIGHT REC. records each hole into work RAM
                             $7F:E000 and USER DEMO plays it as the title demo. Needs kirbybowl_debug.ips for the menu
                             (no shared bytes). Stubs at free $89E000.
+  kdc_practice.ips          US, Europe, Switch Online: no life is ever lost, and the 1P pause menu's COURSE SELECT SCREEN
+                            restarts the hole (C2E5-4F64 82E2-4DD4 3C3A-4F23 and the four retry codes).
+  kirbybowl_practice.ips    The same for Kirby Bowl (C264-4D01 C265-44A1 3CA3-4441 and the four retry codes).
+  kirbybowl_draft_medal.ips Kirby Bowl: the long draft medal message ($84F3A7) shown for gold on every course.
 
     python tools/make_ips.py
 """
@@ -41,6 +45,14 @@ PATCHES = {
     "kdc_wobble": ([(0x80F950 + i, 0xFF, v) for i, v in enumerate([0x22, 0xA0, 0x93, 0x81, 0x22, 0x0B, 0x98, 0x81, 0x6B])]
                    + [(0x8193A1, 0xA4, 0xA5), (0x818A60, 0x0B, 0x50), (0x818A61, 0x98, 0xF9), (0x818A62, 0x81, 0x80)], US),
 }
+# practice: no life ever lost (tomatoes run out, out of bounds, the Dedede fight) and the 1P pause menu's course-select
+# option restarts the hole; the Game Genie codes C2E5-4F64 82E2-4DD4 3C3A-4F23 and the four retry codes
+RETRY_US = [(0x80F1F1, 0xA1, 0xBA), (0x80F1F2, 0xC0, 0x84), (0x80F1F4, 0x22, 0x80), (0x80F1F5, 0x2C, 0x49)]
+RETRY_JP = [(0x80EE03, 0x37, 0xBC), (0x80EE04, 0xBC, 0x84), (0x80EE06, 0x22, 0x80), (0x80EE07, 0x2E, 0x45)]
+PATCHES["kdc_practice"] = ([(0x80F876, 0xCE, 0xAD), (0x80F8D0, 0xCE, 0xBD), (0x87E8C7, 0x3A, 0xEA)] + RETRY_US, US)
+PATCHES["kirbybowl_practice"] = ([(0x818821, 0xCE, 0xAD), (0x81887B, 0xCE, 0xAD), (0x89C8E8, 0x3A, 0xEA)] + RETRY_JP, JP)
+# the long draft medal message ($84F3A7) in place of "gold on every course" (table $84F05E entry 2)
+PATCHES["kirbybowl_draft_medal"] = ([(0x84F062, 0x83, 0xA7), (0x84F063, 0xF1, 0xF3)], JP)
 
 def seq(a, old, new):
     """(addr, old, new) per byte for hex strings old/new; bytes that stay the same are left out"""
