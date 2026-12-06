@@ -12,7 +12,9 @@ for c in codes:
     assert "img" not in c or (ROOT / "docs" / "img" / c["img"]).exists(), c
     assert all((ROOT / "docs" / "audio" / f).exists() for f in c.get("audio", [])), c
 js = json.dumps(codes, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
-html = (ROOT / "tools" / "page_template.html").read_text(encoding="utf-8").replace("/*DATA*/null", js)
+peaks = (ROOT / "docs" / "audio" / "peaks.json").read_text(encoding="utf-8")  # python tools/peaks.py
+assert all(f in json.loads(peaks) for c in codes for f in c.get("audio", [])), "run python tools/peaks.py"
+html = (ROOT / "tools" / "page_template.html").read_text(encoding="utf-8").replace("/*DATA*/null", js).replace("/*PEAKS*/null", peaks)
 with open(ROOT / "index.html", "w", encoding="utf-8", newline="\n") as f:
     f.write(html)
 print("index.html: %d codes" % len(codes))

@@ -180,7 +180,12 @@ Python 3. `MESEN` = a portable Mesen 2 `Mesen.exe`, `SCRATCH` = a scratch folder
   `tools/seqs.py rom` button-sequence sweep; `tools/unset.py ver rom` flags tested but never set
 - `tools/port.py ADDR…` finds a US code address in the other carts; `tools/gg.py` Game Genie encode/decode
 - `tools/orphans.py rom disasmdir [cov.cdl…]` routines nothing reaches; `tools/emu/cov.lua` makes the coverage logs
-- `tools/thumbs.py` re-flows wide or tall screenshot strips into card thumbnails (`docs/img/thumbs/`)
+- `tools/thumbs.py` re-flows wide or tall screenshot strips into card thumbnails (`docs/img/thumbs/`) and cuts
+  side-by-side shots into the halves of the page's before/after sliders (`docs/img/cmp/`)
+- `tools/gif.py` turns a test's frame dumps into a GIF (`docs/img/gif/`, from `tools/tests/gif_*.lua`);
+  `tools/peaks.py` writes the sound board's waveforms (`docs/audio/peaks.json`, needs ffmpeg)
+- `docs/js/holeview.js` is the page's hole viewer: it unpacks any hole from the player's own ROM and draws it in
+  the game's view; `node tools/holeview_check.mjs` checks its unpacker against `tools/holes.py` on all three carts
 - `tools/make_ips.py` writes and checks the patches in `patches/`; `tools/port_mapsel.py us.sfc jp.sfc out.sfc` builds the
   US cart with the ported map select
 - `tools/emu/run.sh script.lua [us|eu|jp|tee]` runs a test headless from a blank save; `tools/emu/lib.lua` has the menu

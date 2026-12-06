@@ -35,7 +35,9 @@ for (const e of P.DATA) {
   assert.ok(e.code && e.effect && e.section && e.versions.length, 'incomplete card: ' + JSON.stringify(e).slice(0, 80));
   assert.ok(e.versions.every(v => P.CARTS[v]), 'unknown cart on ' + e.code);
   if (e.img) { assert.ok(files('docs/img/', e.img), 'missing image ' + e.img); shots++; }
+  if (e.gif) assert.ok(files('docs/img/', e.gif), 'missing animation ' + e.gif);
   if (e.thumb) assert.ok(files('docs/img/', e.thumb), 'missing thumbnail ' + e.thumb);
+  for (const f of (e.cmp || []).slice(0, 2)) assert.ok(files('docs/img/', f), 'missing slider picture ' + f);
   for (const f of e.audio || []) { assert.ok(files('docs/audio/', f), 'missing clip ' + f); clips++; }
   if (e.patch) assert.ok(files('patches/', e.patch), 'missing patch ' + e.patch);
 }

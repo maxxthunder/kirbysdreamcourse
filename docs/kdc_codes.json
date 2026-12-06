@@ -103,7 +103,8 @@
   "note": "81B038:C2 81B039:F3 81B03A:88. Add Action Replay 7EED3D17 before opening page 3. Start closes it. The patch also has the map select",
   "section": "Debug features",
   "img": "jp_debug1.png",
-  "patch": "kirbybowl_debug.ips"
+  "patch": "kirbybowl_debug.ips",
+  "gif": "gif/debug_menu.gif"
  },
  {
   "code": "4687-44D0 + CC87-4400 + 6D87-4460",
@@ -188,7 +189,13 @@
   "verified": "mesen",
   "note": "878A6A:A9: when both minion slots are empty the pick is no longer random. Dedede himself uses no random numbers: his path is the same whatever the state. tools/tests/rn_dd.lua",
   "section": "Game Genie",
-  "img": "rng_dedede.png"
+  "img": "rng_dedede.png",
+  "cmp": [
+   "cmp/rng_dedede_a.png",
+   "cmp/rng_dedede_b.png",
+   "Random state as is",
+   "Changed"
+  ]
  },
  {
   "code": "CBB8-CDC5",
@@ -235,7 +242,8 @@
   "verified": "mesen",
   "note": "80F1F1:BA 80F1F2:84 80F1F4:80 80F1F5:49: the option's return skips the lives reset and the course map. Shot 1 again, enemies reset, lives and tomatoes kept, earlier holes keep their scores; the course's play count goes up. tools/tests/pr2_retry.lua",
   "section": "Game Genie",
-  "img": "retry_hole.png"
+  "img": "retry_hole.png",
+  "gif": "gif/retry_hole.gif"
  },
  {
   "code": "8A3D-CDA7 + 603D-CFD7 + 6D3D-CF67 + 093D-CFA7",
@@ -643,7 +651,8 @@
   "verified": "mesen",
   "note": "828A50:0B. Press A to stop it on the ability showing; left alone it stops after 5 seconds. tools/tests/roulette.lua",
   "section": "Abilities",
-  "img": "roulette.png"
+  "img": "roulette.png",
+  "gif": "gif/roulette.gif"
  },
  {
   "code": "Action Replay 7EEDEF01",
@@ -656,7 +665,13 @@
   "verified": "mesen",
   "note": "A debug flag left from the Japanese cart (ANG-DIR). tools/tests/angdir.lua",
   "section": "Debug features",
-  "img": "angdir.png"
+  "img": "angdir.png",
+  "cmp": [
+   "cmp/angdir_a.png",
+   "cmp/angdir_b.png",
+   "As is",
+   "ANG-DIR set"
+  ]
  },
  {
   "code": "41E3-1FDD + 60E3-1F6D",
@@ -669,7 +684,8 @@
   "verified": "mesen",
   "note": "80F1E4:26 80F1E6:84 (JSL $81FBF5 becomes JSL $84FB26). Start a two-player game; run on the US cart",
   "section": "Debug features",
-  "img": "ending.png"
+  "img": "ending.png",
+  "gif": "gif/ending.gif"
  },
  {
   "code": "IPS patch",
@@ -709,7 +725,8 @@
   "verified": "mesen",
   "note": "Needs a stub in free ROM, so no Game Genie code. tools/tests/wobble.lua",
   "section": "Patches",
-  "patch": "kdc_wobble.ips"
+  "patch": "kdc_wobble.ips",
+  "gif": "gif/wobble.gif"
  },
  {
   "code": "IPS patch",
@@ -723,7 +740,8 @@
   "note": "The no-life codes C2E5-4F64, 82E2-4DD4 and 3C3A-4F23 and the four retry codes in one patch; also for the Switch Online dump. Run together in Mesen (tools/tests/pr2_retry.lua)",
   "section": "Patches",
   "img": "retry_hole.png",
-  "patch": "kdc_practice.ips"
+  "patch": "kdc_practice.ips",
+  "gif": "gif/retry_hole.gif"
  },
  {
   "code": "IPS patch",
@@ -1613,7 +1631,13 @@
   "verified": "mesen",
   "note": "Slot = class x 10 + hole ($80FDA7, $85C793). Of ten tables two differ: in the feature map ($85CD43) the copy lacks the two $82 cells, and the tile map ($85D103) lacks 50 bytes. In play the red step strip is one block long, not three (tools/tests/tee_holes.lua)",
   "section": "Unused content",
-  "img": "tee_welcome_old.png"
+  "img": "tee_welcome_old.png",
+  "cmp": [
+   "cmp/tee_welcome_old_a.png",
+   "cmp/tee_welcome_old_b.png",
+   "WELCOME",
+   "Older copy"
+  ]
  },
  {
   "code": "The older WELCOME plays differently",
@@ -1648,7 +1672,8 @@
   "verified": "mesen",
   "note": "83E94F:00. The row stores $C855 (NORMAL 1, SUPER 0) but the cursor can never reach it: $83E948 clears $EAFC, which it needs. Needs a SPECIAL in hand (the menu opens on hole 1). SUPER: friction 1400, along-bounce 0.30. A third set nothing picks lands flat with no hop. tools/tests/ph_c855.lua, ph_trace.lua SET=0..2",
   "section": "Game Genie",
-  "img": "tee_select_ball.png"
+  "img": "tee_select_ball.png",
+  "gif": "gif/sb_super_ball.gif"
  },
  {
   "code": "DFEA-3FAF",
@@ -1859,7 +1884,13 @@
   "verified": "mesen",
   "note": "$83CEE7: 18 frames per hole in the US cart, 13 in Europe (5/6 would be 15). tools/tests/eu_card.lua",
   "section": "Region differences",
-  "img": "eu_card.png"
+  "img": "eu_card.png",
+  "cmp": [
+   "cmp/eu_card_a.png",
+   "cmp/eu_card_b.png",
+   "US",
+   "Europe"
+  ]
  },
  {
   "code": "Members-list stars",
@@ -1895,7 +1926,8 @@
   "status": "new",
   "verified": "mesen",
   "note": "80DB6D:E0 (Japan 80D729). The same fly shot topped at 1.64 instead of 1.01, 377 frames in the air instead of 203. Some objects and the UFO landing read the same gravity word",
-  "section": "Game Genie"
+  "section": "Game Genie",
+  "gif": "gif/low_gravity.gif"
  },
  {
   "code": "3D24-340F",
@@ -2057,7 +2089,13 @@
   "verified": "mesen",
   "note": "80F3C1:AD (Japan 80EFCB). The ability already survives being used; only a lost life clears it. tools/tests/gg_ability.lua",
   "section": "Game Genie",
-  "img": "gg_keep_ability.png"
+  "img": "gg_keep_ability.png",
+  "cmp": [
+   "cmp/gg_keep_ability_a.png",
+   "cmp/gg_keep_ability_b.png",
+   "As is",
+   "Keep-ability code"
+  ]
  },
  {
   "code": "C23A-34A7",
@@ -2069,7 +2107,13 @@
   "verified": "mesen",
   "note": "80F3C1:AD (Japan 80EFCB). The ability already survives being used; only a lost life clears it. tools/tests/gg_ability.lua",
   "section": "Game Genie",
-  "img": "gg_keep_ability.png"
+  "img": "gg_keep_ability.png",
+  "cmp": [
+   "cmp/gg_keep_ability_a.png",
+   "cmp/gg_keep_ability_b.png",
+   "As is",
+   "Keep-ability code"
+  ]
  },
  {
   "code": "C228-440B",
@@ -2104,7 +2148,13 @@
   "verified": "mesen",
   "note": "83CFC4:40 83D08C:3F. tools/tests/gg_tee.lua",
   "section": "Game Genie",
-  "img": "gg_tee_power.png"
+  "img": "gg_tee_power.png",
+  "cmp": [
+   "cmp/gg_tee_power_a.png",
+   "cmp/gg_tee_power_b.png",
+   "As is",
+   "Max power codes"
+  ]
  },
  {
   "code": "CB88-1D27 + DD88-1F97 + DD88-1FF7",
@@ -2336,7 +2386,13 @@
   "verified": "mesen",
   "note": "Byte and code comparison (tools/jpdiff.py, tools/codediff.py) and Mesen screens. Holes 8-2 and 8-6 are stored differently but play the same. Full list in docs/kdc_regions.md",
   "section": "Region differences",
-  "img": "jp_us_title.png"
+  "img": "jp_us_title.png",
+  "cmp": [
+   "cmp/jp_us_title_a.png",
+   "cmp/jp_us_title_b.png",
+   "Kirby Bowl",
+   "US"
+  ]
  },
  {
   "code": "The pause menus in Japanese",
@@ -2350,7 +2406,13 @@
   "verified": "mesen",
   "note": "Seen in Mesen (tools/tests/jd_menus.lua). The DEMO PLAY captions are Japanese too (kihon ruuru against Basic Rule)",
   "section": "Region differences",
-  "img": "jp_us_pause.png"
+  "img": "jp_us_pause.png",
+  "cmp": [
+   "cmp/jp_us_pause_a.png",
+   "cmp/jp_us_pause_b.png",
+   "Kirby Bowl",
+   "US"
+  ]
  },
  {
   "code": "Terrain codes 60, 62, 63",

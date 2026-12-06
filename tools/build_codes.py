@@ -1,6 +1,7 @@
 """Write docs/kdc_codes.json (the code list of the notes, docs/kdc*.md, as data).  python tools/build_codes.py"""
 import json, os
 from gg import encode
+from thumbs import PAIRS
 
 C = []
 
@@ -9,6 +10,7 @@ def add(code, effect, versions, status, verified, note, section, img=None, patch
     """audio: clip paths relative to docs/audio, e.g. ["kdc/byoon.mp3"]"""
     C.append(dict(code=code, effect=effect, versions=versions, status=status, verified=verified, note=note, section=section,
                   **({"img": img} if img else {}),
+                  **({"cmp": ["cmp/%s_a.png" % img[:-4], "cmp/%s_b.png" % img[:-4], *PAIRS[img][:2]]} if img in PAIRS else {}),
                   **({"thumb": "thumbs/" + img} if img and os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "img", "thumbs", img)) else {}), **({"patch": patch} if patch else {}), **({"audio": audio} if audio else {})))
 
 
@@ -389,6 +391,16 @@ add("Every dance is used", "Twelve course-clear dances, each a different pairing
     "$83C04E picks by course (1P 1-8, 2P 1-4); 26 step scripts at $83DFFE-$83EFAF. A medal segment plays before the dance after a clear that won a better medal; DANCE SELECT never shows it. tools/tests/dn_dances.lua", "How it plays", "dance_medal.png")
 add("What opens DANCE SELECT and SOUND ROOM", "DANCE SELECT needs silver or better on every extra course; SOUND ROOM only a medal on each", ALL, "new", "code",
     "The title list $83B7A7 gates on the medal flags from $81C7E8: MAP SELECT gold on every normal course, PLAY EXTRA COURSE silver on every normal course. The saved prior art has SOUND ROOM needing silver", "Unlocks")
+
+# animated pictures (docs/img/gif/, made by tools/gif.py from Mesen runs: tools/tests/gif_*.lua), shown in place of the
+# still on the cards whose code starts with the key and that list the cart
+GIFS = [("DD30-17A3", "TEE", "sb_super_ball.gif"), ("8CEE-1D0D", "US", "retry_hole.gif"), ("3D21-3704", "US", "low_gravity.gif"),
+        ("A487-44D0", "JP", "debug_menu.gif"), (encode(0x828A4F, 0xA9), "US", "roulette.gif"), (encode(0x80F1E4, 0x26), "US", "ending.gif")]
+for e in C:
+    for key, ver, gif in GIFS:
+        if e["code"].startswith(key) and ver in e["versions"] and (gif != "roulette.gif" or "roulette" in e["effect"]): e["gif"] = "gif/" + gif
+    if e.get("patch") in ("kdc_wobble.ips",): e["gif"] = "gif/wobble.gif"
+    if e.get("patch") == "kdc_practice.ips": e["gif"] = "gif/retry_hole.gif"
 
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "kdc_codes.json")
 json.dump(C, open(out, "w", encoding="utf-8"), indent=1, ensure_ascii=False)

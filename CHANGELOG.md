@@ -3,6 +3,10 @@
 Changes to the Kirby's Dream Course codes page and research notes.
 
 ## Unreleased
+- The page: moving pictures on eight cards (the prototype's SUPER ball, retry the hole, low gravity, the debug menu,
+  the roulette, the ending, the ball wobble), before/after sliders on eight side-by-side shots, and a sound board
+  with every clip and its waveform. A hole viewer: open your ROM and see any hole (courses, 2P, DEMO PLAY, the
+  Dedede room) drawn from the cart's own data, with what each of the 27 ground shapes and every terrain tile is. The course 3 intro (Kirby from behind) as a GIF in the notes.
 - The European cart run through the newer tests (abilities, practice codes, physics and tomato codes, medal messages,
   random numbers): all as on the US cart, but the ball was not re-timed for 50 Hz, so shots take 1.2 times as long.
 - Random numbers in action: every call site, a changed state shown changing which of Dedede's minions comes out

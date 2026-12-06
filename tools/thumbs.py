@@ -1,5 +1,8 @@
-"""Card thumbnails for strips too wide or tall to read at card size: the same tiles re-flowed into a grid, written to
-docs/img/thumbs/ (the dialog still opens the full image).  python tools/thumbs.py"""
+"""Card pictures made from the screenshots: python tools/thumbs.py
+- strips too wide or tall to read at card size, re-flowed into a grid in docs/img/thumbs/ (the dialog still opens the
+  full image);
+- side-by-side pairs of the same scene cut into their two halves in docs/img/cmp/<name>_a.png / _b.png, which the page
+  shows as a before/after slider (PAIRS, read by build_codes.py)."""
 import os
 from PIL import Image
 
@@ -13,16 +16,38 @@ SPECS = {
     "us_mapsel_port.png": (256, 224, 0, 5, 3),
     "jp_viewer.png": (256, 224, 4, 5, 3),
 }
+# name: (left label, right label, tile width, gap); the first row of tiles is used
+PAIRS = {
+    "gg_keep_ability.png": ("As is", "Keep-ability code", 256, 4),
+    "jp_us_pause.png": ("Kirby Bowl", "US", 256, 2),
+    "tee_welcome_old.png": ("WELCOME", "Older copy", 256, 4),
+    "gg_tee_power.png": ("As is", "Max power codes", 256, 4),
+    "rng_dedede.png": ("Random state as is", "Changed", 256, 4),
+    "angdir.png": ("As is", "ANG-DIR set", 256, 0),
+    "jp_us_title.png": ("Kirby Bowl", "US", 256, 2),
+    "eu_card.png": ("US", "Europe", 256, 4),
+}
 
-for name, (tw, th, gap, n, cols) in SPECS.items():
+def main():
+  for name, (la, lb, tw, gap) in PAIRS.items():
     im = Image.open(os.path.join(IMG, name)).convert("RGB")
-    down = im.height > im.width
-    tiles = [im.crop((0, i * (th + gap), tw, i * (th + gap) + th) if down else (i * (tw + gap), 0, i * (tw + gap) + tw, th))
-             for i in range(n)]
-    rows = (n + cols - 1) // cols
-    out = Image.new("RGB", (cols * tw + (cols - 1) * 4, rows * th + (rows - 1) * 4))
-    for i, t in enumerate(tiles):
-        out.paste(t, ((i % cols) * (tw + 4), (i // cols) * (th + 4)))
-    os.makedirs(os.path.join(IMG, "thumbs"), exist_ok=True)
-    out.save(os.path.join(IMG, "thumbs", name))
-    print("thumbs/" + name, out.size)
+    os.makedirs(os.path.join(IMG, "cmp"), exist_ok=True)
+    for k, x in (("a", 0), ("b", tw + gap)):
+        im.crop((x, 0, x + tw, 224)).save(os.path.join(IMG, "cmp", name[:-4] + "_" + k + ".png"))
+    print("cmp/" + name[:-4] + "_a/_b")
+  for name, (tw, th, gap, n, cols) in SPECS.items():
+      im = Image.open(os.path.join(IMG, name)).convert("RGB")
+      down = im.height > im.width
+      tiles = [im.crop((0, i * (th + gap), tw, i * (th + gap) + th) if down else (i * (tw + gap), 0, i * (tw + gap) + tw, th))
+               for i in range(n)]
+      rows = (n + cols - 1) // cols
+      out = Image.new("RGB", (cols * tw + (cols - 1) * 4, rows * th + (rows - 1) * 4))
+      for i, t in enumerate(tiles):
+          out.paste(t, ((i % cols) * (tw + 4), (i // cols) * (th + 4)))
+      os.makedirs(os.path.join(IMG, "thumbs"), exist_ok=True)
+      out.save(os.path.join(IMG, "thumbs", name))
+      print("thumbs/" + name, out.size)
+
+
+if __name__ == "__main__":
+    main()

@@ -334,10 +334,13 @@ Walked in full (`tools/tests/ps_poses.lua`; Japan's are the same data at `$87D1B
   `$869340`) runs one script per course (table `$8693B0`); those of course 3 (`$86A2EA`, the extra course 3 too),
   course 5 (`$86AA61`), 2P course 3 (`$86DF13`) and player 2 in 2P course 4 (`$86CA02`, through `$86C499`) play the
   animation. In Mesen the course 3 script ran with the intro forced to it (`tools/tests/ps_p86.lua`): Kirby faces away,
-  turns and sways in front of the line-up of enemies, then flies off on a star. Earlier coverage runs only took the intros
-  of courses 1, 2 and 8, which is why it looked unused. The other three courses' scripts are from the code. A few bank
-  `$86` lists have no loader (`$86C23E`, `$86C247`, `$86C250`, `$86DC8A`, `$86DC9C`–`$86DCDB`, `$86DD35`, and
-  `$86C02A`, a copy of `$86BF49`), but their graphics are all loaded through other lists.
+  turns and sways, turns the line-up of enemies into stars one by one, then curls up and rolls off.
+  Earlier coverage runs only took the intros of courses 1, 2 and 8, which is why it looked unused. The other three
+  courses' scripts are from the code. A few bank `$86` lists have no loader
+  (`$86C23E`, `$86C247`, `$86C250`, `$86DC8A`, `$86DC9C`–`$86DCDB`, `$86DD35`, and `$86C02A`, a copy of `$86BF49`),
+  but their graphics are all loaded through other lists.
+
+  ![The course 3 intro](img/gif/course3_intro.gif)
 - ★ **A sprite layout no table points to,** `$899684` (Japan `$8B9CC0`), between player 1's frames 8 and 9: player 2's
   frame 8 byte for byte, but reading player 1's priority word. Not drawn, since it would show player 2's tiles.
 - Group 0's second set, a plain round ball, cannot be asked for (its one caller passes 0); the same picture is used in play.
