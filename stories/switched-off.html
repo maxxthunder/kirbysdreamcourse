@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switched off by one byte: the wobble and the spin decay · Kirby's Dream Course Codes and Secrets</title>
+<meta name="description" content="Two pieces of ball physics sit in the cart, switched off the same way, it looks: the call to each lands one byte short, on a bare return.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://maxxthunder.github.io/kirbysdreamcourse/stories/switched-off.html">
+<meta property="og:title" content="Switched off by one byte: the wobble and the spin decay">
+<meta property="og:description" content="Two pieces of ball physics sit in the cart, switched off the same way, it looks: the call to each lands one byte short, on a bare return.">
+<meta property="og:image" content="https://maxxthunder.github.io/kirbysdreamcourse/docs/img/stories/switched-off_og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://maxxthunder.github.io/kirbysdreamcourse/stories/switched-off.html">
+<meta name="theme-color" content="#17121c">
+<link rel="icon" type="image/png" href="../docs/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+1+Code:wght@600&display=swap">
+<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<nav><a href="../index.html#us">← Codes: Kirby&#x27;s Dream Course (USA)</a> · <a href="./">All stories</a></nav>
+<main>
+  <p class="kicker">Story · Kirby&#x27;s Dream Course (USA)</p>
+  <h1>Switched off by one byte: the wobble and the spin decay</h1>
+  <p class="lede">Two pieces of the ball's physics are in the cart, and nothing reaches them. Both look switched off the same way: the call that should reach each one lands one byte short, on a bare return.</p>
+  <p class="meta">2 min read · New finding · From the notes: <a href="../docs/kdc_hidden.md">kdc_hidden.md</a></p>
+
+  <h2>The wobble</h2>
+  <p>One routine adds a random amount, between −<code>$7F</code> and +<code>$80</code>, to two values that look like the ball's speed. The stub just above it, also uncalled, jumps to the lone return one byte before it. Pointing that stub at the routine, and calling the stub from the rolling ball's per-frame code, gives the ball a random push every frame from the 16th of a shot on.</p>
+  <p>The shot that stops after about 190 frames unchanged kept Kirby drifting at random, never stopping, for the 400 frames watched: the shot never ends. It needs a new stub, so it cannot be a Game Genie code, but <code>kdc_wobble.ips</code> makes the changes.</p>
+  <figure>
+    <img src="../docs/img/gif/wobble.gif" class="x2" width="256" height="224" alt="Animation: Kirby drifting at random after a shot with the wobble patch" loading="lazy">
+    <figcaption>The wobble wired back in: Kirby drifts and never stops.</figcaption>
+  </figure>
+  <h2>The spin decay</h2>
+  <p>The second routine is for a curving ground shot. It runs the spin down toward 0 each call and clears it once it is small, so a curve would wear off. Its two callers both call the return one byte before it.</p>
+  <p>Switched back on, it does something unexpected: the curve is gone after one frame and the ball rolls straight. On a ground shot the spin panel leaves the value it runs down at 0, so the routine clears the curve at once. With that value poked to something else, it drained over about 145 frames while the ball kept curving, then the ball went straight: the curve was meant to wear off.</p>
+  <figure>
+    <img src="../docs/img/spin_decay.png" width="768" height="448" alt="Two runs of a curved ground shot, without and with the spin decay" loading="lazy">
+    <figcaption>A curved ground shot (top), and the same shot with the spin decay on (bottom).</figcaption>
+  </figure>
+  <p>The prototype it came from, Special Tee Shot, does run its spin down, by 1 each update. In Dream Course the velocity is turned each frame instead, and the decay is switched off.</p>
+  <details>
+    <summary>Where it is</summary>
+    <p>Wobble <code>$8193A5</code> (counter <code>$D9EA</code>, values <code>$D9D4</code> and <code>$D9D6</code>), stub <code>$8193A0</code> doing <code>JSR $93A4</code>; wired with <code>8193A1:A5</code> and a stub at <code>$80F950</code>, <code>tools/tests/wobble.lua</code>. Spin decay <code>$818D53</code>, its callers <code>$818107</code> and <code>$818113</code> both <code>JSL $818D52</code>; on with <code>818108:53</code>, <code>818114:53</code>, <code>tools/tests/sd_spin.lua</code>.</p>
+  </details>
+
+  <p class="meta" style="border:0"><a href="./">More stories →</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,72 @@
+[
+ {
+  "file": "course3-intro.html",
+  "title": "Kirby from behind: the frames that looked unused",
+  "summary": "Seven frames of Kirby facing away never come up in the game's pose tables. They are the course 3 and 5 intros, which load them their own way.",
+  "cart": "us",
+  "og": "docs/img/stories/course3-intro_og.png"
+ },
+ {
+  "file": "tee-super-ball.html",
+  "title": "The SUPER ball nobody could pick",
+  "summary": "Special Tee Shot's shot menu has a second row, SELECT BALL, that the cursor can never reach. One Game Genie code opens it, and SUPER is a ball that stops where it lands.",
+  "cart": "tee",
+  "og": "docs/img/stories/tee-super-ball_og.png"
+ },
+ {
+  "file": "eu-50hz-ball.html",
+  "title": "Europe re-timed the game, but not the ball",
+  "summary": "The European cart runs at 50 Hz, and its waits, dances and enemies were re-timed. The ball was not: every shot takes 1.2 times as long.",
+  "cart": "eu",
+  "og": "docs/img/stories/eu-50hz-ball_og.png"
+ },
+ {
+  "file": "jp-debug-menu.html",
+  "title": "Kirby Bowl's debug menu, without a patch",
+  "summary": "The Japanese cart keeps a debug menu and a map select that nothing calls. Game Genie codes open both, and the menu's settings were even kept in the save.",
+  "cart": "jp",
+  "og": "docs/img/stories/jp-debug-menu_og.png"
+ },
+ {
+  "file": "us-map-select.html",
+  "title": "The map select screen the US cart kept",
+  "summary": "Kirby Bowl's debug map select left its screen behind in the US and European carts. With the Japanese code ported over, it works again.",
+  "cart": "us",
+  "og": "docs/img/stories/us-map-select_og.png"
+ },
+ {
+  "file": "switched-off.html",
+  "title": "Switched off by one byte: the wobble and the spin decay",
+  "summary": "Two pieces of ball physics sit in the cart, switched off the same way, it looks: the call to each lands one byte short, on a bare return.",
+  "cart": "us",
+  "og": "docs/img/stories/switched-off_og.png"
+ },
+ {
+  "file": "random-numbers.html",
+  "title": "Where Dream Course rolls the dice",
+  "summary": "One routine makes every random number, seeded the same way each time. The roulette and King Dedede use none; his minions do.",
+  "cart": "us",
+  "og": "docs/img/stories/random-numbers_og.png"
+ },
+ {
+  "file": "jp-old-2p-holes.html",
+  "title": "Five 2P holes with their old enemies",
+  "summary": "Kirby Bowl keeps older enemy layouts for five two-player holes, in slots only the debug map select reaches. A patch puts them back in play.",
+  "cart": "jp",
+  "og": "docs/img/stories/jp-old-2p-holes_og.png"
+ },
+ {
+  "file": "jp-medal-draft.html",
+  "title": "The medal message that was rewritten",
+  "summary": "Behind Kirby Bowl's medal messages sit drafts with no pointer, one of them a longer message about EXTRA and MAP SELECT, and a menu title saying the place is closed for refurbishment.",
+  "cart": "jp",
+  "og": "docs/img/stories/jp-medal-draft_og.png"
+ },
+ {
+  "file": "retry-the-hole.html",
+  "title": "Practice a hole without losing a life",
+  "summary": "Four Game Genie codes make the pause menu's COURSE SELECT SCREEN restart the hole you're on, and three more stop every life loss. Together they make a practice mode.",
+  "cart": "us",
+  "og": "docs/img/stories/retry-the-hole_og.png"
+ }
+]

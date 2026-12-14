@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kirby Bowl&#x27;s debug menu, without a patch · Kirby's Dream Course Codes and Secrets</title>
+<meta name="description" content="The Japanese cart keeps a debug menu and a map select that nothing calls. Game Genie codes open both, and the menu&#x27;s settings were even kept in the save.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://maxxthunder.github.io/kirbysdreamcourse/stories/jp-debug-menu.html">
+<meta property="og:title" content="Kirby Bowl&#x27;s debug menu, without a patch">
+<meta property="og:description" content="The Japanese cart keeps a debug menu and a map select that nothing calls. Game Genie codes open both, and the menu&#x27;s settings were even kept in the save.">
+<meta property="og:image" content="https://maxxthunder.github.io/kirbysdreamcourse/docs/img/stories/jp-debug-menu_og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://maxxthunder.github.io/kirbysdreamcourse/stories/jp-debug-menu.html">
+<meta name="theme-color" content="#17121c">
+<link rel="icon" type="image/png" href="../docs/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+1+Code:wght@600&display=swap">
+<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<nav><a href="../index.html#jp">← Codes: Kirby Bowl (Japan)</a> · <a href="./">All stories</a></nav>
+<main>
+  <p class="kicker">Story · Kirby Bowl (Japan)</p>
+  <h1>Kirby Bowl&#x27;s debug menu, without a patch</h1>
+  <p class="lede">Kirby Bowl, the Japanese original, still holds a full debug menu and a map select with a sound test. Nothing in the game calls either. The menu and map select are already documented; the codes that open them on an unpatched cart are new.</p>
+  <p class="meta">2 min read · Known menu, new codes · From the notes: <a href="../docs/kdc_hidden.md">kdc_hidden.md</a></p>
+
+  <h2>Opening it</h2>
+  <p>Three Game Genie codes, <code>A487-44D0</code> <code>E787-4400</code> <code>6687-4460</code>, turn the pause into the debug menu: Start during play opens it. L and R change the page, Up and Down move, Left and Right change a value by 1, and holding Y, B, A or X makes the step 10, 100, 1000 or 10000. Start leaves. In a two-player game the Start must come from the player whose turn it is.</p>
+  <p>Page 3 starts as a blank blue screen, because the value it writes to the screen-layer register starts at 0. Add Action Replay <code>7EED3D17</code> and it shows. Two more codes, <code>0F3E-1F67</code> <code>3F3E-1FA7</code>, turn the course select into the map select and sound test.</p>
+  <figure>
+    <img src="../docs/img/gif/debug_menu.gif" class="x2" width="256" height="224" alt="Animation: the debug menu opening during play and paging through" loading="lazy">
+    <figcaption>Start during play, with the three codes: the menu's pages, then back to the hole.</figcaption>
+  </figure>
+  <h2>Settings kept in the save</h2>
+  <p>A loader nothing calls reads thirteen settings from battery RAM into the menu's flags, and the menu writes them back when it closes; in that loader, holding Select + X resets them all. Most of those flags do nothing: ABILITY, FULLSHOT, MAPSELECT and others are touched only by the loader and the saver, and with every flag set from power-on, a one-player game and a shot ran without any instruction reading them. Three are different: ANG-DIR is read when a demo starts, and FLIGHT REC. and USER DEMO belong to a demo recorder and player nothing calls.</p>
+  <h2>VITAL SUPER</h2>
+  <p>Page 3's VITAL SUPER is the one-player row for tomatoes. In a one-player game it and VITAL UPDOWN both set the count anywhere from 0 to 1000; in a two-player game VITAL SUPER shows dashes. It took the count from 4 to 14. The HUD draws at most four, so the extra ones do not show, but they count: on the US cart with the count set to 9, each shot took one and the ninth cost a life.</p>
+  <figure>
+    <img src="../docs/img/jp_vital_super.png" class="x2" width="256" height="224" alt="The debug menu&#x27;s page 3 with VITAL SUPER at 14" loading="lazy">
+    <figcaption>VITAL SUPER at 14.</figcaption>
+  </figure>
+  <div class="try">
+    <h3>Try it</h3>
+    <p>Use the codes above on Kirby Bowl, or <code>kirbybowl_debug.ips</code> from the <a href="../index.html#jp">codes page</a>, which has the menu and the map select.</p>
+  </div>
+  <details>
+    <summary>Where it is</summary>
+    <p>Menu <code>$88F3C2</code>, map select <code>$88E141</code>; the pause call <code>JSL $83AE27</code> becomes <code>JSL $88F3C2</code>. Settings: loader <code>$88F218</code>, saver <code>$88F356</code>, battery RAM <code>$701B2E</code>–<code>$701B48</code>. VITAL SUPER <code>$88FC8C</code>. Run with <code>tools/tests/jp_debug.lua</code>, <code>tools/tests/jp_vital.lua</code> and <code>tools/tests/jp_flags.lua</code>.</p>
+  </details>
+
+  <p class="meta" style="border:0"><a href="./">More stories →</a></p>
+</main>
+</body>
+</html>

@@ -8,7 +8,8 @@
    version is "us" | "eu" | "jp"; the Switch Online dumps use "us" / "jp" (same tables). On the codes page the
    patcher's file input already has the bytes (rom) and the dump (DUMPS[crc][0]: "(USA" -> us, "(Europe)" -> eu,
    "Japan" -> jp). Calling mount() again on the same container replaces the viewer (e.g. for another ROM); it
-   returns { show(index) } for a raw table index. Page colours come from its CSS variables (--panel, --panel-2,
+   returns { show(index, objectIndex) } for a raw table index (objectIndex, optional: take the object layer from another
+   index). With "jp" the pickers add Kirby Bowl's test courses and its five older 2P enemy layouts. Page colours come from its CSS variables (--panel, --panel-2,
    --ink, --muted, --line, --mono), read at each draw and again when the colour scheme changes.
 
    Data (see tools/holes.py): eleven tables of 3-byte pointers, $300 apart, from $88A770 (US/EU) or $8AA670 (JP),
@@ -37,10 +38,10 @@ function decomp(r, a) {
   }
 }
 
-function loadHole(r, base, i) {
-  const ptr = t => { const q = off(base + t * 0x300 + i * 3); return r[q] | r[q + 1] << 8 | r[q + 2] << 16; };
+function loadHole(r, base, i, oi = i) {   // oi: take the object layer from another index (Kirby Bowl's spare layers)
+  const ptr = (t, j = i) => { const q = off(base + t * 0x300 + j * 3); return r[q] | r[q + 1] << 8 | r[q + 2] << 16; };
   const h = off(ptr(0)), w = r[h + 2] | r[h + 3] << 8, d = r[h + 4] | r[h + 5] << 8;
-  return { w, d, name: String.fromCharCode(...r.subarray(h + 16, h + 28)).trim(), S: decomp(r, ptr(1)), O: decomp(r, ptr(2)), H: decomp(r, ptr(3)) };
+  return { w, d, name: String.fromCharCode(...r.subarray(h + 16, h + 28)).trim(), S: decomp(r, ptr(1)), O: decomp(r, ptr(2, oi)), H: decomp(r, ptr(3)) };
 }
 
 // Shape codes: heights of the corners (x,y) (x+1,y) (x,y+1) (x+1,y+1) against the cell's height value (in the game's
@@ -122,39 +123,61 @@ const VEC = [[0, -1], [1, 0], [0, 1], [-1, 0]];
 
 const PARTS = [["Courses", 0, 8, 8], ["Extra game", 64, 8, 8], ["2P courses", 128, 4, 8], ["2P extra", 192, 4, 8],
   ["DEMO PLAY", 160, 1, 20], ["King Dedede", 184, 1, 1]];
+// Kirby Bowl only: listed holes [label, index, object layer index] (docs/kdc_play.md, "Holes, objects and demos").
+// The test courses are indexes 180-191 less the Dedede room (184); slots 244-247 repeat their object layers exactly,
+// 248-255 hold other layers (two fit a 12x12 hole, none clearly the hole in its slot), so they are left out.
+const JP_PARTS = [["Test courses", 0, 1, 0, [180, 181, 182, 183, 185, 186, 187, 188, 189, 190, 191].map(i => [null, i])],
+  ["Old 2P enemies", 0, 1, 0, [["2P 1-4 (MAP83)", 131, 233], ["2P 3-3 (MAPA2)", 146, 238], ["2P 3-7 (MAPA6)", 150, 228],
+    ["2P 4-2 (MAPB1)", 153, 229], ["2P 4-4 (MAPB3)", 155, 230]]]];
 const CW = 32, CH = 16, U = 16;     // half a cell's width and height on screen, pixels per height step (the game's)
 const ZS = 0.75;                    // height step against a cell side, for shading only
 
 function mount(box, rom, version) {
-  const base = BASE[version] || BASE.us, css = n => getComputedStyle(box).getPropertyValue(n).trim();
-  box.style.minWidth = "0"; box.style.maxWidth = "100%";
+  const base = BASE[version] || BASE.us, parts = version === "jp" ? PARTS.concat(JP_PARTS) : PARTS, css = n => getComputedStyle(box).getPropertyValue(n).trim();
+  clearTimeout(box._hvTimer); box.style.minWidth = "0"; box.style.maxWidth = "100%";
   box.innerHTML = `<div class="hv-bar" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px;max-width:100%">
-<select data-k="part">${PARTS.map((p, i) => `<option value="${i}">${p[0]}</option>`).join("")}</select>
+<select data-k="part">${parts.map((p, i) => `<option value="${i}">${p[0]}</option>`).join("")}</select>
 <select data-k="course"></select><select data-k="hole"></select>
+<label data-k="oldl" title="The older object layer Kirby Bowl keeps for this hole"><input data-k="old" type="checkbox" checked> Old enemies</label>
 <button data-k="l" title="Turn the view left">&#x27F2;</button><button data-k="r" title="Turn the view right">&#x27F3;</button>
 <label>Zoom <input data-k="zoom" type="range" min="0.25" max="2" step="0.25" value="1"></label><span data-k="info" style="flex:1 1 12em;min-width:0"></span></div>
+<div data-k="shot" style="display:none;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-bottom:6px;max-width:100%">
+<b>Shot</b><label>Aim <input data-k="aim" type="range" min="0" max="359" value="0" style="width:9em"> <span data-k="aimv"></span></label>
+<label>Power <input data-k="pow" type="range" min="1" max="63" value="30" style="width:7em"> <span data-k="powv"></span></label>
+<label>Side spin <input data-k="side" type="range" min="0" max="12" value="6" style="width:5em"></label>
+<label>Top spin <input data-k="top" type="range" min="0" max="12" value="6" style="width:5em"></label>
+<label><input data-k="fly" type="checkbox"> Fly</label><label>Cup <select data-k="cup"></select></label>
+<button data-k="go">Shoot</button><button data-k="clear">Clear</button><span data-k="res" style="flex:1 1 14em;min-width:0"></span></div>
 <div data-k="wrap" style="position:relative;overflow:auto;max-height:80vh;max-width:100%;border:1px solid var(--line);border-radius:6px">
 <canvas data-k="cv" style="display:block;max-width:100%;height:auto"></canvas>
 <div data-k="tip" style="position:absolute;display:none;pointer-events:none;padding:4px 7px;border-radius:5px;font:12px var(--mono, monospace);white-space:pre;background:var(--panel);color:var(--ink);border:1px solid var(--line)"></div></div>
 <div data-k="legend" style="max-width:100%;display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:13px;color:var(--muted)"></div>`;
   const $ = k => box.querySelector(`[data-k="${k}"]`), cv = $("cv"), ctx = cv.getContext("2d");
-  let rot = 0, hole = null, idx = 0, hits = [];
+  let rot = 0, hole = null, idx = 0, oidx = 0, hits = [], path = null, shown = 0;
+  // shot simulator (docs/js/ballsim.js, US and European carts): the ball's path, pass by pass, from the cart's own physics
+  const SIM = window.BallSim && version !== "jp" ? window.BallSim : null;
+  const ZK = 65536 / 0x5A82;         // the simulator's z: (height step + 1) x $5A82 / 65536 on flat ground
 
   function pickers() {
-    const p = PARTS[$("part").value];
+    const p = parts[$("part").value], list = p[4];
+    if (list) { $("course").style.display = "none"; $("hole").style.display = "";
+      $("hole").innerHTML = list.map(([n, i], k) => `<option value="${k}">${n || loadHole(rom, base, i).name}</option>`).join(""); return; }
     $("course").innerHTML = Array.from({ length: p[2] }, (_, i) => `<option value="${i}">Course ${i + 1}</option>`).join("");
     $("course").style.display = p[2] > 1 ? "" : "none";
     $("hole").innerHTML = Array.from({ length: p[3] }, (_, i) => `<option value="${i}">Hole ${i + 1}</option>`).join("");
     $("hole").style.display = p[3] > 1 ? "" : "none";
   }
   function load() {
-    const p = PARTS[$("part").value];
-    idx = p[1] + $("course").value * p[3] + +$("hole").value;
-    try { hole = loadHole(rom, base, idx); } catch (e) { hole = null; $("info").textContent = "Can't read this hole: " + e.message; }
-    draw();
+    const p = parts[$("part").value], item = p[4] && p[4][$("hole").value];
+    idx = item ? item[1] : p[1] + $("course").value * p[3] + +$("hole").value;
+    $("oldl").style.display = item && item[2] ? "" : "none";
+    oidx = item && item[2] && $("old").checked ? item[2] : idx;
+    try { hole = loadHole(rom, base, idx, oidx); } catch (e) { hole = null; $("info").textContent = "Can't read this hole: " + e.message; }
+    path = null; clearTimeout(box._hvTimer); $("res").textContent = ""; cupList(); draw();
   }
 
   function draw() {
+    if (!box.contains(cv)) return;   // the box was emptied or remounted
     if (!hole) { cv.width = cv.height = 0; return; }
     const { w, d, S, O, H } = hole, zoom = +$("zoom").value; ROT = rot;
     const R = [(x, y) => [x, y], (x, y) => [-y, x], (x, y) => [-x, -y], (x, y) => [y, -x]][rot];
@@ -168,6 +191,7 @@ function mount(box, rom, version) {
     for (const [, x, y] of cells) for (const [u, v] of [[0, 0], [1, 0], [0, 1], [1, 1]])
       for (const z of [bottom, hi + 1]) { const [sx, sy] = P(x + u, y + v, z); x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy); }
     if (!cells.length) { x0 = y0 = 0; x1 = y1 = 10; }
+    if (path) for (const s of path) { const [sx, sy] = P(s.x, s.y, s.z * ZK - 1); x0 = Math.min(x0, sx - 12); x1 = Math.max(x1, sx + 12); y0 = Math.min(y0, sy - 16); y1 = Math.max(y1, sy + 8); }
     cv.width = Math.ceil((x1 - x0 + 40) * zoom); cv.height = Math.ceil((y1 - y0 + 40) * zoom);
     ctx.setTransform(zoom, 0, 0, zoom, (20 - x0) * zoom, (20 - y0) * zoom);
     ctx.fillStyle = css("--panel-2") || "#222"; ctx.fillRect(x0 - 20, y0 - 20, x1 - x0 + 40, y1 - y0 + 40);
@@ -226,7 +250,13 @@ function mount(box, rom, version) {
       ctx.beginPath(); ctx.arc(sx, sy - 6 * big, 8 * big, 0, 7); ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = "#1a1020"; ctx.stroke();
       if (label) { ctx.lineWidth = 3; ctx.strokeStyle = "#1a1020"; ctx.strokeText(label, sx, sy - 18 * big); ctx.fillStyle = "#fff"; ctx.fillText(label, sx, sy - 18 * big); }
     }
-    $("info").textContent = `${hole.name} · index ${idx} · ${w}×${d}`;
+    if (path) {   // the ball's path: yellow in the air, white rolling, a dot where it is
+      const pts = path.slice(0, shown).map(s => [P(s.x, s.y, s.z * ZK - 1), s.air]);
+      ctx.lineWidth = 2.5 * big; ctx.lineCap = "round";
+      for (let k = 1; k < pts.length; k++) { ctx.strokeStyle = pts[k][1] ? "#ffd23f" : "#ffffff"; ctx.beginPath(); ctx.moveTo(...pts[k - 1][0]); ctx.lineTo(...pts[k][0]); ctx.stroke(); }
+      const e = pts[pts.length - 1]; if (e) { ctx.beginPath(); ctx.arc(e[0][0], e[0][1] - 5 * big, 5 * big, 0, 7); ctx.fillStyle = "#ff8fc4"; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = "#1a1020"; ctx.stroke(); }
+    }
+    $("info").textContent = `${hole.name} · index ${idx}${oidx !== idx ? ` · objects of index ${oidx}` : ""} · ${w}×${d}`;
   }
 
   function tip(e) {
@@ -243,6 +273,25 @@ function mount(box, rom, version) {
     t.style.left = e.clientX - wr.left + $("wrap").scrollLeft + 14 + "px"; t.style.top = e.clientY - wr.top + $("wrap").scrollTop + 14 + "px";
   }
 
+  function cupList() {   // the cup appears on the last enemy hit; let the reader pick which
+    if (!SIM || !hole) return;
+    const cells = []; for (let i = 0; i < hole.w * hole.d; i++) if (isObj(hole.O[i]) && /enemy|Cappy/.test(object(hole.O[i])[0]) && !/empty/.test(object(hole.O[i])[0])) cells.push(i);
+    $("cup").innerHTML = `<option value="">none</option>` + cells.map(i => `<option value="${i}">on ${object(hole.O[i])[1] || "enemy"} at ${i % hole.w},${Math.floor(i / hole.w)}</option>`).join("");
+  }
+  function shoot() {
+    clearTimeout(box._hvTimer);
+    let sim; try { sim = SIM.create(rom, version, idx, $("cup").value ? { cup: +$("cup").value } : {}); }
+    catch (e) { $("res").textContent = "Can't simulate this hole: " + e.message; return; }
+    try { sim.launch({ aim: +$("aim").value, power: +$("pow").value, spin: [+$("side").value, +$("top").value], fly: $("fly").checked }); }
+    catch (e) { path = null; $("res").textContent = "Can't simulate this hole: " + e.message.replace(/^BallSim: /, ""); draw(); return; }
+    path = sim.run(3000); const end = path[path.length - 1], hit = sim.events.filter(e => "enemy" in e).length;
+    const why = { stopped: "stopped", cup: "in the cup!", out: "out of bounds", fell: "fell off" }[end.end] || (end.end ? "the simulator stops here, " + end.end : "still moving after 3000 frames");
+    $("res").textContent = `${path.length} frames (${(path.length / (version === "eu" ? 50.007 : 60.0988)).toFixed(2)} s): ${why}` + (hit ? ` · ${hit} enem${hit > 1 ? "ies" : "y"} hit` : "");
+    shown = 0; const tick = () => { shown = Math.min(path.length, shown + 4); draw(); if (shown < path.length) box._hvTimer = setTimeout(tick, 16); }; tick();
+  }
+  if (SIM) { $("shot").style.display = "flex";
+    const lab = () => { $("aimv").textContent = $("aim").value + "°"; $("powv").textContent = $("pow").value; }; lab();
+    $("aim").oninput = $("pow").oninput = lab; $("go").onclick = shoot; $("clear").onclick = () => { clearTimeout(box._hvTimer); path = null; $("res").textContent = ""; draw(); }; }
   $("legend").innerHTML = [["#e6e2c4", "ground"], ["#e6c87a", "sand"], ["#4a90e8", "water"], ["#ffd84a", "arrow"], ["#ff9a4a", "dash tile"],
     ["#a8e0a0", "gentle push"], ["#8c8c9c", "conveyor"], ["#ff9ccc", "trampoline"], ["#a09aa8", "spikes"], ["#2ec040", "guard rail"],
     ["#e04ad0", "jump strip"], ["#7fe0e0", "switch"], ["#c8a0ff", "counter (2P)"], ["#ff8fc4", "enemy (label: ability)"], ["#3a3048", "Gordo"],
@@ -250,7 +299,7 @@ function mount(box, rom, version) {
     .map(([c, n]) => `<span><i style="display:inline-block;width:.9em;height:.9em;border-radius:2px;vertical-align:-1px;background:${c};border:1px solid var(--line)"></i> ${n}</span>`).join("")
     + `<span>The game's view is the first one; hover a cell for its codes.</span>`;
   $("part").onchange = () => { pickers(); load(); };
-  $("course").onchange = $("hole").onchange = load;
+  $("course").onchange = $("hole").onchange = $("old").onchange = load;
   $("zoom").oninput = draw;
   $("l").onclick = () => { rot = (rot + 3) % 4; draw(); };
   $("r").onclick = () => { rot = (rot + 1) % 4; draw(); };
@@ -258,7 +307,7 @@ function mount(box, rom, version) {
   if (box._hvTheme) matchMedia("(prefers-color-scheme: light)").removeEventListener("change", box._hvTheme);
   matchMedia("(prefers-color-scheme: light)").addEventListener("change", box._hvTheme = draw);   // one per container
   pickers(); load();
-  return { show(i) { idx = i; hole = loadHole(rom, base, i); draw(); } };   // any table index, pickers left as they are
+  return { show(i, oi = i) { idx = i; oidx = oi; hole = loadHole(rom, base, i, oi); path = null; clearTimeout(box._hvTimer); $("res").textContent = ""; cupList(); draw(); } };   // any table index (oi: another object layer), pickers left as they are
 }
-window.HoleView = { mount, decomp, loadHole, SH };
+window.HoleView = { mount, decomp, loadHole, SH, BASE };
 })();

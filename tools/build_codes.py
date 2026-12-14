@@ -394,6 +394,27 @@ add("What opens DANCE SELECT and SOUND ROOM", "DANCE SELECT needs silver or bett
 
 # animated pictures (docs/img/gif/, made by tools/gif.py from Mesen runs: tools/tests/gif_*.lua), shown in place of the
 # still on the cards whose code starts with the key and that list the cart
+# course maps and old 2P layouts, rendered by the hole viewer (python tools/hole_pics.py, docs/img/holes/)
+M = "Course maps"
+for n in range(1, 9):
+    add("Course %d" % n, "All eight holes of course %d, drawn from the cart's own hole data" % n, ALL, "known", "code",
+        "Hole tables $88A770 (Japan $8AA670), indexes %d-%d. Open the Hole viewer under Tools to turn, zoom and read any square. Kirby Bowl's holes are the same; 8-2 and 8-6 are only stored differently" % (8 * n - 8, 8 * n - 1),
+        M, "holes/course_%d.png" % n)
+for n in range(1, 5):
+    add("2P course %d" % n, "All eight holes of 2P course %d" % n, ALL, "known", "code",
+        "Indexes %d-%d of the same tables" % (120 + 8 * n, 127 + 8 * n), M, "holes/course_2p_%d.png" % n)
+add("Kirby Bowl's test courses", "Eleven holes only the Japanese cart has (MAPE4-E7, MAPF1-F7): small test boards, one a hill covered in conveyors", ["JP"], "new", "code",
+    "Indexes 180-191 of $8AA670; the US cart has a MAPF0 filler there. Read from the data and drawn by the hole viewer (its Test courses list), not played. MAPE5 has a tee in each corner",
+    "Unused content", "holes/jp_182.png")
+OLD2P = {"83": ("2P course 1 hole 4", "$A4A6FA", "other enemy placement"), "a2": ("2P course 3 hole 3", "$A3F463", "other enemies and no Kracko"),
+         "a6": ("2P course 3 hole 7", "$A48A51", "Gordos on rails instead of the UFO, and always-turning tiles"),
+         "b1": ("2P course 4 hole 2", "$A4A6DA", "other enemy placement"), "b3": ("2P course 4 hole 4", "$A3FA40", "a Gordo code no reachable hole uses, on a rail row")}
+for e in C:
+    if e["code"] == "MAPB3's old layout": C.remove(e); break
+for m, (hole, addr, what) in OLD2P.items():
+    add("MAP%s's old layout" % m.upper(), "%s with its older object layer: %s" % (hole, what), ["JP"], "new", "mesen",
+        "%s in place of the real layer, loaded and played in Mesen (tools/tests/co_hole.lua); drawn here by the hole viewer (Old 2P enemies)" % addr, "Unused content")
+    C[-1]["cmp"] = ["holes/old2p_%s_b.png" % m, "holes/old2p_%s_a.png" % m, "Old layer", "As released"]
 GIFS = [("DD30-17A3", "TEE", "sb_super_ball.gif"), ("8CEE-1D0D", "US", "retry_hole.gif"), ("3D21-3704", "US", "low_gravity.gif"),
         ("A487-44D0", "JP", "debug_menu.gif"), (encode(0x828A4F, 0xA9), "US", "roulette.gif"), (encode(0x80F1E4, 0x26), "US", "ending.gif")]
 for e in C:
@@ -401,6 +422,7 @@ for e in C:
         if e["code"].startswith(key) and ver in e["versions"] and (gif != "roulette.gif" or "roulette" in e["effect"]): e["gif"] = "gif/" + gif
     if e.get("patch") in ("kdc_wobble.ips",): e["gif"] = "gif/wobble.gif"
     if e.get("patch") == "kdc_practice.ips": e["gif"] = "gif/retry_hole.gif"
+    if e["code"] == "The ball was not re-timed for 50 Hz": e["gif"] = "gif/eu_50hz.gif"
 
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "kdc_codes.json")
 json.dump(C, open(out, "w", encoding="utf-8"), indent=1, ensure_ascii=False)

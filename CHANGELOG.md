@@ -3,6 +3,22 @@
 Changes to the Kirby's Dream Course codes page and research notes.
 
 ## Unreleased
+- A shot simulator in the hole viewer (US and European carts): aim, power, spin and fly, and the ball's path is
+  drawn from the game's own physics, ported from the cart and matched against it pass by pass in Mesen (246 shots,
+  74,997 passes). The cup can be set on any enemy. New on the physics: the launch power, turning tiles, switch set-up,
+  the cup, water skips and the aiming guide's second ball.
+- The European 50 Hz ball shown: the same shot on both carts side by side on one real-time clock, 160 frames each,
+  2.66 s against 3.20 s (`tools/tests/gif_eu50.lua`; `tools/gif.py --realtime`), on its card and in its story.
+- Stories: ten short reads about the best finds (Kirby from behind, the prototype's SUPER ball, Europe's un-re-timed
+  ball, Kirby Bowl's debug menu, the US map select, the switched-off wobble, random numbers, the old 2P holes, the
+  medal draft, practising a hole), each with a share picture, linked from its cart on the page.
+- Course maps: every course's eight holes (and the 2P courses) drawn from the carts' own hole data, Kirby Bowl's
+  eleven test courses, and its five old 2P enemy layouts as before/after sliders; the hole viewer lists the test
+  courses and old layouts for Kirby Bowl. Three drafts of a test course's objects in Kirby Bowl's spare slots.
+- The page: the picture viewer steps through the cart's pictures (Prev / Next, arrow keys) and opens the sliders
+  large; Play all on the sound board; pictures load as WebP (4.5 MB down to 2.6 MB) and fall back to the PNG; link
+  previews for the site and each cart (`g/<cart>/`); the tab names the cart on show; a not-found page, sitemap and
+  robots.txt; checks on every push.
 - The page: moving pictures on eight cards (the prototype's SUPER ball, retry the hole, low gravity, the debug menu,
   the roulette, the ending, the ball wobble), before/after sliders on eight side-by-side shots, and a sound board
   with every clip and its waveform. A hole viewer: open your ROM and see any hole (courses, 2P, DEMO PLAY, the

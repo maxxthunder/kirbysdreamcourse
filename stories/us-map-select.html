@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The map select screen the US cart kept · Kirby's Dream Course Codes and Secrets</title>
+<meta name="description" content="Kirby Bowl&#x27;s debug map select left its screen behind in the US and European carts. With the Japanese code ported over, it works again.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://maxxthunder.github.io/kirbysdreamcourse/stories/us-map-select.html">
+<meta property="og:title" content="The map select screen the US cart kept">
+<meta property="og:description" content="Kirby Bowl&#x27;s debug map select left its screen behind in the US and European carts. With the Japanese code ported over, it works again.">
+<meta property="og:image" content="https://maxxthunder.github.io/kirbysdreamcourse/docs/img/stories/us-map-select_og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://maxxthunder.github.io/kirbysdreamcourse/stories/us-map-select.html">
+<meta name="theme-color" content="#17121c">
+<link rel="icon" type="image/png" href="../docs/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+1+Code:wght@600&display=swap">
+<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<nav><a href="../index.html#us">← Codes: Kirby&#x27;s Dream Course (USA)</a> · <a href="./">All stories</a></nav>
+<main>
+  <p class="kicker">Story · Kirby&#x27;s Dream Course (USA)</p>
+  <h1>The map select screen the US cart kept</h1>
+  <p class="lede">The US and European carts have none of Kirby Bowl's debug code or text. But the screen of its map select is still in them, with nothing to show it.</p>
+  <p class="meta">2 min read · New port · From the notes: <a href="../docs/kdc.md">kdc.md</a></p>
+
+  <h2>The screen without its code</h2>
+  <p>The US cart holds a tile map and tile graphics that unpack to exactly the bytes Kirby Bowl loads for its map select: MAP SELECT, CLASS, HOLE NUM, SOUND TEST, SOUND, MUSIC, VOLUME. Its palette is there too. The code that used them is gone, and no pointer to any of the three was found. The European cart has them as well.</p>
+  <p>A small stub that repeats the Japanese map select's first lines with the US cart's own routines puts it on screen. It only loads the screen: there is no cursor and no values, since the code that drew them is not in the cart.</p>
+  <figure>
+    <img src="../docs/img/us_mapsel.png" class="x2" width="256" height="224" alt="The map select screen loaded on a US cart, without values" loading="lazy">
+    <figcaption>The leftover screen on a US cart.</figcaption>
+  </figure>
+  <h2>Bringing the code over</h2>
+  <p><code>tools/port_mapsel.py</code> copies the Japanese map select and sound test to the US cart. There is no room at its own addresses, so the ROM grows to 2 MB and the code goes to a new bank at the same offsets, which keeps its local jumps, jump tables and DMA list pointers valid.</p>
+  <p>Then it retargets 57 operands: calls into the US cart's own routines, each found by its bytes; RAM that moved; its own data reads; and the screen's graphics, tile map and palette, which are the US cart's own leftover copies. The US cart has no OPENING DEMO track, so that name is dropped from the music list.</p>
+  <figure>
+    <img src="../docs/img/us_mapsel_port.png" width="1280" height="224" alt="Five screens of the ported map select on a US cart" loading="lazy">
+    <figcaption>The ported map select on a US cart.</figcaption>
+  </figure>
+  <p>On the patched cart it opens from a two-player game's course select. The cursor highlight follows the rows, CLASS and HOLE NUM change, SOUND names effect 5 (BOUND S) and A asks for it, MUSIC 4 is TITLE, and Start began ONE PLAYER MAP 3, hole 2. The European cart has every routine at the US addresses; only the screen's tiles and tile map moved, so it gets its own patch. Both were run only in an emulator.</p>
+  <div class="try">
+    <h3>Try it</h3>
+    <p><code>kdc_debug_mapselect.ips</code> (USA) and <code>kdc_debug_mapselect_eu.ips</code> (Europe) are on the <a href="../index.html#us">codes page</a>. Start a two-player game; the course select opens the map select.</p>
+  </div>
+  <details>
+    <summary>Where it is</summary>
+    <p>US tile map <code>$949CFF</code>, tiles <code>$94EBAB</code>, palette <code>$98CDA4</code>; Europe <code>$949F64</code> and <code>$94EF59</code>. The Japanese code ported is <code>$88E141</code>–<code>$88F217</code>; the course select call at <code>$80F1E3</code> opens it. Run with <code>tools/tests/us_mapsel.lua</code> and <code>tools/tests/us_mapsel_port.lua</code>.</p>
+  </details>
+
+  <p class="meta" style="border:0"><a href="./">More stories →</a></p>
+</main>
+</body>
+</html>

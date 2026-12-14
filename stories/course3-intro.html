@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kirby from behind: the frames that looked unused · Kirby's Dream Course Codes and Secrets</title>
+<meta name="description" content="Seven frames of Kirby facing away never come up in the game&#x27;s pose tables. They are the course 3 and 5 intros, which load them their own way.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://maxxthunder.github.io/kirbysdreamcourse/stories/course3-intro.html">
+<meta property="og:title" content="Kirby from behind: the frames that looked unused">
+<meta property="og:description" content="Seven frames of Kirby facing away never come up in the game&#x27;s pose tables. They are the course 3 and 5 intros, which load them their own way.">
+<meta property="og:image" content="https://maxxthunder.github.io/kirbysdreamcourse/docs/img/stories/course3-intro_og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://maxxthunder.github.io/kirbysdreamcourse/stories/course3-intro.html">
+<meta name="theme-color" content="#17121c">
+<link rel="icon" type="image/png" href="../docs/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+1+Code:wght@600&display=swap">
+<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<nav><a href="../index.html#us">← Codes: Kirby&#x27;s Dream Course (USA)</a> · <a href="./">All stories</a></nav>
+<main>
+  <p class="kicker">Story · Kirby&#x27;s Dream Course (USA)</p>
+  <h1>Kirby from behind: the frames that looked unused</h1>
+  <p class="lede">Walk through every pose the game keeps for Kirby and seven frames of him seen from behind are never asked for. They look unused. They are not: they are some of the course intros.</p>
+  <p class="meta">2 min read · New finding · From the notes: <a href="../docs/kdc_hidden.md">kdc_hidden.md</a></p>
+
+  <h2>Two ways to draw Kirby</h2>
+  <p>In play, a script steps a frame number through tables of sprite layouts: 47 frames for player 1, the same 47 on other tiles for player 2, and two shadow tables. Outside play (the dances, the medal catch, other scenes) poses come from ten pose groups, each pose a layout plus one of 130 graphics lists. Every one of those lists has a pointer.</p>
+  <p>Group 4 holds Kirby seen from behind, turning and swaying. The pose groups never ask for those seven frames: poses 0 and 2, and the first set of poses 1 and 3. The dances do ask for poses 1 and 3, but only in sets 1 to 6.</p>
+  <figure>
+    <img src="../docs/img/pose_unused.png" width="804" height="102" alt="Kirby&#x27;s normal pose, then seven frames of Kirby seen from behind" loading="lazy">
+    <figcaption>The normal pose, then the seven from-behind frames of the course 3 intro.</figcaption>
+  </figure>
+  <h2>Where they really show up</h2>
+  <p>The course intros do not go through the pose groups. They load the same graphics straight from their own lists, one run of lists for player 1 and one for player 2. The intro object runs one script per course, and four of those scripts play the from-behind animation: course 3 (the extra course 3 too), course 5, 2P course 3, and player 2 in 2P course 4.</p>
+  <p>With the intro forced to course 3 in an emulator, Kirby faces away, turns and sways, turns the line-up of enemies into stars one by one, then curls up and rolls off.</p>
+  <figure>
+    <img src="../docs/img/gif/course3_intro.gif" width="432" height="300" alt="Animation: the course 3 intro, Kirby seen from behind turning the enemies into stars" loading="lazy">
+    <figcaption>The course 3 intro, forced in an emulator (the title still reads COURSE 1).</figcaption>
+  </figure>
+  <h2>Why it looked unused</h2>
+  <p>The earlier coverage runs only took the intros of courses 1, 2 and 8, so these frames never came up. Only the course 3 script was run; the other three courses' scripts were read from the code.</p>
+  <p>One layout really is spare: a sprite layout no table points to, between player 1's frames 8 and 9. It is player 2's frame 8 byte for byte, but reads player 1's priority word. It is not drawn, since it would show player 2's tiles.</p>
+  <details>
+    <summary>Where it is</summary>
+    <p>Pose groups <code>$87DB32</code>, graphics lists <code>$87DDE2</code>–<code>$87E553</code>; the from-behind graphics <code>$8EAFC6</code>–<code>$8EB7A6</code>. The intros' own lists: <code>$86C259</code>–<code>$86C28F</code> (player 1) and <code>$86DCDB</code>–<code>$86DD11</code> (player 2). Intro object <code>$869340</code>, scripts table <code>$8693B0</code>; course 3's script <code>$86A2EA</code>. The spare layout is <code>$899684</code>. Poses walked with <code>tools/tests/ps_poses.lua</code>, the intro run with <code>tools/tests/ps_p86.lua</code>.</p>
+  </details>
+
+  <p class="meta" style="border:0"><a href="./">More stories →</a></p>
+</main>
+</body>
+</html>

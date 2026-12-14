@@ -19,7 +19,7 @@ const el = id => els[id] ??= { id, innerHTML: '', textContent: '', value: '', hi
     toggle(c, on) { on ?? !this.set.has(c) ? this.set.add(c) : this.set.delete(c); } },
   querySelectorAll: () => [], querySelector: () => null, scrollIntoView() {}, showModal() { this.open = true; }, close() { this.open = false; } };
 const env = {
-  document: { getElementById: el, querySelectorAll: () => [], querySelector: () => null, createElement: () => el('_a' + Math.random()) },
+  document: { addEventListener() {}, getElementById: el, querySelectorAll: () => [], querySelector: () => null, createElement: () => el('_a' + Math.random()) },
   location: { hash: '', protocol: 'file:' }, history: { replaceState() {} }, navigator: {},
   matchMedia: () => ({ matches: false, addEventListener() {} }), localStorage: undefined, LIGHT_RULES: [],
   Audio: class { pause() {} play() { return Promise.resolve(); } }, URL: { createObjectURL: () => '', revokeObjectURL() {} },

@@ -186,6 +186,18 @@ Python 3. `MESEN` = a portable Mesen 2 `Mesen.exe`, `SCRATCH` = a scratch folder
   `tools/peaks.py` writes the sound board's waveforms (`docs/audio/peaks.json`, needs ffmpeg)
 - `docs/js/holeview.js` is the page's hole viewer: it unpacks any hole from the player's own ROM and draws it in
   the game's view; `node tools/holeview_check.mjs` checks its unpacker against `tools/holes.py` on all three carts
+- `docs/js/ballsim.js` is the hole viewer's shot simulator: the US cart's ball update (`$81801C`), its terrain
+  handlers and launch, ported instruction by instruction with every table read from the ROM. `node tools/ballsim_check.mjs`
+  (`--ver eu`) compares it pass by pass with Mesen traces (`tools/tests/bs_trace.lua`, saved in `tools/tests/bs_traces/`):
+  246 shots on 30 holes, 74,997 passes, none different; needs `roms/`
+- `tools/hole_pics.py` renders every hole with the hole viewer in headless Edge or Chrome (`docs/img/holes/`, with
+  `holes.json`): the course maps, Kirby Bowl's test courses and the old 2P layouts; needs `roms/`
+- `tools/stories.py` writes the stories (`stories/`, their share pictures in `docs/img/stories/`);
+  `node tools/check_stories.mjs` checks their pictures, links, share tags and that every quoted code is in these notes
+- `tools/webp.py` makes the lossless WebP copies the page loads (the PNGs stay for these notes);
+  `tools/cart_pages.py` writes the link-preview pages and pictures (`g/<cart>/`, `docs/og/`), `sitemap.xml` and
+  `robots.txt`; `tools/check_notes.py` checks the notes' pictures, the WebP copies and the page's version, and runs
+  with the page check on every push (`.github/workflows/checks.yml`, no ROMs needed)
 - `tools/make_ips.py` writes and checks the patches in `patches/`; `tools/port_mapsel.py us.sfc jp.sfc out.sfc` builds the
   US cart with the ported map select
 - `tools/emu/run.sh script.lua [us|eu|jp|tee]` runs a test headless from a blank save; `tools/emu/lib.lua` has the menu

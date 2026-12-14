@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice a hole without losing a life · Kirby's Dream Course Codes and Secrets</title>
+<meta name="description" content="Four Game Genie codes make the pause menu&#x27;s COURSE SELECT SCREEN restart the hole you&#x27;re on, and three more stop every life loss. Together they make a practice mode.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://maxxthunder.github.io/kirbysdreamcourse/stories/retry-the-hole.html">
+<meta property="og:title" content="Practice a hole without losing a life">
+<meta property="og:description" content="Four Game Genie codes make the pause menu&#x27;s COURSE SELECT SCREEN restart the hole you&#x27;re on, and three more stop every life loss. Together they make a practice mode.">
+<meta property="og:image" content="https://maxxthunder.github.io/kirbysdreamcourse/docs/img/stories/retry-the-hole_og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://maxxthunder.github.io/kirbysdreamcourse/stories/retry-the-hole.html">
+<meta name="theme-color" content="#17121c">
+<link rel="icon" type="image/png" href="../docs/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+1+Code:wght@600&display=swap">
+<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<nav><a href="../index.html#us">← Codes: Kirby&#x27;s Dream Course (USA)</a> · <a href="./">All stories</a></nav>
+<main>
+  <p class="kicker">Story · Kirby&#x27;s Dream Course (USA)</p>
+  <h1>Practice a hole without losing a life</h1>
+  <p class="lede">Fluffed a shot? The one-player pause menu offers CONTINUE, COURSE SELECT SCREEN and QUIT. Four codes make COURSE SELECT SCREEN put you straight back on the tee of the same hole.</p>
+  <p class="meta">1 min read · New codes · From the notes: <a href="../docs/kdc.md">kdc.md</a></p>
+
+  <h2>Retry the hole</h2>
+  <p>With the four codes, the option's return skips the lives reset and the course map, and goes to the start of the course instead, on the hole you were playing. You are back on the tee, on shot 1, with the enemies reset. Lives and tomatoes stay as they were, and earlier holes keep their scores. The course's play count in the save goes up with each retry.</p>
+  <figure>
+    <img src="../docs/img/gif/retry_hole.gif" class="x2" width="256" height="224" alt="Animation: pausing, picking COURSE SELECT SCREEN and landing on the tee of the same hole" loading="lazy">
+    <figcaption>Pause, COURSE SELECT SCREEN, and back on the tee of hole 3.</figcaption>
+  </figure>
+  <h2>Never lose a life</h2>
+  <p>Three more codes stop every life loss in the game: when the tomatoes run out, out of bounds (an official code), and the King Dedede fight's own life loss. A separate event in the fight still empties the lives and ends it.</p>
+  <p>The seven together make a practice mode, and there is a patch for it. Run with all seven, the retry went back to hole 3, and when the last tomato ran out the lives stayed at 5 and the tomatoes refilled.</p>
+  <figure>
+    <img src="../docs/img/retry_hole.png" width="516" height="224" alt="The pause menu, and the tee of hole 3 after a retry" loading="lazy">
+    <figcaption>The pause menu, and back on the tee of hole 3.</figcaption>
+  </figure>
+  <p>If you only want to pick a hole, no code is needed: once unlocked, MAP SELECT on the title offers COURSE NUMBER and HOLE NUMBER.</p>
+  <div class="try">
+    <h3>Try it</h3>
+    <p>Retry (US and Europe): <code>8CEE-1D0D</code> <code>60EE-1D6D</code> <code>6DEE-1FDD</code> <code>0BEE-1F0D</code>. No life lost: <code>C2E5-4F64</code> (tomatoes), <code>82E2-4DD4</code> (out of bounds), <code>3C3A-4F23</code> (King Dedede). Or <code>kdc_practice.ips</code> (<code>kirbybowl_practice.ips</code> for Kirby Bowl), on the <a href="../index.html#us">codes page</a>.</p>
+  </div>
+  <details>
+    <summary>Where it is</summary>
+    <p>Retry: <code>80F1F1:BA 80F1F2:84 80F1F4:80 80F1F5:49</code>; the option's return <code>$80F1F0</code> goes to the course start <code>$80F23F</code>. Kirby Bowl: <code>8A3D-CDA7</code> <code>603D-CFD7</code> <code>6D3D-CF67</code> <code>093D-CFA7</code>. From the code, a 2P give-up restarts the hole too (not run). The fight event that still ends it is <code>$8788C2</code>. Run with <code>tools/tests/pr2_retry.lua</code>; on the European cart the out-of-bounds byte is the same but was not exercised.</p>
+  </details>
+
+  <p class="meta" style="border:0"><a href="./">More stories →</a></p>
+</main>
+</body>
+</html>

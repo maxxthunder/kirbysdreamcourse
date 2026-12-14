@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The SUPER ball nobody could pick · Kirby's Dream Course Codes and Secrets</title>
+<meta name="description" content="Special Tee Shot&#x27;s shot menu has a second row, SELECT BALL, that the cursor can never reach. One Game Genie code opens it, and SUPER is a ball that stops where it lands.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://maxxthunder.github.io/kirbysdreamcourse/stories/tee-super-ball.html">
+<meta property="og:title" content="The SUPER ball nobody could pick">
+<meta property="og:description" content="Special Tee Shot&#x27;s shot menu has a second row, SELECT BALL, that the cursor can never reach. One Game Genie code opens it, and SUPER is a ball that stops where it lands.">
+<meta property="og:image" content="https://maxxthunder.github.io/kirbysdreamcourse/docs/img/stories/tee-super-ball_og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://maxxthunder.github.io/kirbysdreamcourse/stories/tee-super-ball.html">
+<meta name="theme-color" content="#17121c">
+<link rel="icon" type="image/png" href="../docs/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+1+Code:wght@600&display=swap">
+<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<nav><a href="../index.html#tee">← Codes: Special Tee Shot (prototype)</a> · <a href="./">All stories</a></nav>
+<main>
+  <p class="kicker">Story · Special Tee Shot (prototype)</p>
+  <h1>The SUPER ball nobody could pick</h1>
+  <p class="lede">Special Tee Shot, the 1992 golf game Kirby's Dream Course was built from, has a small menu before some shots. It has two rows. Only one of them ever shows.</p>
+  <p class="meta">2 min read · New finding · From the notes: <a href="../docs/tee.md">tee.md</a></p>
+
+  <div class="facts">
+    <div class="fact"><b>2</b><small>rows in the shot menu</small></div>
+    <div class="fact"><b>1</b><small>the player can reach</small></div>
+    <div class="fact"><b>3</b><small>ball sets in the code</small></div>
+    <div class="fact"><b>153</b><small>updates until SUPER stops (NORMAL: 268)</small></div>
+  </div>
+  <h2>A row the cursor can't reach</h2>
+  <p>When you hold a SPECIAL, a menu opens before the shot (Start while aiming reopens it). The row everyone sees is SELECT SHOT: NORMAL or SPECIAL. Above it sits <b>SELECT BALL: NORMAL or SUPER</b>.</p>
+  <p>The cursor starts on a row chosen by a flag, and can only go back up to the ball row when that flag is set. But the menu clears the flag first, so the row never shows. One place does set it, on the hole-end screen, when a value is −11 or less; what that value is was not found.</p>
+  <figure>
+    <img src="../docs/img/tee_select_ball.png" width="776" height="224" alt="Three shot menus: none, SELECT BALL with the code, then SELECT SHOT" loading="lazy">
+    <figcaption>The shot menu: as it is (none while aiming), with <code>83E94F:00</code> (SELECT BALL), then SELECT SHOT.</figcaption>
+  </figure>
+  <h2>Opening it</h2>
+  <p>Game Genie <code>DD30-17A3</code> makes the menu open on SELECT BALL. You still need a SPECIAL in hand. In an emulator one press of Down chose SUPER and the SUPER set was loaded.</p>
+  <figure>
+    <img src="../docs/img/gif/sb_super_ball.gif" class="x2" width="256" height="224" alt="Animation: the menu opening on SELECT BALL, SUPER picked, then the shot" loading="lazy">
+    <figcaption>SELECT BALL, Down to SUPER, then the shot.</figcaption>
+  </figure>
+  <h2>What SUPER does</h2>
+  <p>The ball's bounce and wall factors come from one of three sets, and play uses the middle one, NORMAL. Its ground bounce (0.98 along, 0.65 up) is the one Kirby's Dream Course kept. SUPER has more rolling friction, a ground bounce along of 0.30 against NORMAL's 0.98, and is not slowed in the air.</p>
+  <p>Traced with the same shot: NORMAL lands with a hop and stops after 268 updates. SUPER loses nearly all its speed on landing (1780 to about 45) and stops after 153, a square and a half short: a ball that stops where it lands.</p>
+  <p>A third set is chosen by nothing. It lands flat with no hop, keeps its speed (1757) and stops after 192.</p>
+  <details>
+    <summary>Where it is</summary>
+    <p>The menu is <code>$83E93D</code>; the ball row stores <code>$C855</code> (NORMAL 1, SUPER 0). <code>$83E948</code> clears <code>$EAFC</code>, which the cursor needs; <code>$84CA83</code> sets it when <code>$EAB6</code> is −11 or less. The sets are picked at <code>$808E4D</code>; NORMAL is <code>$82864E</code>. Checked with <code>tools/tests/ph_c855.lua</code> and <code>tools/tests/ph_trace.lua</code>.</p>
+  </details>
+
+  <p class="meta" style="border:0"><a href="./">More stories →</a></p>
+</main>
+</body>
+</html>

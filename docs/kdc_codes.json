@@ -1797,7 +1797,8 @@
   "status": "new",
   "verified": "mesen",
   "note": "The ball's per-frame physics are the US numbers (traced: same speeds, gravity and timers per frame), while the enemy scripts were sped up. UFO fuel lasts 12.3 s against 10.25 s. The abilities, practice codes, physics and tomato codes, medal messages and random numbers all run on the European cart as on the US one. tools/tests/ab_phys.lua",
-  "section": "Region differences"
+  "section": "Region differences",
+  "gif": "gif/eu_50hz.gif"
  },
  {
   "code": "Region check",
@@ -2181,18 +2182,6 @@
   "img": "jp_old2p_a6.png"
  },
  {
-  "code": "MAPB3's old layout",
-  "effect": "2P course 4 hole 4 with its older object layer: a Gordo code no reachable hole uses, on a rail row",
-  "versions": [
-   "JP"
-  ],
-  "status": "new",
-  "verified": "mesen",
-  "note": "$A3FA40 in place of the real layer. tools/tests/co_hole.lua",
-  "section": "Unused content",
-  "img": "jp_old2p_b3.png"
- },
- {
   "code": "Enemy codes 53-56",
   "effect": "Four empty enemy slots: nothing appears, and forced to an enemy only a shadow shows, which gives nothing",
   "versions": [
@@ -2496,5 +2485,270 @@
   "verified": "code",
   "note": "The title list $83B7A7 gates on the medal flags from $81C7E8: MAP SELECT gold on every normal course, PLAY EXTRA COURSE silver on every normal course. The saved prior art has SOUND ROOM needing silver",
   "section": "Unlocks"
+ },
+ {
+  "code": "Course 1",
+  "effect": "All eight holes of course 1, drawn from the cart's own hole data",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "known",
+  "verified": "code",
+  "note": "Hole tables $88A770 (Japan $8AA670), indexes 0-7. Open the Hole viewer under Tools to turn, zoom and read any square. Kirby Bowl's holes are the same; 8-2 and 8-6 are only stored differently",
+  "section": "Course maps",
+  "img": "holes/course_1.png"
+ },
+ {
+  "code": "Course 2",
+  "effect": "All eight holes of course 2, drawn from the cart's own hole data",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "known",
+  "verified": "code",
+  "note": "Hole tables $88A770 (Japan $8AA670), indexes 8-15. Open the Hole viewer under Tools to turn, zoom and read any square. Kirby Bowl's holes are the same; 8-2 and 8-6 are only stored differently",
+  "section": "Course maps",
+  "img": "holes/course_2.png"
+ },
+ {
+  "code": "Course 3",
+  "effect": "All eight holes of course 3, drawn from the cart's own hole data",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "known",
+  "verified": "code",
+  "note": "Hole tables $88A770 (Japan $8AA670), indexes 16-23. Open the Hole viewer under Tools to turn, zoom and read any square. Kirby Bowl's holes are the same; 8-2 and 8-6 are only stored differently",
+  "section": "Course maps",
+  "img": "holes/course_3.png"
+ },
+ {
+  "code": "Course 4",
+  "effect": "All eight holes of course 4, drawn from the cart's own hole data",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "known",
+  "verified": "code",
+  "note": "Hole tables $88A770 (Japan $8AA670), indexes 24-31. Open the Hole viewer under Tools to turn, zoom and read any square. Kirby Bowl's holes are the same; 8-2 and 8-6 are only stored differently",
+  "section": "Course maps",
+  "img": "holes/course_4.png"
+ },
+ {
+  "code": "Course 5",
+  "effect": "All eight holes of course 5, drawn from the cart's own hole data",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "known",
+  "verified": "code",
+  "note": "Hole tables $88A770 (Japan $8AA670), indexes 32-39. Open the Hole viewer under Tools to turn, zoom and read any square. Kirby Bowl's holes are the same; 8-2 and 8-6 are only stored differently",
+  "section": "Course maps",
+  "img": "holes/course_5.png"
+ },
+ {
+  "code": "Course 6",
+  "effect": "All eight holes of course 6, drawn from the cart's own hole data",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "known",
+  "verified": "code",
+  "note": "Hole tables $88A770 (Japan $8AA670), indexes 40-47. Open the Hole viewer under Tools to turn, zoom and read any square. Kirby Bowl's holes are the same; 8-2 and 8-6 are only stored differently",
+  "section": "Course maps",
+  "img": "holes/course_6.png"
+ },
+ {
+  "code": "Course 7",
+  "effect": "All eight holes of course 7, drawn from the cart's own hole data",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "known",
+  "verified": "code",
+  "note": "Hole tables $88A770 (Japan $8AA670), indexes 48-55. Open the Hole viewer under Tools to turn, zoom and read any square. Kirby Bowl's holes are the same; 8-2 and 8-6 are only stored differently",
+  "section": "Course maps",
+  "img": "holes/course_7.png"
+ },
+ {
+  "code": "Course 8",
+  "effect": "All eight holes of course 8, drawn from the cart's own hole data",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "known",
+  "verified": "code",
+  "note": "Hole tables $88A770 (Japan $8AA670), indexes 56-63. Open the Hole viewer under Tools to turn, zoom and read any square. Kirby Bowl's holes are the same; 8-2 and 8-6 are only stored differently",
+  "section": "Course maps",
+  "img": "holes/course_8.png"
+ },
+ {
+  "code": "2P course 1",
+  "effect": "All eight holes of 2P course 1",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "known",
+  "verified": "code",
+  "note": "Indexes 128-135 of the same tables",
+  "section": "Course maps",
+  "img": "holes/course_2p_1.png"
+ },
+ {
+  "code": "2P course 2",
+  "effect": "All eight holes of 2P course 2",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "known",
+  "verified": "code",
+  "note": "Indexes 136-143 of the same tables",
+  "section": "Course maps",
+  "img": "holes/course_2p_2.png"
+ },
+ {
+  "code": "2P course 3",
+  "effect": "All eight holes of 2P course 3",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "known",
+  "verified": "code",
+  "note": "Indexes 144-151 of the same tables",
+  "section": "Course maps",
+  "img": "holes/course_2p_3.png"
+ },
+ {
+  "code": "2P course 4",
+  "effect": "All eight holes of 2P course 4",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "known",
+  "verified": "code",
+  "note": "Indexes 152-159 of the same tables",
+  "section": "Course maps",
+  "img": "holes/course_2p_4.png"
+ },
+ {
+  "code": "Kirby Bowl's test courses",
+  "effect": "Eleven holes only the Japanese cart has (MAPE4-E7, MAPF1-F7): small test boards, one a hill covered in conveyors",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "Indexes 180-191 of $8AA670; the US cart has a MAPF0 filler there. Read from the data and drawn by the hole viewer (its Test courses list), not played. MAPE5 has a tee in each corner",
+  "section": "Unused content",
+  "img": "holes/jp_182.png"
+ },
+ {
+  "code": "MAP83's old layout",
+  "effect": "2P course 1 hole 4 with its older object layer: other enemy placement",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "$A4A6FA in place of the real layer, loaded and played in Mesen (tools/tests/co_hole.lua); drawn here by the hole viewer (Old 2P enemies)",
+  "section": "Unused content",
+  "cmp": [
+   "holes/old2p_83_b.png",
+   "holes/old2p_83_a.png",
+   "Old layer",
+   "As released"
+  ]
+ },
+ {
+  "code": "MAPA2's old layout",
+  "effect": "2P course 3 hole 3 with its older object layer: other enemies and no Kracko",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "$A3F463 in place of the real layer, loaded and played in Mesen (tools/tests/co_hole.lua); drawn here by the hole viewer (Old 2P enemies)",
+  "section": "Unused content",
+  "cmp": [
+   "holes/old2p_a2_b.png",
+   "holes/old2p_a2_a.png",
+   "Old layer",
+   "As released"
+  ]
+ },
+ {
+  "code": "MAPA6's old layout",
+  "effect": "2P course 3 hole 7 with its older object layer: Gordos on rails instead of the UFO, and always-turning tiles",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "$A48A51 in place of the real layer, loaded and played in Mesen (tools/tests/co_hole.lua); drawn here by the hole viewer (Old 2P enemies)",
+  "section": "Unused content",
+  "cmp": [
+   "holes/old2p_a6_b.png",
+   "holes/old2p_a6_a.png",
+   "Old layer",
+   "As released"
+  ]
+ },
+ {
+  "code": "MAPB1's old layout",
+  "effect": "2P course 4 hole 2 with its older object layer: other enemy placement",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "$A4A6DA in place of the real layer, loaded and played in Mesen (tools/tests/co_hole.lua); drawn here by the hole viewer (Old 2P enemies)",
+  "section": "Unused content",
+  "cmp": [
+   "holes/old2p_b1_b.png",
+   "holes/old2p_b1_a.png",
+   "Old layer",
+   "As released"
+  ]
+ },
+ {
+  "code": "MAPB3's old layout",
+  "effect": "2P course 4 hole 4 with its older object layer: a Gordo code no reachable hole uses, on a rail row",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "$A3FA40 in place of the real layer, loaded and played in Mesen (tools/tests/co_hole.lua); drawn here by the hole viewer (Old 2P enemies)",
+  "section": "Unused content",
+  "cmp": [
+   "holes/old2p_b3_b.png",
+   "holes/old2p_b3_a.png",
+   "Old layer",
+   "As released"
+  ]
  }
 ]

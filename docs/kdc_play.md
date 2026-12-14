@@ -124,6 +124,28 @@ their dice on the same frame they tie every time.
 No code is needed: the unlock codes add MAP SELECT to the title menu, and it offers COURSE (normal or extra),
 COURSE NUMBER and HOLE NUMBER (checked in Mesen on the US cart).
 
+### ★ The ball physics, ported
+
+The ball update (`$81801C`, once a frame per ball from `$82C056`), its landing and rolling handlers (tables `$818136`,
+`$818451`) and the launch (`$81C2E9` power, `$81C1D5` spin, `$81BA0B` velocity) are ported to `docs/js/ballsim.js`
+and match the US and European carts pass for pass (246 shots on 30 holes in Mesen, 74,997 passes; `tools/ballsim_check.mjs`).
+What the port turned up:
+- **Power:** `$6ADC` is the gauge table entry (`$88A670` ground, `$88A6F0` fly) times `$80DD03`, high word, shifted
+  left twice; the aim's sine and cosine come from `$80A5A2`/`$80A656`.
+- **Turning tiles:** `$82A086` stores the `$889190` bitmap byte in `$B6` at `$82A0C7`, over the factor its caller left
+  there, so a rolling ball is turned by the bitmap byte and `$80DDED`/`$80DDF1` are never used; landing keeps its factor.
+- **Switches:** `$82B345` counts each code into `$B3B8` (`$B410` for `58`/`59`, `$B412` for `5A`/`5B`, `$B414` for
+  `5C`/`5D`) and `$82BC59` reads the counts: the turning tiles' switch `$6A2A` starts on in a hole with `5B` and no `5A`.
+- **The cup:** `$828B5C` puts it in place (`$828BC0`, then `STZ $6A68`); its bowl table is `$888990`, and the cart stops
+  calling the ball update the pass the ball is in.
+- **Water:** a skip needs top spin at least 4 from neutral: one skip at 4–5, two at 6.
+- **The aiming guide moves a second ball:** `$81AF82` → `$81B1F2`, looped up to `$6AD2` times, and it leaves its last
+  friction in `$6A72`/`$DA3A` (`$81B245`). The real ball reads that only when a landing goes straight into rolling.
+- Small slips: the +x clamp of the dash tiles (`$82A66B`) skips its store; `$819015` returns without storing `$DA4C`;
+  sand (`$828F4E`) compares A, not Y, with 5.
+Not ported: abilities, objects that carry the ball (Gordo rails, warps, flyers), `5C`/`5D`; the water codes `60`,
+`62`, `63` hang the cart itself. Kirby Bowl's routines moved, so only the US and European carts are simulated.
+
 ## ★ Scoring, medals and ranking
 
 From the code, run in Mesen on the US cart (`tools/tests/sc_score.lua`, `sc_tomato.lua`, `sc_giveup.lua`); the tables are
@@ -230,6 +252,15 @@ place of the real ones (`tools/tests/co_hole.lua`), each hole plays:
 
 The other ten fit no current hole's size: layouts of holes whose ground is gone (read from the data only). The US and
 European carts have none of this; their spare slots repeat the Dedede room or hold a lone tee.
+
+**★ Kirby Bowl's test courses and drafts** (read from the data and drawn by the hole viewer, not played). Indexes
+180–191 hold eleven small test holes, MAPE4–E7 and MAPF1–F7 (MAPE6 is a hill covered in conveyors); the US cart has
+a MAPF0 filler there. Three of the spare object layers are drafts of MAPE4's (8 × 8): slot 242 (`$A4BF2B`) is the
+same layer, slot 243 (`$A4BF5B`) has Hi-Jump (`48`) at (1,0) and Stone (`41`) at (7,6) where MAPE4 has two Fireballs
+(`43`), and slot 240 (`$A4BFCC`) moves the tee from (7,0) to (5,2) and has two Cappys at (2,5) and (3,5) instead of
+the three enemies. Slots 244–247 repeat the object layers of 180–183. Not settled: 249 (`$A49574`) and 254
+(`$A4BCD5`) fit a 12 × 12 hole but match no test course (254 is a ring of the unused terrain `09` around a tee), and
+250–252 hold codes `D0`, `D1`, `D4` and `D6`, outside every known object range.
 
 ![MAPA6 as it is (top) and with its old object layer (bottom), across the hole](img/jp_old2p_a6.png)
 

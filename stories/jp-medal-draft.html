@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The medal message that was rewritten · Kirby's Dream Course Codes and Secrets</title>
+<meta name="description" content="Behind Kirby Bowl&#x27;s medal messages sit drafts with no pointer, one of them a longer message about EXTRA and MAP SELECT, and a menu title saying the place is closed for refurbishment.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://maxxthunder.github.io/kirbysdreamcourse/stories/jp-medal-draft.html">
+<meta property="og:title" content="The medal message that was rewritten">
+<meta property="og:description" content="Behind Kirby Bowl&#x27;s medal messages sit drafts with no pointer, one of them a longer message about EXTRA and MAP SELECT, and a menu title saying the place is closed for refurbishment.">
+<meta property="og:image" content="https://maxxthunder.github.io/kirbysdreamcourse/docs/img/stories/jp-medal-draft_og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://maxxthunder.github.io/kirbysdreamcourse/stories/jp-medal-draft.html">
+<meta name="theme-color" content="#17121c">
+<link rel="icon" type="image/png" href="../docs/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+1+Code:wght@600&display=swap">
+<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<nav><a href="../index.html#jp">← Codes: Kirby Bowl (Japan)</a> · <a href="./">All stories</a></nav>
+<main>
+  <p class="kicker">Story · Kirby Bowl (Japan)</p>
+  <h1>The medal message that was rewritten</h1>
+  <p class="lede">Win a medal on every course and Kirby Bowl congratulates you and promises a lovely present on the title menu. Behind the messages in use sit drafts of others, never shown.</p>
+  <p class="meta">2 min read · Known text, shown on screen · From the notes: <a href="../docs/kdc_text.md">kdc_text.md</a></p>
+
+  <h2>The messages in use</h2>
+  <p>Six messages follow a cleared course once every course has the medal named: a medal, silver or better, or gold, on the normal or the extra courses. The Japanese ones all say congratulations and promise "a lovely present", then send you back to the title to look at the menu. The US ones vary the opener (Congratulations!, Great job!, Way to go!) and drop the present. All six were shown in an emulator on both carts.</p>
+  <figure>
+    <img src="../docs/img/medal_msgs_jp.png" width="972" height="420" alt="The six Japanese medal messages, then the long draft" loading="lazy">
+    <figcaption>The six Japanese medal messages, then the draft.</figcaption>
+  </figure>
+  <h2>The draft</h2>
+  <p>After the six, with no pointer, sit the ends of text rewritten in place. One ends "...you can watch Kirby's fun dances", presumably about DANCE SELECT. The long one reads, in English: "Congratulations! You who have taken gold or better on every course get a present. Guess what: EXTRA can now be played in MAP SELECT too. Go back to the title and pick it on the menu, and you can select a map and play."</p>
+  <p>The game as shipped gives EXTRA its own title entry, PLAY EXTRA COURSE. Pointed to by the first message's entry, the draft shows whole in the same box: seven lines, one row higher than the messages in use.</p>
+  <h2>Closed for refurbishment</h2>
+  <p>Right after the MAP SELECT menu sits the title of a menu with no items: a shop-door notice. "We are currently closed for refurbishment and not open for business. We sincerely look forward to your next visit." With the unlock codes and one more byte, MAP SELECT on the title shows it; A then goes on to the map select and B goes back. It is probably what MAP SELECT said before it was opened up.</p>
+  <figure>
+    <img src="../docs/img/jp_closed_notice.png" class="x2" width="256" height="224" alt="The closed notice in the title&#x27;s oval" loading="lazy">
+    <figcaption>The "closed" notice.</figcaption>
+  </figure>
+  <div class="try">
+    <h3>Try it</h3>
+    <p><code>kirbybowl_draft_medal.ips</code> puts the long draft in place of the message for gold on every course. It is on the <a href="../index.html#jp">codes page</a>.</p>
+  </div>
+  <details>
+    <summary>Where it is</summary>
+    <p>Messages at <code>$84F05E</code> (US <code>$83FADA</code>); drafts <code>$84F383</code>–<code>$84F4E5</code>, the long one at <code>$84F3A7</code>, shown with <code>84F05E:A7 84F05F:F3</code>. The notice is <code>$83BBEC</code>, its menu <code>$83B7D9</code>, shown with <code>83B790:D9</code>. Run with <code>tools/tests/md_medal.lua</code> and <code>tools/tests/tx_screens.lua</code>.</p>
+  </details>
+
+  <p class="meta" style="border:0"><a href="./">More stories →</a></p>
+</main>
+</body>
+</html>

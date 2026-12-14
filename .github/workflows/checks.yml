@@ -1,0 +1,30 @@
+# Runs the checks that don't need the ROMs (roms/ is not in the repo).
+name: checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: index.html is built from the template and the card data
+        run: |
+          python tools/build_page.py
+          git diff --exit-code index.html || { echo "index.html is out of date: run python tools/build_page.py"; exit 1; }
+      - name: The page's script runs, and its tools give the Python tools' answers
+        run: node tools/check_page.mjs
+      - name: The hole viewer's and shot simulator's scripts parse
+        run: node --check docs/js/holeview.js && node --check docs/js/ballsim.js
+      - name: Notes pictures described and present, WebP copies, footer version
+        run: python tools/check_notes.py
+      - name: Stories' pictures, share tags, back links and quoted codes
+        run: node tools/check_stories.mjs

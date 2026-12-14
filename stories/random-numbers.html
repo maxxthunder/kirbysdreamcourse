@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where Dream Course rolls the dice · Kirby's Dream Course Codes and Secrets</title>
+<meta name="description" content="One routine makes every random number, seeded the same way each time. The roulette and King Dedede use none; his minions do.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://maxxthunder.github.io/kirbysdreamcourse/stories/random-numbers.html">
+<meta property="og:title" content="Where Dream Course rolls the dice">
+<meta property="og:description" content="One routine makes every random number, seeded the same way each time. The roulette and King Dedede use none; his minions do.">
+<meta property="og:image" content="https://maxxthunder.github.io/kirbysdreamcourse/docs/img/stories/random-numbers_og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://maxxthunder.github.io/kirbysdreamcourse/stories/random-numbers.html">
+<meta name="theme-color" content="#17121c">
+<link rel="icon" type="image/png" href="../docs/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+1+Code:wght@600&display=swap">
+<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<nav><a href="../index.html#us">← Codes: Kirby&#x27;s Dream Course (USA)</a> · <a href="./">All stories</a></nav>
+<main>
+  <p class="kicker">Story · Kirby&#x27;s Dream Course (USA)</p>
+  <h1>Where Dream Course rolls the dice</h1>
+  <p class="lede">Kirby's Dream Course makes every random number in one small routine. It starts from the same seed every time and only moves when something asks it to.</p>
+  <p class="meta">2 min read · New finding · From the notes: <a href="../docs/kdc_play.md">kdc_play.md</a></p>
+
+  <h2>One routine, one seed</h2>
+  <p>Power-on and the soft reset both seed it the same way, so the first values are always <code>00 70 44 F0 F3 77 FA DC</code>. No frame counter or input stirs it; in a played one-player game most frames had no call at all. Each demo stores its own random state with the recording, which is how the demos replay exactly.</p>
+  <p>31 places ask for a number: the bursts of stars when an enemy or King Dedede is hit, other bursts and particles, a course-map effect, the 2P ORDER dice, a warp with several exits (never run), which of King Dedede's two minions comes out when both are gone, and objects after a Dedede game over.</p>
+  <h2>What isn't random</h2>
+  <p>The ability roulette uses no random numbers. It counts from the ability it started on, one step every 3 frames, so the result is fixed by the frame you press A.</p>
+  <p>King Dedede himself uses none either. Replaying the fight from one savestate, his path was the same every time. A changed random state brought the right-hand minion out first instead of the left.</p>
+  <figure>
+    <img src="../docs/img/rng_dedede.png" width="516" height="224" alt="The same moment of the King Dedede fight with two random states" loading="lazy">
+    <figcaption>The same moment of the fight with a different random state: left minion, right minion.</figcaption>
+  </figure>
+  <h2>Taking the dice away</h2>
+  <p>Making the routine always return 0 does not work: a 2P game froze on a black ORDER screen, its shuffle drawing over two million times for a free slot. "Counter random" is safe: the routine returns its own step instead, which goes up by an odd number on each call, so every value comes round and every retry loop ends within 16 draws. The only change seen: when both players stop their dice on the same frame, they tie every time.</p>
+  <div class="try">
+    <h3>Try it</h3>
+    <p>Counter random (US and Europe, all four): <code>C26D-4764</code> <code>586D-47A4</code> <code>DD6F-4DD4</code> <code>6D6F-4D04</code>. King Dedede's right-hand minion always first: <code>CB61-C4B3</code>. More on the <a href="../index.html#us">codes page</a>.</p>
+  </div>
+  <details>
+    <summary>Where it is</summary>
+    <p>The routine is <code>$8087DD</code>, state <code>$79</code> and <code>$7B</code>; seeded at <code>$80BF90</code> and <code>$80BFD3</code>. Minion pick <code>$878A66</code>; ORDER shuffle <code>$83DBD1</code>. Run with <code>tools/tests/rn_sites.lua</code>, <code>tools/tests/rn_ctrl.lua</code> and <code>tools/tests/rn_dd.lua</code>. The Japanese minion code was not run.</p>
+  </details>
+
+  <p class="meta" style="border:0"><a href="./">More stories →</a></p>
+</main>
+</body>
+</html>
