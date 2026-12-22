@@ -128,8 +128,11 @@ COURSE NUMBER and HOLE NUMBER (checked in Mesen on the US cart).
 
 The ball update (`$81801C`, once a frame per ball from `$82C056`), its landing and rolling handlers (tables `$818136`,
 `$818451`) and the launch (`$81C2E9` power, `$81C1D5` spin, `$81BA0B` velocity) are ported to `docs/js/ballsim.js`
-and match the US and European carts pass for pass (246 shots on 30 holes in Mesen, 74,997 passes; `tools/ballsim_check.mjs`).
+and match the US and European carts pass for pass (319 shots on 59 holes in Mesen, 112,404 passes; `tools/ballsim_check.mjs`).
 What the port turned up:
+- **What the tee can dial:** any degree of aim (a tap turns it by 1, holding by 3, L and R to the next multiple of 45); power 0–63, one step a frame; side
+  spin 0–12 while the gauge waits (`$81C12E`). ★ Top and back spin move only on a fly shot (`$81C170`; the gauge puts
+  `$6B52` back to 6 first, `$81BF56`), so a ground shot never has any.
 - **Power:** `$6ADC` is the gauge table entry (`$88A670` ground, `$88A6F0` fly) times `$80DD03`, high word, shifted
   left twice; the aim's sine and cosine come from `$80A5A2`/`$80A656`.
 - **Turning tiles:** `$82A086` stores the `$889190` bitmap byte in `$B6` at `$82A0C7`, over the factor its caller left
@@ -143,8 +146,24 @@ What the port turned up:
   friction in `$6A72`/`$DA3A` (`$81B245`). The real ball reads that only when a landing goes straight into rolling.
 - Small slips: the +x clamp of the dash tiles (`$82A66B`) skips its store; `$819015` returns without storing `$DA4C`;
   sand (`$828F4E`) compares A, not Y, with 5.
-Not ported: abilities, objects that carry the ball (Gordo rails, warps, flyers), `5C`/`5D`; the water codes `60`,
-`62`, `63` hang the cart itself. Kirby Bowl's routines moved, so only the US and European carts are simulated.
+- **Warps** (`B0`–`B9`, `$82AA02`): `B0`–`B3` are one group, `B4`–`B7` another, `B8` and `B9` one each; the ball comes
+  out in the middle of the group's other tile, turned to the way that tile points (`$82AC6C`), and with three or more
+  tiles the exit is drawn at random. The stored spin turns with it, from `$DA2C`, the
+  ball's direction at the start of the pass (`$82F03E`).
+- **`5C`/`5D` are a water switch:** the ball in the middle of the tile flips `$69CA` (`$82A45D`), once a visit, which
+  drains or fills the hole's water; a hole with `5D` and no `5C` starts drained.
+- **Hurt:** spikes, Gordos and Kracko only leave a state in `$D780`; `$82DB9A` applies it after the frame's checks. Spikes
+  (`13`) throw the ball on the way it was going, `$474` a pass and `$880` up, until its next landing; a Gordo (`14`)
+  bounces it off, and that state is gone on the next frame.
+- **Gordos keep their own time:** bobbing ones (`90`–`97`) step through 12 heights, `$3B00`–`$B770` (`$82967B`), 9 frames
+  each, a 198-frame round that runs from before the shot; rail Gordos and Kracko's lightning run on too. `A2`, a rail piece with no
+  neighbour, is a Gordo that stands still.
+- **Hole in one:** the hit that leaves one enemy turns that one into the cup on the spot (`$828B5C`), the game stands
+  still for about 150 frames to show it, and the ball rolls on. ★ So a hole in one means hitting every enemy but one
+  and running into the last one's place: 27 of the 128 one-player holes have such a shot that the search found
+  (`tools/find_aces.mjs`), one for each checked in Mesen at two different moments. The other 101 got three searches of 60,000 shots each; that is not proof that none has one.
+Not ported: abilities, where the moving Gordos and the lightning are during a shot, and random warp exits; the water
+codes `60`, `62`, `63` hang the cart itself. Kirby Bowl's routines moved, so only the US and European carts are simulated.
 
 ## ★ Scoring, medals and ranking
 
@@ -237,6 +256,10 @@ eleven tables of long pointers (`$88A770` on, `$300` apart; Japan `$8AA670`) giv
 64–127 the extra game (only the object layer differs), 128–159 the 2P courses, 160–179 the DEMO PLAY holes, 184 the
 Dedede room, 192–223 the 2P extras and 224–255 slots only the Japanese debug map select reaches. `tools/holes.py`
 lists them.
+- **Course colours** (US): nine ground palettes of `$120` bytes from `$98DF64`: four wall shades first, the dark check at `+$12`,
+  the light one at `+$1C`. Courses 1-8 use them in order (blue, green, purple, pink, olive, brown, grey, orange), and so
+  do extra courses 1-7; extra course 8 has the ninth, black and white. The 2P courses use the first four, DEMO PLAY the
+  fifth to seventh. Read from the colour memory at the tee in Mesen, on hole 1 of courses 1-8, extra courses 2 and 8 and the 2P courses, and on every DEMO PLAY hole; the other extra courses are assumed to follow
 
 **★ Older enemy layouts for five 2P holes** (Japan only, indexes 224–238 hold the object layers). Five of them fit a
 current 2P hole exactly and agree on its rails, rotating tiles and tee, but place other enemies; loaded in Mesen in
@@ -308,7 +331,7 @@ using each code; each was written into hole 1's cells in Mesen and shot over (`t
 | `30`–`3B` | conveyors, three codes per direction |
 | `58`, `59` | landing counters (2P only) |
 | `5A`, `5B` | switch: a landing flips the rotating tiles |
-| `5C`, `5D` | hold the rolling ball still for about a second, twice; placed beside warps; not settled |
+| `5C`, `5D` | the water switch: drains or fills the hole's water, once a visit; the game stands still for 65 frames while it does |
 | `61`, `64`–`6F` | water and its edges: Kirby sinks and loses a tomato |
 
 ★ **Unused:** `01`, `03`, `06`, `07`, `09`–`0B`, `0E`, `0F`, `1E`, `1F`, `25`–`27`, `2E`, `2F`, `3C`–`3F`, `5E`, `5F` are

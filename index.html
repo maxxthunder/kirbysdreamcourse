@@ -70,8 +70,8 @@ button { cursor: pointer; }
 .gcards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .gcard { background: var(--panel); border: 2px solid var(--line); border-radius: 12px; padding: 8px 8px 10px; display: grid; gap: 6px;
   justify-items: center; align-content: start; font: 800 15px/1.2 var(--body); text-align: center; min-width: 0; }
-.gcard img { width: 100%; height: 76px; object-fit: contain; image-rendering: pixelated; }
-#glogo { height: 64px; max-width: 100%; width: auto; justify-self: start; image-rendering: pixelated; }
+.gcard img { width: 100%; height: 76px; object-fit: contain; }
+#glogo { height: 64px; max-width: 100%; width: auto; justify-self: start; }
 @media (max-width: 600px) { .gcard img { height: 54px; } #glogo { height: 46px; } }
 @media (prefers-color-scheme: light) { .gcard img, #glogo, #pcur { filter: drop-shadow(0 0 1px #22161e) drop-shadow(0 0 1px #22161e); } }
 .gcard small { color: var(--muted); font: 700 13px var(--body); }
@@ -81,11 +81,16 @@ button { cursor: pointer; }
 #pbar { display: none; }
 #picker.compact { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 8px 0; border-bottom: 1px solid var(--line); margin: -8px 0 0; }
 #picker.compact #pbar { display: flex; align-items: center; gap: 10px; min-width: 0; }
-#pbar img { height: 30px; width: 64px; object-fit: contain; image-rendering: pixelated; flex: none; }
+#pbar img { height: 30px; width: 64px; object-fit: contain; flex: none; }
 #pname { flex: 1; min-width: 0; font-weight: 800; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #pname small { display: block; color: var(--muted); font: 700 13px var(--body); }
 #pbtn { display: inline-flex; align-items: center; gap: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; font-weight: 800; flex: none; }
 #pbtn:hover, #pbtn[aria-expanded=true] { border-color: var(--pink); }
+#ptools { display: inline-flex; align-items: center; gap: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; font-weight: 800; flex: none; color: var(--ink); text-decoration: none; }
+#ptools:hover { border-color: var(--pink); }
+@media (max-width: 600px) { #pbtn .lbl, #ptools .lbl { display: none; } }
+#totop { position: fixed; right: 16px; bottom: 16px; z-index: 6; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel-2); color: var(--ink); box-shadow: 0 2px 10px rgb(0 0 0 / .35); }
+#totop:hover { border-color: var(--pink); }
 #picker.compact .gcards { display: none; }
 #picker.compact.open .gcards { display: grid; margin-top: 10px; padding: 12px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; }
 
@@ -94,7 +99,7 @@ button { cursor: pointer; }
   border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
 .gtext { display: grid; gap: 8px; min-width: 0; }
 .ghead h2 { margin: 0; }
-#ghero { height: 168px; width: auto; aspect-ratio: 8 / 7; image-rendering: pixelated; border: 1px solid var(--line); border-radius: 8px; background: #000; }
+#ghero { height: 168px; width: auto; aspect-ratio: 8 / 7; border: 1px solid var(--line); border-radius: 8px; background: #000; }
 @media (max-width: 600px) { #ghero { height: 96px; } .ghead { padding: 12px; gap: 10px; } }
 .stats { display: flex; flex-wrap: wrap; gap: 6px; }
 .storyrow { display: grid; gap: 4px; margin-top: 8px; font-weight: 700; }
@@ -104,14 +109,18 @@ button { cursor: pointer; }
 .field { display: grid; gap: 4px; font-size: 14px; color: var(--muted); font-weight: 700; }
 input[type=search] { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; color: var(--ink); width: 100%; }
 /* section jump chips */
-#toc { display: flex; flex-wrap: wrap; gap: 6px; }
+/* search and section chips stay under the cart bar while you scroll the cards */
+#findbar { position: sticky; top: var(--pb, 0px); z-index: 4; background: var(--bg); display: grid; gap: 8px; padding: 8px 0; margin: -8px 0; border-bottom: 1px solid var(--line); }
+#toc { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: thin; padding-bottom: 2px; }
+#toc a { flex: none; }
 #toc a { font: 700 14px var(--body); text-decoration: none; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; }
 #toc a:hover { border-color: var(--pink); }
 #toc a span { color: var(--muted); margin-left: 4px; }
 
 /* codes and findings */
 .vi { font-size: 14px; width: 1.25em; text-align: center; color: var(--muted); flex: none; }
-.sect { display: grid; gap: 10px; scroll-margin-top: 64px; }
+.sect { display: grid; gap: 10px; scroll-margin-top: calc(var(--stick, 64px) + 8px); }
+#tools { scroll-margin-top: calc(var(--pb, 0px) + 8px); }
 .sect > h2 i { color: var(--pink); margin-right: 10px; font-size: .8em; width: 1.2em; text-align: center; }
 .code-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 10px; }
 .code-card { position: relative; min-width: 0; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 6px; align-content: start; }
@@ -147,6 +156,14 @@ input[type=search] { background: var(--panel); border: 1px solid var(--line); bo
   position: absolute; top: 0; right: 14px; background: var(--star); color: var(--plate-ink); }
 .code-card:has(.badge) { padding-top: 18px; }
 .code-card:has(.badge) h3 { padding-right: 64px; }
+/* phones: the picture sits beside the text instead of filling the card (tap it for the full size) */
+@media (max-width: 600px) {
+  .code-card:has(> .thumb, > .cmp) { grid-template-columns: minmax(0, 1fr) 40%; column-gap: 10px; }
+  .code-card:has(> .thumb, > .cmp) > * { grid-column: 1; }
+  .code-card > .thumb, .code-card > .cmp { grid-column: 2; grid-row: 1 / span 3; align-self: start; }
+  .code-card:has(> .thumb, > .cmp) h3 { padding-right: 0; }
+  .code-card .note[open] { grid-column: 1 / -1; }
+}
 .empty { color: var(--muted); }
 #shot { padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink); max-width: 96vw; max-height: 94vh; }
 #shot::backdrop { background: rgb(0 0 0 / .8); }
@@ -206,6 +223,14 @@ footer a:hover { text-decoration: underline; }
 .wave i.on { background: var(--pink); }
 .sbrow .len { font: 600 12px var(--mono); color: var(--muted); text-align: right; }
 @media (max-width: 600px) { .sbrow { grid-template-columns: 7em minmax(0, 1fr); } .sbrow .len { display: none; } }
+/* fingers: tap targets of about 44 px */
+@media (max-width: 600px), (pointer: coarse) {
+  .code-card .note summary { padding: 12px 0; }
+  .clip, .dl, #pbtn, #ptools { min-height: 44px; }
+  #toc a { padding: 11px 14px; }
+  .cmp .zoom { width: 44px; height: 44px; top: 2px; right: 2px; }
+  .storyrow a { padding: 6px 0; }
+}
 </style>
 <script>
 // the light theme's prefers-color-scheme rules; a saved choice forces them on or off before the first paint
@@ -226,7 +251,8 @@ try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) fo
 
   <nav id="picker" aria-label="Cart">
     <div id="pbar"><img id="pcur" alt=""><span id="pname"></span>
-      <button type="button" id="pbtn" aria-expanded="false" aria-controls="cards"><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i>Change cart</button></div>
+      <button type="button" id="pbtn" aria-expanded="false" aria-controls="cards" aria-label="Change cart"><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i><span class="lbl">Change cart</span></button>
+      <a href="#tools" id="ptools" aria-label="Tools"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i><span class="lbl">Tools</span></a></div>
     <div class="gcards" id="cards"></div>
   </nav>
 
@@ -234,12 +260,13 @@ try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) fo
     <section aria-labelledby="gname" style="display:grid;gap:10px">
       <div class="ghead"><div class="gtext"><img id="glogo" alt=""><h2 id="gname"></h2><p class="hint" id="gintro"></p><div class="stats" id="gstats"></div><div class="storyrow" id="gstories"></div></div><img id="ghero" alt=""></div>
     </section>
-    <label class="field"><span>Find on this cart</span><input type="search" id="filter" placeholder="debug, Dedede, unused, wobble&hellip;" autocomplete="off" spellcheck="false"></label>
-    <nav id="toc" aria-label="Sections"></nav>
+    <div id="findbar"><input type="search" id="filter" aria-label="Find on this cart" placeholder="Find on this cart: debug, Dedede, unused, wobble&hellip;" autocomplete="off" spellcheck="false">
+    <nav id="toc" aria-label="Sections"></nav></div>
     <div id="codes" style="display:grid;gap:22px"></div>
     <p class="empty" id="nohit" hidden>Nothing on this cart matches.</p>
   </div>
 
+  <button type="button" id="totop" hidden aria-label="Back to the top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
   <section id="tools" aria-labelledby="tools_h">
     <h2 id="tools_h"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>Tools</h2>
     <p class="hint">These run in your browser: your save and ROM files are not uploaded anywhere.</p>
@@ -280,13 +307,15 @@ try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) fo
       <div id="sb"></div>
     </div>
     <div class="tool" id="t_hv" hidden>
-      <p class="hint">Open your ROM to see any hole drawn from the cart's own course data, every course and the 2P ones. On the US
-        and European carts you can also shoot: the ball's path comes from the game's own physics, ported and checked against
-        the real game frame by frame.
-        Nothing leaves your browser. A ROM opened under "Patch a ROM" is used too.</p>
-      <div class="row"><label class="field"><span>ROM</span><input type="file" id="h_file" accept=".sfc,.smc,application/octet-stream"></label></div>
+      <p class="hint">Every hole and whole course of Kirby's Dream Course in 3D. Shoot with the game's own physics, play the holes
+        in one we found, ride behind the ball, save the shot as a video, or save a hole for a 3D printer.</p>
+      <div class="row"><button type="button" id="h_link" hidden>Copy link</button></div>
       <p class="out-msg" id="h_msg" aria-live="polite"></p>
       <div id="hv"></div>
+      <details style="margin-top:8px"><summary>See another version: Kirby Bowl or the European cart</summary>
+        <p class="hint">Open that ROM here (optional). It stays on your device: nothing is uploaded, and this browser keeps it for your next visit until you press Forget ROM.</p>
+        <div class="row"><label class="field"><span>ROM</span><input type="file" id="h_file" accept=".sfc,.smc,application/octet-stream"></label>
+          <button type="button" id="h_forget" hidden>Forget ROM</button></div></details>
     </div>
   </section>
 
@@ -452,8 +481,18 @@ function pick(v, scroll) {
   render();
   try { history.replaceState(null, "", "#" + v.toLowerCase()); } catch (e) {}
   saved.cart = v; store.set(saved);
+  stick();
   if (scroll) $("game").scrollIntoView({ block: "start" });
 }
+// the sticky bars' heights, so a section or Tools jumped to lands below them
+function stick() {
+  const r = document.documentElement.style, p = $("picker").classList.contains("compact") ? $("picker").offsetHeight : 0;
+  r.setProperty("--pb", p + "px"); r.setProperty("--stick", p + $("findbar").offsetHeight + "px");
+}
+addEventListener("resize", stick);
+$("ptools").onclick = e => { e.preventDefault(); $("tools").scrollIntoView({ behavior: "smooth" }); };
+$("totop").onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+addEventListener("scroll", () => { $("totop").hidden = scrollY < innerHeight * 1.5; }, { passive: true });
 
 // ---------- cards ----------
 // pictures load as lossless WebP (tools/webp.py); a browser or a picture without one falls back to the PNG
@@ -461,7 +500,7 @@ const webp = f => f.replace(/\.png$/, ".webp");
 document.addEventListener("error", e => { const t = e.target; if (t.tagName === "IMG" && /\.webp$/.test(t.src)) t.src = t.src.replace(/\.webp$/, ".png"); }, true);
 const cmpHTML = e => `<div class="cmp"><img src="docs/img/${esc(webp(e.cmp[1]))}" alt="${esc(e.cmp[3])}" loading="lazy"><img src="docs/img/${esc(webp(e.cmp[0]))}" alt="${esc(e.cmp[2])}" loading="lazy">` +
     `<input type="range" min="0" max="100" value="50" aria-label="Compare: ${esc(e.cmp[2])} against ${esc(e.cmp[3])}"><span class="la">${esc(e.cmp[2])}</span><span class="lb">${esc(e.cmp[3])}</span>`;
-let shots = [], shotAt = 0;   // the pictures on show, in page order, for the viewer's Prev / Next
+let shots = [], shotSet = shots, shotAt = 0;   // the pictures on show, in page order, for the viewer's Prev / Next
 const thumb = e => { if (!e.cmp && !e.img && !e.gif) return ""; const i = shots.push(e) - 1;
   return e.cmp ? cmpHTML(e) + `<button type="button" class="zoom" data-i="${i}" aria-label="Open larger"><i class="fa-solid fa-expand" aria-hidden="true"></i></button></div>`
   : `<button type="button" class="thumb" data-i="${i}"><img src="docs/img/${esc(webp(e.gif || e.thumb || e.img))}" alt="${esc(e.effect)}" loading="lazy"></button>`; };
@@ -505,11 +544,11 @@ $("codes").onclick = e => {
   const c = e.target.closest(".clip");
   if (c) { if (playAll) setPlayAll(false); const again = playing === c; stopClip(); if (!again) { player.src = c.dataset.src; player.play().catch(() => {}); playing = c; c.setAttribute("aria-pressed", "true"); c.querySelector("i").className = "fa-solid fa-stop"; } return; }
   const b = e.target.closest(".thumb, .zoom"); if (!b) return;
-  showShot(+b.dataset.i); $("shot").showModal(); $("shot_next").focus(); };   // so the arrow keys page, not the slider
+  shotSet = shots; showShot(+b.dataset.i); $("shot").showModal(); $("shot_next").focus(); };   // so the arrow keys page, not the slider
 function showShot(i) {
-  shotAt = (i + shots.length) % shots.length; const e = shots[shotAt];
+  shotAt = (i + shotSet.length) % shotSet.length; const e = shotSet[shotAt];
   $("shot_box").innerHTML = e.cmp ? cmpHTML(e) + "</div>" : `<img src="docs/img/${esc(webp(e.gif || e.img))}" alt="${esc(e.effect)}">`;
-  $("shot_cap").textContent = e.effect; $("shot_n").textContent = `${shotAt + 1} of ${shots.length}`;
+  $("shot_cap").textContent = e.effect; $("shot_n").textContent = `${shotAt + 1} of ${shotSet.length}`;
 }
 $("shot_prev").onclick = () => showShot(shotAt - 1);
 $("shot_next").onclick = () => showShot(shotAt + 1);
@@ -642,8 +681,9 @@ function applyIPS(rom, p) {
   return out;
 }
 let rom = null, romName = "", romKind = null;
-$("i_file").onchange = async e => { const f = e.target.files[0]; if (!f) return;
-  let b = await readFile(f); romName = f.name;
+$("i_file").onchange = async e => { const f = e.target.files[0]; if (f) useRom(await readFile(f), f.name, true); };
+function useRom(b, name, keep) {
+  romName = name;
   if (b.length % 1024 === 512) b = b.slice(512);   // a copier header
   rom = b; const crc = hex(CRC(b), 8); romKind = DUMPS[crc];
   if (!romKind) { msg("i_msg", `Not a dump the patches were made for (CRC32 ${crc}). The patcher knows the US, European and Japanese carts and their Switch Online dumps.`, false);
@@ -651,24 +691,52 @@ $("i_file").onchange = async e => { const f = e.target.files[0]; if (!f) return;
   else { msg("i_msg", `${romKind[0]} (CRC32 ${crc}).`, true);
     $("i_list").innerHTML = romKind[1].map(p => `<label><input type="checkbox" value="${p}"> <span><b>${p}.ips</b>: ${esc(PATCH_INFO[p])}</span></label>`).join("");
     $("i_go").disabled = false; }
-  ggRun(); hvShow(); };
-// Hole viewer (docs/js/holeview.js, loaded on first use); reuses the patcher's ROM
-let hvRom = null, hvVer = null, hvLoading = false;
-function hvShow() {
-  if (!rom || $("t_hv").hidden || hvRom === rom) return;
-  hvRom = rom;
-  const name = romKind ? romKind[0] : "", ver = /USA/.test(name) ? "us" : /Europe/.test(name) ? "eu" : /Japan/.test(name) ? "jp" : null;   // the Switch Online dump is "(USA, Europe)": the US game
-  if (!ver) { msg("h_msg", "Not a dump the viewer knows: it reads the US, European and Japanese carts and their Switch Online dumps.", false); $("hv").innerHTML = ""; return; }
-  msg("h_msg", name + ".", true);
-  hvVer = ver;
-  const go = () => { try { HoleView.mount($("hv"), hvRom, hvVer); } catch (err) { msg("h_msg", "Could not read the holes: " + err.message, false); } };   // the ROM open now, if another came while loading
-  if (window.HoleView) return go();
-  if (hvLoading) return;   // the scripts are on their way; go() runs once with the latest ROM
-  hvLoading = true;
-  const add = (src, then) => { const sc = document.createElement("script"); sc.src = src; sc.onload = then; return sc; };
-  const sc = add("docs/js/holeview.js", go);   // the shot simulator first, so the viewer finds it
-  document.head.appendChild(add("docs/js/ballsim.js", () => document.head.appendChild(sc))).onerror = () => document.head.appendChild(sc);
-  sc.onerror = () => { hvLoading = false; msg("h_msg", "The viewer needs the page served with its files (it is not in the single-file copy).", false); };
+  if (keep && romKind) romDB("readwrite", s => s.put({ b, name }, "rom")).then(() => { $("h_forget").hidden = false; }, () => {});
+  ggRun(); hvShow();
+}
+// the opened ROM is kept in this browser (IndexedDB), never sent anywhere, until Forget ROM
+function romDB(mode, f) {
+  return new Promise((ok, no) => { if (typeof indexedDB === "undefined") return no(new Error("no IndexedDB"));
+    const r = indexedDB.open("kdc", 1); r.onupgradeneeded = () => r.result.createObjectStore("rom"); r.onerror = () => no(r.error);
+    r.onsuccess = () => { const t = r.result.transaction("rom", mode), q = f(t.objectStore("rom")); t.oncomplete = () => ok(q.result); t.onerror = () => no(t.error); }; });
+}
+romDB("readonly", s => s.get("rom")).then(x => { if (x && !rom) { $("h_forget").hidden = false; useRom(x.b, x.name, false); } }, () => {});
+$("h_forget").onclick = () => romDB("readwrite", s => s.delete("rom")).then(() => { $("h_forget").hidden = true;
+  msg("h_msg", "Forgotten: the ROM is no longer kept in this browser (it stays open until you leave the page).", true); }, e => msg("h_msg", "Could not forget it: " + e.message, false));
+// Hole viewer (docs/js/holeview.js, loaded on first use): on the US layouts and physics tables in docs/js/holes.bin
+// (tools/hole_data.mjs), or on the ROM opened here or under "Patch a ROM"
+let hvRom = null, hvVer = null, hvBase = null, hvLoad = null;
+// links to a hole and a shot, or the whole course: #hole=<table index>[&all][&objects=<layer>][&shot=aim,power,side,top,fly,cup][&v=us]
+let hv = null, hvLink = null;
+try { const q = new URLSearchParams(location.hash.slice(1)), i = +q.get("hole");
+  if (q.has("hole") && Number.isInteger(i) && i >= 0 && i < 256) {
+    const s = (q.get("shot") || "").split(","), n = k => Number.isFinite(+s[k]) && s[k] !== "" ? +s[k] : null;
+    hvLink = { i, oi: q.has("objects") ? +q.get("objects") : i, v: q.get("v"), all: q.has("all"),
+      shot: q.has("shot") ? { aim: n(0) ?? 0, power: n(1) ?? 30, side: n(2) ?? 6, top: n(3) ?? 6, fly: s[4] === "1", cup: n(5) } : null };
+  } } catch (e) {}
+$("h_link").onclick = () => { const g = hv.get(), s = g.shot;
+  const url = location.href.split("#")[0] + `#hole=${g.i}` + (g.all ? "&all" : "") + (g.oi !== g.i ? `&objects=${g.oi}` : "")
+    + (s ? `&shot=${[s.aim, s.power, s.side, s.top, s.fly ? 1 : 0, s.cup ?? ""].join(",")}` : "") + `&v=${hvVer}`;
+  const done = () => msg("h_msg", (s ? "Link to this hole and its last shot copied: " : g.all ? "Link to this course copied: " : "Link to this hole copied: ") + url, true);
+  (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(done, () => msg("h_msg", "Copy this link: " + url, true)); };
+const hvFiles = () => hvLoad ||= (async () => {
+  const add = f => new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = `docs/js/${f}.js`; sc.onload = ok; sc.onerror = () => no(new Error(f + ".js did not load")); document.head.appendChild(sc); });
+  const bin = fetch("docs/js/holes.bin").then(q => { if (!q.ok) throw new Error("holes.bin: " + q.status); return q.arrayBuffer(); });
+  await Promise.all([bin, ...["ballsim", "hole3d", "aces"].map(add)]); await add("holeview");   // the simulator and the 3D view first, so the viewer finds them
+  const b = new Uint8Array(await bin), v = new DataView(b.buffer), out = new Uint8Array(0x100000);
+  for (let i = 0; i < b.length;) { const n = v.getUint16(i + 4, true); out.set(b.subarray(i + 6, i + 6 + n), v.getUint32(i, true)); i += 6 + n; }
+  hvBase = out;
+})();
+async function hvShow() {
+  if ($("t_hv").hidden) return;
+  try { await hvFiles(); } catch (err) { hvLoad = null; msg("h_msg", "The viewer's files did not load (" + err.message + "). It needs the page opened from the web, not from a file.", false); return; }
+  const name = romKind ? romKind[0] : "", own = /USA/.test(name) ? "us" : /Europe/.test(name) ? "eu" : /Japan/.test(name) ? "jp" : null, src = own ? rom : hvBase;   // the Switch Online dump is "(USA, Europe)": the US game
+  if (rom && !own) msg("h_msg", "The ROM you opened isn't one the viewer knows, so this is the US game.", false);
+  if (hvRom === src) return;
+  const now = hv && hv.get(), was = now ? { ...now, oi: hvLink && hvLink.i === now.i ? hvLink.oi : now.oi } : hvLink; hvRom = src; hvVer = own || "us";
+  if (own) msg("h_msg", name + ($("h_forget").hidden ? "." : ", kept in this browser for next time (Forget ROM removes it)."), true);
+  try { hv = HoleView.mount($("hv"), src, hvVer); $("h_link").hidden = false; if (was) hv.set(was); } catch (err) { msg("h_msg", "Could not read the holes: " + err.message, false); return; }
+  if (was && was.v && was.v !== hvVer) msg("h_msg", `This link was made on the ${{ us: "US", eu: "European", jp: "Japanese" }[was.v] || was.v} cart, so ${was.v === "eu" ? "the shot plays here at the US cart's speed" : "it can look different here"}. Open that ROM below to see it as it was.`, true);
 }
 $("h_file").onchange = e => $("i_file").onchange(e);
 $("i_go").onclick = async () => {
@@ -715,6 +783,9 @@ function ggRun() {
 $("g_in").oninput = ggRun;
 $("g_out").onclick = e => { const a = e.target.closest("a[data-v]"); if (!a) return; pick(a.dataset.v, true); $("filter").value = a.dataset.q; render(); };
 
+if (hvLink) { document.querySelector('.ttab[data-t="hv"]').click();
+  try { history.scrollRestoration = "manual"; } catch (e) {}   // a reload would put the old scroll back after the jump
+  setTimeout(() => $("tools").scrollIntoView(), 0); }
 const h = location.hash.slice(1).toUpperCase();
 if (CARTS[h]) pick(h, false); else if (saved.cart && CARTS[saved.cart]) pick(saved.cart, false);
 </script>

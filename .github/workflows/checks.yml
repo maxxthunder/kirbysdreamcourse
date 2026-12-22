@@ -23,7 +23,11 @@ jobs:
       - name: The page's script runs, and its tools give the Python tools' answers
         run: node tools/check_page.mjs
       - name: The hole viewer's and shot simulator's scripts parse
-        run: node --check docs/js/holeview.js && node --check docs/js/ballsim.js
+        run: node --check docs/js/holeview.js && node --check docs/js/ballsim.js && node --check docs/js/hole3d.js && node --check docs/js/aces.js
+      - name: The hole viewer's data file holds what the viewer and simulator need (holes in one go in, no ROM)
+        run: node tools/hole_data.mjs --check
+      - name: The 3D-print solid is closed and has the right volume (made-up holes)
+        run: node tools/hole3d_check.mjs
       - name: Notes pictures described and present, WebP copies, footer version
         run: python tools/check_notes.py
       - name: Stories' pictures, share tags, back links and quoted codes

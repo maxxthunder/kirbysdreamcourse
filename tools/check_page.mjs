@@ -19,11 +19,11 @@ const el = id => els[id] ??= { id, innerHTML: '', textContent: '', value: '', hi
     toggle(c, on) { on ?? !this.set.has(c) ? this.set.add(c) : this.set.delete(c); } },
   querySelectorAll: () => [], querySelector: () => null, scrollIntoView() {}, showModal() { this.open = true; }, close() { this.open = false; } };
 const env = {
-  document: { addEventListener() {}, getElementById: el, querySelectorAll: () => [], querySelector: () => null, createElement: () => el('_a' + Math.random()) },
+  document: { documentElement: { style: { setProperty() {} } }, addEventListener() {}, getElementById: el, querySelectorAll: () => [], querySelector: () => null, createElement: () => el('_a' + Math.random()) },
   location: { hash: '', protocol: 'file:' }, history: { replaceState() {} }, navigator: {},
   matchMedia: () => ({ matches: false, addEventListener() {} }), localStorage: undefined, LIGHT_RULES: [],
   Audio: class { pause() {} play() { return Promise.resolve(); } }, URL: { createObjectURL: () => '', revokeObjectURL() {} },
-  setTimeout: () => 0, fetch: () => Promise.reject(new Error('no fetch in the check')), FileReader: class {}, Blob: class {},
+  addEventListener() {}, scrollY: 0, innerHeight: 800, setTimeout: () => 0, fetch: () => Promise.reject(new Error('no fetch in the check')), FileReader: class {}, Blob: class {},
 };
 const names = ['DATA', 'CARTS', 'ORDER', 'pick', 'render', 'SAVE', 'CRC', 'applyIPS', 'ggEncode', 'ggDecode', 'DUMPS', 'PATCH_INFO', 'romOff'];
 const P = new Function(...Object.keys(env), src + `\nreturn { ${names.join(', ')} };`)(...Object.values(env));

@@ -3,9 +3,34 @@
 Changes to the Kirby's Dream Course codes page and research notes.
 
 ## Unreleased
+- The hole viewer needs no ROM: it opens on every course straight away, 3D, shots, holes in one, videos and printing included.
+  The page brings the US layouts and the physics' number tables along (`docs/js/holes.bin`, 54 KB, `tools/hole_data.mjs`:
+  no graphics, sound, text or code). A ROM is only for Kirby Bowl or the European cart.
+- Better graphics in the hole viewer: sun and shadows, earth walls with a grass edge, moving water, sand and spikes, solid
+  shapes for enemies, trees, warps and rails, a sky, each course in its own colours as in the game, and a rainbow trail
+  with stars where the ball lands. "Simple graphics" brings the flat look back for slow phones.
+- Cleaner title screens and logos: no drifting light bubbles or glints over them (`tools/tests/titles.lua` leaves those
+  sprites out), and no pale specks round the logos and Kirby on the dark page.
+- Holes in one: 27 of the 128 one-player holes can be finished with the first shot, 81 shots in all, each one a player can dial in,
+  listed in the hole viewer; one press plays it. Found with the simulator (`tools/find_aces.mjs`), and one for each
+  hole played on the real game in Mesen too. No new hole turned up in two more searches of 60,000 shots a hole.
+- The shot simulator plays shots to the end: warps, the water switch, spikes, Gordos and Kracko, hits that turn the last
+  enemy into the cup, and the ball after each. Hit enemies vanish and the cup appears in the picture. Now matched on
+  319 shots, 112,404 passes. Moving Gordos and lightning keep their own time, so shots that cross them say so.
+- Whole courses in 3D: "All 8 holes" lays a course out as one scene to fly around, with a button for each hole, and it
+  prints as one piece or as eight files at one scale.
+- Save video: a shot, ball cam or not, recorded to a video file in the browser.
+- The hole viewer in 3D: turn, tilt, move and zoom any hole freely (mouse, touch or keys), with the flat view one tick
+  away. Shots play at the cart's own speed with pause, a time bar and 1/10 to 4x, and a ball cam rides behind the ball.
+- 3D print this hole: any hole as an STL file made in the browser, one closed piece on a base plate, at the
+  size you pick (`docs/js/hole3d.js`, checked by `tools/hole3d_check.mjs`).
+- A ROM opened in the viewer is kept in this browser for the next visit (Forget ROM removes it), and Copy link gives an address that opens the hole and replays the last shot (`#hole=20&shot=...`).
+- Easier on phones: pictures sit beside the text (the US cart is about a sixth shorter), the search box and section
+  chips stay on screen while you scroll, a Tools button in the cart bar and a back-to-top button, and tap targets of
+  about 44 px.
 - A shot simulator in the hole viewer (US and European carts): aim, power, spin and fly, and the ball's path is
-  drawn from the game's own physics, ported from the cart and matched against it pass by pass in Mesen (246 shots,
-  74,997 passes). The cup can be set on any enemy. New on the physics: the launch power, turning tiles, switch set-up,
+  drawn from the game's own physics, ported from the cart and matched against it pass by pass in Mesen. The cup can
+  be set on any enemy. New on the physics: the launch power, turning tiles, switch set-up,
   the cup, water skips and the aiming guide's second ball.
 - The European 50 Hz ball shown: the same shot on both carts side by side on one real-time clock, 160 frames each,
   2.66 s against 3.20 s (`tools/tests/gif_eu50.lua`; `tools/gif.py --realtime`), on its card and in its story.

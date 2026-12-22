@@ -1,5 +1,6 @@
 -- Ball-sim traces (US/EU) for tools/ballsim_check.mjs: one run, many holes, many shots.
--- HOLES = "0,1,2" (table indexes = course*8 + hole, 0-based); SHOTS = "aim:gauge:side:top:fly;..." played on each hole
+-- HOLES = "0,1,2" (table indexes = course*8 + hole, 0-based); SHOTS = "aim:gauge:side:top:fly;..." played on each hole, or one
+-- such list per hole, split by |
 -- (aim 0-359 -> $D9B4, gauge 1-63 -> $6B3A, side/top spin 0-12 -> $6B50/$6B52, fly 1 = Up pressed at the tee).
 -- The launch values are poked when the gauge stops ($81C04C), before the power, spin and velocity are worked out.
 -- Lines:  H index width depth / M hex (shape, code, height, edge layers at the tee) / S n aim gauge side top fly /
@@ -11,9 +12,10 @@ local function blk() local t = {}
   for a = 0xD9B0, 0xDA7F do t[#t+1] = string.format('%02x', rd(a)) end
   for a = 0x6A60, 0x6A7F do t[#t+1] = string.format('%02x', rd(a)) end
   return table.concat(t) end
-local holes, shots = {}, {}
+local holes, sets = {}, {}
 for h in (HOLES or "0"):gmatch("[^,]+") do holes[#holes+1] = tonumber(h) end
-for s in (SHOTS or "0:36:6:6:0"):gmatch("[^;]+") do local v = {} for x in s:gmatch("[^:]+") do v[#v+1] = tonumber(x) end shots[#shots+1] = v end
+for g in (SHOTS or "0:36:6:6:0"):gmatch("[^|]+") do local shots = {} sets[#sets+1] = shots
+  for s in g:gmatch("[^;]+") do local v = {} for x in s:gmatch("[^:]+") do v[#v+1] = tonumber(x) end shots[#shots+1] = v end end
 local xd = false
 local cur, n, on, idle, aiming, pend, lenmax = nil, 0, false, 0, false, nil, LEN or 1500
 emu.addMemoryCallback(function() if not on or n >= lenmax then return end
@@ -41,7 +43,7 @@ local function until_(f, max) local k = 0
   q[#q+1] = g end
 local mapst, teest
 to_map1p() at(function() in_cpu(function() mapst = emu.createSavestate() end) end) wait(3)
-for _, h in ipairs(holes) do
+for hi, h in ipairs(holes) do local shots = sets[hi] or sets[#sets]
   at(function() cur = h hset = false aiming = false in_cpu(function() emu.loadSavestate(mapst) end) end) wait(3)
   for i = 1, 3 do press({a=true}) wait(200) end
   until_(function() return aiming end, 3000) wait(30)
@@ -52,7 +54,7 @@ for _, h in ipairs(holes) do
     print('M ' .. table.concat(t))
     in_cpu(function() teest = emu.createSavestate() end) end) wait(3)
   for k, v in ipairs(shots) do
-    at(function() in_cpu(function() emu.loadSavestate(teest) end) end) wait(3)
+    at(function() in_cpu(function() emu.loadSavestate(teest) end) end) wait(3 + (DELAY or 0))   -- DELAY: frames more at the tee, so the game's clock is elsewhere
     at(function() print('S', k, v[1], v[2], v[3], v[4], v[5]) pend = v on = false end)
     if v[5] == 1 then press({up=true}, 4) end
     press({a=true}) wait(40) press({a=true}) wait(40) press({a=true}) wait(30) press({a=true})

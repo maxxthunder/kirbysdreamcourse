@@ -1,18 +1,21 @@
 /* BallSim: Kirby's Dream Course ball physics, ported instruction by instruction from the US cart's ball update
    ($81801C, called once a frame per ball by $82C056), its terrain handlers (landing table $818136, rolling table
    $818451) and its launch ($81C2E9 power, $81C1D5 spin, $81BA0B velocity, $81AA17 the rest). Integer math only,
-   with the routines' own shifts, carries and truncation. No DOM and no cart data: every table and constant is read
-   from the player's ROM at run time. Plain script: window.BallSim in a page, module.exports in Node.
+   with the routines' own shifts, carries and truncation. No DOM and no tables of its own: they are read from
+   the ROM given at run time (the page gives docs/js/holes.bin, laid out as one, or the player's ROM). Plain script: window.BallSim in a page, module.exports in Node.
 
    const sim = BallSim.create(rom, version, holeIndex, opts)
        rom: Uint8Array without copier header; version "us" or "eu" (same code and tables; "eu" runs the same passes at
        50 Hz); holeIndex as HoleView (course * 8 + hole). opts (all optional):
-         cup: cell index   the cup ($08), as $828BC0 puts it on the last enemy's cell once the others are hit
+         cup: cell index   start with the cup ($08) there, as after earlier strokes; without it the last enemy left
+                           turns into the cup during the shot, as $828B5C does it
          friction: [i, w]  $6A72/$DA3A left from before the shot (default [0, $C00]; [2, $7B0] after a slope)
    sim.launch({ aim, power, spin, fly })
        aim 0-359 degrees ($D9B4, 0 = +x, 90 = +y); power = gauge step 1-63 ($6B3A, tables $88A670 / $88A6F0);
-       spin = [side, top] 0-12 each, 6 = none ($6B50, $6B52); fly = true for a fly shot (elevation $D9B6 = 60).
+       spin = [side, top] 0-12 each, 6 = none ($6B50, $6B52; at the tee top spin moves only on a fly shot); fly = true for a fly shot (elevation $D9B6 = 60).
        The ball starts on the tee cell's middle (the first cell with code $0C).
+   sim.reset()               the hole as create() left it, ready for another launch()
+   sim.foes: Set of the cells whose enemy is still there; sim.width: cells in a row
    const s = sim.step()      one physics pass = one video frame, then the frame's own checks ($81A2FE, $81A518,
                              $81A5CD)
    const path = sim.run(max) passes until an end (default 3000); the last state carries the end, and launch() throws
@@ -26,18 +29,22 @@
          "fell"     below -17 ($8189AA)
          "not simulated: ..."  the next pass needs something this port does not cover; the state returned is the last
                     one the cart would also have (that pass is not applied)
-   sim.events: { pass, enemy | spikes | water | skip | bounce | cup | switch: cell } as they happen. An enemy hit does
-       not change the ball (the enemy's ability only goes to $D9C4); spikes end the run ("not simulated": Kirby is hurt
-       and the ball state $13 is set outside the update).
+   sim.events: { pass, enemy | opens | cup | warp | spikes | gordo | kracko | water | drained | skip | bounce | switch |
+       moving: cell } as they happen (warp also has `to`, the exit's cell; opens = the last enemy's cell became the cup).
+       An enemy hit does not change the ball (the enemy's ability only goes to $D9C4). Spikes, Gordos and Kracko hurt
+       Kirby ($82DB9A sets the state) and throw the ball; the tomato it costs is not counted.
+       "moving": the ball crossed the lane of a rail Gordo, a bobbing one or Kracko's lightning. Those run on their own
+       clock from before the shot, so the port plays the shot as if they were elsewhere.
    sim.ram: the 128 KiB work RAM image the port works on, at the game's own addresses (for debugging);
    sim.setBlock(bytes, at), sim.pass(), sim.frameEnd(), sim.state(): used by tools/ballsim_check.mjs.
    BallSim.covered = { shapes, terrain }: codes matched pass for pass against Mesen traces (tools/tests/bs_traces).
    BallSim.notSimulated = { shapes, terrain }: the codes found in the US holes that are not in covered: either their
        handler is not ported (the run ends "not simulated" there) or it is ported but no trace crossed it yet.
+   $DA48 (frames in the air) starts at 0 here; the cart may start a shot with the aiming guide's count. Only a landing
+   within 16 passes of the launch reads it ($80DCFD), and no trace has one.
 
-   Not simulated: abilities (only ability 0, none), objects that carry the ball (codes $80-$A2 incl. $90-$97, $AC-$AE,
-   $B0-$B9; they hand the ball to an object), $58/$59/$5C/$5D, enemies as objects (which one holds which ability, the
-   cup appearing on the last one: pass opts.cup), 2P, and sound/sprites.
+   Not simulated: abilities (only ability 0, none), where the moving Gordos and the lightning are, a warp without
+   exactly one other end (the cart picks one at random), $58/$59, 2P, tomatoes, and sound/sprites.
    Verified with tools/ballsim_check.mjs (traces from tools/tests/bs_trace.lua). */
 (function () {
 "use strict";
@@ -66,7 +73,7 @@ function decomp(r, a) {          // HAL LZ ($809F18), as tools/holes.py
 function create(rom, version = "us", hole = 0, opts = {}) {
   if (!HOLES[version]) throw new Error("BallSim: version " + version + " not ported (us, eu)");
   const m = new Uint8Array(0x20000);
-  let n = 0, ended = null, hurt = false, holed = false; const events = [];
+  let n = 0, ended = null, hurt = 0, holed = false; const events = [];
   const tags = new Set(), tag = t => tags.add(t);     // the handler branches a pass went through (for the check)
   let C = 0, A = 0;                         // carry flag; A for routines that hand a value back in the accumulator
   let stopReason = null;
@@ -509,12 +516,15 @@ function create(rom, version = "us", hole = 0, opts = {}) {
     if (z !== hi ? z < hi : zf < lo) return miss();
     return 1;
   }
+  // the hit itself ($828A2E): the enemy is taken off the hole's list; the hit that leaves one enemy turns that one's
+  // cell into the cup at once ($828B5C), and the ball goes on from there. A second touch does nothing to the ball
+  function L828A2E(cell) {
+    if (!foes.delete(cell) || foes.size !== 1 || cupAt >= 0) return;
+    cupAt = [...foes][0]; W(0x6A68 + w(0x180B), 0); m[0x8390 + cupAt] = 0x08;
+    events.push({ pass: n + 1, opens: cupAt }); tag("cup-opens");
+  }
   function L828967() {
-    // after a hit, any other enemy may have become the cup ($828B5C makes it on the last enemy left, mid-pass); which
-    // enemies count is object data ($69DE list, $539C) this port does not read
-    if (events.some(e => e.enemy != null && e.enemy !== w(0xD9FC)) && !events.some(e => e.enemy === w(0xD9FC)))
-      { stopReason = "not simulated: an enemy after a hit (it may have turned into the cup)"; return; }
-    if (L828990()) { const x = w(0x180B); if (!w(0x6A68 + x)) { W(0x6A68 + x, w(0x6A68 + x) + 1); events.push({ pass: n + 1, enemy: w(0xD9FC) }); tag("enemy"); W(0x6A0C + x, 1); } }
+    if (L828990()) { const x = w(0x180B); if (!w(0x6A68 + x)) { W(0x6A68 + x, w(0x6A68 + x) + 1); if (foes.has(w(0xD9FC)) || opts.cup != null) events.push({ pass: n + 1, enemy: w(0xD9FC) }); tag("enemy"); L828A2E(w(0xD9FC)); W(0x6A0C + x, 1); } }
     return w(0xD9EC) ? L818905() : L818A56();
   }
   // sand ($04): its own friction and bounce words per ability ($828F4E)
@@ -695,6 +705,7 @@ function create(rom, version = "us", hole = 0, opts = {}) {
   }
   function L82A5E6() { if (w(0xD9C8) === 0x0A || L82A692()) return L818A56(); L82A5F7(); }
   // arrows ($14-$17): the velocity turned to the arrow, the cross part dropped ($82A7B7, $82ECFC)
+  function turnTo(ang, alongY) { L82ED3B(ang - w(0xD9DA) & 0xFFFF); W(alongY ? 0xD9D4 : 0xD9D6, 0); L818E60(); }   // $82ECFC
   function L82A7B7() {
     const x = w(0x180B); if (w(0x6A68 + x)) return;
     W(0x6A68 + x, w(0x6A68 + x) + 1); tag("arrow");
@@ -703,9 +714,7 @@ function create(rom, version = "us", hole = 0, opts = {}) {
     const t = rwd(0x82ED06 + c * 2);
     const ang = { 0xED0E: 0x10E, 0xED13: 0x5A, 0xED23: 0, 0xED28: 0xB4 }[t];
     if (ang === undefined) { stopReason = "not simulated: arrow $" + t.toString(16); return; }
-    L82ED3B(ang - w(0xD9DA) & 0xFFFF);
-    W(t === 0xED0E || t === 0xED13 ? 0xD9D4 : 0xD9D6, 0);
-    L818E60();
+    turnTo(ang, t === 0xED0E || t === 0xED13);
     W(0xD9CC, 0); W(0xD9CE, 0); W(0xD9D0, 0); W(0x6A6C, 0x0C);
   }
   function arrowLand(x0, x1, y0, y1) {
@@ -789,7 +798,7 @@ function create(rom, version = "us", hole = 0, opts = {}) {
   }
   // spikes ($05): a hurt (Kirby's state, a sound, a life counter outside the ball) and the spin cut ($82A55E / $82A576)
   function L82A576() {
-    if (w(0xD9C8) !== 0x0A) { W(0xD9D0, 0); W(0xD9CC, 0); W(0xD9CE, 0); W(0x6A6C, 0x6F); events.push({ pass: n + 1, spikes: w(0xD9FC) }); hurt = true; tag("spikes"); }
+    if (w(0xD9C8) !== 0x0A) { W(0xD9D0, 0); W(0xD9CC, 0); W(0xD9CE, 0); W(0x6A6C, 0x6F); events.push({ pass: n + 1, spikes: w(0xD9FC) }); hurt = 0x13; tag("spikes"); }
     L818905();
   }
   const L82A55E = () => (w(0xD9C8) === 0x0A || !landed() ? L818905() : L82A576());
@@ -1020,10 +1029,170 @@ function create(rom, version = "us", hole = 0, opts = {}) {
     if (zlt(w(0xDA08), w(0xDA06)) && !(w(0xD9FC) === w(0xDA1C) && w(0x6A2C))) flip();
     L818905();
   }
+  // warps ($B0-$B9): the middle of the cell sends the ball to the other cell of its pair ($B0-$B3 one pair, $B4-$B7
+  // another, $B8, $B9), turned the way the exit's arrow points ($82AA02); three or four exits are drawn at random
+  function L82AA02() {
+    const c = w(0xDA0A), of = c < 0xB4 ? [0xB0, 0xB4] : c < 0xB8 ? [0xB4, 0xB8] : [c, c + 1], ex = [];
+    for (let i = 0; i < width * depth; i++) if (m[0x8390 + i] >= of[0] && m[0x8390 + i] < of[1]) ex.push(i);
+    if (ex.length !== 2) { stopReason = "not simulated: a warp with " + ex.length + " ends (the cart draws the exit at random)"; return; }
+    const from = w(0xD9FC), to = ex[0] === from ? ex[1] : ex[0];
+    W(0xD9F2, to % width); W(0xD9F6, Math.floor(to / width)); W(0xD9F0, 0x8000); W(0xD9F4, 0x8000);
+    L819479(); W(0xD9F8, w(0xDA06)); W(0xD9FA, w(0xDA08));
+    events.push({ pass: n + 1, warp: from, to }); tag("warp");
+    if (c >= 0xB8) return;
+    const k = w(0xDA0A) - of[0], ang = rwd(0x82AC6C + k * 2);
+    turnTo(ang, !(k & 1));
+    if (w(0x6AD8)) return;                       // a fly shot's stored spin turns with it ($82AC4C)
+    const vx = w(0xD9D4), vy = w(0xD9D6);
+    W(0xD9D4, w(0xD9CC)); W(0xD9D6, w(0xD9CE)); L82ED3B(ang - w(0xDA2C) & 0xFFFF);
+    W(0xD9CC, w(0xD9D4)); W(0xD9CE, w(0xD9D6)); W(0xD9D4, vx); W(0xD9D6, vy);
+  }
+  const L82AC74 = () => inBox(0x2800, 0xE000, 0x2800, 0xE000);
+  function L82A980() {
+    const x = 0x6A42 + w(0x180B);
+    if (!L82AC74()) W(x, 0);
+    else if (landed() && !w(x)) {
+      W(x, 1);
+      const vz = w(0xD9D8) & 0x8000 ? neg(w(0xD9D8)) : w(0xD9D8);
+      if (!w(0xD9C8) && vz >= 0x900) W(0x6A6E, w(0xDA04));
+      L82AA02(); if (stopReason) return;
+    }
+    L818905();
+  }
+  function L82A9DB() {
+    const x = 0x6A42 + w(0x180B);
+    if (!L82AC74()) W(x, 0); else if (!w(x)) { W(x, 1); L82AA02(); if (stopReason) return; }
+    L818A56();
+  }
+  // the water switch ($5C/$5D): flips $69CA (water off) once per visit ($82A3EB / $82A43E)
+  const L82A540 = () => inBox(0x4800, 0xB800, 0x4800, 0xB800);
+  function L82A45D() { W(0x69CA, w(0x69CA) ^ 1); tag("water-switch"); events.push({ pass: n + 1, drained: w(0x69CA) }); }
+  function L82A3EB() {
+    const x = 0x6A68 + w(0x180B), vz = w(0xD9D8);
+    if (!landed() || !L82A540()) W(x, 0);
+    else if (!w(x) && vz < 0xFDC0) {
+      if (vz < 0xF700 && (w(0xD9C8) === 0 || w(0xD9C8) === 7)) { W(0x6A6E, w(0xDA04)); W(0x6A70, w(0x6A70) + 1); }
+      W(x, 1); L82A45D();
+    }
+    L818905();
+  }
+  function L82A43E() { const x = 0x6A68 + w(0x180B); if (!L82A540()) W(x, 0); else if (!w(x)) { W(x, 1); L82A45D(); } L818A56(); }
+  // ---- Gordos and Krackos. Rail Gordos ($80-$8F), bobbing ones ($90-$97, a 198-frame cycle) and Kracko's lightning run
+  // on their own clock, from before the shot: the ball goes on as if they were elsewhere, and `moving` events say
+  // where one could be in the way. The Gordo on a lone post ($A2) and Kracko's body stand still and are simulated.
+  function moving() { const c = w(0xD9FC); tag("moving"); if (lastMoving !== c) { lastMoving = c; events.push({ pass: n + 1, moving: c }); } }
+  function hitBox(lift) {                    // $82E701: the ball against a Gordo in the middle of this cell
+    Dw(0x40, 0x8000 - w(0xD9F0)); Dw(0x44, 0x8000 - w(0xD9F4));
+    Dw(0x1C, 0);
+    if (Math.abs(0x8000 - w(0xD9F0)) >= 0x58E0) return false;
+    Dw(0x1C, 1);
+    if (Math.abs(0x8000 - w(0xD9F4)) >= 0x58E0) return false;
+    Dw(0x1C, 2);
+    const dz = (w(0xDA08) * 65536 + w(0xDA06) + lift) - (w(0xD9FA) * 65536 + w(0xD9F8));
+    Dw(0x48, dz & 0xFFFF);
+    if (Math.abs(dz) >= 0x58E0) return false;
+    Dw(0x1C, 3); return true;
+  }
+  const sin = a => rwd(0x80A5A2 + (a << 1 & 0xFFFF)), cos = a => rwd(0x80A656 + (a << 1 & 0xFFFF));
+  const abs = v => (v & 0x8000 ? neg(v) : v);
+  function minSpeed(x, y, min) {             // $82EF23 / $829728: at least min, by whole multiples
+    const ax = abs(x), ay = abs(y); let bx = ax, by = ay;
+    if ((ax + ay & 0xFFFF) >= min) return [x, y];
+    if (!(ax + ay)) { mul378(cos(w(0xD9E2)), min); const r = w(0x38A0); mul378(sin(w(0xD9E2)), min); return [r, w(0x38A0)]; }
+    do { bx += ax; by += ay; } while (bx + by < min);
+    return [x & 0x8000 ? neg(bx) : bx, y & 0x8000 ? neg(by) : by];
+  }
+  function minRise(v, min) {                 // $82EF9B: the same for one part (a negative one comes back 1 lower)
+    const a = abs(v); let b2 = a; if (!v) return 0;
+    while (b2 < min) b2 += a;
+    return v & 0x8000 ? b2 ^ 0xFFFF : b2;
+  }
+  const sm = (a, x) => { mul378(abs(a), x); W(0x389E, asl(w(0x389E))); const r = rol(w(0x38A0)); return a & 0x8000 ? neg(r) : r; };
+  // $82E7B0: two equal balls hit: the parts along the line between them ($40/$44/$48) are swapped. v = this ball's
+  // speed, u = the other's; returns [v after, u after]
+  function collide(v, u) {
+    const F = 0xFFFF, a1 = atan(d(0x48), d(0x44)), s1 = sin(a1), c1 = cos(a1);
+    const a2 = atan(sm(d(0x44), s1) + sm(d(0x48), c1) & F, d(0x40)), s2 = sin(a2), c2 = cos(a2);
+    const r66 = sm(c1, c2), r68 = sm(c1, s2), r6A = sm(s1, c2), r6C = sm(s1, s2);
+    const into = ([x, y, z]) => [sm(x, c2) - sm(y, r6C) - sm(z, r68) & F, sm(y, c1) - sm(z, s1) & F, sm(x, s2) + sm(y, r6A) + sm(z, r66) & F];
+    const back = (p, q, r) => [sm(p, c2) + sm(r, s2) & F, sm(q, c1) + sm(r, r6A) - sm(p, r6C) & F, sm(r, r66) - sm(p, r68) - sm(q, s1) & F];
+    const V = into(v), U = into(u);
+    return [back(V[0], V[1], U[2]), back(U[0], U[1], V[2])];
+  }
+  function gordoHurt() { hurt = 0x14; W(0xD9CC, 0); W(0xD9CE, 0); W(0xD9D0, 0); events.push({ pass: n + 1, gordo: w(0xD9FC) }); tag("gordo"); }   // $829C8D
+  function L829858() {
+    if (!hitBox(rwd(0x82967B))) W(0x6A22, 0);
+    else if (!w(0x6A22)) {
+      const [x, y] = minSpeed(w(0xD9D4), w(0xD9D6), 0x800);
+      const u = collide([x, y, w(0xD9D8)], [0, 0, 0])[1].map(v => v ^ 0xFFFF);
+      const [vx, vy] = minSpeed(u[0], u[1], 0x800);
+      W(0xD9D4, vx); W(0xD9D6, vy); W(0xD9D8, minRise(u[2], 0x300));
+      W(0x6A22, 1); gordoHurt();
+    }
+    L818905();
+  }
+  function L82987B() {
+    if (!hitBox(rwd(0x82967B))) W(0x6A22, 0);
+    else if (!w(0x6A22)) {
+      const [x, y] = minSpeed(w(0xD9D4), w(0xD9D6), 0x800);
+      W(0xD9D4, x); W(0xD9D6, y); W(0x6A22, 1);
+      const t = 0x889390 + atan(w(0xD9F0) ^ 0x8000, w(0xD9F4) ^ 0x8000) * 12, k = i => rwd(t + i);     // $82E6B4
+      Dw(0x4C, k(0)); Dw(0x4E, k(2)); Dw(0x52, k(2)); Dw(0x50, k(4)); Dw(0x58, k(4)); Dw(0x54, k(6)); Dw(0x56, k(8)); Dw(0x5A, k(8)); Dw(0x5C, k(10));
+      L818DAF(); L818E60(); gordoHurt(); return;
+    }
+    L818A56();
+  }
+  function bobbing(next) {                    // $829653 / $829693: over or beside one of the 12 heights it bobs through
+    let near = false;
+    for (let i = 0; i < 12; i++) near = hitBox(rwd(0x82967B + i * 2)) || near;
+    if (near) moving();
+    if (d(0x1C) < 2) lastMoving = -1;
+    W(0xD9C2, d(0x1C) >= 2 ? 1 : 0); W(0x6A22, 0); W(0x6A24, Math.min(d(0x1C), 2)); next();
+  }
+  // $82997E: on the line of a rail piece: straight ones, and the quarter turns' bitmap at $88A470
+  function railLane() {
+    const x = w(0xD9F0), y = w(0xD9F4), k = rb(0x829A9D + w(0xDA0A) - 0x80), within = v => v >= 0x2800 && v < 0xD800;
+    const curve = (bx, by) => {
+      const i = v => Math.abs((v || 1) - 0x8000) >> 9, a = i(bx);
+      return !!(rb(0x88A470 + (a >> 3) + i(by) * 8) & rb(0x808815 + (a & 7)));
+    };
+    const corner = (bx, by) => bx < 0xD800 && by < 0xD800 && (bx >= 0x2800 || by >= 0x2800) && (!(bx & by & 0x8000) || curve(bx, by));
+    const X = x ^ 0xFFFF, Y = y ^ 0xFFFF;
+    return [() => within(x), () => within(y), () => corner(X, y), () => corner(X, Y), () => corner(x, Y), () => corner(x, y),
+      () => (y < 0x8000 ? curve(x, y) : within(x)), () => (x >= 0x8000 ? curve(x, y) : within(y)),
+      () => (y >= 0x8000 ? curve(x, y) : within(x)), () => (x < 0x8000 ? curve(x, y) : within(y))][k]();
+  }
+  const upTo = lift => (w(0xD9FA) - w(0xDA08)) * 65536 + w(0xD9F8) - w(0xDA06) <= lift;       // ball at most lift above the ground
+  function L8298F8() { W(0x6A22, 0); if (railLane()) { if (upTo(0xC000)) moving(); } else lastMoving = -1; L818905(); }
+  function L829940() { W(0x6A22, 0); if (railLane()) { W(0xD9C2, 1); moving(); } else { W(0xD9C2, 0); lastMoving = -1; } L818A56(); }
+  // Kracko ($AC-$AE): the body is a diamond $4800-$F000 above the ground ($82884A, $8287C9), the lightning under it
+  function diamond(x, y) { return y >= x - 0x6000 && x + y < 0x1A000 && y < x + 0x6000 && x + y >= 0x6000; }
+  function mirror(a) {                       // $82EDE9: the speed mirrored in a line at a degrees
+    const h = (c, v) => { mul378(c, v); return w(0x38A0) << 1 & 0xFFFF; }, r = 0x168 - a, x = w(0xD9D4), y = w(0xD9D6);
+    const p = h(cos(r), x) - h(sin(r), y) & 0xFFFF, q = h(sin(r), x) + h(cos(r), y) & 0xFFFF;
+    W(0xD9D4, h(cos(a), p) + h(sin(a), q)); W(0xD9D6, h(sin(a), p) - h(cos(a), q));
+  }
+  function L828656() { W(0xD9C2, 0); W(0x69C6 + w(0x180B), 0); if (midHalf2()) moving(); else lastMoving = -1; L818A56(); }
+  function L8286B9() {
+    const x = w(0xD9F0), y = w(0xD9F4);
+    if (!upTo(0x4800) && upTo(0xF000) && diamond(x, y)) {
+      const side = diamond(w(0xDA10), w(0xDA14)) ? 0 : x < 0x6000 && y < 0x6000 ? 4 : x >= 0xA000 && y >= 0xA000 ? 2 : w(0xDA02) < 2 ? 1 : 3;
+      W(0xDA54, w(0xDA54) + 1); W(0xD9D0, 0); W(0xD9CE, 0); W(0xD9CC, 0); W(0x6A6C, 0x7C);
+      if (side === 0) { W(0xD9D8, minRise(neg(w(0xD9D8)), 0x300)); const [vx, vy] = minSpeed(w(0xD9D4), w(0xD9D6), 0x800); W(0xD9D4, vx); W(0xD9D6, vy); }
+      else mirror(side & 1 ? 0x2D : 0x87);
+      L8187B2(); W(0xD9C2, 0); hurt = 0x14; events.push({ pass: n + 1, kracko: w(0xD9FC) }); tag("kracko");
+      return L81899F();
+    }
+    W(0xD9C2, 0); W(0x69C6 + w(0x180B), 0);
+    if (midHalf2() && upTo(0x4800)) moving(); else lastMoving = -1;
+    L818905();
+  }
+  const midHalf2 = () => inBox(0x4000, 0xC000, 0x4000, 0xC000);
   const handler = (t, code) => { const q = off(t + code * 3); return rom[q] | rom[q + 1] << 8 | rom[q + 2] << 16; };
   const LANDS = { 0x8188F9: L8188F9, 0x818905: L818905, 0x828967: L828967, 0x828EFB: L828EFB, 0x828F77: L828F77, 0x828FF1: L828FF1, 0x8294D3: L8294D3,
     0x829342: () => { strip(0x80DDB7, true); L818905(); }, 0x82938E: () => { strip(0x80DDB7, false); L818905(); },
-    0x82A5B1: L82A5B1, 0x82A55E: L82A55E, 0x82A1B1: L82A1B1, 0x82AD8E: L82AD8E, 0x8280F6: L8280F6,
+    0x82A5B1: L82A5B1, 0x82A55E: L82A55E, 0x82A1B1: L82A1B1, 0x82AD8E: L82AD8E, 0x8280F6: L8280F6, 0x82A980: L82A980, 0x82A3EB: L82A3EB, 0x829858: L829858,
+    0x829653: () => bobbing(L818905), 0x8298F8: L8298F8, 0x8286B9: L8286B9,
     0x829FE3: () => whirlLand(null, 0x80DDEF, false),
     0x82A01A: () => whirlLand(null, 0x80DDEF, true),
     0x829FFF: () => whirlLand(null, 0x80DDF3, false),
@@ -1040,7 +1209,8 @@ function create(rom, version = "us", hole = 0, opts = {}) {
     0x829DFB: () => convLand(0xD9D6, 0x829CB5), 0x829E1F: () => convLand(0xD9D4, 0x829CB7) };
   const ROLLS = { 0x818A47: L818A47, 0x818A56: L818A56, 0x828967: L828967, 0x828963: L818A56, 0x828F30: L828F30, 0x828F9D: L828F9D, 0x828FE3: L828FE3, 0x82957C: L82957C,
     0x829356: () => { strip(0x80DD8B, true); L818A56(); }, 0x8293A2: () => { strip(0x80DD8B, false); L818A56(); },
-    0x82A5E6: L82A5E6, 0x82A576: L82A576, 0x82A175: L82A175, 0x82AD36: L82AD36, 0x828000: L828000,
+    0x82A5E6: L82A5E6, 0x82A576: L82A576, 0x82A175: L82A175, 0x82AD36: L82AD36, 0x828000: L828000, 0x82A9DB: L82A9DB, 0x82A43E: L82A43E, 0x82987B: L82987B,
+    0x829693: () => bobbing(L818A56), 0x829940: L829940, 0x828656: L828656,
     0x829F0B: () => whirlRoll(null, 0x80DDED, false),
     0x829F3D: () => whirlRoll(null, 0x80DDED, true),
     0x829F24: () => whirlRoll(null, 0x80DDF1, false),
@@ -1067,7 +1237,7 @@ function create(rom, version = "us", hole = 0, opts = {}) {
   }
   // ---- one pass of $81801C
   function pass() {
-    if (w(0xD9C8)) { stopReason = "not simulated: ability " + w(0xD9C8); return; }
+    if (w(0xD9C8) && w(0xD9C8) < 0x0C) { stopReason = "not simulated: ability " + w(0xD9C8); return; }
     for (const a of [0xDA4E, 0xDA50, 0xDA52, 0xDA54, 0x6A70]) W(a, 0);
     L818751();
     W(0xD9DA, 0xFFFF);
@@ -1105,14 +1275,31 @@ function create(rom, version = "us", hole = 0, opts = {}) {
   }
 
   // what the rest of the frame does to the ball block after the update ($82C05A on)
+  let rest = 0, waits = false;
   function frameEnd() {
     if (m[0xD9FA] & 0x80) W(0xD9D2, w(0xD9D2) | 1);                         // $81A518: below z 0 (or 128 up), out of bounds
     if (!(w(0xD9E6) & 0x8000)) { W(0xD9E6, 0xFFFF); W(0xD9E8, 0); }        // $81A2FE: the spark at a wall
     if (!w(0xD9EC)) {                                                     // $81A5CD: 30 passes at rest end the shot
       const ax = w(0xD9D4) & 0x8000 ? neg(w(0xD9D4)) : w(0xD9D4), ay = w(0xD9D6) & 0x8000 ? neg(w(0xD9D6)) : w(0xD9D6);
-      if (w(0xD9C2) || (ax + ay & 0xFFFF) >= w(0xDA46)) W(0xD9C0, 0);
+      const still = (ax + ay & 0xFFFF) < w(0xDA46);
+      if (w(0xD9C2) && still && ++rest >= 300) waits = true;               // held by $D9C2: the shot goes on until something comes
+      if (w(0xD9C2) || !still) { W(0xD9C0, 0); if (!still) rest = 0; }
       else { W(0xD9C0, w(0xD9C0) + 1); if (w(0xD9C0) >= 0x1E) W(0xD9BE, 1); }
     }
+  }
+  // Kirby hurt: states $13 (spikes) and $14 (a Gordo, Kracko) sit in the ability word for a moment and end by themselves
+  function hurtTick() {                      // $82DE32, before the frame's own checks
+    if (w(0xD9C6) < 0x0C) return;
+    if (w(0xD9C6) === 0x13 && w(0xD9EC) && !(w(0xD9EE) && !w(0xDA0E))) {
+      if (w(0xD784)) { W(0xD784, w(0xD784) - 1); return; }
+      if (!w(0xDA4E)) return;
+    }
+    W(0xD9C6, 0); W(0xD9C8, 0);
+  }
+  function hurtStart(k) {                    // $82DB9A, after them ($D780): spikes throw the ball on, $474 a pass and up
+    W(0xD9C6, k); W(0xD9C8, k); W(0xDA76, 0xFFFF); W(0xDA78, 0); W(0xDA38, rwd(0x80DC1D)); W(0xD9C2, 0);
+    if (k !== 0x13) return;
+    W(0xD9D4, mul7A9(cos(w(0xD9DA)), 0x474)); W(0xD9D6, mul7A9(sin(w(0xD9DA)), 0x474)); W(0xD9D8, 0x880); W(0xD9EC, 1); W(0xD784, 1);
   }
   // ---- hole and ball set-up
   const base = HOLES[version];
@@ -1149,7 +1336,11 @@ function create(rom, version = "us", hole = 0, opts = {}) {
   // reads them): the turning tiles' switch is on if the hole has $5B but no $5A; $69CA (water off) likewise for $5D/$5C
   const count = c => { let k = 0; for (let i = 0; i < width * depth; i++) if (m[0x8390 + i] === c) k++; return k; };
   if (!count(0x5A) && count(0x5B)) W(0x6A2A, 1);
-  if (!count(0x5C) && count(0x5D)) W(0x69CA, 1);     // the cup, as $828BC0 puts it on the last enemy's cell
+  if (!count(0x5C) && count(0x5D)) W(0x69CA, 1);
+  // the enemies ($40-$57, the $69DE list) and the cup the last one turns into
+  const foes = new Set(); let cupAt = opts.cup != null ? opts.cup : -1, lastMoving = -1;
+  if (cupAt < 0) for (let i = 0; i < width * depth; i++) if (m[0x8390 + i] >= 0x40 && m[0x8390 + i] < 0x58) foes.add(i);
+  const foes0 = [...foes], cup0 = cupAt;
   let tee = -1;
   for (let i = 0; i < width * depth; i++) if (m[0x8390 + i] === 0x0C) { tee = i; break; }
   function place(cx, cy) {
@@ -1158,15 +1349,16 @@ function create(rom, version = "us", hole = 0, opts = {}) {
   }
   if (tee >= 0) place(tee % width, Math.floor(tee / width));
 
+  const fresh = m.slice();
   const fx = (i, f) => s16(w(i)) + w(f) / 65536;
   function state() {
     return { pass: n, x: fx(0xD9F2, 0xD9F0), y: fx(0xD9F6, 0xD9F4), z: fx(0xD9FA, 0xD9F8),
       vx: s16(w(0xD9D4)), vy: s16(w(0xD9D6)), vz: s16(w(0xD9D8)), air: w(0xD9EC), cell: w(0xD9FC), shape: w(0xD9FE),
       code: w(0xDA0A), hits: events.length, end: ended };
   }
-  let rest = 0;
   const api = {
-    ram: m, width, depth, tee, events, tags,
+    ram: m, width, depth, tee, events, tags, foes,
+    reset() { m.set(fresh); foes.clear(); for (const c of foes0) foes.add(c); cupAt = cup0; },     // the hole as create() left it
     launch({ aim = 0, power = 32, spin = [6, 6], fly = false } = {}) {
       if (tee < 0) throw new Error("BallSim: this hole has no tee (code $0C)");
       if (!(power >= 1 && power <= 63) || !spin.every(v => v >= 0 && v <= 12)) throw new Error("BallSim: power is 1-63 and spin 0-12");
@@ -1220,20 +1412,21 @@ function create(rom, version = "us", hole = 0, opts = {}) {
       W(0xD9EC, w(0x6AD8) ^ 1);
       L819479(); W(0xD9F8, w(0xDA06)); W(0xD9FA, w(0xDA08)); L818751();   // $81AA17: ground height, ball on it ($81BB3D), copy
       W(0xD9BE, 0); W(0xD9C0, 0); W(0xD9C2, 0); W(0xD9D2, 0);
-      n = 0; ended = null; rest = 0; stopReason = null; hurt = false; holed = false; events.length = 0;
+      n = 0; ended = null; rest = 0; waits = false; stopReason = null; hurt = 0; holed = false; lastMoving = -1; events.length = 0;
       return state();
     },
     step() {
       if (ended) return state();
+      if (n) W(0xDA2C, w(0xD9DA));     // the direction after the last pass, as the ball's record hands it over ($82F03E)
       const save = m.slice(0xD9B0, 0xDA80);
       stopReason = null;
       pass();
       if (stopReason && stopReason.startsWith("not simulated")) { m.set(save, 0xD9B0); ended = stopReason; return state(); }
       n++;
-      frameEnd();
+      hurtTick(); frameEnd(); if (hurt) { hurtStart(hurt); hurt = 0; }
       if (stopReason) ended = stopReason;
-      else if (hurt) ended = "not simulated: spikes hurt Kirby (ball state $13 is set outside the update, from $D780)";
       else if (holed) ended = "cup";
+      else if (waits) ended = "not simulated: at rest where a Gordo comes by (the shot lasts until it does)";
       else if (w(0xD9BE)) ended = "stopped";
       else if (w(0xD9D2) & 1) ended = "out";
       return state();
@@ -1251,11 +1444,11 @@ const BallSim = {
   create, decomp,   // decomp: the same HAL unpacker, exposed so tools/holeview_check.mjs can compare it
   covered: {
     shapes: [0x00, 0x01, 0x02, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1A, 0x1B],
-    terrain: [0x00, 0x02, 0x04, 0x05, 0x08, 0x0C, 0x10, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1A, 0x1B, 0x1C, 0x1D, 0x20, 0x22, 0x24, 0x28, 0x29, 0x2A, 0x2B, 0x2C, 0x2D, 0x30, 0x31, 0x32, 0x33, 0x34, 0x36, 0x38, 0x3A, 0x40, 0x41, 0x42, 0x44, 0x45, 0x47, 0x48, 0x49, 0x4A, 0x4B, 0x4C, 0x4D, 0x4E, 0x50, 0x5A, 0x5B, 0x61, 0x64, 0x65, 0x66, 0x67, 0x68, 0x69, 0x6A, 0x6B, 0x6C, 0x6D, 0x6F, 0x74, 0x75],
+    terrain: [0x00, 0x02, 0x04, 0x05, 0x08, 0x0C, 0x10, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1A, 0x1B, 0x1C, 0x1D, 0x20, 0x21, 0x22, 0x23, 0x24, 0x28, 0x29, 0x2A, 0x2B, 0x2C, 0x2D, 0x30, 0x31, 0x32, 0x33, 0x34, 0x36, 0x37, 0x38, 0x3A, 0x40, 0x41, 0x42, 0x43, 0x44, 0x45, 0x46, 0x47, 0x48, 0x49, 0x4A, 0x4B, 0x4C, 0x4D, 0x4E, 0x4F, 0x50, 0x51, 0x52, 0x5A, 0x5B, 0x5C, 0x5D, 0x61, 0x64, 0x65, 0x66, 0x67, 0x68, 0x69, 0x6A, 0x6B, 0x6C, 0x6D, 0x6E, 0x6F, 0x74, 0x75, 0x80, 0x81, 0x94, 0x99, 0x9A, 0x9D, 0x9E, 0x9F, 0xA0, 0xA1, 0xA2, 0xAC, 0xAD, 0xAE, 0xB0, 0xB1, 0xB2, 0xB3, 0xB4, 0xB5, 0xB6, 0xB7, 0xB8],
   },
   notSimulated: {
     shapes: [],
-    terrain: [0x21, 0x23, 0x37, 0x43, 0x46, 0x4F, 0x51, 0x52, 0x5C, 0x5D, 0x6E, 0x80, 0x81, 0x90, 0x91, 0x94, 0x95, 0x98, 0x99, 0x9A, 0x9D, 0x9E, 0x9F, 0xA0, 0xA1, 0xA2, 0xAC, 0xAD, 0xAE, 0xB0, 0xB1, 0xB2, 0xB3, 0xB4, 0xB5, 0xB6, 0xB7, 0xB8],
+    terrain: [0x90, 0x91, 0x95, 0x98],
   },
 };
 if (typeof module === "object" && module.exports) module.exports = BallSim;

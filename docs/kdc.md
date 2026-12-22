@@ -184,12 +184,20 @@ Python 3. `MESEN` = a portable Mesen 2 `Mesen.exe`, `SCRATCH` = a scratch folder
   side-by-side shots into the halves of the page's before/after sliders (`docs/img/cmp/`)
 - `tools/gif.py` turns a test's frame dumps into a GIF (`docs/img/gif/`, from `tools/tests/gif_*.lua`);
   `tools/peaks.py` writes the sound board's waveforms (`docs/audio/peaks.json`, needs ffmpeg)
-- `docs/js/holeview.js` is the page's hole viewer: it unpacks any hole from the player's own ROM and draws it in
+- `docs/js/holeview.js` is the page's hole viewer: it unpacks any hole and draws it in
   the game's view; `node tools/holeview_check.mjs` checks its unpacker against `tools/holes.py` on all three carts
+- `node tools/hole_data.mjs` writes `docs/js/holes.bin`, the US layouts and physics tables the viewer runs on without a
+  ROM, and compares random shots on it with the cart (`--check` only compares)
 - `docs/js/ballsim.js` is the hole viewer's shot simulator: the US cart's ball update (`$81801C`), its terrain
   handlers and launch, ported instruction by instruction with every table read from the ROM. `node tools/ballsim_check.mjs`
   (`--ver eu`) compares it pass by pass with Mesen traces (`tools/tests/bs_trace.lua`, saved in `tools/tests/bs_traces/`):
-  246 shots on 30 holes, 74,997 passes, none different; needs `roms/`
+  319 shots on 59 holes, 112,404 passes, none different; needs `roms/`
+- `node tools/find_aces.mjs [shots a hole]` searches for holes in one with the simulator and writes `docs/js/aces.js`,
+  the hole viewer's list; `tools/ballsim_check.mjs` replays each
+- `docs/js/hole3d.js` is the viewer's 3D view (one hole or a whole course), ball cam and STL export (WebGL, no library), with sun,
+  shadows, sky and its own plain shapes; none of the game's graphics are in it. `node tools/hole3d_check.mjs`
+  checks that the printed solid is closed and holds the volume its heights add up to, on made-up holes and on every
+  cart hole in `roms/`, and that the simulator's rolling ball lies on the drawn surface
 - `tools/hole_pics.py` renders every hole with the hole viewer in headless Edge or Chrome (`docs/img/holes/`, with
   `holes.json`): the course maps, Kirby Bowl's test courses and the old 2P layouts; needs `roms/`
 - `tools/stories.py` writes the stories (`stories/`, their share pictures in `docs/img/stories/`);
