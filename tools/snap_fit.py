@@ -10,7 +10,7 @@ from FreeCAD import Vector as V
 GRIPS, W, D = [0.1, 0.2, 0.3, 0.4, 0.5], 24, 16             # the clips' grips, a block's width and depth, mm
 
 def site():
-    js = r"""const fs=require('fs'),w={};for(const f of ['hole3d.js','holeview.js'])new Function('window','matchMedia',fs.readFileSync('docs/js/'+f,'utf8'))(w,null);
+    js = r"""const fs=require('fs'),w={BallSim:require('./docs/js/ballsim.js')};for(const f of ['hole3d.js','holeview.js'])new Function('window','matchMedia',fs.readFileSync('docs/js/'+f,'utf8'))(w,null);
 const D=w.Hole3D,S=D.SNAP,r=[[0,0,90,70],[90,0,90,70],[0,70,180,70]],p=D.snapPlaces(r);console.log(JSON.stringify({S,r,own:p.own,n:p.n,slabs:r.map((q,i)=>D.snapSlab(q[2],q[3],p.own[i])),
 block:D.snapSlab(%d,%d,[[0,%d]]),free:D.snapKey(0),keys:%s.map(g=>D.snapKey(g))}))""" % (W, D, W / 2, json.dumps(GRIPS))
     return json.loads(subprocess.run(['node', '-e', js], capture_output=True, check=True).stdout)

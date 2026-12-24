@@ -1,11 +1,11 @@
 """The pictures of the ready-made prints (PRINTS in docs/js/holeview.js), drawn by the hole viewer's own print view in headless Edge/Chrome:
-    python tools/print_pics.py      needs roms/ (the US cart) and Pillow; then run tools/webp.py
+    python tools/print_pics.py      needs SCRATCH = a scratch folder, roms/ (the US cart) and Pillow; then run tools/webp.py
 Writes docs/img/prints/<pic>.png, and prints each one's size, pieces and colours."""
 import os
 import hole_pics
 
 hole_pics.HARNESS = """<!doctype html><meta charset=utf-8><style>:root{%s;color-scheme:dark}</style><div id=hv style="width:960px"></div>
-<script src="/docs/js/hole3d.js"></script><script src="/docs/js/holeview.js"></script><script>
+<script src="/docs/js/hole3d.js"></script><script src="/docs/js/ballsim.js"></script><script src="/docs/js/holeview.js"></script><script>
 (async () => {
   const jobs = %s, files = %s, out = {}, zoom = %s, box = document.getElementById("hv");
   const view = HoleView.mount(box, new Uint8Array(await (await fetch(encodeURI(files.us))).arrayBuffer()), "us", { print: true }), $ = k => box.querySelector(`[data-k="${k}"]`);

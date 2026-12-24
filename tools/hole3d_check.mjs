@@ -5,7 +5,7 @@
 import { readFileSync, existsSync } from "fs";
 import { createRequire } from "module";
 const BallSim = createRequire(import.meta.url)("../docs/js/ballsim.js");
-const window = {};
+const window = { BallSim };
 for (const f of ["hole3d.js", "holeview.js"]) new Function("window", "matchMedia", readFileSync(new URL("../docs/js/" + f, import.meta.url), "utf8"))(window, null);
 const { HoleView: HV, Hole3D: D3 } = window;
 const CARTS = [["Kirby's Dream Course (USA).sfc", "us"], ["Kirby Bowl (Japan).sfc", "jp"]].filter(c => !process.argv[2] || c[1] === process.argv[2]);

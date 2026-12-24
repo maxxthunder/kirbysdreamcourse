@@ -638,5 +638,5 @@ function view(cv, over) {
   init();
   return { cam, get simple() { return simple; }, set simple(v) { simple = !!v; }, box: () => mesh && mesh.box, setHole, setPrint, setPath, render, cellAt, project, orbit, pan, init, ball: () => lastBall, free() { const e = gl.getExtension("WEBGL_lose_context"); if (e) e.loseContext(); } };
 }
-window.Hole3D = { HZ, SNAP, SHEET, EDGE, snapKey, snapPlaces, snapSlab, sheetsOf, print, estimate, plates, slots, joined, lettersOf, threemf, stl, view, heightAt, track, BALL, meshes, bake };
+window.Hole3D = { HZ, SNAP, SHEET, snapKey, snapPlaces, snapSlab, print, estimate, plates, slots, joined, lettersOf, threemf, stl, view, heightAt, BALL, meshes, bake };
 })();

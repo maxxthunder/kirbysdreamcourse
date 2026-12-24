@@ -1,7 +1,7 @@
 // The test pieces for press-in colours and the marble hole's cup: node tools/press_test.mjs   writes docs/print/press_test.stl and cup_test.stl
 // Four small bases, each with its light sheet and one enemy: one dot for a gap of 0.1 mm up to four dots for 0.4. The shapes are the site's own (docs/js/hole3d.js).
 import { readFileSync, writeFileSync, mkdirSync } from "fs";
-const window = {}; for (const f of ["hole3d.js", "holeview.js"]) new Function("window", "matchMedia", readFileSync(new URL("../docs/js/" + f, import.meta.url), "utf8"))(window, null);
+const window = {}; for (const f of ["ballsim.js", "hole3d.js", "holeview.js"]) new Function("window", "matchMedia", readFileSync(new URL("../docs/js/" + f, import.meta.url), "utf8"))(window, null);
 const D = window.Hole3D, k = 14; let out = []; const put = (t, x, y, z = 0) => { for (let i = 0; i < t.length; i += 3) out.push(t[i] + x, t[i + 1] + y, t[i + 2] + z); };
 const dot = (x, y, z) => { const p = Array.from({ length: 8 }, (_, i) => [x + 0.7 * Math.cos(i * Math.PI / 4), y + 0.7 * Math.sin(i * Math.PI / 4)]), t = []; p.forEach((a, i) => { const b = p[(i + 1) % 8]; t.push(x, y, z + 0.6, ...a, z + 0.6, ...b, z + 0.6, x, y, z - 0.3, ...b, z - 0.3, ...a, z - 0.3, ...a, z - 0.3, ...b, z - 0.3, ...b, z + 0.6, ...a, z - 0.3, ...b, z + 0.6, ...a, z + 0.6); }); return t; };
 [0.1, 0.2, 0.3, 0.4].forEach((gap, n) => {

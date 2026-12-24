@@ -1,5 +1,5 @@
 """The hole pictures the page uses, drawn by docs/js/holeview.js itself in headless Edge/Chrome: python tools/hole_pics.py
-Needs roms/ (US cart and Kirby Bowl), Pillow and msedge.exe or chrome.exe. Serves the repo on a free local port, opens a
+Needs SCRATCH = a scratch folder, roms/ (US cart and Kirby Bowl), Pillow and msedge.exe or chrome.exe. Serves the repo on a free local port, opens a
 small harness page that mounts the viewer with the codes page's dark colours, calls show(index[, objectIndex]) for each
 hole and posts canvas.toDataURL() back; then crops, palette-quantises and writes docs/img/holes/:
   old2p_<map>_a.png / _b.png   the five 2P holes with today's enemies (a) and Kirby Bowl's older layer (b), same size
@@ -20,7 +20,7 @@ OLD2P = [('83', 131, 233), ('a2', 146, 238), ('a6', 150, 228), ('b1', 153, 229),
 ZOOM = 0.75   # the viewer's zoom slider; labels keep their size (holeview.js: big)
 
 HARNESS = """<!doctype html><meta charset=utf-8><style>:root{%s;color-scheme:dark}</style><div id=hv></div>
-<script src="/docs/js/holeview.js"></script><script>
+<script src="/docs/js/ballsim.js"></script><script src="/docs/js/holeview.js"></script><script>
 (async () => {
   const jobs = %s, files = %s, out = {};
   let cur, view;
@@ -56,10 +56,10 @@ def render(jobs):
             got.update(json.loads(self.rfile.read(int(self.headers['Content-Length']))))
             self.send_response(204); self.end_headers(); done.set()
 
+    tmp = os.environ.get('SCRATCH') or sys.exit('set SCRATCH to a scratch folder')   # for the browser's profile
     srv = ThreadingHTTPServer(('127.0.0.1', 0), partial(H, directory=ROOT))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
-    tmp = 'D:/tmp/claude/kirbysdreamcourse' if os.path.isdir('D:/') else None   # scratch stays off C: here
-    if tmp: os.makedirs(tmp, exist_ok=True)
+    os.makedirs(tmp, exist_ok=True)
     prof = tempfile.mkdtemp(prefix='hole_pics_', dir=tmp)   # a fresh profile, so an open browser isn't reused
     proc = subprocess.Popen([browser(), '--headless=new', '--disable-gpu', '--enable-unsafe-swiftshader', '--no-first-run', '--hide-scrollbars', f'--user-data-dir={prof}',
                              f'http://127.0.0.1:{srv.server_address[1]}/__harness'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

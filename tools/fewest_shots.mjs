@@ -14,7 +14,7 @@ import os from "os";
 import { createRequire } from "module";
 import { fileURLToPath } from "url";
 import { Worker, isMainThread, parentPort, workerData } from "worker_threads";
-import { withAbilities } from "./ability.mjs";
+import { withAbilities, random } from "./ability.mjs";
 const at = p => fileURLToPath(new URL("../" + p, import.meta.url)), B = createRequire(import.meta.url)(at("docs/js/ballsim.js"));
 
 // replayed on the real game (tools/tests/route.lua) the route found for 116, 273:16:6:2:1/279:21:6:1:1, stopped at the cup's rim; this one drops
@@ -22,7 +22,7 @@ const PLAYED = { 116: "271:29:6:6:0/267:53:6:6:0" };
 
 function search(rom, hole, width, shots, held, most = 8, seed = 0, want = 0) {
   const sim = B.create(rom, "us", hole), H = held >= 0 && withAbilities(sim, rom), m = sim.ram, W = sim.width, w = a => m[a] | m[a + 1] << 8;
-  let a = hole * 7919 + 1 + seed * 104729; const rnd = k => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) % k; };
+  const rnd = random(hole * 7919 + 1 + seed * 104729);
   const far = s => { let d = 99; for (const c of sim.foes) d = Math.min(d, Math.hypot(c % W + 0.5 - s.x, Math.floor(c / W) + 0.5 - s.y)); return d; };
   const target = () => { for (let i = 0; i < W * sim.depth; i++) if (m[0x8390 + i] === 0x08) return i; return -1; };
   const play = (v, slope) => {

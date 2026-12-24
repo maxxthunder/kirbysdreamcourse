@@ -5,3 +5,7 @@ disasm/**/*.asm
 
 __pycache__/
 .claude/
+
+# made again by tools/snap_fit.py
+docs/print/*.FCStd
+docs/print/*.FCBak

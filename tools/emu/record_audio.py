@@ -16,7 +16,7 @@ Prints peak / RMS (dBFS) of each trimmed clip.
 """
 import array, json, math, os, subprocess, sys, time, wave
 T = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-S = os.environ.get("SCRATCH", "D:/tmp/claude/kirbysdreamcourse/agent_au")
+S = os.environ.get("SCRATCH") or sys.exit("set SCRATCH to a scratch folder")
 BH = "K:/Emulators/Bizhawk"
 US, TEE, JP = "Kirby's Dream Course (USA).sfc", "Special Tee Shot (USA) (Proto).sfc", "Kirby Bowl (Japan).sfc"
 

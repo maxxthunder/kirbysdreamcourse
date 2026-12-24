@@ -7,7 +7,7 @@
 // every pass.
 import fs from "fs";
 import { createRequire } from "module";
-const at = p => new URL("../" + p, import.meta.url), B = createRequire(import.meta.url)("../docs/js/ballsim.js"), win = {};
+const at = p => new URL("../" + p, import.meta.url), B = createRequire(import.meta.url)("../docs/js/ballsim.js"), win = { BallSim: B };
 new Function("window", "matchMedia", fs.readFileSync(at("docs/js/holeview.js"), "utf8"))(win, null);
 const HV = win.HoleView, FILE = at("docs/js/holes.bin");
 const HOLES = [[0, 180], [184, 185], [192, 224]];            // the viewer's lists: courses, extra game, 2P, demos, King Dedede

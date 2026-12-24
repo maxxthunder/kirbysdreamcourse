@@ -11,13 +11,14 @@ import os from "os";
 import { createRequire } from "module";
 import { fileURLToPath } from "url";
 import { Worker, isMainThread, parentPort, workerData } from "worker_threads";
+import { random } from "./ability.mjs";
 const at = p => fileURLToPath(new URL("../" + p, import.meta.url)), B = createRequire(import.meta.url)(at("docs/js/ballsim.js"));
 export const BETWEEN = 131;  // measured with A mashed on the US cart: 131 to 254 frames from the last ball update to the next stroke's first
 const FEW = 0.12;        // easy: what a further stroke costs, in -ln(share of good ways)
 
 function search(rom, kind, hole, width, shots, seed, known) {
   const easy = kind === "easy", sim = B.create(rom, "us", hole), m = sim.ram, W = sim.width, w = a => m[a] | m[a + 1] << 8;
-  let a = hole * 7919 + 1 + seed * 104729; const rnd = k => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) % k; };
+  const rnd = random(hole * 7919 + 1 + seed * 104729);
   const target = () => { for (let i = 0; i < W * sim.depth; i++) if (m[0x8390 + i] === 0x08) return i; return -1; };
   const off = (c, x, y) => Math.hypot(c % W + 0.5 - x, Math.floor(c / W) + 0.5 - y);
   const play = (v, slope) => {

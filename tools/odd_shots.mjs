@@ -9,7 +9,7 @@ import os from "os";
 import { createRequire } from "module";
 import { fileURLToPath } from "url";
 import { Worker, isMainThread, parentPort, workerData } from "worker_threads";
-import { withAbilities } from "./ability.mjs";
+import { withAbilities, random } from "./ability.mjs";
 const at = p => fileURLToPath(new URL("../" + p, import.meta.url)), B = createRequire(import.meta.url)(at("docs/js/ballsim.js"));
 const FOREVER = [[27, "79:59:6:6:0"], [27, "70:42:1:6:0"], [127, "178:50:6:11:1:9:26"], [111, "49:10:7:6:0:2:198"]], LONG = [[134, "205:32:12:6:0", 60826], [15, "357:15:12:5:1:9:72", 61731]];
 const UP = [[53, "173:63:10:6:1"], [25, "28:53:3:2:1"], [44, "225:62:6:5:1"]];
@@ -44,8 +44,7 @@ function player(rom, hole) {
 
 if (!isMainThread) parentPort.on("message", ([hole, n, seed, ab]) => {
   const play = player(workerData, hole), out = { hole, long: [], up: [], under: [], rail: [], most: 0 };
-  let a = seed * 7919 + hole * 104729 + 1;
-  const rnd = k => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) % k; };
+  const rnd = random(seed * 7919 + hole * 104729 + 1);
   for (let i = 0; i < n; i++) {
     const fly = rnd(2), shot = [rnd(360), 1 + rnd(63), rnd(2) ? 6 : rnd(13), fly && rnd(2) ? rnd(13) : 6, fly, ...ab ? [1 + rnd(10), 1 + rnd(200)] : []].join(":"), r = play(shot, 5000);
     if (!r.end) out.long.push(shot); else out.most = Math.max(out.most, r.pass);
