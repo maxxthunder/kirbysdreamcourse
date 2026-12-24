@@ -78,7 +78,7 @@ class. ★ Its ball physics are Dream Course's (a traced roll matches to the fra
 ends and the spin; the older WELCOME rolls further because of its layout. ★ A hidden SELECT BALL row (NORMAL / SUPER) in the shot menu,
 reachable with `DD30-17A3`, and a 120-update look-ahead behind every shot. None of its 80 holes made it into Dream Course.
 
-Codes page: `index.html`, one card per code or finding for each cart (US, Europe, Japan, prototype) with screenshots, a search box and patch downloads, plus a save editor, an IPS patcher and a Game Genie converter that
+Hole viewer: `holes.html`, every hole in 3D with the game's own ball physics. 3D prints: `print.html`, any hole or course, or a course of your own, as a file for a 3D printer. Codes page: `index.html`, one card per code or finding for each cart (US, Europe, Japan, prototype) with screenshots, a search box and patch downloads, plus a save editor, an IPS patcher and a Game Genie converter that
 run in the browser (works offline and installs as an app; built by `python tools/build_codes.py` then `python tools/build_page.py`; `node tools/check_page.mjs` checks it).
 
 ROMs are not included: put them in `roms/`. Tools are described at the end of the notes.

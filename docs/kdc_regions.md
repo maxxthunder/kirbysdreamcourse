@@ -75,7 +75,8 @@ Part of the notes; see [kdc.md](kdc.md) for the codes, the other parts and the c
     against Basic Rule) and the medal messages. Every other screen has the same layout and the same English text.
   - **Two holes are stored differently but play the same:** 8-2 sits four columns further right in a grid of the same
     size, and 8-6 is the same 10 × 5 hole padded to 44 × 12 in Japan and 12 × 8 in the US. A shot traced on 8-2 every
-    frame moved the same way on both carts, and the screenshots match pixel for pixel.
+    frame moved the same way on both carts, and the screenshots match pixel for pixel. ★ In the simulator 400 random shots on each of
+    the two, and on their extra game versions, end alike on both layouts. Every other one-player hole is the same data, so Japan's courses are no harder or easier.
   - **Japan only:** the debug menu, map select and sound test, the VRAM viewer, the FLIGHT REC. recorder, the second
     course lookup, the spare course copies, the test courses, the old 2P enemy layouts and one more stray object layer
     (slot 248, Dedede's room with a layer too big for it). The US only has its title graphics and the US copier text.

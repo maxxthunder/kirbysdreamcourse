@@ -3,6 +3,7 @@
 -- such list per hole, split by |
 -- (aim 0-359 -> $D9B4, gauge 1-63 -> $6B3A, side/top spin 0-12 -> $6B50/$6B52, fly 1 = Up pressed at the tee).
 -- The launch values are poked when the gauge stops ($81C04C), before the power, spin and velocity are worked out.
+-- EVERY = k logs only every k-th pass (a long shot; such a trace is not for ballsim_check).
 -- Lines:  H index width depth / M hex (shape, code, height, edge layers at the tee) / S n aim gauge side top fly /
 --         C cell (the CUP option) / L hex (ball block just before the launch) / E pass frame hex (entry of $81801C) / X pass frame hex (return,
 --         $82C05A) / T n passes (end of the shot). hex = $D9B0-$DA7F then $6A60-$6A7F.
@@ -19,7 +20,7 @@ for g in (SHOTS or "0:36:6:6:0"):gmatch("[^|]+") do local shots = {} sets[#sets+
 local xd = false
 local cur, n, on, idle, aiming, pend, lenmax = nil, 0, false, 0, false, nil, LEN or 1500
 emu.addMemoryCallback(function() if not on or n >= lenmax then return end
-  n = n + 1 idle = 0 xd = true print(string.format('E %d %d %s', n, frame, blk())) end,
+  n = n + 1 idle = 0 if n % (EVERY or 1) ~= 0 then return end xd = true print(string.format('E %d %d %s', n, frame, blk())) end,
   emu.callbackType.exec, 0x0801C, 0x0801C, emu.cpuType.snes, P)
 emu.addMemoryCallback(function() if not on or not xd then return end xd = false   -- one X per logged E
   print(string.format('X %d %d %s', n, frame, blk())) end,

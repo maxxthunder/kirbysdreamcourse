@@ -26,6 +26,7 @@ for _, c in ipairs(list) do
     in_cpu(function() emu.loadSavestate(st) end) end) wait(3)
   for i = 1, 3 do press({a=true}) wait(200) end wait(300) S(n .. '_a')
   shoot(S1 or 3) wait(60) S(n .. '_b') wait(400) S(n .. '_c')
+  at(function() print(string.format('%-3s ball at rest %.3f %.3f %.3f  tomatoes %d  cell %02X', n, rw(0xD9F2) + rw(0xD9F0) / 65536, rw(0xD9F6) + rw(0xD9F4) / 65536, rw(0xD9FA) + rw(0xD9F8) / 65536, rw(0xD7F0), rd(0x8390 + CELL))) end)
   at(function() print(n, 'ability', rw(0xD85A), 'pending', rw(0xD9C4), 'hang', hits[0x80C843], 'objs', rd(0x6A08))
     local t = prg(0x82BDBC + code * 2) if force then emu.write(t, 0xFF, P) emu.write(t + 1, 0xFF, P) end end)
 end

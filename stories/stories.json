@@ -63,6 +63,13 @@
   "og": "docs/img/stories/jp-medal-draft_og.png"
  },
  {
+  "file": "gold-rounds.html",
+  "title": "Ten enemies, one shot, and a ride that never ends",
+  "summary": "We let the cart's own ball physics play millions of shots. Out came gold medal rounds shot by shot, a ten-enemy hole in one, and a warp Kirby never gets out of.",
+  "cart": "us",
+  "og": "docs/img/stories/gold-rounds_og.png"
+ },
+ {
   "file": "retry-the-hole.html",
   "title": "Practice a hole without losing a life",
   "summary": "Four Game Genie codes make the pause menu's COURSE SELECT SCREEN restart the hole you're on, and three more stop every life loss. Together they make a practice mode.",

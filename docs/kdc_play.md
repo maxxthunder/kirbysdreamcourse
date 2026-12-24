@@ -66,16 +66,20 @@ terrain each ability ignores (`$80DD8B`–`$80DED1`). Speeds are in 1/65536 of a
 | Tornado | `$82CB01` | Lifts the ball (+640) at speed 3000, gravity −32, low friction; airborne 42 frames, about 392 frames in all. On the ground Left/Right curve it; a wall gives four times the speed for 8 frames |
 | Wheel | `$82CB77` | Speed 6000 (5000 on conveyors) with no friction (traced: 5999, held). A wall gives a hop and the ability ends on landing |
 | Freeze | `$82CC0E` | Plain physics (traced −12 a frame); freezes enemies and water instead: Freeze, Stone and UFO do not sink in water (`$828681`) |
-| Hi-Jump | `$82CC43` | A new launch at power `11A9`, steep (traced: up 4097, along 1909, 2 units higher, 337 frames in the air) |
+| Hi-Jump | `$82CC43` | A new launch at power `11A9`, steep (traced: up 4097, along 1909, 2 units higher, 337 frames in the air). ★ It ends at a wall or 37 frames after the top: Kirby's animation there, six pictures of six frames, clears its timer `$D762` itself (`$87A9D1`). From then on it is a plain ball |
 | Spark | `$82CCAE` | Makes the spark field (object `$1B`); friction `0A00` (−10 a frame); the cup check has its own Spark path (`$828039`) |
 | UFO | `$82CCE5` | Holds speed 1800 at a fixed height, Left/Right turn; fuel 615 frames (`$82CD28`). B drops it (z `FD00` for 60 frames). |
 
 Japan's routines are the same bytes (Stone `$82C6DA` … UFO `$82CA9E`), and so are Europe's, at the US addresses. ★ Run on
 the European cart every ability gives the same numbers per frame (`tools/tests/ab_phys.lua`), but the ball physics
 were not re-timed for 50 Hz, so in real time every shot and ability takes 1.2 times as long there: the UFO's fuel lasts
-12.3 s against 10.25 s, Tornado about 7.9 s against 6.5 s. ★ Two slips in all three carts, from the code: Needle in
-the air (`$82CACF`) stores the ground's height into the fraction word `$D9F8` instead of `$D9FA`, and the UFO's height
-test (`$82D257`) subtracts `$DA06` where its siblings use `$DA08`. Freeze's ground routine is a bare `RTL`. The rows for
+12.3 s against 10.25 s, Tornado about 7.9 s against 6.5 s. ★ Two slips in all three carts: Needle in
+the air (`$82CACF`) stores the ground's height into the fraction word `$D9F8` instead of `$D9FA`, and the
+UFO's height test (`$82D257`) subtracts `$DA06` where its siblings use `$DA08`. The UFO one made no difference where tried: the test only
+runs on the pass the UFO leaves the ground, and rolled off a ledge where it goes wrong (course 2 hole 6) a UFO placed there flew the
+same path as with the byte put right (`82D258:08`, `tools/tests/bug_ufo.lua`). The Needle one runs when B comes in the four or five frames a bouncing ball touches the ground, and made no difference either: on
+course 1 hole 1, on the flat and on a slope, the shot ended as with the byte put right (`82CAD3:FA`, `tools/tests/bug_needle.lua`).
+Freeze's ground routine is a bare `RTL`. The rows for
 values `$0B`–`$15` copy the plain ball's, except `$10` (one of the two special Kirby states), which is Stone-like.
 The bank `$80` gravity word `$80DB6D` is also the plain ball's slope pull, so the low-gravity code changes both.
 
@@ -99,7 +103,7 @@ gave the same objects every 100 frames, with the state changed and with the rout
 when an enemy or Dedede is hit (one of 8 directions, `$84B86D`) and other bursts and particles (banks `$84`/`$85`), a
 course-map effect (`$839338`), the 2P ORDER dice (`$83DB41`: the shuffle of 8 start delays `$83DBD1`, the dice's
 first faces, and the second die drawn again until it differs, `$849552`), a warp with 3–4 exits (`$82ABF6`, drawn
-again while past the exit count; never run), which of King Dedede's two minions comes out when both are gone
+again while past the exit count; no hole has one, see below), which of King Dedede's two minions comes out when both are gone
 (`$878A66`), and objects after a Dedede game over (`$859B67`). The Dedede fight also steps it every frame without using
 the value (`$81A875`), as do the dice while they roll. **King Dedede himself uses none:** replaying the fight from one
 savestate (`tools/tests/rn_dd.lua`), his path was the same every time, while a changed state (`$79` = `$1234`) brought
@@ -143,7 +147,9 @@ What the port turned up:
   calling the ball update the pass the ball is in.
 - **Water:** a skip needs top spin at least 4 from neutral: one skip at 4–5, two at 6.
 - **The aiming guide moves a second ball:** `$81AF82` → `$81B1F2`, looped up to `$6AD2` times, and it leaves its last
-  friction in `$6A72`/`$DA3A` (`$81B245`). The real ball reads that only when a landing goes straight into rolling.
+  friction in `$6A72`/`$DA3A` (`$81B245`). The real ball reads that only when a landing goes straight into rolling. ★ So the slope the
+  guide last ran over can change a shot: on extra course 7 hole 5 one stopped at the cup's rim with a slope's `07B0` left there and drops with
+  the flat `0C00`. The simulator starts from `0C00`; of the 101 routes and 81 holes in one listed, two shots depend on it.
 - Small slips: the +x clamp of the dash tiles (`$82A66B`) skips its store; `$819015` returns without storing `$DA4C`;
   sand (`$828F4E`) compares A, not Y, with 5.
 - **Warps** (`B0`–`B9`, `$82AA02`): `B0`–`B3` are one group, `B4`–`B7` another, `B8` and `B9` one each; the ball comes
@@ -162,8 +168,50 @@ What the port turned up:
   still for about 150 frames to show it, and the ball rolls on. ★ So a hole in one means hitting every enemy but one
   and running into the last one's place: 27 of the 128 one-player holes have such a shot that the search found
   (`tools/find_aces.mjs`), one for each checked in Mesen at two different moments. The other 101 got three searches of 60,000 shots each; that is not proof that none has one.
-Not ported: abilities, where the moving Gordos and the lightning are during a shot, and random warp exits; the water
+Not ported: abilities (`tools/ability.mjs` runs the cart's own code for them on the simulator's memory, with the ROM at hand), where the moving Gordos and the lightning are during a shot, and random warp exits; the water
 codes `60`, `62`, `63` hang the cart itself. Kirby Bowl's routines moved, so only the US and European carts are simulated.
+
+### ★ When the physics go wrong
+
+Found by playing about 3.5 million random shots in the simulator (all 160 US holes, no abilities but where said;
+`node tools/odd_shots.mjs [shots a hole]` searches again), then played on the real game in Mesen.
+
+- **A shot that never ends.** Course 4 hole 4, a plain ground shot at aim 79 and power 59: Kirby ends up bouncing off one
+  Gordo for good. In Mesen he was still at it after 30,000 frames, over eight minutes (`tools/tests/bug_endless.lua`), and in the
+  simulator after 200,000. ★ The European and Japanese carts do the same with the same shot (still bouncing after 9,000 frames,
+  reset working). The tomatoes are gone but no life is lost, because the shot is never over, and Start does
+  not open the pause menu. Holding L + R + Select + Start does get out, to the title. Aim 70,
+  power 42 and side spin 1 does the same in the simulator. It is the only hole
+  where a shot without an ability was found that never ends.
+
+  ![the shot that never ends](img/gif/endless_shot.gif)
+
+- **Very long shots** that do end: the longest is 17 minutes (60,826 frames) of rolling round on a turning tile, 2P course 1
+  hole 7, aim 205, power 32, side spin 12; course 2 hole 8 has one of 31,837 frames. Simulator only.
+  With Spark in hand (written into RAM; no enemy of that course gives it) one on course 2 hole 8 lasts 61,731: fly shot, aim 357, power 15, side spin 12,
+  top spin 5, B after 72 frames. In Mesen it was still going after 20,000.
+- ★ **Two more, with an ability in hand**, found by about 400,000 random shots with one in hand in the simulator
+  (`node tools/odd_shots.mjs 1000 0-127 1 --abilities` searches again, and always plays these) and still going after 20,000 frames in Mesen:
+  - **Spark on extra course 8 hole 8.** With Spark on, Kirby rolls along the row into the warp, comes out at its other end and rolls in again,
+    regaining before the warp the speed he loses on the way; in the simulator everything in memory is the same again every 576 frames, two trips, so it cannot end. It takes no code: Spark is on one of the hole's own enemies, and these seven shots from the
+    tee, within one life's tomatoes by the simulator's count, ended in it (aim, power, side spin, top spin, neutral 6; f = fly shot; B = frames after the launch): 157 50 1 4 f / 147 24 0 6 / 331 62 6 6, B 115 /
+    176 14 1 6 f / 176 62 6 6 / 0 30 6 3 f / 2 51 2 6, B 2.
+  - **Parasol on extra course 6 hole 8.** He bounces on the spikes, for a million frames and more in the simulator (aim 49, power 10, side spin 7, B after 198 frames, from the tee).
+    No enemy of that course gives Parasol, so it was written into RAM (`$D9C4`) for the run.
+
+  ![Spark, seven shots from the tee, still rolling after 20,000 frames](img/endless_spark.png)
+
+  All ten abilities were also used on course 7 holes 1–6 in Mesen, six aims a hole (Wheel on course 4 too): all 396 shots ended,
+  the longest after 999 frames (`tools/tests/bug_long_ability.lua`). The hole viewer's own simulator has no abilities.
+- **The corner slip.** A ball that crosses exactly over the corner where four squares meet reads the height of the wrong square
+  for one frame, and is lifted onto it. Mostly it drops straight back, but sometimes Kirby stays up on the higher level.
+  Three such shots matched the real game from launch to rest: course 4 hole 2 (aim 28, power 53, side spin 3, top
+  spin 2), course 6 hole 5 (225, 62, 6, 5) and course 7 hole 6 (173, 63, 10, 6), all fly shots.
+- **What did not turn up:** no ball sank under the floor, and none rolled through a straight guard rail.
+- **Warps with other than two ends.** No hole has any. Built by hand (`tools/tests/bug_warp.lua`), three and four ends work: the
+  exit is random and always a real one. A warp alone freezes the game: `$82ABF6` draws random numbers for an exit
+  that cannot exist (120,000 draws in half a minute). With five ends, the code stops for good (`$82ABD3`) if the ball
+  enters by the fifth; that one is from the code.
 
 ## ★ Scoring, medals and ranking
 
@@ -173,6 +221,8 @@ the same bytes in all three carts (Japan's addresses in brackets).
 - **There is no par.** A hole's score is the shots taken: `$83D4F6` [`$83D338`] stores the shot counter `$D82A` less one.
   The counter stops at 99 and 99 is stored as it is, so ★ a score of 98 never appears (98 shots and more store 99).
   The course total (`$81C66D`) adds the eight; continues cost nothing.
+- ★ **At the limits** (run with the scores poked in): a course total of 0, which is what the frozen shot counter code should give, is gold and first place
+  in the ranking, ahead of everyone. The worst total, 8 × 99 = 792, wins no medal and goes last. A hole in one with 99 lives leaves 99.
 - **Medals** (`$81C775`, table `$81C735` [`$88AAED`], 4 bytes a course): bronze, silver and gold are total-shot limits,
   always 12 and 5 above gold; the medal is kept only if better than the one saved. Run on course 1 (26 / 19 / 14): totals
   14 gold, 15 and 19 silver, 20 and 26 bronze, 27 none.
@@ -187,9 +237,40 @@ the same bytes in all three carts (Japan's addresses in brackets).
   real cup-in.
 - **Two players** (from the code): 6 tomatoes each and no lives; the first to knock out an enemy takes its star, and
   hitting one in the other player's colour steals it; the player who holes out gets 2 tomatoes and tees off first;
-  more stars over the course wins. ★ Giving up from the 2P pause menu (COURSE SELECT SCREEN, `$81BE24`) counts as a
-  win for the other player when player 2 gives up (run), but the same code makes player 1 giving up a draw (read from
-  the code, not run).
+  more stars over the course wins. ★ Giving up from the 2P pause menu (COURSE SELECT SCREEN, `$81BE24`) is a
+  win for the other player, whichever of the two gives up (both run, `tools/tests/sc_giveup.lua`). Level on stars is a draw
+  (`$80F816`). ★ Both balls dropping into the cup on the same shot is no trouble: the hole ends as usual and the results come up
+  (`tools/tests/bug_bothcup.lua`, the balls placed over the cup).
+
+### ★ When two balls meet
+
+From the code of the US cart (`$82C199`), with the collisions of about 230 random strokes logged in Mesen (`tools/tests/bug_2p.lua`).
+
+- **If neither ability is in use, the abilities in hand change places** (`$82C3FB`): bump the other player and you get what they were holding, and they get yours.
+- **Tomatoes** (`$82C3B2`, table `$82C41E`): what touching the other ball costs, by the ability the player whose turn it is has in use:
+
+| The player hit is | Plain | Stone | Parasol | Fireball | Needle | Tornado | Wheel | Freeze | Hi-Jump | Spark | UFO |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| plain | 1 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 0 | 2 |
+| still in Stone | 0 | 0 | 0 | 2 | you 1 | 0 | 0 | 2 | 0 | 0 | 0 |
+| still in Needle | you 2 | 1 | you 2 | 2 | 0 | you 2 | you 2 | 2 | you 2 | you 2 | 0 |
+
+  Hazards the other ball is knocked into (water, spikes, out of bounds) take theirs on top. Stone and Needle are the two that stay on between turns.
+- **Hurt states** (`$D85A`): Tornado leaves the other player in state `$0D`, Wheel flat (`$0E`), Freeze frozen (`$0F`), Spark shocked (`$10`), Fireball burnt (`$0C`).
+- **★ Player 2 wears player 1's colours under water.** A ball lying in water is tinted: player 1 dusky purple (`$98C796`), player 2 dusky green
+  (`$98C7A4`). While the power gauge runs the ball fades through eight shades of its colours, from a set picked at `$84CB5F` (Japan `$84CB40`): pink
+  `$98F552`, yellow `$98F5CE`, purple `$98F64A`. For a wet ball both players get the purple one, so player 2 turns purple while charging and green again when the ball
+  leaves. The green set was made, right behind the others at `$98F6C6` (Japan `$98BADA`), and nothing loads it. One byte puts it back: `A1A5-34B4` (US and Europe,
+  `$84CB7A` = `$C6`), `2CA9-3424` (Japan, `$84CB5B` = `$DA`, not run). Seen in Mesen with the under-water words
+  (`$D872`, `$D874`) set by hand; that they mean water is from the code (`$82A4AE`). `tools/tests/p2_water.lua`.
+
+  ![player 2's wet ball charging: as it is (left) and with the code (right)](img/p2_water.png)
+- **A slip beside it.** Balls that meet under water throw out four extra small objects (type `$44`, `$85E883`, scattered at random) only if player 1 is in the water: `$82C349` tests
+  `$D872` twice instead of both players' words. US and Europe; from the code.
+- **A freeze in waiting.** What the bounce does comes from two more tables (`$82C6BA`, `$82C728`), and a value they do not have ends in an endless loop
+  on purpose (`$82C4A5`, `$82C600`). The pair "you in state `$0F`, the other flat" reads past the end of its row: put in by hand as the balls touched, the game stopped there for good,
+  while a plain ball hitting a flat one played on. The turn change (`$80C71E`) clears nearly every state that could get there; from the code it takes one
+  stroke that flattens the other player with Wheel, then goes through water (which sets `$0F`) and touches them again. That has not been seen in play.
 
 | Course | Medal at a total of: bronze / silver / gold or fewer | Built-in ranking entries: picture (what it looks like), total (times played, medal) |
 |---|---|---|
@@ -215,6 +296,119 @@ the same bytes in all three carts (Japan's addresses in brackets).
 ![the five built-in ranking pictures](img/ranking_pictures.png)
 
 ![HOLE IN ONE; the life it gives (x03); an ordinary cup-in (x02)](img/hole_in_one.png)
+
+### ★ The fewest shots, hole by hole
+
+A search in the shot simulator (`tools/fewest_shots.mjs`, about 40,000 shots a hole or more) played on from where each stroke ended until
+the ball dropped in the cup. It uses no abilities, so these are totals to beat, not the least possible: only on courses 1 to 4 did
+the search get down to the gold medal's limit. The hole viewer plays each route.
+
+| Course | Holes 1–8 | Total | Gold at |
+|---|---|---|---|
+| 1 | 1 1 1 2 2 1 2 2 | 12 | 14 |
+| 2 | 1 2 1 4 2 2 1 1 | 14 | 14 |
+| 3 | 2 2 2 3 2 1 3 2 | 17 | 17 |
+| 4 | 1 2 1 1 1 2 1 2 | 11 | 17 |
+| 5 | 2 2 2 2 3 3 2 3 | 19 | 18 |
+| 6 | 4 2 3 1 3 2 1 4 | 20 | 16 |
+| 7 | 5 2 3 2 1 2 2 4 | 21 | 14 |
+| 8 | 2 3 1 2 4 5 3 8 | 28 | 18 |
+| Extra 1 | 1 2 3 2 2 2 3 2 | 17 | 13 |
+| Extra 2 | 2 2 2 3 3 3 1 2 | 18 | 15 |
+| Extra 3 | 2 2 1 2 4 2 3 4 | 20 | 17 |
+| Extra 4 | 2 3 1 2 2 4 1 3 | 18 | 17 |
+| Extra 5 | 3 2 3 1 2 4 3 2 | 20 | 15 |
+| Extra 6 | 4 1 2 2 4 3 1 3 | 20 | 16 |
+| Extra 7 | 4 4 2 4 2 3 1 2 | 22 | 16 |
+| Extra 8 | 5 4 2 2 4 3 4 5 | 29 | 15 |
+
+All 101 routes of more than one stroke (13 of them made shorter since) were replayed on the US cart (`tools/tests/route.lua`: aim, power and spin set, the rest the
+game's own) and every one dropped in the cup on its last stroke. One first missed: on extra course 7 hole 5 a ball the simulator put in the
+cup stopped at its rim (the aiming guide had left another friction, see [the ball physics](#-the-ball-physics-ported)), so that hole has another route of two. On all 27 holes in one
+a listed shot dropped there too. On course 7 hole 5, where every shot found crosses a moving Gordo, one of the four listed missed and three went in.
+None of these routes uses the corner slip, though the search would have marked one: as a shortcut it saved no stroke.
+
+★ **Kirby Bowl's own holes** got the same search, no abilities (`tools/jp_holes.mjs` puts them in a copy of the US cart for the simulator).
+Every other one-player hole is the US one, so only these can differ:
+
+| Test courses | MAPE4 | E5 | E6 | E7 | F1 | F2 | F3 | F4 | F5 | F6 | F7 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Fewest shots | 3 | 2 | 2 | 3 | 1 | 2 | 3 | 3 | 2 | 1 | 1 |
+
+| 2P holes with [older enemies](#-holes-objects-and-demos) | MAP83 | MAPA2 | MAPA6 | MAPB1 | MAPB3 | Total |
+|---|---|---|---|---|---|---|
+| Older enemies | 4 | 4 | 4 | 4 | 4 | 20 |
+| As released | 3 | 3 | 4 | 4 | 4 | 18 |
+
+So the released enemies made two of the five a shot easier for one player, as far as this search shows. MAPF0, the empty King Dedede room, has no cup.
+The three holes in one, MAPF1 (aim 179, power 32), MAPF6 (254, 25, side spin 0) and MAPF7 (27, 31, side spin 10), dropped on the Japanese cart too
+(`tools/tests/bug_endless.lua` with `HOLE` set).
+
+★ **Out of bounds** costs the stroke and puts the ball back where it lay, but the enemies that stroke hit stay hit. On course 2 hole 1 a stroke that opened
+the cup and then left the course was followed by one straight into that cup, on the US cart (`tools/tests/route.lua`).
+
+### ★ The fastest and the easiest routes
+
+Two more searches with a plain Kirby (`tools/route_kinds.mjs`), both played by the hole viewer (Fastest, Easy).
+
+- **Fastest:** the seconds the ball moves, plus 131 frames (2.2 seconds) before each further stroke: with A mashed on the US cart that was the soonest the next
+  one started (131 to 254 in five tries). All 16 courses add up to 42.2 minutes, against 44.4 for the routes with the fewest shots; on 14 holes a stroke more is quicker.
+  Aiming takes a real player longer, and the walk between holes is not counted.
+- **Easiest:** each stroke was tried with aim and power 0, 2 and 4 off either way, 25 ways, and counts as good when it still hits the same enemies and stops within a square of
+  the same place, or still drops in the cup. On average 23.8 of the 25 do. Walls and enemies stop the ball, which is what makes such strokes easy. The next stroke
+  has to be aimed afresh from where the ball lies. The search found none for course 8 hole 8 and extra course 2 hole 4.
+
+| Course | Fastest, seconds on holes 1–8 | Total | Fewest shots take | Easiest, strokes on holes 1–8 |
+|---|---|---|---|---|
+| 1 | 4.1 7.0 9.6 9.0 13.2 8.9 10.1 20.6 | 83 s | 89 s | 2 1 3 3 4 3 3 4 |
+| 2 | 3.2 17.3 3.7 24.4 11.8 19.0 5.7 11.3 | 97 s | 107 s | 2 4 3 6 5 4 3 6 |
+| 3 | 15.3 20.4 7.9 36.6 12.4 12.9 21.4 19.5 | 147 s | 154 s | 4 3 4 6 5 7 6 3 |
+| 4 | 8.8 11.3 9.4 17.0 2.9 17.1 5.7 13.6 | 86 s | 97 s | 4 3 3 3 5 4 3 4 |
+| 5 | 12.6 11.5 18.8 17.0 26.4 35.3 18.3 35.1 | 175 s | 181 s | 4 6 6 6 5 7 6 5 |
+| 6 | 28.6 18.2 20.8 5.1 28.5 39.6 7.5 34.7 | 183 s | 191 s | 6 4 7 3 6 5 4 6 |
+| 7 | 51.3 24.3 25.2 31.3 8.7 26.0 17.3 37.1 | 221 s | 221 s | 7 7 7 2 5 5 6 6 |
+| 8 | 18.1 21.5 10.5 8.8 35.1 39.4 25.2 63.8 | 222 s | 225 s | 7 6 7 3 6 5 5 – |
+| Extra 1 | 4.0 8.3 13.4 15.8 13.9 10.2 13.8 11.9 | 91 s | 116 s | 4 3 3 5 3 3 6 4 |
+| Extra 2 | 12.8 17.6 9.7 19.8 18.5 21.9 3.5 14.9 | 119 s | 142 s | 4 5 6 – 5 5 2 4 |
+| Extra 3 | 16.1 11.8 6.0 16.7 28.2 17.0 24.1 33.0 | 153 s | 160 s | 3 5 3 6 7 5 6 7 |
+| Extra 4 | 19.1 18.3 7.1 21.9 17.9 30.7 8.6 26.1 | 150 s | 161 s | 4 4 3 5 3 6 2 6 |
+| Extra 5 | 20.2 13.9 25.5 6.6 21.6 33.1 32.9 14.1 | 168 s | 168 s | 6 4 6 3 7 5 7 4 |
+| Extra 6 | 27.8 11.9 19.7 16.0 34.1 39.6 7.5 32.2 | 189 s | 192 s | 7 5 5 4 7 6 6 4 |
+| Extra 7 | 28.9 40.3 18.2 44.3 22.1 30.5 10.4 21.2 | 216 s | 220 s | 7 6 5 6 5 3 6 5 |
+| Extra 8 | 55.1 26.6 8.3 15.2 26.8 24.2 33.3 45.2 | 235 s | 240 s | 6 7 4 5 5 6 7 7 |
+
+The 48 fastest routes that are neither the fewest-shots route nor a hole in one were played on the US cart in Mesen (`tools/tests/route.lua`), and so were the easy routes of 24 holes:
+all 72 went in. The other easy routes have only been played in the simulator.
+
+### ★ The best rounds, with abilities
+
+The same search with each ability's own code run on the ball (`tools/ability.mjs`), an enemy's ability put in hand when it is hit and B
+pressed at the best moment, one hole after the other, because **the ability in hand goes along to the next hole**. It is empty at the start of a course
+and, from the code, after a lost life (`$DA90`, cleared at `$80F5B7`). Every round was then played from the first tee to the last cup on the US cart in
+one go (`tools/tests/route.lua` with `ROUND=1`): the total the game added up was the one here on all 16 courses, and it gave the medal shown.
+
+| Course | Holes 1–8 | Total | Gold at | Medal | Abilities used |
+|---|---|---|---|---|---|
+| 1 | 1 1 1 2 1 1 2 2 | 11 | 14 | gold | Hi-Jump |
+| 2 | 1 2 1 2 2 2 1 1 | 12 | 14 | gold | Wheel |
+| 3 | 2 2 2 3 2 1 3 2 | 17 | 17 | gold | none |
+| 4 | 1 2 1 1 1 2 1 2 | 11 | 17 | gold | none |
+| 5 | 2 2 2 2 3 3 2 2 | 18 | 18 | gold | Freeze |
+| 6 | 1 2 3 1 3 2 1 3 | 16 | 16 | gold | Fireball |
+| 7 | 2 2 2 2 1 2 2 2 | 15 | 14 | silver | UFO, Freeze |
+| 8 | 2 2 1 2 3 4 3 4 | 21 | 18 | silver | Hi-Jump, Fireball, Tornado, UFO |
+| Extra 1 | 1 1 3 1 2 2 2 1 | 13 | 13 | gold | Tornado, Fireball, Spark |
+| Extra 2 | 2 1 2 3 2 2 1 2 | 15 | 15 | gold | Fireball, Hi-Jump, Wheel |
+| Extra 3 | 2 2 1 2 3 2 3 3 | 18 | 17 | silver | Needle, Stone, Hi-Jump, UFO |
+| Extra 4 | 2 2 1 2 2 3 1 3 | 16 | 17 | gold | Hi-Jump, Fireball |
+| Extra 5 | 2 1 2 1 2 3 2 2 | 15 | 15 | gold | Hi-Jump, UFO, Freeze |
+| Extra 6 | 2 1 2 2 3 1 1 1 | 13 | 16 | gold | Fireball, Hi-Jump, Tornado |
+| Extra 7 | 2 3 1 2 2 2 1 2 | 15 | 16 | gold | Hi-Jump, Fireball |
+| Extra 8 | 2 2 1 1 2 3 2 3 | 16 | 15 | silver | Wheel, Spark, Fireball, Tornado |
+
+Twelve gold medals, 242 shots in all. On the other four the search stopped one shot short of gold (three on course 8); that does not show gold is out of
+reach there, least of all as most of that search ran before two slips in the simulator's abilities were put right. The hole viewer plays each hole's shots, and `node tools/gold_routes.mjs` plays them all again. A few of the shots leave little room:
+B has to go down on the frame given.
 
 ## ★ The save file
 
@@ -246,6 +440,19 @@ codes, for a freshly made file 1 only (boot once with them, then take them off):
 - Japan: `7000000F 70000100 70000A0F 70000B00 70020A03 70020E03 70021203 70021603 70021A03 70021E03 70022203 70022603
   70022A03 70022E03 70023203 70023603 70023A03 70023E03 70024203 70024603 7001FE96 7001FF13`
 
+★ **What a damaged save does** (US cart, `tools/tests/bug_save.lua`, each damage put in a good save). The boot check (`$81C310`)
+looks at two things only, the progress word (`$0010`; 16 and up is refused) and the checksum. A file that fails is
+wiped without a word; a save of all `$FF` or all `$44` starts as an empty one.
+- **Put right at boot:** ranking records of files that do not exist (cleared), the ranking order, the members count, the next number and the places on the list.
+- **Let through:** anything else, as long as the sum fits. Medal words of `$FF` show as gold on every course. The drawn name
+  is not in the sum, so a damaged one loads as it is. The sum is a plain one, so damage that evens out passes too: 7 taken from
+  the flags and added to the progress opened the map at course 8.
+- Every damaged save tried got to the map or, wiped, to NAME ENTRY.
+- ★ **The ranking screen** opens with every damaged record tried (`RANK=1`); damaged records had all been put right at boot. One
+  gets through: a record that is all zeros stays, and shows a player with no name in first place, 0 shots and a gold medal.
+
+![an all-zero record: nobody, first, 0 shots, gold](img/rank_zero.png)
+
 ![a completed file 1: the title, the members list, the map at Dedede](img/complete_save.png)
 
 ## ★ Holes, objects and demos
@@ -276,14 +483,21 @@ place of the real ones (`tools/tests/co_hole.lua`), each hole plays:
 The other ten fit no current hole's size: layouts of holes whose ground is gone (read from the data only). The US and
 European carts have none of this; their spare slots repeat the Dedede room or hold a lone tee.
 
-**★ Kirby Bowl's test courses and drafts** (read from the data and drawn by the hole viewer, not played). Indexes
-180–191 hold eleven small test holes, MAPE4–E7 and MAPF1–F7 (MAPE6 is a hill covered in conveyors); the US cart has
-a MAPF0 filler there. Three of the spare object layers are drafts of MAPE4's (8 × 8): slot 242 (`$A4BF2B`) is the
+**Kirby Bowl's test courses and drafts.** The twelve test courses are known: indexes 180–191, MAPE4–E7 and MAPF0–F7,
+where the US cart has empty Dedede rooms; MAPF0 is that empty room here too. ★ All twelve play: put in place of course 1 hole 1 on
+the Japanese cart (`tools/tests/co_hole.lua`), each loaded and took a shot from its tee, and none hung.
+★ Three of the spare object layers are drafts of MAPE4's (8 × 8): slot 242 (`$A4BF2B`) is the
 same layer, slot 243 (`$A4BF5B`) has Hi-Jump (`48`) at (1,0) and Stone (`41`) at (7,6) where MAPE4 has two Fireballs
 (`43`), and slot 240 (`$A4BFCC`) moves the tee from (7,0) to (5,2) and has two Cappys at (2,5) and (3,5) instead of
-the three enemies. Slots 244–247 repeat the object layers of 180–183. Not settled: 249 (`$A49574`) and 254
-(`$A4BCD5`) fit a 12 × 12 hole but match no test course (254 is a ring of the unused terrain `09` around a tee), and
-250–252 hold codes `D0`, `D1`, `D4` and `D6`, outside every known object range.
+the three enemies. Slots 244–247 repeat the object layers of 180–183. ★ 249 (`$A49574`: rail
+pieces and three enemies) and 254 (`$A4BCD5`: a ring of the unused terrain `09` around a tee) fit a 12 × 12 hole but belong to
+no hole left on any of the carts, the prototype's 80 included; no spare layer is a prototype layer either.
+★ **Codes `D0`, `D1`, `D4` and `D6`** in slots 250–253 and 255 draw nothing and do nothing: both type tables have no object for
+any code from `BA` up, the terrain tables treat them as plain ground, and put on course 1 hole 1 of the US cart, the same shot
+came to rest on the same spot as with an empty square (`tools/tests/co_obj.lua`). ★ They may be older than the game: Special Tee
+Shot's own layers use `D0`, `D1`, `D3` and `D4` too, in rows of six (slot 4).
+
+![Kirby Bowl's twelve test courses in play](img/jp_test_courses.png)
 
 ![MAPA6 as it is (top) and with its old object layer (bottom), across the hole](img/jp_old2p_a6.png)
 
@@ -384,6 +598,16 @@ starts the ending. With the health set to 0 in Mesen, the next shot won the figh
 Which of Dedede's behaviours runs is picked from his health ÷ 4 (`$878AFD`); starting at 16, 8 and 4 showed nothing
 different in the first shots.
 
+★ **Waiting is not free, and nowhere is safe.** Dedede and two helpers walk at Kirby while he takes aim. Left alone from the
+start of the fight (`tools/tests/bug_wait.lua`, US cart), a helper reached him after 719 frames, about 12 seconds; Dedede
+reached the front 212 frames later, and that ended the fight at once, with nine lives on the counter: his arrival sets the lives to 0
+(`$8788C2`), then GAME OVER. A second try that spent one weak shot first lost a life to a helper and then
+the fight, 1,243 frames after it came up. Helpers only go for Kirby
+in the front row (`$879440`, `$D8B6` = `$6B66`), but Dedede's own arrival does not look at where Kirby is (`$878B9B`), so
+standing further up only avoids the helpers (that part from the code). The music changes when he is three rows away (`$878AE2`).
+
+![waiting: a helper comes, hits, and Dedede ends the fight](img/dedede_wait.png)
+
 ★ **What hurts him.** Only the ball itself, and only from the air. `$87EEEE` runs every frame after the ball physics
 (from `$82C05A`) and checks the ball (`$D9F0`/`$D9F4`/`$D9F8`) against a box round Dedede (`$ED2F`/`$ED33`/`$ED37`). The
 damage comes from the ball's height above the floor under it (`$87EF36`, table `$87EF88`), not from its power:
@@ -394,13 +618,25 @@ damage comes from the ball's height above the floor under it (`$87EF36`, table `
 | under `$10000` | 2 | 12 |
 | under `$16000` | 4 | 6 |
 | under `$1D000` | 6 | 4 |
-| higher (only over a lower floor) | 8 | 3 |
+| higher | 8, but he can't be touched there | - |
 
-The damage is halved when `$EAB9` is set (copied from the menu choice `$ED99`; from the code, not run). In Mesen
+★ **Four shots are the fewest that can win.** The 8 is out of reach: the box ends at the height of Dedede's own floor plus
+`$1D000` (`$87EEEA`), just where that row starts, and the fight's floor (hole index 184) is flat. A hit also ends the shot
+(`$D74A`), so 6 is the most one shot takes, and 24 needs four. Eight in the extra game. From the code and the hole's data.
+
+★ **The damage is halved in the extra game** (`$EAB9`, copied from the menu choice `$ED99`): with every extra course done, PLAY EXTRA COURSE
+has its own fight on the map, and there a fly shot took 3 instead of 6 (`tools/tests/sv_complete.lua` with `EXTRA=1`
+`FIGHT=1`). So that fight takes eight. In Mesen
 (`tools/tests/sd_dd.lua`, the ball placed on him at each height) the bands took 24 to 24, 22, 20 and 18. Played shots
 (`tools/tests/sd_ddfly.lua`): a ground shot that ran into him did nothing (which is why the earlier search, all ground
 shots, never found a hit), and all 15 fly shots tried came down on him for 6. So a fight takes four good fly shots.
-Four hits in a row were not played: Dedede moved out of the way of the next shots. Controller 2's X was
+★ **The fastest fight, won with four shots** from the button presses alone on the US cart (`tools/tests/dedede_hits.lua`, `TIMED=1
+NEED=6 KS={0,2,0,2}`): 6 off each time, no life lost, then the win and the credits. Dedede moves the same way each time, so waiting
+before a shot is how to line it up. The shots are the same high fly shot, the 2nd and 4th after waiting 100 frames (1.7 seconds).
+★ **Winning on your last life** works, but not if the same shot also goes out: `$87E7DA` looks at the ball before Dedede's health,
+so with health 0, no lives left and the ball out, the fight is lost. With lives left it costs one, and the next shot wins
+(`tools/tests/bug_dedede_last.lua`: health and the out flag poked in).
+ Controller 2's X was
 pressed through these runs; nothing new.
 
 ![the fight; the ending after the win](img/dedede_win.png) ![a fly shot coming down on him: 6 off](img/dedede_hit.png)

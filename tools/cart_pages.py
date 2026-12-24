@@ -107,8 +107,12 @@ def main():
     picture(pics / "site.jpg", ["kdc", "kirbybowl", "tee"], "title_us.png", "Codes, debug menus and unused content",
             "Kirby's Dream Course, Kirby Bowl and the Special Tee Shot prototype, read from their own code",
             "%d codes and secrets on %d carts" % (len(codes), len(carts)))
+    picture(pics / "holes.jpg", ["kdc"], "holes/course_1.png", "Play the holes in 3D", "Every hole of Kirby's Dream Course, with the game's own physics",
+            "Shoot, play a round, watch the best shots")
+    picture(pics / "print.jpg", ["kdc"], "prints/bowl.png", "3D print the holes", "Any hole or whole course of Kirby's Dream Course, in one colour or many",
+            "Large prints clip together")
     stories = ROOT / "stories/stories.json"
-    urls = [SITE]   # the cart pages only redirect (they exist for link previews), so they are not listed
+    urls = [SITE, SITE + "holes.html", SITE + "print.html"]   # the cart pages only redirect (they exist for link previews), so they are not listed
     if stories.exists():
         urls += [SITE + "stories/"] + [SITE + "stories/" + s["file"] for s in json.loads(stories.read_text(encoding="utf-8"))]
     (ROOT / "sitemap.xml").write_bytes(('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

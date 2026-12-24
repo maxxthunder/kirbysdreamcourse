@@ -4,6 +4,7 @@
 -- header, 2 the object layer). MODE="2p" starts a two-player game (DST 128, course 1 hole 1), else one-player
 -- (DST 0). For each entry, from a savestate before the course starts: start it, screenshot <label>_0.._5 every
 -- 90 frames from the hole's start (the intro pans over the hole), then <label>_p in play.
+-- SHOOT = k: then shot k from the tee (shoot(k)), pictures <label>_s1.._s3, and how many cells the ball went.
 MAXF = 200000
 local P = emu.memType.snesPrgRom
 local BASE = 0x8AA670
@@ -40,6 +41,12 @@ for _, h in ipairs(list) do
       at(function() local x, y = rw(0x38AC), rw(0x38AE) cam = {x + d[1], y + d[2]} end) wait(60) S(label .. '_v' .. k)
       at(function() cam = nil end) wait(60)
     end
+  end
+  if SHOOT then
+    local a, far = nil, 0
+    at(function() a = {rw(0xD9F4), rw(0xD9F8)} end) shoot(SHOOT)
+    for k = 1, 3 do for i = 1, 25 do wait(6) at(function() local x, y = rw(0xD9F4), rw(0xD9F8) far = math.max(far, math.abs(x - a[1]) + math.abs(y - a[2])) end) end S(label .. '_s' .. k) end
+    wait(200) at(function() print(label, 'cells moved', far, 'shot counter', rw(0xD82C), 'tomatoes', rw(0xD7F2)) end)
   end
   at(function() print(label, 'course', rw(0x6A5C), 'hole', rw(0x6A60)) end)
 end

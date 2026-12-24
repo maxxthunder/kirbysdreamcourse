@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ten enemies, one shot, and a ride that never ends · Kirby's Dream Course Codes and Secrets</title>
+<meta name="description" content="We let the cart&#x27;s own ball physics play millions of shots. Out came gold medal rounds shot by shot, a ten-enemy hole in one, and a warp Kirby never gets out of.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://maxxthunder.github.io/kirbysdreamcourse/stories/gold-rounds.html">
+<meta property="og:title" content="Ten enemies, one shot, and a ride that never ends">
+<meta property="og:description" content="We let the cart&#x27;s own ball physics play millions of shots. Out came gold medal rounds shot by shot, a ten-enemy hole in one, and a warp Kirby never gets out of.">
+<meta property="og:image" content="https://maxxthunder.github.io/kirbysdreamcourse/docs/img/stories/gold-rounds_og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://maxxthunder.github.io/kirbysdreamcourse/stories/gold-rounds.html">
+<meta name="theme-color" content="#17121c">
+<link rel="icon" type="image/png" href="../docs/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+1+Code:wght@600&display=swap">
+<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<nav><a href="../index.html#us">← Codes: Kirby&#x27;s Dream Course (USA)</a> · <a href="./">All stories</a></nav>
+<main>
+  <p class="kicker">Story · Kirby&#x27;s Dream Course (USA)</p>
+  <h1>Ten enemies, one shot, and a ride that never ends</h1>
+  <p class="lede">Course 6 opens with ten enemies on one hole. The gold medal wants the whole course, all eight holes, in 16 shots. So how few can you really do it in? We rebuilt the game's ball physics to find out.</p>
+  <p class="meta">2 min read · New finding · From the notes: <a href="../docs/kdc_play.md">kdc_play.md</a></p>
+
+  <div class="facts">
+    <div class="fact"><b>12 of 16</b><small>courses with a gold medal round</small></div>
+    <div class="fact"><b>242</b><small>shots for all 128 holes</small></div>
+    <div class="fact"><b>13</b><small>shots for extra course 6 (gold: 16)</small></div>
+    <div class="fact"><b>7</b><small>shots to the ride that never ends</small></div>
+  </div>
+  <h2>One shot</h2>
+  <p>The first hole of course 6 can be finished from the tee. A soft fly shot starts it; Kirby picks up Fireball from an enemy on the way, B goes down 224 frames after the launch, and the burst sends him through seven more. Nine enemies go, the tenth turns into the cup, and he drops in.</p>
+  <figure>
+    <img src="../docs/img/gif/nine_in_one.gif" class="x2" width="256" height="224" alt="Animation: one shot on course 6 hole 1 knocks out nine enemies and drops into the cup" loading="lazy">
+    <figcaption>Course 6 hole 1 on the real game, aim and power set by a script.</figcaption>
+  </figure>
+  <h2>Carry it with you</h2>
+  <p>Without abilities the search reached gold on four courses. With them, on twelve. The trick is in something easy to miss: <b>the ability in your hand goes along to the next hole</b>. A Fireball you had no use for on one hole can save a shot on the next. The best rounds are planned as a whole for that reason.</p>
+  <p>Each of the 16 rounds was then played on the US cart in one go, first tee to last cup. The game's own total and medal matched every time.</p>
+  <h2>The ride</h2>
+  <p>Some shots never came back. On the very last hole, extra course 8 hole 8, seven shots from the tee leave Kirby rolling along a row with Spark on, into a warp, out of its other end, and into it again. He loses a little speed on the way round and gets it back just before the warp.</p>
+  <figure>
+    <img src="../docs/img/gif/endless_ride.gif" class="x2" width="256" height="224" alt="Animation: Kirby with Spark rolling into the same warp again and again on extra course 8 hole 8" loading="lazy">
+    <figcaption>No code needed: Spark comes from one of the hole's own enemies.</figcaption>
+  </figure>
+  <p>On the real game he was still at it after 20,000 frames, five and a half minutes. In the rebuilt physics everything in memory is the same again every 576 frames, so it can't end.</p>
+  <h2>Your turn</h2>
+  <p>The <a href="../holes.html#hole=40">hole viewer</a> plays every one of these shots, no ROM needed. <b>Play this course</b> gives you all eight holes to try yourself, with the best round's ball rolling beside yours. And if you just want to get round, the <b>Easy</b> routes use shots that still work when your aim or power is a little off.</p>
+  <details>
+    <summary>Where it is</summary>
+    <p>The ability in hand is <code>$D9C4</code>, kept for the next hole in <code>$DA90</code>. The rounds were found with <code>tools/fewest_shots.mjs</code> and <code>tools/gold_routes.mjs</code>, and played with <code>tools/tests/route.lua</code>.</p>
+  </details>
+
+  <p class="meta" style="border:0"><a href="./">More stories →</a></p>
+</main>
+</body>
+</html>

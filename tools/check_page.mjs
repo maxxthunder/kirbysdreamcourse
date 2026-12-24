@@ -11,6 +11,13 @@ const html = readFileSync(at('index.html'), 'utf8');
 const src = html.split('<script>\n"use strict";')[1]?.split('</script>')[0];
 assert.ok(src, 'no page script in index.html');
 
+// every element a page's script asks for by id is in that page (the fake page below would hand out any), and holes.html got its parts
+const holes = readFileSync(at('holes.html'), 'utf8'), print = readFileSync(at('print.html'), 'utf8');
+for (const [name, h] of [['index.html', html], ['holes.html', holes.replace(/\$\("prints"\)/g, '')], ['print.html', print]]) for (const [, id] of h.matchAll(/\$\("(\w+)"\)/g)) assert.ok(h.includes(`id="${id}"`), `${name}: no element with id ${id}`);
+assert.ok(!/<!--HEAD-->|\/\*SHARED\*\//.test(holes) && /const DUMPS/.test(holes) && /--pink:/.test(holes), 'holes.html is missing its shared parts');
+assert.ok(!/<!--\w+-->|\/\*PRINT\*\//.test(print) && /const PRINT = true/.test(print), 'print.html is missing its own parts');
+for (const page of [holes, print]) new Function(page.split('<script>\n"use strict";')[1].split('</script>')[0]);   // parses
+
 // a fake page: every element is a plain object; innerHTML is kept as text so the rendered cards can be read back
 const els = {};
 const el = id => els[id] ??= { id, innerHTML: '', textContent: '', value: '', hidden: false, className: '', style: {}, dataset: {},

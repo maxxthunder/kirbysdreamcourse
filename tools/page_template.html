@@ -32,13 +32,13 @@
   /* a night sky over the course, Kirby pink for controls, warp-star gold for New */
   --bg: #17121c; --panel: #221a29; --panel-2: #2c2235; --line: #3d3048; --ink: #f6f0f4; --muted: #b0a4b8;
   --pink: #ff8fc4; --pink-soft: #3d1f31; --star: #ffd23f; --ok: #5ee08b; --bad: #ff6f6f; --cheat: #6fb4ff; --debug: #8f86a0;
-  --plate: #fff3f8; --plate-ink: #2a1222;
+  --plate: #fff3f8; --plate-ink: #2a1222; --on-pink: #2a1222;
   --display: "Mochiy Pop One", system-ui, sans-serif; --body: "Zen Maru Gothic", system-ui, sans-serif;
   --mono: "M PLUS 1 Code", ui-monospace, Consolas, monospace; color-scheme: dark;
 }
 @media (prefers-color-scheme: light) {
   :root { --bg: #fbf6f2; --panel: #ffffff; --panel-2: #f3ebe8; --line: #e2d5d6; --ink: #22161e; --muted: #6e5f69;
-    --pink: #c42d77; --pink-soft: #fde4f0; --star: #b07a00; --ok: #12864a; --bad: #c62828; --cheat: #1f6fd6; --debug: #7d748a;
+    --pink: #c42d77; --pink-soft: #fde4f0; --star: #b07a00; --ok: #12864a; --bad: #c62828; --cheat: #1f6fd6; --debug: #7d748a; --on-pink: #ffffff;
     color-scheme: light; }
 }
 [hidden] { display: none !important; }
@@ -84,11 +84,9 @@ button { cursor: pointer; }
 #pbar img { height: 30px; width: 64px; object-fit: contain; flex: none; }
 #pname { flex: 1; min-width: 0; font-weight: 800; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #pname small { display: block; color: var(--muted); font: 700 13px var(--body); }
-#pbtn { display: inline-flex; align-items: center; gap: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; font-weight: 800; flex: none; }
-#pbtn:hover, #pbtn[aria-expanded=true] { border-color: var(--pink); }
-#ptools { display: inline-flex; align-items: center; gap: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; font-weight: 800; flex: none; color: var(--ink); text-decoration: none; }
-#ptools:hover { border-color: var(--pink); }
-@media (max-width: 600px) { #pbtn .lbl, #ptools .lbl { display: none; } }
+.pbtn { display: inline-flex; align-items: center; gap: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; font-weight: 800; flex: none; color: var(--ink); text-decoration: none; }
+.pbtn:hover, .pbtn[aria-expanded=true] { border-color: var(--pink); }
+@media (max-width: 600px) { .pbtn .lbl, #pbar img { display: none; } }
 #totop { position: fixed; right: 16px; bottom: 16px; z-index: 6; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel-2); color: var(--ink); box-shadow: 0 2px 10px rgb(0 0 0 / .35); }
 #totop:hover { border-color: var(--pink); }
 #picker.compact .gcards { display: none; }
@@ -105,7 +103,9 @@ button { cursor: pointer; }
 .storyrow { display: grid; gap: 4px; margin-top: 8px; font-weight: 700; }
 .storyrow a { color: var(--pink); }
 .storyrow a i { margin-right: 6px; }
-.stats span { font: 700 13px var(--body); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 10px; }
+.stats span, .stats button { font: 700 13px var(--body); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 10px; }
+.stats button { background: none; color: var(--star); border-color: var(--star); }
+.stats button[aria-pressed=true] { background: var(--star); color: var(--plate-ink); }
 .field { display: grid; gap: 4px; font-size: 14px; color: var(--muted); font-weight: 700; }
 input[type=search] { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; color: var(--ink); width: 100%; }
 /* section jump chips */
@@ -193,7 +193,9 @@ footer a:hover { text-decoration: underline; }
 .tool select, .tool input[type=text] { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; color: var(--ink); max-width: 100%; }
 .tool input[type=text] { font: 600 20px var(--mono); letter-spacing: .08em; text-transform: uppercase; width: 22ch; }
 .tool input[type=file] { color: var(--muted); max-width: 100%; }
-.btn { background: var(--pink); color: var(--plate-ink); border: 0; border-radius: 8px; padding: 8px 14px; font-weight: 800; }
+.btn { background: var(--pink); color: var(--on-pink); border: 0; border-radius: 8px; padding: 8px 14px; font-weight: 800; text-decoration: none; }
+.btn.big { display: inline-flex; align-items: center; gap: 10px; margin-top: 12px; padding: 11px 18px; font-size: 18px; }
+.bigs { display: flex; flex-wrap: wrap; gap: 0 10px; justify-content: inherit; }
 .btn:disabled { opacity: .45; cursor: default; }
 .out-msg { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
 .out-msg.ok { color: var(--ok); } .out-msg.bad { color: var(--bad); }
@@ -212,7 +214,7 @@ footer a:hover { text-decoration: underline; }
 .clip { font: 600 13px var(--mono); padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel-2); color: inherit; }
 .clip:hover { border-color: var(--pink); }
 .clip i { font-size: 11px; margin-right: 4px; }
-.clip[aria-pressed=true] { background: var(--pink); border-color: var(--pink); color: var(--plate-ink); }
+.clip[aria-pressed=true] { background: var(--pink); border-color: var(--pink); color: var(--on-pink); }
 /* sound board: one row per clip, a waveform that fills as it plays; click the waveform to jump */
 .sbgroup { display: grid; gap: 6px; margin-top: 12px; }
 .sbgroup h3 { margin: 0; font-size: 15px; } .sbgroup h3 small { color: var(--muted); font-weight: 600; }
@@ -226,12 +228,14 @@ footer a:hover { text-decoration: underline; }
 /* fingers: tap targets of about 44 px */
 @media (max-width: 600px), (pointer: coarse) {
   .code-card .note summary { padding: 12px 0; }
-  .clip, .dl, #pbtn, #ptools { min-height: 44px; }
+  .clip, .dl, .pbtn { min-height: 44px; }
   #toc a { padding: 11px 14px; }
   .cmp .zoom { width: 44px; height: 44px; top: 2px; right: 2px; }
   .storyrow a { padding: 6px 0; }
+  .stats button { min-height: 44px; }
 }
 </style>
+<script>const toHole = () => { if (/[#&]hole=/.test(location.hash)) location.replace("holes.html" + location.hash); }; toHole();   // links from when the viewer was on this page</script>
 <script>
 // the light theme's prefers-color-scheme rules; a saved choice forces them on or off before the first paint
 const LIGHT_RULES = [...document.styleSheets].flatMap(sh => { try { return [...sh.cssRules]; } catch (e) { return []; } })
@@ -247,12 +251,16 @@ try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) fo
     <h1>Kirby's Dream Course <span>Codes</span></h1>
     <p class="sub">Codes, secrets, debug menus, unused content and region differences in Kirby's Dream Course, Kirby Bowl and the
       Special Tee Shot prototype on the Super NES, read from each cart's own code and tested in an emulator.</p>
+    <div class="bigs"><a class="btn big" href="holes.html"><i class="fa-solid fa-flag" aria-hidden="true"></i>Play the holes</a>
+      <a class="btn big" href="print.html"><i class="fa-solid fa-cube" aria-hidden="true"></i>3D print the holes</a></div>
   </header>
 
   <nav id="picker" aria-label="Cart">
     <div id="pbar"><img id="pcur" alt=""><span id="pname"></span>
-      <button type="button" id="pbtn" aria-expanded="false" aria-controls="cards" aria-label="Change cart"><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i><span class="lbl">Change cart</span></button>
-      <a href="#tools" id="ptools" aria-label="Tools"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i><span class="lbl">Tools</span></a></div>
+      <button type="button" id="pbtn" class="pbtn" aria-expanded="false" aria-controls="cards" aria-label="Change cart"><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i><span class="lbl">Change cart</span></button>
+      <a href="holes.html" class="pbtn" aria-label="Play the holes"><i class="fa-solid fa-flag" aria-hidden="true"></i><span class="lbl">Holes</span></a>
+      <a href="print.html" class="pbtn" aria-label="3D print the holes"><i class="fa-solid fa-cube" aria-hidden="true"></i><span class="lbl">3D print</span></a>
+      <a href="#tools" id="ptools" class="pbtn" aria-label="Tools"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i><span class="lbl">Tools</span></a></div>
     <div class="gcards" id="cards"></div>
   </nav>
 
@@ -269,13 +277,12 @@ try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) fo
   <button type="button" id="totop" hidden aria-label="Back to the top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
   <section id="tools" aria-labelledby="tools_h">
     <h2 id="tools_h"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>Tools</h2>
-    <p class="hint">These run in your browser: your save and ROM files are not uploaded anywhere.</p>
+    <p class="hint">These run in your browser: your save and ROM files are not uploaded anywhere. <a href="holes.html">Playing the holes</a> and <a href="print.html">3D printing them</a> have pages of their own.</p>
     <div id="ttabs" role="tablist">
       <button type="button" class="ttab" role="tab" data-t="save" aria-selected="true">Save editor</button>
       <button type="button" class="ttab" role="tab" data-t="ips" aria-selected="false">Patch a ROM</button>
       <button type="button" class="ttab" role="tab" data-t="gg" aria-selected="false">Game Genie</button>
       <button type="button" class="ttab" role="tab" data-t="snd" aria-selected="false">Sound board</button>
-      <button type="button" class="ttab" role="tab" data-t="hv" aria-selected="false">Hole viewer</button>
     </div>
     <div class="tool" id="t_save">
       <p class="hint">Open a battery save (.srm, 8 KB) to see each member's progress and medals, and download a copy with one
@@ -306,23 +313,12 @@ try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) fo
       <div class="row"><button type="button" class="btn" id="sb_all" aria-pressed="false"><i class="fa-solid fa-play" aria-hidden="true"></i> Play all</button></div>
       <div id="sb"></div>
     </div>
-    <div class="tool" id="t_hv" hidden>
-      <p class="hint">Every hole and whole course of Kirby's Dream Course in 3D. Shoot with the game's own physics, play the holes
-        in one we found, ride behind the ball, save the shot as a video, or save a hole for a 3D printer.</p>
-      <div class="row"><button type="button" id="h_link" hidden>Copy link</button></div>
-      <p class="out-msg" id="h_msg" aria-live="polite"></p>
-      <div id="hv"></div>
-      <details style="margin-top:8px"><summary>See another version: Kirby Bowl or the European cart</summary>
-        <p class="hint">Open that ROM here (optional). It stays on your device: nothing is uploaded, and this browser keeps it for your next visit until you press Forget ROM.</p>
-        <div class="row"><label class="field"><span>ROM</span><input type="file" id="h_file" accept=".sfc,.smc,application/octet-stream"></label>
-          <button type="button" id="h_forget" hidden>Forget ROM</button></div></details>
-    </div>
   </section>
 
   <details class="about">
     <summary>Where these come from</summary>
     <p>Each cart was disassembled and its code read; the codes and most findings were then run in an emulator (Mesen 2),
-      often with test scripts that drive the game. Cards marked ★ New are not in the saved prior art.</p>
+      often with test scripts that drive the game. A magnifying glass marks our own finds, the ones not in the saved prior art; ★ New marks what the latest update added.</p>
     <p>Addresses, method and more screenshots are in the research notes: <a href="docs/kdc.md">docs/kdc.md</a> (the retail carts: codes, then <a href="docs/kdc_play.md">how it plays</a>, <a href="docs/kdc_hidden.md">debug and unused content</a>, <a href="docs/kdc_text.md">Kirby Bowl's text</a> and <a href="docs/kdc_regions.md">region differences</a>) and
       <a href="docs/tee.md">docs/tee.md</a> (the prototype). IPS patches are in <a href="patches/">patches/</a>.</p>
     <p class="hint legend" id="legend"></p>
@@ -338,8 +334,10 @@ try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) fo
 <script>
 "use strict";
 const DATA = /*DATA*/null;
+// shared>  (tools/build_page.py copies what is between these marks, and the styles, into holes.html)
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+// <shared
 
 const CARTS = {
   US: { name: "Kirby's Dream Course", small: "USA, 1995", flag: "us", hero: "title_us.png", logo: "kdc",
@@ -360,10 +358,12 @@ const KIND = s => s === "Game Genie" ? "cheat" : s === "Patches" ? "patch"
   : ["Debug features", "Debug", "Unused content", "Region differences", "How it plays"].includes(s) ? "debug"
   : /code|Unlock|Abilit/.test(s) ? "pw" : "secret";
 const VERIFIED = { mesen: ["fa-gamepad", "Tested in an emulator"], code: ["fa-microchip", "Read from the cart's code"] };
+const OWN = ["fa-magnifying-glass", "Our own find: not in the saved prior art"];
 const icon = (k, label) => `<i class="vi fa-solid ${k}" role="img" aria-label="${esc(label)}" title="${esc(label)}"></i>`;
 const flag = v => `<span class="fi fi-${CARTS[v].flag}" aria-hidden="true"></span>`;
 const GG = /^[0-9A-F]{4}-[0-9A-F]{4}( \+ [0-9A-F]{4}-[0-9A-F]{4})*$/;
 
+// shared>
 const store = {
   get() { try { return JSON.parse(localStorage.getItem("kdc")) || {}; } catch (e) { return {}; } },
   set(o) { try { localStorage.setItem("kdc", JSON.stringify(o)); } catch (e) {} },
@@ -381,8 +381,9 @@ $("theme").onclick = () => { const light = saved.theme ? saved.theme === "light"
 OS_LIGHT.addEventListener("change", applyTheme);
 applyTheme();
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
+// <shared
 
-let cart = null;
+let cart = null, onlyNew = false;
 const forCart = v => DATA.filter(e => e.versions.includes(v));
 const STORIES = /*STORIES*/null;   // stories/stories.json (python tools/stories.py)
 const secName = s => s === "Debug" ? "Debug features" : s;
@@ -402,8 +403,8 @@ function pick(v, scroll) {
   $("gname").textContent = c.name; $("gintro").textContent = c.intro;
   document.title = `${c.name} (${c.small}): codes and secrets · Kirby's Dream Course Codes`;
   $("ghero").alt = c.name + " title screen";
-  const list = forCart(v), n = list.filter(e => e.status === "new").length, m = list.filter(e => e.verified === "mesen").length;
-  $("gstats").innerHTML = `<span>${list.length} cards</span><span>★ ${n} new</span><span>${m} tested in an emulator</span>`;
+  const list = forCart(v), n = list.filter(e => e.status === "new").length, f = list.filter(e => e.fresh).length, m = list.filter(e => e.verified === "mesen").length;
+  $("gstats").innerHTML = `<span>${list.length} cards</span><span>${n} our own finds</span><span>${m} tested in an emulator</span>${f ? `<button type="button" id="fresh" aria-pressed="false">★ ${f} new in this update</button>` : ""}`; onlyNew = false;
   $("gstories").innerHTML = STORIES.filter(x => x.cart === v.toLowerCase()).map(x => `<a href="stories/${esc(x.file)}" title="${esc(x.summary)}"><i class="fa-solid fa-newspaper" aria-hidden="true"></i>Story: ${esc(x.title)}</a>`).join("");
   $("game").hidden = false; $("filter").value = "";
   render();
@@ -443,20 +444,20 @@ const setPlayAll = on => { playAll = on; $("sb_all").setAttribute("aria-pressed"
 player.onended = () => { const all = [...$("sb").querySelectorAll(".clip")], next = playAll && all.includes(playing) && all[all.indexOf(playing) + 1];
   stopClip(); if (typeof sbTick === "function") sbTick(); if (next) next.click(); else if (playAll) setPlayAll(false); };
 function card(e) {
-  const s = secName(e.section), badge = e.status === "new" ? '<span class="badge">★ New</span>' : "";
+  const s = secName(e.section), badge = e.fresh ? '<span class="badge">★ New</span>' : "";
   const title = GG.test(e.code) ? `<h3 class="gg">${e.code.split(" + ").map(x => `<span>${esc(x)}</span>`).join("")}</h3>` : `<h3>${esc(e.code)}</h3>`;
   const vf = VERIFIED[e.verified], others = e.versions.filter(x => x !== cart);
   const also = others.length ? `<span class="ver">also ${others.map(x => flag(x) + esc(x === "TEE" ? "prototype" : x)).join(" ")}</span>` : `<span class="ver">${esc(cart === "TEE" ? "prototype" : cart)} only</span>`;
   return `<article class="code-card" data-kind="${KIND(s)}">${badge}${title}<p>${esc(e.effect)}</p>
     ${e.note ? `<details class="note"><summary>Details</summary>${esc(e.note)}</details>` : ""}${thumb(e)}${clips(e)}
     ${e.patch ? `<a class="dl" href="patches/${esc(e.patch)}" download><i class="fa-solid fa-download" aria-hidden="true"></i>${esc(e.patch)}</a>` : ""}
-    <p class="meta">${vf ? icon(vf[0], vf[1]) + esc(vf[1]) : ""}${also}</p></article>`;
+    <p class="meta">${vf ? icon(vf[0], vf[1]) + esc(vf[1]) : ""}${e.status === "new" ? icon(...OWN) : ""}${also}</p></article>`;
 }
 const text = e => [e.code, e.effect, e.note, e.section, e.patch || ""].join(" ").toLowerCase();
 function render() {
   stopClip(); if (playAll) setPlayAll(false); shots = [];
   const q = $("filter").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const list = forCart(cart).filter(e => q.every(w => text(e).includes(w)));
+  const list = forCart(cart).filter(e => (!onlyNew || e.fresh) && q.every(w => text(e).includes(w)));
   const names = [...new Set([...ORDER, ...list.map(e => secName(e.section))])].filter(s => list.some(e => secName(e.section) === s));
   const id = s => "s-" + s.toLowerCase().replace(/[^a-z]+/g, "-");
   $("toc").innerHTML = names.map(s => `<a href="#${id(s)}">${esc(s)}<span>${list.filter(e => secName(e.section) === s).length}</span></a>`).join("");
@@ -465,6 +466,7 @@ function render() {
   $("nohit").hidden = list.length > 0;
 }
 $("filter").oninput = render;
+$("gstats").onclick = e => { const b = e.target.closest("#fresh"); if (!b) return; onlyNew = !onlyNew; b.setAttribute("aria-pressed", onlyNew); render(); };
 $("toc").onclick = e => { const a = e.target.closest("a"); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute("href")).scrollIntoView({ behavior: "smooth" }); };
 
 // ---------- screenshots ----------
@@ -486,12 +488,11 @@ $("codes").oninput = e => { const c = e.target.closest(".cmp"); if (c) c.style.s
 $("shot_close").onclick = () => $("shot").close();
 $("shot").onclick = e => { if (e.target === $("shot")) $("shot").close(); };
 
-$("legend").innerHTML = Object.values(VERIFIED).map(([k, l]) => `<span>${icon(k, l)}${esc(l)}</span>`).join("") + "<span>★ New: not in the saved prior art</span>";
+$("legend").innerHTML = Object.values(VERIFIED).map(([k, l]) => `<span>${icon(k, l)}${esc(l)}</span>`).join("") + `<span>${icon(...OWN)}${esc(OWN[1])}</span><span>★ New: added in the latest update</span>`;
 // ---------- tools ----------
 document.querySelectorAll(".ttab").forEach(b => b.onclick = () => {
   document.querySelectorAll(".ttab").forEach(x => x.setAttribute("aria-selected", x === b));
-  for (const t of ["save", "ips", "gg", "snd", "hv"]) $("t_" + t).hidden = t !== b.dataset.t;
-  hvShow();
+  for (const t of ["save", "ips", "gg", "snd"]) $("t_" + t).hidden = t !== b.dataset.t;
 });
 // ---------- sound board ----------
 const PEAKS = /*PEAKS*/null;
@@ -517,10 +518,12 @@ $("sb").onclick = e => {
   if (w) { const r = w.getBoundingClientRect(), at = (e.clientX - r.left) / r.width; player.addEventListener("loadedmetadata", () => { player.currentTime = at * player.duration; }, { once: true }); }
   player.play().catch(() => {});
 };
+// shared>
 const readFile = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(new Uint8Array(r.result)); r.onerror = no; r.readAsArrayBuffer(f); });
 const download = (bytes, name) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([bytes])); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
 const msg = (id, text, ok) => { $(id).textContent = text; $(id).className = "out-msg" + (ok === undefined ? "" : ok ? " ok" : " bad"); };
 const hex = (n, w) => n.toString(16).toUpperCase().padStart(w, "0");
+// <shared
 const renamed = (name, tag, ext) => (name.replace(/\.\w+$/, "") || "kirby") + tag + (ext || (name.match(/\.\w+$/) || [""])[0]);
 
 // save editor: the layout of tools/sv_save.py (US/Europe offsets are $10 above Kirby Bowl's)
@@ -577,6 +580,7 @@ $("s_table").onclick = e => { const b = e.target.closest("button[data-f]"); if (
   download(SAVE.complete(srm, $("s_reg").value, +b.dataset.f), renamed(srmName, "_complete"));
   msg("s_msg", `File ${+b.dataset.f + 1} completed. Rename the download to your ROM's save name and put it where your emulator keeps saves.`, true); };
 
+// shared>
 // IPS patcher: the dumps each patch was made and checked for (CRC32 of the ROM without a copier header)
 const DUMPS = {
   DF8153D9: ["Kirby's Dream Course (USA)", ["kdc_unlock_all", "kdc_debug_mapselect", "kdc_wobble", "kdc_practice"]],
@@ -585,6 +589,7 @@ const DUMPS = {
   "2A24FC9B": ["Kirby Bowl (Japan)", ["kirbybowl_unlock_all", "kirbybowl_debug", "kirbybowl_old2p", "kirbybowl_flightrec", "kirbybowl_practice", "kirbybowl_draft_medal"]],
   E8559141: ["Kirby Bowl (Japan) (Switch Online)", ["kirbybowl_unlock_all", "kirbybowl_debug", "kirbybowl_old2p", "kirbybowl_flightrec", "kirbybowl_practice", "kirbybowl_draft_medal"]],
 };
+// <shared
 const UNLOCK = "Unlock everything: map select, sound room, dance select, extra courses, every course open";
 const MAPSEL = "The Japanese debug map select and sound test, ported; the course select opens it (the ROM grows to 2 MB)";
 const PATCH_INFO = { kdc_unlock_all: UNLOCK, kirbybowl_unlock_all: UNLOCK, kdc_debug_mapselect: MAPSEL, kdc_debug_mapselect_eu: MAPSEL,
@@ -595,8 +600,10 @@ const PATCH_INFO = { kdc_unlock_all: UNLOCK, kirbybowl_unlock_all: UNLOCK, kdc_d
   kirbybowl_practice: "Practice: no life is ever lost, and the pause menu's back-to-course-select restarts the hole",
   kirbybowl_draft_medal: "The long draft medal message shows for gold on every course",
   kirbybowl_flightrec: "FLIGHT REC. works: it records each hole into work RAM and USER DEMO plays it as the title demo; tick kirbybowl_debug too, for the menu" };
+// shared>
 const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ c >>> 1 : c >>> 1; t[n] = c >>> 0; }
   return b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = t[(c ^ b[i]) & 255] ^ c >>> 8; return (c ^ 0xFFFFFFFF) >>> 0; }; })();
+// <shared
 function applyIPS(rom, p) {
   if (String.fromCharCode(...p.subarray(0, 5)) !== "PATCH") throw new Error("not an IPS file");
   let out = rom, i = 5;
@@ -609,8 +616,8 @@ function applyIPS(rom, p) {
   return out;
 }
 let rom = null, romName = "", romKind = null;
-$("i_file").onchange = async e => { const f = e.target.files[0]; if (f) useRom(await readFile(f), f.name, true); };
-function useRom(b, name, keep) {
+$("i_file").onchange = async e => { const f = e.target.files[0]; if (f) useRom(await readFile(f), f.name); };
+function useRom(b, name) {
   romName = name;
   if (b.length % 1024 === 512) b = b.slice(512);   // a copier header
   rom = b; const crc = hex(CRC(b), 8); romKind = DUMPS[crc];
@@ -619,54 +626,16 @@ function useRom(b, name, keep) {
   else { msg("i_msg", `${romKind[0]} (CRC32 ${crc}).`, true);
     $("i_list").innerHTML = romKind[1].map(p => `<label><input type="checkbox" value="${p}"> <span><b>${p}.ips</b>: ${esc(PATCH_INFO[p])}</span></label>`).join("");
     $("i_go").disabled = false; }
-  if (keep && romKind) romDB("readwrite", s => s.put({ b, name }, "rom")).then(() => { $("h_forget").hidden = false; }, () => {});
-  ggRun(); hvShow();
+  ggRun();
 }
-// the opened ROM is kept in this browser (IndexedDB), never sent anywhere, until Forget ROM
+// shared>  a ROM opened in the hole viewer is kept in this browser (IndexedDB), never sent anywhere, until Forget ROM there
 function romDB(mode, f) {
   return new Promise((ok, no) => { if (typeof indexedDB === "undefined") return no(new Error("no IndexedDB"));
     const r = indexedDB.open("kdc", 1); r.onupgradeneeded = () => r.result.createObjectStore("rom"); r.onerror = () => no(r.error);
     r.onsuccess = () => { const t = r.result.transaction("rom", mode), q = f(t.objectStore("rom")); t.oncomplete = () => ok(q.result); t.onerror = () => no(t.error); }; });
 }
-romDB("readonly", s => s.get("rom")).then(x => { if (x && !rom) { $("h_forget").hidden = false; useRom(x.b, x.name, false); } }, () => {});
-$("h_forget").onclick = () => romDB("readwrite", s => s.delete("rom")).then(() => { $("h_forget").hidden = true;
-  msg("h_msg", "Forgotten: the ROM is no longer kept in this browser (it stays open until you leave the page).", true); }, e => msg("h_msg", "Could not forget it: " + e.message, false));
-// Hole viewer (docs/js/holeview.js, loaded on first use): on the US layouts and physics tables in docs/js/holes.bin
-// (tools/hole_data.mjs), or on the ROM opened here or under "Patch a ROM"
-let hvRom = null, hvVer = null, hvBase = null, hvLoad = null;
-// links to a hole and a shot, or the whole course: #hole=<table index>[&all][&objects=<layer>][&shot=aim,power,side,top,fly,cup][&v=us]
-let hv = null, hvLink = null;
-try { const q = new URLSearchParams(location.hash.slice(1)), i = +q.get("hole");
-  if (q.has("hole") && Number.isInteger(i) && i >= 0 && i < 256) {
-    const s = (q.get("shot") || "").split(","), n = k => Number.isFinite(+s[k]) && s[k] !== "" ? +s[k] : null;
-    hvLink = { i, oi: q.has("objects") ? +q.get("objects") : i, v: q.get("v"), all: q.has("all"),
-      shot: q.has("shot") ? { aim: n(0) ?? 0, power: n(1) ?? 30, side: n(2) ?? 6, top: n(3) ?? 6, fly: s[4] === "1", cup: n(5) } : null };
-  } } catch (e) {}
-$("h_link").onclick = () => { const g = hv.get(), s = g.shot;
-  const url = location.href.split("#")[0] + `#hole=${g.i}` + (g.all ? "&all" : "") + (g.oi !== g.i ? `&objects=${g.oi}` : "")
-    + (s ? `&shot=${[s.aim, s.power, s.side, s.top, s.fly ? 1 : 0, s.cup ?? ""].join(",")}` : "") + `&v=${hvVer}`;
-  const done = () => msg("h_msg", (s ? "Link to this hole and its last shot copied: " : g.all ? "Link to this course copied: " : "Link to this hole copied: ") + url, true);
-  (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(done, () => msg("h_msg", "Copy this link: " + url, true)); };
-const hvFiles = () => hvLoad ||= (async () => {
-  const add = f => new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = `docs/js/${f}.js`; sc.onload = ok; sc.onerror = () => no(new Error(f + ".js did not load")); document.head.appendChild(sc); });
-  const bin = fetch("docs/js/holes.bin").then(q => { if (!q.ok) throw new Error("holes.bin: " + q.status); return q.arrayBuffer(); });
-  await Promise.all([bin, ...["ballsim", "hole3d", "aces"].map(add)]); await add("holeview");   // the simulator and the 3D view first, so the viewer finds them
-  const b = new Uint8Array(await bin), v = new DataView(b.buffer), out = new Uint8Array(0x100000);
-  for (let i = 0; i < b.length;) { const n = v.getUint16(i + 4, true); out.set(b.subarray(i + 6, i + 6 + n), v.getUint32(i, true)); i += 6 + n; }
-  hvBase = out;
-})();
-async function hvShow() {
-  if ($("t_hv").hidden) return;
-  try { await hvFiles(); } catch (err) { hvLoad = null; msg("h_msg", "The viewer's files did not load (" + err.message + "). It needs the page opened from the web, not from a file.", false); return; }
-  const name = romKind ? romKind[0] : "", own = /USA/.test(name) ? "us" : /Europe/.test(name) ? "eu" : /Japan/.test(name) ? "jp" : null, src = own ? rom : hvBase;   // the Switch Online dump is "(USA, Europe)": the US game
-  if (rom && !own) msg("h_msg", "The ROM you opened isn't one the viewer knows, so this is the US game.", false);
-  if (hvRom === src) return;
-  const now = hv && hv.get(), was = now ? { ...now, oi: hvLink && hvLink.i === now.i ? hvLink.oi : now.oi } : hvLink; hvRom = src; hvVer = own || "us";
-  if (own) msg("h_msg", name + ($("h_forget").hidden ? "." : ", kept in this browser for next time (Forget ROM removes it)."), true);
-  try { hv = HoleView.mount($("hv"), src, hvVer); $("h_link").hidden = false; if (was) hv.set(was); } catch (err) { msg("h_msg", "Could not read the holes: " + err.message, false); return; }
-  if (was && was.v && was.v !== hvVer) msg("h_msg", `This link was made on the ${{ us: "US", eu: "European", jp: "Japanese" }[was.v] || was.v} cart, so ${was.v === "eu" ? "the shot plays here at the US cart's speed" : "it can look different here"}. Open that ROM below to see it as it was.`, true);
-}
-$("h_file").onchange = e => $("i_file").onchange(e);
+// <shared
+romDB("readonly", s => s.get("rom")).then(x => { if (x && !rom) useRom(x.b, x.name); }, () => {});
 $("i_go").onclick = async () => {
   const picks = [...$("i_list").querySelectorAll("input:checked")].map(x => x.value);
   if (!picks.length) { msg("i_msg", "Tick at least one patch.", false); return; }
@@ -711,11 +680,9 @@ function ggRun() {
 $("g_in").oninput = ggRun;
 $("g_out").onclick = e => { const a = e.target.closest("a[data-v]"); if (!a) return; pick(a.dataset.v, true); $("filter").value = a.dataset.q; render(); };
 
-if (hvLink) { document.querySelector('.ttab[data-t="hv"]').click();
-  try { history.scrollRestoration = "manual"; } catch (e) {}   // a reload would put the old scroll back after the jump
-  setTimeout(() => $("tools").scrollIntoView(), 0); }
 const h = location.hash.slice(1).toUpperCase();
 if (CARTS[h]) pick(h, false); else if (saved.cart && CARTS[saved.cart]) pick(saved.cart, false);
+addEventListener("hashchange", () => { toHole(); const v = location.hash.slice(1).toUpperCase(); if (CARTS[v] && v !== cart) pick(v, false); });   // a link opened in this tab
 </script>
 </body>
 </html>

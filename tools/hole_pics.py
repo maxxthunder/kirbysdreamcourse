@@ -1,13 +1,10 @@
-"""Every hole as a picture, drawn by docs/js/holeview.js itself in headless Edge/Chrome: python tools/hole_pics.py
+"""The hole pictures the page uses, drawn by docs/js/holeview.js itself in headless Edge/Chrome: python tools/hole_pics.py
 Needs roms/ (US cart and Kirby Bowl), Pillow and msedge.exe or chrome.exe. Serves the repo on a free local port, opens a
 small harness page that mounts the viewer with the codes page's dark colours, calls show(index[, objectIndex]) for each
 hole and posts canvas.toDataURL() back; then crops, palette-quantises and writes docs/img/holes/:
-  us_<index>.png   courses 1-8 (0-63), 2P courses (128-159), King Dedede (184)
-  jp_<index>.png   Kirby Bowl's test courses (180-191 but 184)
   old2p_<map>_a.png / _b.png   the five 2P holes with today's enemies (a) and Kirby Bowl's older layer (b), same size
   course_<n>.png, course_2p_<n>.png   contact sheets of each course's eight holes
-  holes.json       [{file, ver, index, map, course, hole, w, h, kind}] (w, h: the picture's size in pixels)
-Skipped: the extra game (64-127: same ground as the courses, only the enemies differ) and the DEMO PLAY holes."""
+Run tools/webp.py after it."""
 import json, os, subprocess, sys, threading, base64, io, shutil, tempfile
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
@@ -31,7 +28,7 @@ HARNESS = """<!doctype html><meta charset=utf-8><style>:root{%s;color-scheme:dar
     if (cur !== ver) { cur = ver; view = HoleView.mount(document.getElementById("hv"), new Uint8Array(await (await fetch(encodeURI(files[ver]))).arrayBuffer()), ver); }
     document.querySelector('[data-k="zoom"]').value = %s;
     view.show(i, oi);
-    out[name] = [document.querySelector("canvas").toDataURL(), document.querySelector('[data-k="info"]').textContent];
+    out[name] = document.querySelector("canvas").toDataURL();
   }
   await fetch("/__out", { method: "POST", body: JSON.stringify(out) });
 })().catch(e => fetch("/__out", { method: "POST", body: JSON.stringify({ error: String(e.stack || e) }) }));
@@ -46,7 +43,7 @@ def browser():
 
 
 def render(jobs):
-    """jobs: [name, ver, index, objectIndex] -> {name: (PIL image, info text)}"""
+    """jobs: [name, ver, index, objectIndex] -> {name: PIL image}"""
     got, done = {}, threading.Event()
 
     class H(SimpleHTTPRequestHandler):
@@ -64,14 +61,15 @@ def render(jobs):
     tmp = 'D:/tmp/claude/kirbysdreamcourse' if os.path.isdir('D:/') else None   # scratch stays off C: here
     if tmp: os.makedirs(tmp, exist_ok=True)
     prof = tempfile.mkdtemp(prefix='hole_pics_', dir=tmp)   # a fresh profile, so an open browser isn't reused
-    proc = subprocess.Popen([browser(), '--headless=new', '--disable-gpu', '--no-first-run', '--hide-scrollbars', f'--user-data-dir={prof}',
+    proc = subprocess.Popen([browser(), '--headless=new', '--disable-gpu', '--enable-unsafe-swiftshader', '--no-first-run', '--hide-scrollbars', f'--user-data-dir={prof}',
                              f'http://127.0.0.1:{srv.server_address[1]}/__harness'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
         if not done.wait(300): sys.exit('browser timed out')
     finally:
         proc.kill(); proc.wait(); srv.shutdown(); shutil.rmtree(prof, ignore_errors=True)
     if 'error' in got: sys.exit('harness: ' + got['error'])
-    return {k: (Image.open(io.BytesIO(base64.b64decode(v[0].split(',', 1)[1]))).convert('RGB'), v[1]) for k, v in got.items()}
+    if 'say' in got: print(got.pop('say'))
+    return {k: Image.open(io.BytesIO(base64.b64decode(v.split(',', 1)[1]))).convert('RGB') for k, v in got.items()}
 
 
 def bbox(im, pad=8):
@@ -82,7 +80,6 @@ def bbox(im, pad=8):
 
 def save(im, name, colours=256):   # sheets: fewer colours, their downscaled checks are mostly noise to a PNG
     im.quantize(colours, method=Image.Quantize.MEDIANCUT if colours == 256 else Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE).save(os.path.join(OUT, name), optimize=True)
-    return im.size
 
 
 def sheet(ims, cell=(300, 220), cols=4):
@@ -102,41 +99,15 @@ def sheet(ims, cell=(300, 220), cols=4):
 
 def main():
     os.chdir(ROOT); os.makedirs(OUT, exist_ok=True)
-    jobs = [[f'us_{i}', 'us', i, i] for i in [*range(64), *range(128, 160), 184]]
-    jobs += [[f'jp_{i}', 'jp', i, i] for i in [180, 181, 182, 183, *range(185, 192)]]
+    jobs = [[f'us_{i}', 'us', i, i] for i in [*range(64), *range(128, 160)]]
     for m, i, oi in OLD2P: jobs += [[f'old2p_{m}_a', 'jp', i, i], [f'old2p_{m}_b', 'jp', i, oi]]
-    pics = render(jobs)
-    man = []
-
-    def entry(name, ver, i, kind, course=None, hole=None, box=None):
-        im, info = pics[name]
-        im = im.crop(box or bbox(im)); w, h = save(im, name + '.png')
-        man.append(dict(file=name + '.png', ver=ver, index=i, map=info.split(' ')[0], course=course, hole=hole, w=w, h=h, kind=kind))
-        return im
-
-    cropped = {}
-    for name, ver, i, _ in jobs:
-        if name.startswith('old2p'): continue
-        kind, course, hole = ('course', i // 8 + 1, i % 8 + 1) if i < 64 else ('2p', (i - 128) // 8 + 1, i % 8 + 1) if i < 160 else \
-            ('dedede', None, None) if ver == 'us' else ('test', None, None)
-        cropped[name] = entry(name, ver, i, kind, course, hole)
-    for m, i, oi in OLD2P:   # one box for both, so the slider halves line up
-        a, b = bbox(pics[f'old2p_{m}_a'][0]), bbox(pics[f'old2p_{m}_b'][0])
-        box = (min(a[0], b[0]), min(a[1], b[1]), max(a[2], b[2]), max(a[3], b[3]))
-        for s in 'ab': entry(f'old2p_{m}_{s}', 'jp', i, 'old2p_' + s, (i - 128) // 8 + 1, i % 8 + 1, box)
-        man[-1]['objects'] = oi   # the old layer's table index
-    for n in range(8):
-        save(sheet([cropped[f'us_{n * 8 + k}'] for k in range(8)]), f'course_{n + 1}.png', 48)
-    for n in range(4):
-        save(sheet([cropped[f'us_{128 + n * 8 + k}'] for k in range(8)]), f'course_2p_{n + 1}.png', 48)
-    for f, k in [(f'course_{n + 1}.png', 'sheet') for n in range(8)] + [(f'course_2p_{n + 1}.png', 'sheet_2p') for n in range(4)]:
-        w, h = Image.open(os.path.join(OUT, f)).size
-        n = int(f.split('_')[-1][:-4])
-        man.append(dict(file=f, ver='us', index=None, map=None, course=n, hole=None, w=w, h=h, kind=k))
-    with open(os.path.join(OUT, 'holes.json'), 'w', newline='\n') as fp:
-        fp.write('[\n' + ',\n'.join(json.dumps(e) for e in man) + '\n]\n')
-    tot = sum(os.path.getsize(os.path.join(OUT, e['file'])) for e in man)
-    print(f'{len(man)} pictures, {tot // 1024} KB, largest {max(os.path.getsize(os.path.join(OUT, e["file"])) for e in man) // 1024} KB')
+    pics = render(jobs); crop = lambda name: pics[name].crop(bbox(pics[name]))
+    for m, *_ in OLD2P:   # one box for both, so the slider halves line up
+        a, b = pics[f'old2p_{m}_a'], pics[f'old2p_{m}_b']; p, q = bbox(a), bbox(b)
+        box = (min(p[0], q[0]), min(p[1], q[1]), max(p[2], q[2]), max(p[3], q[3]))
+        save(a.crop(box), f'old2p_{m}_a.png'); save(b.crop(box), f'old2p_{m}_b.png')
+    for name, first, count in ('course', 0, 8), ('course_2p', 128, 4):
+        for n in range(count): save(sheet([crop(f'us_{first + n * 8 + k}') for k in range(8)]), f'{name}_{n + 1}.png', 48)
 
 
 if __name__ == '__main__':

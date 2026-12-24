@@ -49,7 +49,7 @@ for (const s of list) {
   if (meta(page, 'og:url') !== `${BASE}stories/${name}`) bad.push(`${name}: og:url is not ${BASE}stories/${name}`);
   if (meta(page, 'og:image') !== BASE + s.og) bad.push(`${name}: og:image is not ${BASE + s.og}`);
   if (!page.includes(`href="../index.html#${s.cart}"`)) bad.push(`${name}: no back link to ../index.html#${s.cart}`);
-  for (const [, l] of page.matchAll(/href="\.\.\/index\.html#([^"]*)"/g)) if (!CARTS.includes(l)) bad.push(`${name}: back link to an unknown cart #${l}`);
+  for (const [, l] of page.matchAll(/href="\.\.\/index\.html#([^"]*)"/g)) if (!CARTS.includes(l) && !/^hole=\d+$/.test(l)) bad.push(`${name}: back link to an unknown cart #${l}`);
   for (const [, c] of page.matchAll(/<code>([^<]*)<\/code>/g)) if (!quoted(unesc(c))) bad.push(`${name}: <code>${c}</code> is not in the notes`);
   const text = page.split('<main>')[1].replace(/<details>[\s\S]*?<\/details>/g, ' ').replace(/<[^>]+>/g, ' ');
   const words = unesc(text).split(/\s+/).filter(Boolean).length;

@@ -960,7 +960,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "Fireball dashes at 8000 for 20 frames; Wheel holds 6000 with no friction; UFO holds 1800 on 615 frames of fuel; Hi-Jump relaunches at power 11A9; Stone and Needle stop the ball; Tornado lifts it at 3000 with gravity -32; Spark lowers friction by a sixth; Freeze leaves the physics alone. Tables $80DB6D (slope), $80DC1D (gravity), $80DC49 (friction), $80DD8B-$80DED1 (terrain ignored). Two slips: Needle in the air $82CACF writes the height to the wrong word, the UFO height test $82D257 reads $DA06 for $DA08. tools/tests/ab_phys.lua",
+  "note": "Fireball dashes at 8000 for 20 frames; Wheel holds 6000 with no friction; UFO holds 1800 on 615 frames of fuel; Hi-Jump relaunches at power 11A9; Stone and Needle stop the ball; Tornado lifts it at 3000 with gravity -32; Spark lowers friction by a sixth; Freeze leaves the physics alone. Tables $80DB6D (slope), $80DC1D (gravity), $80DC49 (friction), $80DD8B-$80DED1 (terrain ignored). Two slips: Needle in the air $82CACF writes the height to the wrong word; the UFO height test $82D257 reads $DA06 for $DA08, which made no difference on the one ledge tried. tools/tests/ab_phys.lua",
   "section": "How it plays"
  },
  {
@@ -1033,8 +1033,8 @@
   "img": "dedede_win.png"
  },
  {
-  "code": "What hurts King Dedede",
-  "effect": "Only the ball coming down on him from the air; damage grows with height above the floor (0, 2, 4, 6 or 8)",
+  "code": "The shot that never ends",
+  "effect": "Course 4 hole 4, aim 79, power 59, a plain ground shot: Kirby bounces off one Gordo forever and the game is stuck",
   "versions": [
    "US",
    "EU",
@@ -1042,9 +1042,196 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "$87EEEE checks the ball against a box round him every frame; damage from height ($87EF36, table $87EF88), halved if $EAB9 is set (not run). Ground shots did nothing; all 15 fly shots tried took 6, so four good fly shots win. tools/tests/sd_dd.lua, sd_ddfly.lua",
+  "note": "Still bouncing after 30,000 frames (over eight minutes) on the US cart, and after 9,000 on the European and Japanese ones; no life is lost and Start does not pause. L + R + Select + Start gets out, to the title. Found with 3.5 million random shots in the simulator (tools/odd_shots.mjs), run with tools/tests/bug_endless.lua",
+  "section": "How it plays",
+  "img": "endless_shot.png",
+  "gif": "gif/endless_shot.gif",
+  "fresh": 1
+ },
+ {
+  "code": "A gold medal round on twelve courses",
+  "effect": "Shot by shot in the hole viewer, abilities included: extra course 6 in 13 shots, three under gold",
+  "versions": [
+   "US"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Found by a search that runs the cart's own ability code, then each of the 16 rounds played in one go on the US cart: 12 gold, 4 silver, 242 shots. The ability in hand goes along to the next hole, which is what makes several of them possible. tools/fewest_shots.mjs, tools/gold_routes.mjs, tools/tests/route.lua",
+  "section": "How it plays",
+  "fresh": 1
+ },
+ {
+  "code": "The endless ride with Spark",
+  "effect": "Extra course 8 hole 8: seven shots from the tee, no code, and Kirby rolls through the same warp forever",
+  "versions": [
+   "US"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Aim, power, side spin, top spin: 157 50 1 4 fly / 147 24 0 6 / 331 62 6 6 with B after 115 frames / 176 14 1 6 fly / 176 62 6 6 / 0 30 6 3 fly / 2 51 2 6 with B after 2. Spark is on one of the hole's own enemies. Still going after 20,000 frames in Mesen (tools/tests/route.lua). With Parasol written into RAM, extra course 6 hole 8 has one that does not end either (20,000 frames in Mesen); no enemy there gives it. In the simulator the ride repeats exactly every 576 frames. L + R + Select + Start is the way out of the first endless shot; not tried here",
+  "section": "How it plays",
+  "img": "endless_spark.png",
+  "fresh": 1
+ },
+ {
+  "code": "The fastest way round",
+  "effect": "Every hole's quickest route in the hole viewer: all 16 courses in 42 minutes of rolling",
+  "versions": [
+   "US"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Frames the ball moves plus 131 before each further stroke, the soonest the next one started with A mashed. On 14 holes a stroke more than the fewest is quicker. A search, so not proven least. tools/route_kinds.mjs",
+  "section": "How it plays",
+  "fresh": 1
+ },
+ {
+  "code": "Bumping swaps abilities",
+  "effect": "Two players: touch the other ball with no ability in use, and the abilities in hand change places",
+  "versions": [
+   "US"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "$82C3FB. A bump takes one tomato from the player hit, most abilities two, Spark none; a player still in Needle costs a rolling plain ball two (table $82C41E). Collisions logged in Mesen (tools/tests/bug_2p.lua)",
+  "section": "How it plays",
+  "fresh": 1
+ },
+ {
+  "code": "A1A5-34B4",
+  "effect": "Player 2's own colours while charging a shot under water",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "84CB7A:C6. A ball lying in water is tinted purple for player 1 and green for player 2, but while the power gauge runs both get player 1's purple. The green set was made ($98F6C6) and nothing loads it; this points player 2 at it. Run on the US cart with the under-water state set by hand; Europe has the same bytes. tools/tests/p2_water.lua",
+  "section": "Game Genie",
+  "img": "p2_water.png",
+  "cmp": [
+   "cmp/p2_water_a.png",
+   "cmp/p2_water_b.png",
+   "As is",
+   "With the code"
+  ],
+  "fresh": 1
+ },
+ {
+  "code": "2CA9-3424",
+  "effect": "Player 2's own colours while charging a shot under water",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "84CB5B:DA, the same change as the US code; not run",
+  "section": "Game Genie",
+  "fresh": 1
+ },
+ {
+  "code": "A freeze between two players",
+  "effect": "Roll through water and into a player you flattened with Wheel in the same shot, and by the code the game stops for good",
+  "versions": [
+   "US"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "The bounce table $82C728 has no entry for your state $0F against $0E, and the endless loop at $82C600 catches it. Forced by writing the two states as the balls touched; not seen in normal play. tools/tests/bug_2p.lua",
+  "section": "How it plays",
+  "fresh": 1
+ },
+ {
+  "code": "The corner slip",
+  "effect": "A ball crossing exactly over a corner of four squares can pop up to the next level and stay there",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "The height of the wrong square is read for one frame. Fly shots that climb this way: course 4 hole 2 (aim 28, power 53, side spin 3, top spin 2), course 6 hole 5 (225, 62, 6, 5), course 7 hole 6 (173, 63, 10, 6); all three matched the US cart from launch to rest",
+  "section": "How it plays",
+  "fresh": 1
+ },
+ {
+  "code": "What a damaged save does",
+  "effect": "The game checks only a file's progress and a plain checksum, then wipes the file or takes everything else as it is",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Boot check $81C310, sum $81C4B7, run on the US cart. Moving 7 from the flags to the progress keeps the sum and opened the map at course 8; medal words of FF show as gold; ranking order and members count are put right at boot; a save of all FF or 44 starts empty. tools/tests/bug_save.lua",
+  "section": "How it plays",
+  "fresh": 1
+ },
+ {
+  "code": "A warp on its own",
+  "effect": "A hole built with one warp and no partner freezes the game; three and four ends work, at random",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "No hole has such a group. $82ABF6 draws random numbers for an exit that cannot exist. Built in RAM on the US cart with tools/tests/bug_warp.lua",
+  "section": "How it plays",
+  "fresh": 1
+ },
+ {
+  "code": "Beating King Dedede and losing",
+  "effect": "If the shot that finishes him also goes out of bounds with no lives left, the fight is lost",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "$87E7DA looks at the ball before Dedede's health. Run on the US cart with the health and the out flag poked in: 0 lives lost, 2 lives cost one and the next shot won. A whole fight was also won with four shots from button presses alone, 6 off each, the fewest possible. tools/tests/bug_dedede_last.lua, dedede_hits.lua",
+  "section": "How it plays",
+  "fresh": 1
+ },
+ {
+  "code": "What hurts King Dedede",
+  "effect": "Only the ball coming down on him from the air; damage grows with height above the floor (0, 2, 4 or 6), so four shots are the fewest that can win",
+  "versions": [
+   "US",
+   "EU",
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "$87EEEE checks the ball against a box round him every frame; damage from height ($87EF36, table $87EF88), halved in the extra game's fight ($EAB9; run: 3 instead of 6). Ground shots did nothing; all 15 fly shots tried took 6, so four good fly shots win. The table has an 8 too, but it starts just where the box round him ends. tools/tests/sd_dd.lua, sd_ddfly.lua",
   "section": "How it plays",
   "img": "dedede_hit.png"
+ },
+ {
+  "code": "Waiting in the King Dedede fight",
+  "effect": "Nowhere is safe: leave the pad alone and a helper hits Kirby after 12 seconds, then Dedede arrives and it is game over, however many lives are left",
+  "versions": [
+   "US"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "A helper after 719 frames, Dedede 212 later: $8788C2 sets the lives to 0. The helpers only go for Kirby in the front row ($879440), but Dedede's arrival does not look at where Kirby is ($878B9B; both from the code). tools/tests/bug_wait.lua",
+  "section": "How it plays",
+  "img": "dedede_wait.png",
+  "fresh": 1
+ },
+ {
+  "code": "Nobody in first place",
+  "effect": "A ranking record of all zeros survives the check at power-on: a player with no name, 0 shots, a gold medal, first",
+  "versions": [
+   "US"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Every other damaged ranking record tried was put right at boot. tools/tests/bug_save.lua with RANK=1",
+  "section": "How it plays",
+  "img": "rank_zero.png",
+  "fresh": 1
  },
  {
   "code": "A cleared course",
@@ -1285,6 +1472,59 @@
   ]
  },
  {
+  "code": "A song the prototype never asks for",
+  "effect": "A short opening in the sound driver that no request was found for. It runs into the loop the hole-result tunes use",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "Entry 7 (8 is the same) of the driver's own song table ($0440 in APU RAM, $9AA5EA in the ROM); no request in the code asks for it. The other clips are its three sisters, which the hole's result picks: over par, par to two under, better still. Recorded in BizHawk with each song's pointer put in the entry the title starts (tools/emu/record_audio.py)",
+  "section": "Unused content",
+  "audio": [
+   "tee/unheard_song.mp3",
+   "tee/over_par.mp3",
+   "tee/par_or_better.mp3",
+   "tee/hole_in_one.mp3"
+  ],
+  "fresh": 1
+ },
+ {
+  "code": "Eight sound effects the prototype never asks for",
+  "effect": "Left in the sound driver: the code asks for the other 84 of its 92",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "Effects $29, $2A, $2B, $36, $47, $49, $4A and $57 of the driver's table ($1519 in APU RAM); every request in the code read (tools/tee_effects.py). Recorded in BizHawk with the number in the title's last effect request (tools/emu/record_audio.py)",
+  "section": "Unused content",
+  "audio": [
+   "tee/effect_29.mp3",
+   "tee/effect_2a.mp3",
+   "tee/effect_2b.mp3",
+   "tee/effect_36.mp3",
+   "tee/effect_47.mp3",
+   "tee/effect_49.mp3",
+   "tee/effect_4a.mp3",
+   "tee/effect_57.mp3"
+  ],
+  "fresh": 1
+ },
+ {
+  "code": "An older menu's lettering",
+  "effect": "Game Select, Stroke, Exercise, Match, World, Floor, 1 2 3 4 Player, S.Pro: graphics in the prototype for a menu it no longer has",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "A packed block at $9299C0, 234 tiles, right after the title's tilemap. Nothing found points at it and no run unpacked it. Drawn here in its own greys, as no palette is known",
+  "section": "Unused content",
+  "img": "tee_old_menu.png",
+  "fresh": 1
+ },
+ {
   "code": "$EDEF",
   "effect": "A debug flag nothing sets in the US and European carts: the Japanese ANG-DIR flag at a new address",
   "versions": [
@@ -1456,8 +1696,20 @@
   ]
  },
  {
-  "code": "Kirby sprite layout nothing points to",
-  "effect": "A layout between player 1's frames 8 and 9 that no frame table uses",
+  "code": "The prototype's screen drawer in Kirby Bowl",
+  "effect": "The routine that drew Special Tee Shot's text and menus is still there, moved to the new game's memory, and nothing calls it",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "code",
+  "note": "$88A1C6-$88A6F3 = the prototype's $828004-$828531: 619 of its first 620 instructions are the same, only the variables' addresses differ. The prototype calls it 91 times. The US and European carts do not have it",
+  "section": "Unused content",
+  "fresh": 1
+ },
+ {
+  "code": "A dropped Kirby pose",
+  "effect": "For one of his 47 poses in play, frame 8, no use was found, and behind it is a layout nothing points to. Its picture seems to be gone",
   "versions": [
    "US",
    "EU",
@@ -1465,8 +1717,9 @@
   ],
   "status": "new",
   "verified": "code",
-  "note": "$899684 (Japan $8B9CC0): player 2's frame 8 byte for byte, but reading player 1's priority word. Not drawn, since it would show player 2's tiles. Kirby's from-behind animation, which the pose groups never ask for, is used by the course 3 and 5 intros (tools/tests/ps_p86.lua)",
-  "section": "Unused content"
+  "note": "Frame 8 ($899645) is in no animation and in none of the code's own tables (tools/poses.py). The layout at $899684 (Japan $8B9CC0): player 2's frame 8 byte for byte, but reading player 1's priority word. Not drawn, since it would show player 2's tiles. Kirby's from-behind animation, which the pose groups never ask for, is used by the course 3 and 5 intros (tools/tests/ps_p86.lua)",
+  "section": "Unused content",
+  "fresh": 1
  },
  {
   "code": "Title jingle BYOON",
@@ -2351,17 +2604,18 @@
   "img": "hole_in_one.png"
  },
  {
-  "code": "Player 1 gives up a 2P course",
-  "effect": "From the code it counts as a draw, where player 2 giving up counts as player 1's win",
+  "code": "Giving up a 2P course",
+  "effect": "Whoever gives up loses, player 1 or 2; level on stars at the end is a draw",
   "versions": [
    "US",
    "EU",
    "JP"
   ],
   "status": "new",
-  "verified": "code",
-  "note": "The 2P pause menu's COURSE SELECT SCREEN ($81BE24) adds to $D7FE + ((turn x 2) XOR 2): player 2 giving up was run and gave P1 WIN; player 1's case lands on the draw tally",
-  "section": "How it plays"
+  "verified": "mesen",
+  "note": "$81BE24 adds a win for the other player. Both run on the US cart (tools/tests/sc_giveup.lua); the draw is from the code ($80F816). Both balls dropping into the cup on one shot also ends the hole as usual (tools/tests/bug_bothcup.lua)",
+  "section": "How it plays",
+  "fresh": 1
  },
  {
   "code": "Kirby Bowl against the US cart",
@@ -2656,15 +2910,15 @@
  },
  {
   "code": "Kirby Bowl's test courses",
-  "effect": "Eleven holes only the Japanese cart has (MAPE4-E7, MAPF1-F7): small test boards, one a hill covered in conveyors",
+  "effect": "Twelve holes only the Japanese cart has (MAPE4-E7, MAPF0-F7): small test boards, one an empty Dedede room",
   "versions": [
    "JP"
   ],
-  "status": "new",
-  "verified": "code",
-  "note": "Indexes 180-191 of $8AA670; the US cart has a MAPF0 filler there. Read from the data and drawn by the hole viewer (its Test courses list), not played. MAPE5 has a tee in each corner",
+  "status": "known",
+  "verified": "mesen",
+  "note": "Indexes 180-191 of $8AA670. New here: all twelve were put in place of course 1 hole 1 and took a shot in Mesen (tools/tests/co_hole.lua); none hangs. Eleven are drawn by the hole viewer (its Test courses list)",
   "section": "Unused content",
-  "img": "holes/jp_182.png"
+  "img": "jp_test_courses.png"
  },
  {
   "code": "MAP83's old layout",

@@ -164,20 +164,40 @@ from the title, 60,000 frames each) leaves 63 pieces, mostly data the tracer rea
 
 **No hole.** All 80 slots were unpacked and compared with every US and Japanese hole (shape and height maps, every
 rotation, flip and offset): none is the same or close; the best scores sit among those of unrelated retail holes. The
-three nearest pairs, looked at in Mesen, are plainly different holes.
+three nearest pairs, looked at in Mesen, are plainly different holes. ★ Parts of holes were compared too, every patch of 4 × 4 to 6 × 6
+squares in all eight turns and flips: all that matches is plain straight slopes down to a flat floor (Amateur hole 9 with 2P 4-7,
+DOWN_HILL with 6-6), which any two holes can share.
 
 ![nearest pairs: prototype overview, prototype tee, retail hole (RIB / US 5-1, DOWN_HILL / US 3-7, TWIN_PARK / US 4-5)](img/tee_vs_retail.png)
 
 **Shared bytes:** the course-block and slope tables (`$858CE8` = US `$88938F`, 4321 bytes; `$85B259` = `$888990`), a
 sine table (`$83BAF9` = `$888000`), about 770 bytes of course-edge tiles (`$9584EA` = `$91EE13`), part of the sound
-driver, and code such as the decompressor. No music is shared. Kirby Bowl's free space at the bank ends also holds many
-small fragments of prototype data.
+driver, and code such as the decompressor. No music is shared.
+
+**★ The prototype's screen drawer is still in Kirby Bowl,** at `$88A1C6`–`$88A6F3` (1.3 KB). It is the prototype's `$828004`–`$828531`,
+the routine that draws its text and menus from little scripts and that 91 calls there use (`$828000`, `$82804E`). Of its first 620
+instructions 619 are the same; the other is a return changed from near to far. Only the addresses of its variables differ: `$0956`–`$0980` became
+`$16ED`–`$1717`. So it was carried over and fitted to the new game's memory, then dropped: nothing in Kirby Bowl calls either entry
+or uses those variables, and the US and European carts do not have it.
+
+**★ Nothing in the empty space.** (Corrected: these notes used to say that Kirby Bowl's bank ends hold scraps of prototype data.) The bank ends of
+both carts, 128 KB of Kirby Bowl's among them, are filled with rows of 32 `$00` and 32 `$FF` with a few stray bits, and it is those
+stripes that match. Everything longer that is not part of the stripes was looked at: known tables and copies, no scrap of another version.
 
 **Nothing else hidden.** The demo at `$84B39E` is the only recording in the ROM. Every pad read on every screen (title,
 menus, sign-in, SELECT CLASS, play, pause) was logged in Mesen with buttons pressed (`tools/tests/pr_tee_padreads.lua`):
 all are single buttons or "any of" tests besides the two soft resets. There is no sound test or option screen, and
 all 14 song blocks (`$8480B4`, table `$8480C9`) are requested by some screen (blocks 8 and 11, and 9 and 13, are the
-same bytes).
+same bytes). The sound driver's own block holds more, below.
+
+**★ The top of an older menu.** A packed block at `$9299C0`, right after the title's tilemap, is 234 tiles of joined-up lettering:
+Game Select, Stroke, Exercise, Match, World, Floor, 1 2 3 4 Player, Class, Play, Ama, S.Pro. Nothing found in the ROM points at it and
+no run unpacked it.
+
+![the older menu's lettering, in its own greys](img/tee_old_menu.png)
+
+**Art and sounds that survived.** Hardly any: of the prototype's 6,353 different packed tiles 165 are in Dream Course too,
+nearly all flat fill, and one of its 29 sound samples (`$E0D3` in APU RAM, Dream Course's `$B8F3`).
 
 **★ Who asks for each song block.** A request uploads the block; the screen then starts it with `$10` on APU port 0.
 Logged in Mesen (`tools/tests/pr_tee_music.lua`) for the title, the attract demo, sign-in and a Beginner hole, the
@@ -191,10 +211,22 @@ block N in place of block 1 and the title's demo countdown and effects NOPed).
 | 1 | The title (loaded at boot), and again when the attract demo hands back to it (`$84B392`) |
 | 2 | Seen on the way from the title into sign-in and SELECT CLASS; from the code `$84BD8F` (called at `$80DBD3`) and `$83F37E` |
 | 3 | `$84C8D0`, called at `$80DDA6` once a hole is over: the hole-end path (`$80DD61`) writes the score and sets `$FC98` (not run) |
-| 4 | `$83D6F0`, on the eighth hole (`$9E0D` = 7; screen not identified) |
+| 4 | `$83D6F0`, inside the routine that shows how a hole went (`$83D670`): on the eighth hole (`$9E0D` = 7) it replaces the usual sound (from the code) |
 | 5 | `$83B25B`, after a wait on `$EA75` (screen not identified) |
 | 6–13 | The hole intro (`$8286EE`, table `$828716`) by class: Beginner and Extra.1 6 / 7, Amateur and Extra.2 8 / 9, Pro and Extra.3 10 / 11, Master and Extra.4 12 / 13; the first on holes 1, 3, 5, 7, the second on 2, 4, 6. Seen: Beginner hole 1 asks for 6, the attract demo (Extra.4 hole 1) for 12 |
 | 14 | The same request on the eighth hole of any class (`$9E11`, set when `$9E0D` = 7) |
+
+**★ One song nothing asks for.** The sound driver's own block holds a 16-entry song table (`$0440` in APU RAM, `$9AA5EA` in the ROM).
+Entry 16 is where each song block above goes, 9 is the logo's jingle, and 1, 2, 3 and 7 are short openings that all run into the same
+loop, which is entry 4. Three of them are the tunes for how a hole went (`$83D670`, from the code): 3 (`$E8D1`) for a hole in one or three
+or more under par, 2 (`$EB5A`) for par to two under, 1 (`$EA54`) for over par. No request in the code asks for 7 (`$EC32`; 8 is the same).
+Clips: `unheard_song`, `over_par`, `par_or_better` and `hole_in_one` in `docs/audio/tee/`, recorded in BizHawk with the song's pointer put in entry 16 for the title to start
+(`tools/emu/record_audio.py`).
+
+**★ Eight sound effects nothing asks for.** The driver has 92 effects (`$1519` in APU RAM), started by `$8085E5` or `$8085B1` with `$03nn`.
+The code asks for all but `$29`, `$2A`, `$2B`, `$36`, `$47`, `$49`, `$4A` and `$57` (`tools/tee_effects.py`; from the code). Clips:
+`effect_29` … `effect_57` in `docs/audio/tee/`, recorded in BizHawk with the number put in the title's last effect request and its song empty.
+Effects depend on the ground: six kinds of ground have four each, one for a soft landing, three for harder ones or a shot's strength.
 
 ## ★ Ball physics against Dream Course
 

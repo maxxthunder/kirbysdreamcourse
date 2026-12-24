@@ -379,6 +379,45 @@ fig("jp_closed_notice.png", "The closed notice in the title's oval", "The \"clos
 "  </details>",
      ]),
 
+dict(slug="gold-rounds", cart="us", notes="kdc_play.md", frame=40,
+     pic="gif/nine_in_one.gif", status="New finding",
+     title="Ten enemies, one shot, and a ride that never ends",
+     summary="We let the cart's own ball physics play millions of shots. Out came gold medal rounds shot by shot, a ten-enemy hole in one, and a warp Kirby never gets out of.",
+     lede="Course 6 opens with ten enemies on one hole. The gold medal wants the whole course, all eight holes, in 16 shots. "
+          "So how few can you really do it in? We rebuilt the game's ball physics to find out.",
+     body=[
+facts(("12 of 16", "courses with a gold medal round"), ("242", "shots for all 128 holes"), ("13", "shots for extra course 6 (gold: 16)"),
+      ("7", "shots to the ride that never ends")),
+"  <h2>One shot</h2>\n"
+"  <p>The first hole of course 6 can be finished from the tee. A soft fly shot starts it; Kirby picks up Fireball from an "
+"enemy on the way, B goes down 224 frames after the launch, and the burst sends him through seven more. Nine enemies go, the tenth "
+"turns into the cup, and he drops in.</p>",
+fig("gif/nine_in_one.gif", "Animation: one shot on course 6 hole 1 knocks out nine enemies and drops into the cup",
+    "Course 6 hole 1 on the real game, aim and power set by a script."),
+"  <h2>Carry it with you</h2>\n"
+"  <p>Without abilities the search reached gold on four courses. With them, on twelve. The trick is in "
+"something easy to miss: <b>the ability in your hand goes along to the next hole</b>. A Fireball you had no use for on one hole "
+"can save a shot on the next. The best rounds are planned as a whole for that reason.</p>\n"
+"  <p>Each of the 16 rounds was then played on the US cart in one go, first tee to last cup. The game's own total and "
+"medal matched every time.</p>",
+"  <h2>The ride</h2>\n"
+"  <p>Some shots never came back. On the very last hole, extra course 8 hole 8, seven shots from the tee leave Kirby rolling along "
+"a row with Spark on, into a warp, out of its other end, and into it again. He loses a little speed on the way round and gets it "
+"back just before the warp.</p>",
+fig("gif/endless_ride.gif", "Animation: Kirby with Spark rolling into the same warp again and again on extra course 8 hole 8",
+    "No code needed: Spark comes from one of the hole's own enemies."),
+"  <p>On the real game he was still at it after 20,000 frames, five and a half minutes. In the rebuilt physics everything in "
+"memory is the same again every 576 frames, so it can't end.</p>",
+"  <h2>Your turn</h2>\n"
+"  <p>The <a href=\"../holes.html#hole=40\">hole viewer</a> plays every one of these shots, no ROM needed. "
+"<b>Play this course</b> gives you all eight holes to try yourself, with the best round's ball rolling beside yours. "
+"And if you just want to get round, the <b>Easy</b> routes use shots that still work when your aim or power is a little off.</p>",
+"  <details>\n    <summary>Where it is</summary>\n"
+"    <p>The ability in hand is <code>$D9C4</code>, kept for the next hole in <code>$DA90</code>. The rounds were found with "
+"<code>tools/fewest_shots.mjs</code> and <code>tools/gold_routes.mjs</code>, and played with <code>tools/tests/route.lua</code>.</p>\n"
+"  </details>",
+     ]),
+
 dict(slug="retry-the-hole", cart="us", notes="kdc.md", frame=30,
      pic="gif/retry_hole.gif", status="New codes",
      title="Practice a hole without losing a life",

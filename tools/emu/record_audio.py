@@ -49,6 +49,23 @@ def tee_block(n):
     return f
 
 
+def tee_driver_song(n):
+    """Song n of the driver block's own table ($9AA5EA in the ROM, $0440 in APU RAM): slot 16, which the title starts, gets n's pointer."""
+    def f(rom):
+        tee_block(1)(rom); t = off(0x9AA5EA)
+        rom[t + 30:t + 32] = rom[t + 2 * n - 2:t + 2 * n]
+    return f
+
+
+def tee_effect(n):
+    """Effect n in place of the title's last one ($81F11F), the other three off and slot 16 (the title's song) an empty song: $3CD2 in APU RAM holds a 0 word."""
+    def f(rom):
+        tee_block(1)(rom); t = off(0x9AA5EA)
+        rom[t + 30:t + 32] = b"\xD2\x3C"
+        put(rom, 0x81F11F, [0xA9, 0x19, 0x03, 0xEA, 0xEA, 0xEA, 0xEA], [0xA9, n, 0x03, 0x22, 0xB1, 0x85, 0x80])
+    return f
+
+
 def jp_no_sfx(rom): put(rom, 0x80B721, [0xAA, 0xD0, 0x0F, 0xA2], [0xA9, 0xFF, 0xFF, 0x6B])
 
 
@@ -65,8 +82,10 @@ CLIPS = {  # name: (rom, patch, frames to dump, kind)
     "kdc/butukar2": (US, us_effect(0x0A), 1500, "sfx"), "kdc/de_tobi": (US, us_effect(0x12), 1500, "sfx"),
     "kdc/select_stop": (US, us_effect(0x56), 1500, "sfx"), "kdc/spin_y": (US, us_effect(0x5D), 1500, "sfx"),
     "kdc/spin_y2": (US, us_effect(0x5E), 1500, "sfx"), "kdc/byoon": (US, us_byoon, 1500, "sfx"),
+    **{"tee/effect_%02x" % n: (TEE, tee_effect(n), 1500, "once") for n in (0x29, 0x2A, 0x2B, 0x36, 0x47, 0x49, 0x4A, 0x57)},   # once: 6 s in, past the logo
     "kirbybowl/opening_demo": (JP, jp_no_sfx, 6500, "once", TRACK_LOG),
     **{"tee/song_%02d" % n: (TEE, tee_block(n), 2700, "song") for n in range(1, 15) if n not in (11, 13)},  # 11 = 8, 13 = 9
+    **{"tee/" + k: (TEE, tee_driver_song(n), 2700, "song") for n, k in ((1, "over_par"), (2, "par_or_better"), (3, "hole_in_one"), (7, "unheard_song"))},   # 4 is the loop they all run into, 8 = 7
 }
 
 

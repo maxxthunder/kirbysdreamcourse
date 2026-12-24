@@ -18,6 +18,7 @@ SPECS = {
 }
 # name: (left label, right label, tile width, gap); the first row of tiles is used
 PAIRS = {
+    "p2_water.png": ("As is", "With the code", 288, 4),
     "gg_keep_ability.png": ("As is", "Keep-ability code", 256, 4),
     "jp_us_pause.png": ("Kirby Bowl", "US", 256, 2),
     "tee_welcome_old.png": ("WELCOME", "Older copy", 256, 4),

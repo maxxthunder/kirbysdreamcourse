@@ -3,12 +3,65 @@
 Changes to the Kirby's Dream Course codes page and research notes.
 
 ## Unreleased
+- More to print on `print.html`: a marble hole with a real cup and a rim, press-in colours for printers with one colour, a keychain, a fridge magnet, a
+  coaster and a desk tray, six of them ready made. Build your own course from any holes: tap them, put them in order, share the link. Every print now says
+  how much filament and time it takes, fitted to Bambu Studio's own figures. Test pieces find the gap for press-in colours and show how a ball drops in the cup (`tools/press_test.mjs`).
+- 3D printing has a page of its own, `print.html`, with a button on the codes page and one under the hole viewer's picture. It asks for four things: this
+  hole or the whole course, how big, how many colours, and which printer (about 40 are listed). The view shows the print on that printer's bed or put
+  together; what is too big is cut into pieces with clips by itself. Eight ready-made prints with pictures (`tools/print_pics.py`). The four-colour print
+  of a hole with water now has blue water.
+- Player 2 wears player 1's colours while charging a shot under water, and the green set made for it sits unused in every cart: a one-byte Game Genie code
+  puts it back. Kirby Bowl still holds the prototype's screen drawer. Corrected: its empty space holds no scraps of the prototype, only stripes.
+- Every byte of the US cart was sorted, its unused palettes looked for, and the picture of Kirby's dropped pose searched for in both carts: it seems to be gone.
+- The hole viewer has a page of its own, `holes.html`, with a "Play the holes" button at the top of the codes page; old links to a hole still work. The
+  picture comes first, then Shoot, aim and power; spin, cup and the view's options fold away, as does the colour key, and the buttons match the site.
+- ★ New marks only what the latest update added, with a button that shows just those; a magnifying glass marks our own finds.
+- Play a round in the hole viewer: your own shots through all eight holes of a course, a running score, the medal at the end and the best round's ball beside
+  yours. It keeps the game's rule for out of bounds: the stroke counts, the ball goes back, enemies hit stay hit.
+- The fastest and the easiest route for each hole, with buttons in the hole viewer (`tools/route_kinds.mjs`, `docs/js/routekinds.js`).
+- Two players: bumping the other player swaps the abilities in hand; what each ability costs the player it hits; and a pair of states that freezes the game
+  when put in by hand (`tools/tests/bug_2p.lua`).
+- Kirby Bowl's test courses and older 2P enemy layouts got the fewest-shots search too (`tools/jp_holes.mjs`), three holes in one among them.
+- 3D prints that snap together: a course comes as a tile for each hole, with small clips pushed in underneath, no glue. Their springy arms click behind
+  a lip in the pocket. Prints cut for the printer's bed can have them too. A test piece finds the right grip for a printer (`docs/print/`, made and
+  checked in FreeCAD by `tools/snap_fit.py`).
+- A story about the gold rounds, with the ten-enemy hole in one and the endless ride as moving pictures.
+- Fixed in the shot simulator: with an ability on, a ball that hits an edge leaves the ground, as in the game. None of the listed shots changes.
+- The best rounds with abilities, for all 16 courses: twelve gold medals and four silver, 242 shots, each round played in one go on the real
+  game with the same total and medal. A button in the hole viewer plays each hole's shots, B presses included (`tools/gold_routes.mjs`,
+  `docs/js/goldroutes.js`; the abilities run from the cart's own code in `tools/ability.mjs` and `tools/cpu65816.mjs`).
+- Shots that never end, with an ability: seven shots from the tee on extra course 8 hole 8, no code, leave Kirby riding a warp forever
+  with Spark. Another needs Parasol, which no enemy of that course gives. Thirteen shorter routes without abilities.
+- The fewest shots found for all 128 one-player holes, no abilities used: the hole viewer plays each route from tee to cup and
+  shows each course's total beside its gold medal limit. Every route was replayed on the real game (`tools/fewest_shots.mjs`, `docs/js/routes.js`).
+- More bugs looked at: the shot that never ends is on the European and Japanese carts too; waiting in the King Dedede fight ends in
+  a game over however many lives are left; whoever gives up a 2P course loses (the notes said player 1 giving up was a draw);
+  Needle's and UFO's slips in the code do no harm where tried; an all-zero ranking record puts a nameless player first with a gold medal.
+- King Dedede beaten in four shots on the real game, the fewest possible (corrected: he can never lose 8 at once).
+- Eight sound effects the prototype never asks for, with clips (`tools/tee_effects.py`). Every enemy picture in the US cart is used
+  (`tools/enemy_pics.py`), and Kirby's pose 8 really is used by nothing. Why one shot sank in the simulator and stopped at the cup's rim in
+  the game: the aiming guide leaves its last slope's friction behind for the ball.
+- More hidden content: a song the prototype never asks for, with a clip, and its three hole-result tunes; lettering for an older
+  menu in the prototype; Kirby's pose 8, the one play pose no use was found for;
+  SLOWMOTION is read by nothing; the two spare object layers left over belong to no hole on any cart.
+- Better 3D printing in the hole viewer: the view shows the print while its options are open. Colour prints as a 3MF (each
+  colour a part with its own filament, a thin skin over the walls' colour) or as an STL for each colour, in four colours or
+  all of them; size by longest side or by cell, height, base, no plate, raised checks, a nameplate, your last shot as dots,
+  and large prints cut into pieces for the printer's bed. Arrows, rails and spikes now print, and enemies and trees have
+  shapes of their own.
 - The hole viewer needs no ROM: it opens on every course straight away, 3D, shots, holes in one, videos and printing included.
   The page brings the US layouts and the physics' number tables along (`docs/js/holes.bin`, 54 KB, `tools/hole_data.mjs`:
   no graphics, sound, text or code). A ROM is only for Kirby Bowl or the European cart.
 - Better graphics in the hole viewer: sun and shadows, earth walls with a grass edge, moving water, sand and spikes, solid
   shapes for enemies, trees, warps and rails, a sky, each course in its own colours as in the game, and a rainbow trail
   with stars where the ball lands. "Simple graphics" brings the flat look back for slow phones.
+- A hunt for bugs: a shot on course 4 hole 4 that never ends, a slip at the corners that can lift Kirby a level, what a
+  damaged save does, warps with one to five ends, and what a course total of 0 or 792 gets (`tools/odd_shots.mjs`,
+  `tools/tests/bug_*.lua`). The UFO's wrong height byte made no difference on the ledge tried.
+- Kirby Bowl's twelve test courses all play, and its codes `D0`, `D1`, `D4` and `D6` do nothing. The extra
+  game's King Dedede takes half damage, and winning while going out on the last life loses.
+- The course maps and old 2P layouts are redrawn in each course's own colours, and 107 hole pictures nothing used are gone
+  (2.1 MB with their WebP copies).
 - Cleaner title screens and logos: no drifting light bubbles or glints over them (`tools/tests/titles.lua` leaves those
   sprites out), and no pale specks round the logos and Kirby on the dark page.
 - Holes in one: 27 of the 128 one-player holes can be finished with the first shot, 81 shots in all, each one a player can dial in,

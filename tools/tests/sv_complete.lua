@@ -29,3 +29,8 @@ at(function() local t = {} for a = 0xEAA9, 0xEAB3, 2 do t[#t+1] = rw(a + J) end 
 press({a=true}) wait(250) S('menu2') if EXTRA then press({down=true}) wait(30) end
 press({a=true}) wait(250) S('members') press({a=true}) wait(250) S('members2') press({a=true}) wait(400) S('map')
 at(function() print('highest course', rw(0xD7BC + J), 'selected', rw(0xD7BE + J)) end)
+-- FIGHT=1: A on the map, where the cursor already is on DEDEDE; then one fly shot at him and what it took off his health
+if FIGHT then press({a=true}) wait(1000) S('fight')
+  at(function() print('fight: course', rw(0xD7BE + J), 'EAB9', rw(0xEAB9 + J), 'health', rw(0xED2D)) end)
+  press({right=true}, 14) press({up=true}, 4) press({a=true}) wait(40) press({a=true}) wait(40) press({a=true}) wait(22) press({a=true}) wait(520)
+  at(function() print('after one fly shot: health', rw(0xED2D)) end) S('fight_after') end

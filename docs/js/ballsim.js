@@ -490,7 +490,7 @@ function create(rom, version = "us", hole = 0, opts = {}) {
     if (w(0xDA4C) & 0x8000) return L818B7B(w(0xDA24));
     L8193D1(); W(0xDA50, w(0xDA50) + 1);
     W(0xD9CC, 0); W(0xD9CE, 0); W(0xD9D0, 0); W(0x6A6C, 4);
-    if (w(0xD9C8) === 0 || w(0xD9C8) === 7) L818C48();
+    if (w(0xD9C8) === 0 || w(0xD9C8) === 7) L818C48(); else L818B7B(w(0xDA24));     // any other ability on: it leaves the ground
   }
   function L819BE5() {              // sound choice only ($6A6C)
     if (!(w(0x6A6C) & 0x8000)) { W(0x6A6C, 0xFFFF); return; }
@@ -519,6 +519,8 @@ function create(rom, version = "us", hole = 0, opts = {}) {
   // the hit itself ($828A2E): the enemy is taken off the hole's list; the hit that leaves one enemy turns that one's
   // cell into the cup at once ($828B5C), and the ball goes on from there. A second touch does nothing to the ball
   function L828A2E(cell) {
+    const c = w(0xDA0A), ab = ability && foes.has(cell) ? rb(0x82B6EB + (c >= 0x50 && c < 0x53 ? c - 3 : c) - 0x40) : 0;   // $50-$52 are $4D-$4F on the move ($82B648)
+    if (ab) { W(0xD9C4, ab); W(0xD9CA, 0); }     // a new ability, unused; an enemy with none leaves the old one
     if (!foes.delete(cell) || foes.size !== 1 || cupAt >= 0) return;
     cupAt = [...foes][0]; W(0x6A68 + w(0x180B), 0); m[0x8390 + cupAt] = 0x08;
     events.push({ pass: n + 1, opens: cupAt }); tag("cup-opens");
@@ -1051,7 +1053,7 @@ function create(rom, version = "us", hole = 0, opts = {}) {
   function L82A980() {
     const x = 0x6A42 + w(0x180B);
     if (!L82AC74()) W(x, 0);
-    else if (landed() && !w(x)) {
+    else if (w(0xD9C8) !== 0x0A && landed() && !w(x)) {   // the UFO flies over warps
       W(x, 1);
       const vz = w(0xD9D8) & 0x8000 ? neg(w(0xD9D8)) : w(0xD9D8);
       if (!w(0xD9C8) && vz >= 0x900) W(0x6A6E, w(0xDA04));
@@ -1061,7 +1063,7 @@ function create(rom, version = "us", hole = 0, opts = {}) {
   }
   function L82A9DB() {
     const x = 0x6A42 + w(0x180B);
-    if (!L82AC74()) W(x, 0); else if (!w(x)) { W(x, 1); L82AA02(); if (stopReason) return; }
+    if (!L82AC74()) W(x, 0); else if (w(0xD9C8) !== 0x0A && !w(x)) { W(x, 1); L82AA02(); if (stopReason) return; }
     L818A56();
   }
   // the water switch ($5C/$5D): flips $69CA (water off) once per visit ($82A3EB / $82A43E)
@@ -1237,7 +1239,7 @@ function create(rom, version = "us", hole = 0, opts = {}) {
   }
   // ---- one pass of $81801C
   function pass() {
-    if (w(0xD9C8) && w(0xD9C8) < 0x0C) { stopReason = "not simulated: ability " + w(0xD9C8); return; }
+    if (w(0xD9C8) && w(0xD9C8) < 0x0C && !ability) { stopReason = "not simulated: ability " + w(0xD9C8); return; }
     for (const a of [0xDA4E, 0xDA50, 0xDA52, 0xDA54, 0x6A70]) W(a, 0);
     L818751();
     W(0xD9DA, 0xFFFF);
@@ -1275,7 +1277,7 @@ function create(rom, version = "us", hole = 0, opts = {}) {
   }
 
   // what the rest of the frame does to the ball block after the update ($82C05A on)
-  let rest = 0, waits = false;
+  let rest = 0, waits = false, ability = null;
   function frameEnd() {
     if (m[0xD9FA] & 0x80) W(0xD9D2, w(0xD9D2) | 1);                         // $81A518: below z 0 (or 128 up), out of bounds
     if (!(w(0xD9E6) & 0x8000)) { W(0xD9E6, 0xFFFF); W(0xD9E8, 0); }        // $81A2FE: the spark at a wall
@@ -1320,10 +1322,11 @@ function create(rom, version = "us", hole = 0, opts = {}) {
     if (j & 8 && col - 1 >= 0 && join(i - 1) & 2) k |= 8;
     if (!k) m[0x8390 + i] = 0xA2; else if (k !== j) m[0x8390 + i] = rb(0x82BB82 + (k & j));
   }
-  // constants as $80C688 copies them
-  for (const [src, dsts] of [[0x80DD0D, [0xDA2E, 0xDA3A]], [0x80DD0F, [0xDA30, 0xDA3C]], [0x80DD11, [0xDA32, 0xDA3E]],
+  // constants as $80C688 copies them, before every stroke; only an ability changes them
+  const plainBall = () => { for (const [src, dsts] of [[0x80DD0D, [0xDA2E, 0xDA3A]], [0x80DD0F, [0xDA30, 0xDA3C]], [0x80DD11, [0xDA32, 0xDA3E]],
     [0x80DD13, [0xDA34, 0xDA40]], [0x80DD15, [0xDA36, 0xDA42]], [0x80DCFF, [0xDA44]], [0x80DD01, [0xDA46]], [0x80DB6D, [0xDA38]]])
-    for (const a of dsts) W(a, rwd(src));
+    for (const a of dsts) W(a, rwd(src)); };
+  plainBall();
   W(0xD9E4, 0xFFFF); W(0xD9E6, 0xFFFF); W(0xDA76, 0xFFFF); W(0x6A78, 0xFFFF); W(0x6A6C, 0xFFFF);
   W(0xD9B8, 6); W(0xD9BA, 6);
   W(0x6AC0, 2);                    // set by $82C024 when a shot is played (rail hits then keep the old direction)
@@ -1359,6 +1362,8 @@ function create(rom, version = "us", hole = 0, opts = {}) {
   const api = {
     ram: m, width, depth, tee, events, tags, foes,
     reset() { m.set(fresh); foes.clear(); for (const c of foes0) foes.add(c); cupAt = cup0; },     // the hole as create() left it
+    keep() { return [m.slice(), [...foes], cupAt]; },     // between strokes: launch() plays on from where the ball lies, back() returns to a kept one
+    back([ram, left, cup]) { m.set(ram); foes.clear(); for (const c of left) foes.add(c); cupAt = cup; },
     launch({ aim = 0, power = 32, spin = [6, 6], fly = false } = {}) {
       if (tee < 0) throw new Error("BallSim: this hole has no tee (code $0C)");
       if (!(power >= 1 && power <= 63) || !spin.every(v => v >= 0 && v <= 12)) throw new Error("BallSim: power is 1-63 and spin 0-12");
@@ -1412,6 +1417,7 @@ function create(rom, version = "us", hole = 0, opts = {}) {
       W(0xD9EC, w(0x6AD8) ^ 1);
       L819479(); W(0xD9F8, w(0xDA06)); W(0xD9FA, w(0xDA08)); L818751();   // $81AA17: ground height, ball on it ($81BB3D), copy
       W(0xD9BE, 0); W(0xD9C0, 0); W(0xD9C2, 0); W(0xD9D2, 0);
+      if (ability) { plainBall(); for (const a of [0xD9C6, 0xD9C8, 0xD9CA, 0xD768, 0xD76A, 0x69D8]) W(a, 0); }   // $80C53B: one use a stroke
       n = 0; ended = null; rest = 0; waits = false; stopReason = null; hurt = 0; holed = false; lastMoving = -1; events.length = 0;
       return state();
     },
@@ -1423,7 +1429,8 @@ function create(rom, version = "us", hole = 0, opts = {}) {
       pass();
       if (stopReason && stopReason.startsWith("not simulated")) { m.set(save, 0xD9B0); ended = stopReason; return state(); }
       n++;
-      hurtTick(); frameEnd(); if (hurt) { hurtStart(hurt); hurt = 0; }
+      if (ability) ability.frame();
+      hurtTick(); frameEnd(); if (ability) ability.button(n); if (hurt) { hurtStart(hurt); hurt = 0; }
       if (stopReason) ended = stopReason;
       else if (holed) ended = "cup";
       else if (waits) ended = "not simulated: at rest where a Gordo comes by (the shot lasts until it does)";
@@ -1432,6 +1439,7 @@ function create(rom, version = "us", hole = 0, opts = {}) {
       return state();
     },
     run(max = 3000) { const out = []; for (let i = 0; i < max; i++) { const s = api.step(); out.push(s); if (s.end) break; } return out; },   // the last state carries the end, "not simulated: ..." included (its position is the pass before)
+    set ability(h) { ability = h; },     // tools only (tools/ability.mjs): { frame(), button(pass) } run the cart's own ability code each pass
     setBlock(bytes, at = 0xD9B0) { m.set(bytes, at); ended = null; stopReason = null; },
     pass() { stopReason = null; pass(); return stopReason; },
     frameEnd,

@@ -49,7 +49,7 @@ JOY2 USE on, the rest off, FULLSHOTLEVEL `$3F`, TM SELECT `$17`.
 | FLIGHT REC. `$ED3F` | `$701B48` | ★ yes, through the battery copy, but only by uncalled code: a recorder for user demos (below) |
 | ANG-DIR `$ED35` | `$701B40` | yes, `$80EDCB` |
 | USER DEMO `$ED47` | `$701B3C` | ★ by the uncalled demo start `$81D7C9` (play the user's recording) and at `$80F344`/`$80F364` (not traced) |
-| SLOWMOTION `$000A` | `$701B3E` | set by the soft reset too; its readers were not traced |
+| SLOWMOTION `$000A` | `$701B3E` | set by the soft reset too; ★ nothing in the code reads it, and no run did |
 | FULLSHOTLEVEL `$ED3B`, TM SELECT `$ED3D` | `$701B44`, `$701B46` | by the menu |
 
 ★ **FLIGHT REC. records a demo.** `$81D65C`–`$81D80D` in Kirby Bowl is an older twin of the demo player with a
@@ -308,6 +308,10 @@ better (`$EAB1`), while SOUND ROOM needs only a medal on every extra course (`$E
 course and PLAY EXTRA COURSE silver on every normal course (`$83B7A7`; read from the code). The saved prior art has SOUND
 ROOM needing silver too.
 
+**★ Instruments nothing plays.** The music and effects pick from 78 instrument settings made of about 24 samples. Every sample is
+used by some track or effect; two settings, `$1C` and `$1E`, are picked by none. Both are variants of the sample at `$B0DD` that
+settings `$1D` and `$1F` play, so nothing new to hear. From the US cart's data.
+
 **★ The dances.** A course clear's dance is picked by course (`$83C04E`; 1P courses 1–8 and 2P courses 1–4, twelve in
 all): three Kirbys and their shadows each take a step script from twelve tables (`$85C2D6` on). The 26 step scripts
 (`$83DFFE`–`$83EFAF`) combine into three openings and four finishes, and the twelve dances are twelve different
@@ -344,13 +348,30 @@ Walked in full (`tools/tests/ps_poses.lua`; Japan's are the same data at `$87D1B
 - ★ **A sprite layout no table points to,** `$899684` (Japan `$8B9CC0`), between player 1's frames 8 and 9: player 2's
   frame 8 byte for byte, but reading player 1's priority word. Not drawn, since it would show player 2's tiles.
 - Group 0's second set, a plain round ball, cannot be asked for (its one caller passes 0); the same picture is used in play.
-- 64 of the 130 pose lists were never loaded in any run (the dances, the medal catch and all the coverage runs), and many
-  play frames (2–5, 8–10, 19–42 of player 1) were never seen. Their graphics are also in the play lists, and the frame
-  numbers are set by scripts and code that were not traced, so they are not shown unused.
+- ★ **One of the 47 play frames is never used: frame 8** (`$899645`; `tools/poses.py` walks all 51 animations at `$879ADE`, picked
+  by `$D7D4`, and the code's own frame tables). It is pose 6 with a three by two block of tiles over it, and the layout no table points
+  to is right behind it, so the two look like one dropped pose of both players. ★ Its picture seems to be gone: the block sits in front of his lower
+  two thirds, in tiles no play list loads for him, and drawn with each of the 77 larger graphics lists it is a jumble. Every byte position of the US and Japanese carts
+  was also scored by how well the tiles' edges meet in this layout (known poses score well): nothing like Kirby came up. A picture stored as two
+  separate pieces, or packed in the Japanese cart, would be missed. The others all have a use, some a rare one: 41 and 42 are the UFO's dizzy face (animation `$27`).
+  From the code, every way in followed: the script engine at `$809564` can step a frame by one (`$809A92`–`$809A9E`), but its only two scripts that
+  draw Kirby (`$879A17`, `$879A26`) hand over to those animations at once, and `$85B809` adds 6 to a number that is only ever 0 or 1 (`$85B539`).
+- 64 of the 130 pose lists were never loaded in any run (the dances, the medal catch and all the coverage runs); their graphics are
+  also in the play lists.
+
+- ★ **The enemies hide nothing.** Every enemy is one to three layouts copied to RAM (`$82B832`) and two to five blocks of 9 tiles, picked by
+  short tables its behaviour steps through (`$859238`, `$8596F3`, `$859723`). All of them are used, and their tiles lie end to end in the cart;
+  the only gap, two blocks at `$948FC0`, is a scene's (`$86C354`). `tools/enemy_pics.py` prints the lot (from the code).
 
 ![the normal pose, then the seven from-behind frames of the course 3 intro](img/pose_unused.png)
 
 ## ★ Leftover screens, text and graphics
+
+**★ Every byte of the US cart, sorted.** 59 coverage runs, 16 of them the course intros one by one, the hole tables and what the other carts' runs reached account for 89% of it. The other
+118 KB is nearly all things that do have a pointer but that no run happened to reach: scene scripts, rare graphics, course colours. Two pieces looked lost
+and are not: the 5 KB strip of rolling digits at `$8D8000` is the ability card's countdown (`$84A584`), and the six one-colour palettes at `$98DBF0` are
+loaded by `$838B6E`. The palettes (bank `$98`) hold one real find, player 2's under-water colours ([How it plays](kdc_play.md#when-two-balls-meet)),
+besides the flash at `$98CB26` listed above.
 
 - **The debug map select screen is still in the US and European carts.** Its tilemap (US `$949CFF`, Europe
   `$949F64`) and its tile graphics (US `$94EBAB`, Europe `$94EF59`) unpack to exactly the bytes the Japanese cart

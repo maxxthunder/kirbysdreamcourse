@@ -5,8 +5,9 @@
    Units: x and y in cells, z in cells too: a height step is HZ of a cell side.
      HZ.look 1/sqrt(6): the game's picture (32/16 px half cells, 16 px a step) taken as a camera 30 degrees up
      HZ.phys sin(45): what the ball physics uses ($5A82 / 65536), sqrt(3) times taller
-   Hole3D.solid(hole, { mm, base, hz, marks }) -> { tris: Float32Array (9 numbers a triangle, mm), size: [x, y, z] }
-   Hole3D.stl(tris, name) -> Uint8Array (binary STL)
+   Hole3D.print(hole, options) -> { k: mm a cell, cm3, pieces: [{ name, size: [x, y, z], parts: [{ name, col, tris }] }] },
+     tris: Float32Array, 9 numbers a triangle, mm. The options are listed at print() below
+   Hole3D.stl(tris, name) -> Uint8Array (binary STL); Hole3D.threemf(piece, title) -> [[name, bytes], ...] to zip as a 3MF
    A whole course (HoleView.loadCourse) is a hole like any other here, with a sign over each part.
    Hole3D.view(canvas, overlay) -> the WebGL view, or null without WebGL. Checked by tools/hole3d_check.mjs.
    view.simple = true draws flat colours only (no sun, sky or detailed shapes). hole.pal gives the colours: { a, b: the
@@ -58,32 +59,38 @@ function markers(h, hz) {          // [{ tris, col, label, at }], one for each t
     const c = h.O[y * h.w + x], decal = isObj(c) ? null : terrain(c)[2]; let prof, col, label = "";
     if (isObj(c)) { [, label, col] = object(c);
       prof = c >= 0x80 && c < 0x98 ? [[0, -0.12], [0.3, 0.2], [0, 0.52]] : c >= 0xAC && c < 0xAF ? ring(0.4).map(([r, v]) => [r, v + 0.25])
-        : c < 0x58 ? ring(0.26).map(([r, v]) => [r, v + 0.14]) : disc(0.3, -0.1, 0.08); }
-    else if (decal === "tee") { prof = disc(0.28, -0.1, 0.05); col = "#ffffff"; label = "Tee"; }
-    else if (decal === "cup") { prof = disc(0.28, -0.1, 0.03); col = "#202020"; label = "Cup"; }
-    else if (decal === "post") { prof = disc(0.14, -0.1, 0.5); col = "#d0d0d8"; }
+        : c >= 0xB0 && c < 0xBA ? [[0, -0.1], [0.38, -0.1], [0.38, 0.04], [0, 0.2]]
+        : c < 0x58 && label ? [[0, -0.1], [0.27, -0.1], [0.27, 0.08], [0.14, 0.17], [0.11, 0.3], [0.18, 0.38], [0.18, 0.48], [0, 0.6]] : disc(0.3, -0.1, 0.08); }   // enemies: a pawn
+    else if (decal === "tee") { prof = disc(0.3, -0.1, 0.08); col = "#ffffff"; label = "Tee"; }
+    else if (decal === "cup") { prof = [[0, -0.1], [0.32, -0.1], [0.32, 0.1], [0.22, 0.1], [0.22, 0.02], [0, 0.02]]; col = "#202020"; label = "Cup"; }
+    else if (decal === "post") { prof = [[0, -0.1], [0.12, -0.1], [0.12, 0.15], [0.27, 0.28], [0, 0.85]]; col = "#3cb44a"; }   // a tree
     else continue;
-    const z = heightAt(h, x + 0.5, y + 0.5) * hz;
-    out.push({ nice: () => piece(c, decal, label, x + 0.5, y + 0.5, z), cell: y * h.w + x, tris: lathe(prof, x + 0.5, y + 0.5, z), col, label, at: [x + 0.5, y + 0.5, z + prof[prof.length - 1][1] + 0.12] });
+    const z = heightAt(h, x + 0.5, y + 0.5) * hz, foot = Math.max(0, z - hz * Math.min(...[[0, 0], [1, 0], [0, 1], [1, 1]].map(([u, v]) => HV().zAt(g(x, y), h.H[y * h.w + x], u, v))));
+    const raw = prof; prof = prof.map(([r, v]) => [r, v === -0.1 ? v - foot : v]);   // on a slope the foot goes down to the cell's lowest corner
+    out.push({ nice: () => piece(c, decal, label, x + 0.5, y + 0.5, z), raw, cell: y * h.w + x, tris: lathe(prof, x + 0.5, y + 0.5, z), col, label, at: [x + 0.5, y + 0.5, z + prof[prof.length - 1][1] + 0.12] });
   }
   return out;
 }
 
-// ---------- the solid: one closed piece, the hole standing on a plate the size of its bounding box ----------
-// Everything is kept on a half-cell grid. A wall fills the gap between two cells' edges; where the edges cross, both
-// tops get the crossing point, and a wall's upright sides are split at every height that meets there, so each
-// triangle edge has exactly its opposite next to it.
-function solid(h, { mm = 150, base = 3, hz = HZ.look, marks = true } = {}) {
-  const { zAt, cellTris } = HV(), g = ground(h);
-  let x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1, lo = 1e9;
+// ---------- printing: the ground as one closed piece on a plate, and what goes on it ----------
+function frame(h) {                // the ground's bounding box in cells, and its lowest point in steps
+  const { zAt } = HV(), g = ground(h); let x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1, lo = 1e9;
   for (let y = 0; y < h.d; y++) for (let x = 0; x < h.w; x++) { const c = g(x, y); if (!c) continue;
     x0 = Math.min(x0, x); x1 = Math.max(x1, x + 1); y0 = Math.min(y0, y); y1 = Math.max(y1, y + 1);
     for (const u of [0, 0.5, 1]) for (const v of [0, 0.5, 1]) lo = Math.min(lo, zAt(c, h.H[y * h.w + x], u, v)); }
   if (x1 < 0) throw new Error("this hole has no ground");
-  const W = x1 - x0, D = y1 - y0, k = mm / Math.max(W, D), plate = lo - 0.5, floor = plate - base / (k * hz);
-  const flat = [0, 0, 0, 0, 0], cell = (x, y) => x < 0 || y < 0 || x >= W || y >= D ? null : g(x + x0, y + y0) || flat;
-  const top = (x, y, u, v) => { const c = cell(x, y); return c === flat ? plate : zAt(c, h.H[(y + y0) * h.w + x + x0], u, v); };
-  const out = [], put = (a, b, c) => { for (const p of [a, b, c]) out.push(p[0] * k, p[1] * k, (p[2] - floor) * hz * k); };
+  return { x0, y0, W: x1 - x0, D: y1 - y0, lo };
+}
+// The ground in the window of W x D cells from (x0, y0), from `floor` up, `low` steps under its real surface; cells
+// without ground come up to `plate`, or are left out when that is null. Triangles as [x, y, z]: cells from the corner, steps.
+// Everything is kept on a half-cell grid. A wall fills the gap between two cells' edges; where the edges cross, both
+// tops get the crossing point, and a wall's upright sides are split at every height that meets there, so each
+// triangle edge has exactly its opposite next to it.
+function body(h, [x0, y0, W, D], floor, plate, low) {
+  const { zAt, cellTris } = HV(), g = ground(h), flat = [0, 0, 0, 0, 0];
+  const cell = (x, y) => x < 0 || y < 0 || x >= W || y >= D || h.pits && h.pits.has((y + y0) * h.w + x + x0) ? null : g(x + x0, y + y0) || (plate == null ? null : flat);
+  const top = (x, y, u, v) => { const c = cell(x, y); return c === flat ? plate : zAt(c, h.H[(y + y0) * h.w + x + x0], u, v) - low; };
+  const out = [], put = (a, b, c) => { out.push([a, b, c]); };
   const fan = (pts, n) => {        // a flat polygon facing n, round its middle when it has more than three corners
     let nx = 0, ny = 0, nz = 0;
     pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length]; nx += (p[1] - q[1]) * (p[2] + q[2]); ny += (p[2] - q[2]) * (p[0] + q[0]); nz += (p[0] - q[0]) * (p[1] + q[1]); });
@@ -94,7 +101,7 @@ function solid(h, { mm = 150, base = 3, hz = HZ.look, marks = true } = {}) {
   };
   // heights meeting at each half-cell grid point, and the crossing point of each half edge
   const at = new Map(), cross = new Map(), key = (i, j) => i * 4096 + j;
-  for (let y = 0; y < D; y++) for (let x = 0; x < W; x++) for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) {
+  for (let y = 0; y < D; y++) for (let x = 0; x < W; x++) if (cell(x, y)) for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) {
     const q = key(2 * x + i, 2 * y + j); if (!at.has(q)) at.set(q, new Set()); at.get(q).add(top(x, y, i / 2, j / 2)); }
   const walls = [];
   const half = (xa, ya, xb, yb, i0, j0, i1, j1, n) => {   // cells a and b share the half edge (i0, j0)-(i1, j1); n points from a to b
@@ -115,17 +122,261 @@ function solid(h, { mm = 150, base = 3, hz = HZ.look, marks = true } = {}) {
     if (x < W) half(x, y - 1, x, y, 2 * x + s, 2 * y, 2 * x + s + 1, 2 * y, [0, 1, 0]);
   }
   for (const [pts, n] of walls) fan(pts, n);
-  for (let y = 0; y < D; y++) for (let x = 0; x < W; x++) for (const { t } of cellTris(cell(x, y))) {
+  for (let y = 0; y < D; y++) for (let x = 0; x < W; x++) if (cell(x, y)) for (const { t } of cellTris(cell(x, y))) {
     const pts = [];
     t.forEach(([u, v], i) => { const [u2, v2] = t[(i + 1) % 3]; pts.push([x + u, y + v, top(x, y, u, v)]);
       const c = (u === u2 || v === v2) && cross.get(key(4 * x + 2 * (u + u2), 4 * y + 2 * (v + v2))); if (c) pts.push(c); });
     fan(pts, [0, 0, 1]);
     fan(t.map(([u, v]) => [x + u, y + v, floor]), [0, 0, -1]);
   }
-  // markers are closed shapes of their own, sunk into the ground; slicers join them to it
-  if (marks) for (const m of markers(h, hz)) for (const t of m.tris) put(...t.map(([a, b, z]) => [a - x0, b - y0, z / hz]));
-  const tris = new Float32Array(out); let hi = 0; for (let i = 2; i < tris.length; i += 3) hi = Math.max(hi, tris[i]);
-  return { tris, size: [W * k, D * k, hi] };
+  return out;
+}
+// an upright block over a polygon (star-shaped from its first corner): each corner [x, y, z] runs from z + lo to z + hi; or from the level `down` up
+function prism(pts, lo, hi, down = null) {
+  if (pts.reduce((s, p, i) => { const q = pts[(i + 1) % pts.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) < 0) pts = pts.slice().reverse();
+  const at = (p, d) => [p[0], p[1], down != null && d === lo ? down : p[2] + d], out = [];
+  for (let i = 1; i + 1 < pts.length; i++) out.push([at(pts[0], hi), at(pts[i], hi), at(pts[i + 1], hi)], [at(pts[0], lo), at(pts[i + 1], lo), at(pts[i], lo)]);
+  pts.forEach((a, i) => { const b = pts[(i + 1) % pts.length], a0 = at(a, lo), a1 = at(a, hi), b0 = at(b, lo), b1 = at(b, hi);   // both neighbours cut a shared side the same way, so it cancels
+    out.push(...(a[0] - b[0] || a[1] - b[1]) < 0 ? [[a0, b0, b1], [a0, b1, a1]] : [[a0, b0, a1], [b0, b1, a1]]); });
+  return out;
+}
+// closed shapes with a round hole or pit. Their rings have a corner at each of the same angles round (cx, cy); one ring is joined to the next
+const turns = (cx, cy, box) => { const a = Array.from({ length: 32 }, (_, i) => i / 16 * Math.PI); if (box) for (const x of [box[0], box[2]]) for (const y of [box[1], box[3]]) a.push((Math.atan2(y - cy, x - cx) + 2 * Math.PI) % (2 * Math.PI));
+  return a.sort((p, q) => p - q).filter((v, i) => !i || v - a[i - 1] > 1e-6); };
+const circle = (as, cx, cy, r, z) => as.map(a => [cx + r * Math.cos(a), cy + r * Math.sin(a), z]);
+const square = (as, cx, cy, [x0, y0, x1, y1], z) => as.map(a => { const c = Math.cos(a), s = Math.sin(a), t = Math.min(c > 1e-9 ? (x1 - cx) / c : c < -1e-9 ? (x0 - cx) / c : 1e9, s > 1e-9 ? (y1 - cy) / s : s < -1e-9 ? (y0 - cy) / s : 1e9); return [cx + c * t, cy + s * t, z]; });
+function tube(rings, middle) {     // middle [cx, cy]: the first and the last ring are filled in; without it the last joins the first
+  const out = [], n = rings[0].length; if (!middle) rings = [...rings, rings[0]];
+  for (let k = 0; k + 1 < rings.length; k++) for (let i = 0; i < n; i++) { const j = (i + 1) % n, [a, b] = [rings[k], rings[k + 1]]; out.push([a[i], a[j], b[j]], [a[i], b[j], b[i]]); }
+  if (middle) for (let i = 0; i < n; i++) { const j = (i + 1) % n, a = rings[0], b = rings.at(-1); out.push([[...middle, a[0][2]], a[j], a[i]], [[...middle, b[0][2]], b[i], b[j]]); }
+  return out;
+}
+const pit = (box, r, bottom, top, floor) => { const m = [(box[0] + box[2]) / 2, (box[1] + box[3]) / 2], as = turns(...m, box); return tube([square(as, ...m, box, bottom), square(as, ...m, box, top), circle(as, ...m, r, top), circle(as, ...m, r, floor)], m); };   // a block with a round pit in its top
+const holed = (box, r, z) => { const m = [(box[0] + box[2]) / 2, (box[1] + box[3]) / 2], as = turns(...m, box); return tube([square(as, ...m, box, 0), square(as, ...m, box, z), circle(as, ...m, r, z), circle(as, ...m, r, 0)]); };      // a slab with a round hole through it
+function merged(tris) {            // blocks side by side become one: the sides they share go
+  const m = new Map(); for (const t of tris) { const k = t.map(p => p.join()).sort().join(" "); if (m.has(k)) m.delete(k); else m.set(k, t); } return [...m.values()];
+}
+// 5 x 7 letters for the nameplate: seven rows, each a base-32 digit
+const FONT = Object.fromEntries(("Aehhvhhh Buhhuhhu Cehggghe Duhhhhhu Evgguggv Fvgguggg Gehgnhhf Hhhhvhhh Ie44444e J72222ic Khikokih Lggggggv Mhrllhhh Nhhpljhh Oehhhhhe Puhhuggg Qehhhlid Ruhhukih "
+  + "Sfgge11u Tv444444 Uhhhhhhe Vhhhhha4 Whhhllla Xhha4ahh Yhhha444 Zv1248gv 0ehjlphe 14c4444e 2eh1248v 3v2421he 426aiv22 5vgu11he 668guhhe 7v124888 8ehhehhe 9ehhf12c -000v000 .00000cc !4444404 '4480000").split(" ").map(g => [g[0], [...g.slice(1)].map(c => parseInt(c, 32))]));
+const lettersOf = text => [...String(text).toUpperCase()].map(c => FONT[c] ? c : " ").join("").trim();
+const SIGN = 9;                    // the nameplate's depth, mm
+function sign(text, w, deep, high) {   // [its block, its letters], mm; the block runs `deep` from y = 0
+  const px = Math.min(1, (w - 4) / (text.length * 6 - 1)), x0 = (w - px * (text.length * 6 - 1)) / 2, y0 = (SIGN - 7 * px) / 2, out = [], X = i => x0 + i * px, Y = j => y0 + j * px;
+  [...text].forEach((c, n) => (FONT[c] || []).forEach((row, j) => { for (let i = 0; i < 5; i++) if (row >> 4 - i & 1) { const a = n * 6 + i, b = 6 - j; out.push(...prism([[X(a), Y(b), high], [X(a + 1), Y(b), high], [X(a + 1), Y(b + 1), high], [X(a), Y(b + 1), high]], -0.3, 0.8)); } }));
+  return { block: prism([[0, 0, 0], [w, 0, 0], [w, deep, 0], [0, deep, 0]], 0, high), letters: merged(out) };
+}
+// Snap keys: clips pushed in from below, half in each of two pieces, until the hooks on their two springy arms click behind a lip in the pocket. mm.
+// A pocket is a channel (neck wide) from the cut to `hook`, then widens over `ramp` to `end`, up to `reach`; above lipz it is wider by lip all round.
+// lead: the chamfer at its mouth, for a squashed first layer; arm: how thick a key's arm is; grip: how far the arms stay bent once in. Read by tools/snap_fit.py too.
+const SNAP = {"depth": 3, "neck": 7, "end": 11, "hook": 8, "ramp": 1, "reach": 11, "lead": 0.4, "lip": 0.2, "lipz": 1.1, "slack": 0.3, "tall": 2.4, "arm": 1.2, "grip": 0.4};
+// a solid between outlines with the same corners, counterclockwise, one for each height; the first and the last are filled in (ear clipping)
+function loft(rings, zs) {
+  const out = [], n = rings[0].length, turn = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+  const fill = (r, z, up) => { const left = r.map((_, i) => i); while (left.length > 2) {
+    const i = left.findIndex((q, j) => { const a = r[left.at(j - 1)], b = r[q], c = r[left[(j + 1) % left.length]]; return turn(a, b, c) > 1e-6 && !left.some(o => { const p = r[o]; return p !== a && p !== b && p !== c && turn(a, b, p) > -1e-6 && turn(b, c, p) > -1e-6 && turn(c, a, p) > -1e-6; }); });   // rounding must not hide a corner that lies on the cut
+    if (i < 0) throw new Error("an outline that can't be filled"); const t = [left.at(i - 1), left[i], left[(i + 1) % left.length]].map(q => [...r[q], z]); out.push(up ? t : t.reverse()); left.splice(i, 1); } };
+  fill(rings[0], zs[0], false); fill(rings.at(-1), zs.at(-1), true);
+  for (let k = 0; k + 1 < rings.length; k++) for (let i = 0; i < n; i++) { const j = (i + 1) % n, a = [...rings[k][i], zs[k]], b = [...rings[k][j], zs[k]], c = [...rings[k + 1][j], zs[k + 1]], d = [...rings[k + 1][i], zs[k + 1]]; out.push([a, b, c], [a, c, d]); }
+  return out;
+}
+function snapKey(grip = SNAP.grip) {     // the key itself, lying as it prints, round (0, 0): the side on the bed goes in first
+  const { neck, end, hook, ramp, reach, lip, tall, arm } = SNAP, body = neck / 2 - 0.3, tip = end / 2 + lip + grip - 0.2, l = reach - 0.8, core = body - arm - 1.5 * (lip + grip) - 0.3, root = 1;   // a bent arm's far end moves half as far again as its hook, and must not reach the core
+  const ring = (c, b) => { const y = tip - c, o = body - b, at = v => hook + (v + c - neck / 2 - lip - grip) * ramp / ((end - neck) / 2);      // the hook's slope lies along the pocket's, so the arms pull the pieces together
+    const up = [[l - c, core - b], [root - b, core - b], [root - b, body - arm + b], [l - c, body - arm + b], [l - c, y], [at(y), y], [at(o), o]], half = [...up.map(([u, v]) => [u, -v]).reverse(), ...up]; return [...half, ...half.map(([u, v]) => [-u, -v])]; };
+  return loft([ring(0.5, 0.2), ring(0, 0), ring(0, 0), ring(lip + 0.1, 0), ring(lip + 0.1, 0)], [0, 0.5, 1.4, 1.5, tall]);
+}
+// The keys' places: pieces are rectangles [x, y, w, d] in mm. Gives each piece its pockets (own), [side 0-3 from the front counterclockwise, mm along it], and counts the keys
+function snapPlaces(rects) {
+  const { end, reach } = SNAP, near = 2, a = end / 2 + near, b = reach + near, own = rects.map(() => []), used = rects.map(() => []); let n = 0, group = rects.map((_, i) => i);
+  rects.forEach(([x, y, w, d], i) => rects.forEach(([X, Y, W, D], j) => { for (const v of [0, 1]) {      // v: piece j is behind piece i, else to its right
+    if (Math.abs(v ? y + d - Y : x + w - X) > 1e-6) continue; const lo = v ? Math.max(x, X) : Math.max(y, Y), hi = v ? Math.min(x + w, X + W) : Math.min(y + d, Y + D), E = hi - lo; if (E < 2 * a) continue;
+    const c = E < 56 ? 1 : Math.max(2, Math.round(E / 70)); for (let q = 0; q < c; q++) { const at = lo + (q + 0.5) * E / c, line = v ? Y : X;
+      const box = s => v ? [at - a, s ? line : line - b, at + a, s ? line + b : line] : [s ? line : line - b, at - a, s ? line + b : line, at + a];
+      const free = (k, r) => { const [p, o, s, t] = rects[k]; return r[0] >= p - 1e-6 && r[1] >= o - 1e-6 && r[2] <= p + s + 1e-6 && r[3] <= o + t + 1e-6 && !used[k].some(u => r[0] < u[2] && u[0] < r[2] && r[1] < u[3] && u[1] < r[3]); };
+      if (!free(i, box(0)) || !free(j, box(1))) continue; used[i].push(box(0)); used[j].push(box(1)); n++; const g = group[j]; group = group.map(v => v === g ? group[i] : v); own[i].push(v ? [2, at - x] : [1, at - y]); own[j].push(v ? [0, at - X] : [3, at - Y]); } } }));
+  return { own, n, loose: rects.length - Math.max(...group.map(g => group.filter(v => v === g).length)) };   // loose: pieces no key ties to the rest, on a print too small for them
+}
+function snapSlab(w, d, pockets) {     // the lowest layer of a piece, w x d mm, with its pockets
+  const { neck, end, hook, ramp, reach, lead, lip, lipz, depth } = SNAP, side = [[1, 0, 0, 0], [0, 1, w, 0], [-1, 0, w, d], [0, -1, 0, d]];   // each side's direction and first corner
+  const ring = c => side.flatMap(([dx, dy, x, y], s) => { const len = s % 2 ? d : w, P = (t, q) => [x + dx * t - dy * q, y + dy * t + dx * q];
+    return [P(0, 0), ...pockets.filter(p => p[0] === s).map(p => s > 1 ? len - p[1] : p[1]).sort((a, b) => a - b).flatMap(t => [P(t - neck / 2 - c, 0), P(t - neck / 2 - c, hook), P(t - end / 2 - c, hook + ramp), P(t - end / 2 - c, reach + c), P(t + end / 2 + c, reach + c), P(t + end / 2 + c, hook + ramp), P(t + neck / 2 + c, hook), P(t + neck / 2 + c, 0)])]; });
+  return loft([ring(lead), ring(0), ring(0), ring(lip), ring(lip)], [0, lead, lipz, lipz + 0.1, depth]);
+}
+// ---------- other things to make of a hole ----------
+function level(h) {                // the ground as a level picture: only its coloured cells are kept
+  const { SH, terrain, isObj } = HV(); return { ...h, S: Array.from(h.S, s => SH[s] ? 1 : 0), H: Array.from(h.H, () => 2), O: Array.from(h.O, c => !isObj(c) && terrain(c)[1] && terrain(c)[2] !== "spikes" ? c : 0) };
+}
+function cupCell(h, even) {        // where a ball's cup goes: the level cell of the enemy farthest from the tee, else the farthest plain one
+  const { isObj, object, terrain } = HV(), tee = Math.max(0, h.O.findIndex(c => c === 12 || c === 13)), far = i => Math.hypot(i % h.w - tee % h.w, Math.floor(i / h.w) - Math.floor(tee / h.w)), pick = ok => Array.from(h.O, (c, i) => i).filter(i => i !== tee && even(i) && ok(h.O[i])).sort((a, b) => far(b) - far(a))[0];
+  const at = pick(c => c === 8) ?? pick(c => isObj(c) && /enemy|Cappy/.test(object(c)[0])) ?? pick(c => !isObj(c) && !terrain(c)[1] && !terrain(c)[2]) ?? pick(() => true); if (at == null) throw new Error("this hole has no level square for a cup"); return at;
+}
+const SHEET = 1.6, EDGE = 1.2;     // press-in colours, mm: how thick a light sheet is, and how wide the bars round its windows
+function peg(m, k, deep) {         // a marker that stands in a pit by its own foot, in mm from the ground up: { cell, r: the foot's radius, prof }
+  const top = m.raw.map(([r, v]) => [r * k, v * k]), disc = m.raw[1][1] === -0.1, i = disc ? 2 : top.findIndex(p => p[0] > 0.15 * k), [a, b] = [top[i - 1], top[i]], r = disc ? top[1][0] : 0.15 * k;
+  const foot = [[0, -deep], [r - 0.3, -deep], [r, 0.3 - deep]]; return { cell: m.cell, r, prof: [...foot, ...disc ? [] : [[r, a[1] + (b[1] - a[1]) * (r - a[0]) / (b[0] - a[0])]], ...top.slice(i)] };
+}
+// the light sheets over `cells`, one for each patch of the same height: [{ cells, tris }], in mm, lying on 0. Each light square is whole, each dark one a
+// window with bars round it; the outline is `gap` smaller than the patch. Corners carry a 1 to tell them from the rails' own
+function sheetsOf(h, cells, k, gap) {
+  const left = new Set(cells), out = [], e = EDGE / k, at = i => Math.floor(i / 3) / 2 + [0, e, 0.5 - e][i % 3];
+  while (left.size) { const first = left.values().next().value, own = new Set([first]); left.delete(first);
+    for (const i of own) for (const d of [1, -1, h.w, -h.w]) if (left.has(i + d) && (Math.abs(d) > 1 || Math.floor((i + d) / h.w) === Math.floor(i / h.w)) && h.H[i + d] === h.H[i]) { left.delete(i + d); own.add(i + d); }
+    const has = (x, y) => x >= 0 && x < h.w && own.has(y * h.w + x), full = (i, j) => has(Math.floor(i / 6), Math.floor(j / 6)) && !(i % 3 === 1 && j % 3 === 1 && (Math.floor(i / 3) + Math.floor(j / 3)) % 2), memo = new Map(), tris = [];
+    const P = (i, j, z) => { const key = i * 4096 + j; if (!memo.has(key)) { const [a, b, c, d] = [[0, 0], [1, 0], [0, 1], [1, 1]].map(([u, v]) => +has(Math.floor((i - 1 + u) / 6), Math.floor((j - 1 + v) / 6))); memo.set(key, [at(i) * k + gap * Math.sign(b + d - a - c), at(j) * k + gap * Math.sign(c + d - a - b)]); } return [...memo.get(key), z, 1]; };
+    for (const n of own) for (let j = Math.floor(n / h.w) * 6, J = j + 6; j < J; j++) for (let i = n % h.w * 6, I = i + 6; i < I; i++) { if (!full(i, j)) continue; const q = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]], T = q.map(c => P(...c, SHEET)), B = q.map(c => P(...c, 0));
+      tris.push([T[0], T[1], T[2]], [T[0], T[2], T[3]], [B[0], B[2], B[1]], [B[0], B[3], B[2]]); [[0, -1], [1, 0], [0, 1], [-1, 0]].forEach(([dx, dy], s) => { if (!full(i + dx, j + dy)) { const t = (s + 1) % 4; tris.push([B[s], B[t], T[t]], [B[s], T[t], T[s]]); } }); }
+    out.push({ cells: [...own], tris }); }
+  return out;
+}
+/* A hole made ready to print. Options:
+     mm: its longest side, or cell: one cell, in mm     hz: how tall a step is (HZ)     base: the plate's thickness, mm
+     plate: false leaves out the cells without ground     marks: tee, trees, enemies...     details: arrows, rails, spikes
+     checks: every other square a little higher, to see them in one colour     path: a shot's passes, as dots on the ground
+     text: a nameplate along the front     bed: cut it into pieces no longer than this, mm (0: one piece)
+     snap: pockets for keys (SNAP) where it is cut, and the keys, their arms bent `grip` mm once in; a course is then cut between its holes first
+     cup: a round cup in place of the enemy farthest from the tee, for a ball of 0.72 of a square; no tee, no other cup
+     rim: { t, h }: a wall t mm thick round the ground, h mm over its edge     flat: the hole as a level picture, on a square plate
+     loop: an eye for a key ring     magnet: a slot under it for a round magnet of 10 x 2 mm
+     press: colours without a colour printer: a dark base, light sheets for its level ground, and what stands on it, each printed alone; the number is the gap, mm
+     colours: 0 for one part, 4 for four (walls, light, dark, the rest), 99 for each its own: a thin coloured skin over
+       the walls' colour, so a printer changes filament near the surface only */
+function print(h, { mm = 150, cell = 0, hz = HZ.look, base = 3, plate = true, marks = true, details = true, checks = false, path = null, text = "", bed = 0, colours = 0, snap = false, grip = SNAP.grip, cup = false, rim = null, flat = false, loop = false, magnet = false, press = null } = {}) {
+  if (snap) { plate = true; base = Math.max(base, SNAP.depth + 1); }
+  if (press != null) { colours = 0; checks = false; plate = true; } if (flat) h = level(h);
+  const { SH, zAt, terrain, isObj, cellTris, decalPolys, RAIL } = HV(), f = frame(h), pal = { ...PAL, ...h.pal }; if (flat) { const m = Math.max(f.W, f.D); f.x0 -= m - f.W >> 1; f.y0 -= m - f.D >> 1; f.W = f.D = m; }
+  const k = cell || (mm - (rim ? 2 * rim.t : 0)) / Math.max(f.W, f.D), step = hz * k;   // step: mm a height step
+  const low = f.lo - (flat ? 0 : 0.5), even = i => { const c = SH[h.S[i]]; return c && [[0, 0], [1, 0], [0, 1], [1, 1], [0.5, 0.5]].every(([u, v]) => zAt(c, h.H[i], u, v) === zAt(c, h.H[i], 0, 0)); }, zOf = i => zAt(SH[h.S[i]], h.H[i], 0, 0);
+  const pits = new Map(), under = snap ? SNAP.depth + 0.8 : 1.2, sheet = new Set();   // pits: cell -> [its radius, its depth], mm; sheet: the cells a light sheet lies on
+  if (cup) { const at = cupCell(h, even), O = Array.from(h.O, c => c === 8 || c === 12 || c === 13 ? 0 : c); O[at] = 0; h = { ...h, O }; pits.set(at, [0.46 * k, 0.68 * k]); }
+  const pegs = press != null && marks ? markers(h, hz).filter(m => even(m.cell)).map(m => peg(m, k, 3)) : [];
+  if (press != null) { for (const m of pegs) pits.set(m.cell, [m.r + press, 3.2]);
+    h.O.forEach((c, i) => { if (SH[h.S[i]] && !pits.has(i) && even(i) && (isObj(c) ? !marks : !terrain(c)[1] && !["tee", "cup", "post", "spikes"].includes(terrain(c)[2]))) sheet.add(i); });
+    for (const i of [...sheet]) if (![1, -1, h.w, -h.w].some(d => sheet.has(i + d) && (Math.abs(d) > 1 || Math.floor((i + d) / h.w) === Math.floor(i / h.w)) && h.H[i + d] === h.H[i])) sheet.delete(i); }   // no sheet for a single square
+  for (const [i, [, deep]] of pits) base = Math.max(base, deep + under - (zOf(i) - low) * step); if (sheet.size) base = Math.max(base, SHEET + under - 0.5 * step);
+  h = { ...h, pits }; const lain = sheet.size ? { ...h, H: Array.from(h.H, (z, i) => sheet.has(i) ? z - SHEET / step : z) } : h;   // the ground a sheet lies on is lower by its thickness
+  const floor = low - base / step, skin = colours ? 0.8 / step : 0, up = 0.4 / step;
+  const per = bed ? Math.floor((bed - (rim ? 2 * rim.t : 0)) / k + 1e-9) : 1e9; if (per < 1) throw new Error(`a single cell (${k.toFixed(0)} mm) is longer than the bed`);
+  const cuts = (n, at = []) => { const m = [0, ...at, n], out = [0]; for (let q = 0; q + 1 < m.length; q++) { const l = m[q + 1] - m[q], c = Math.ceil(l / per); for (let i = 1; i <= c; i++) out.push(m[q] + Math.round(i * l / c)); } return out; };
+  const tiles = snap && h.parts, firsts = tiles ? tiles.filter(q => !q.x) : [], lines = firsts.slice(1).map((q, i) => Math.max(...tiles.slice(tiles.indexOf(firsts[i]), tiles.indexOf(q)).map(r => r.y + r.d)) + 1);   // between two rows of holes, and between two holes of a row
+  const spots = [], cy = cuts(f.D, lines); for (let j = 0; j + 1 < cy.length; j++) { const row = lines.filter(v => v <= cy[j]).length, a = tiles ? tiles.indexOf(firsts[row]) : 0, own = tiles ? tiles.slice(a, row + 1 < firsts.length ? tiles.indexOf(firsts[row + 1]) : tiles.length) : [], cx = cuts(tiles ? own.at(-1).x + own.at(-1).w : f.W, own.slice(1).map(q => q.x - 1));   // a row of holes ends with its last one
+    for (let i = 0; i + 1 < cx.length; i++) spots.push({ i, j, X: f.x0 + cx[i], Y: f.y0 + cy[j], W: cx[i + 1] - cx[i], D: cy[j + 1] - cy[j], hole: own.filter(q => q.x - 1 <= cx[i]).at(-1) }); }
+  const pegged = new Set(pegs.map(m => m.cell)), things = marks ? markers(h, hz).filter(m => !pegged.has(m.cell) && !pits.has(m.cell)) : [], pieces = [], name = lettersOf(text), split = spots.length > 1; let cm3 = 0, hidden = 0;   // hidden: the area of the faces inside, where two blocks of a piece meet, mm2
+  const rest = !h.parts && h.O.some((c, i) => c >= 0x60 && c < 0x70 && SH[h.S[i]]) ? terrain(0x60)[1] : "#ffc52e";   // of four colours, the last: blue on a hole with water
+  const dot = Math.max(0.08, 0.5 / k); if (path) { let was = null; for (const s of path) { const z = s.air ? null : heightAt(h, s.x, s.y); if (z == null || was && Math.hypot(s.x - was.x, s.y - was.y) < 0.35) continue; was = s;
+    things.push({ cell: Math.floor(s.y) * h.w + Math.floor(s.x), label: "Shot", col: "#e8283c", tris: lathe(disc(dot, -0.1, Math.max(0.07, 0.8 / k)), s.x, s.y, z * hz, 8), x: s.x, y: s.y }); } }
+  const piece = (title, at, grid = [0, 0], more = null) => {   // gathers triangles by colour; add() takes them in cells and steps, addMm() in mm
+    const by = new Map(), addMm = (what, col, tris) => { if (!tris.length) return; if (press != null) { if (!more || !more.placed) [what, col] = ["base", pal.a]; } else if (!colours) [what, col] = ["hole", "#d4d2cc"]; else if (colours < 99 && !["walls", "light squares", "dark squares"].includes(what)) [what, col] = ["the rest", rest];
+      if (!by.has(col)) by.set(col, { name: what, col, out: [] }); const o = by.get(col).out; for (const t of tris) for (const p of t) o.push(p[0], p[1], p[2]); };
+    return { title, addMm, add: (what, col, tris) => addMm(what, col, tris.map(t => t.map(p => [(p[0] - at[0]) * k, (p[1] - at[1]) * k, (p[2] - floor) * step]))),
+      done() { if (!by.size) return; const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (const { out } of by.values()) for (let c = 0; c < 3; c++) { let a = lo[c], b = hi[c]; for (let i = c; i < out.length; i += 3) { const v = out[i]; if (v < a) a = v; if (v > b) b = v; } lo[c] = a; hi[c] = b; }
+        const used = {}, parts = [...by.values()].map(({ name, col, out }) => ({ name: (used[name] = (used[name] || 0) + 1) > 1 ? `${name} ${used[name]}` : name, col, tris: new Float32Array(out) })); for (const { tris: t } of parts) for (let i = 0; i < t.length; i++) t[i] -= lo[i % 3];
+        for (const { tris: t } of parts) for (let i = 0; i < t.length; i += 9) cm3 += (t[i] * (t[i + 4] * t[i + 8] - t[i + 5] * t[i + 7]) - t[i + 1] * (t[i + 3] * t[i + 8] - t[i + 5] * t[i + 6]) + t[i + 2] * (t[i + 3] * t[i + 7] - t[i + 4] * t[i + 6])) / 6000;
+        pieces.push({ name: title, grid, at: [at[0] + lo[0] / k, at[1] + lo[1] / k], from: at, size: hi.map((v, i) => v - lo[i]), parts, ...more }); } };
+  };
+  const w0 = f.W * k, taken = new Set(things.filter(m => m.x == null).map(m => m.cell)), front = plate && !split && !(bed && f.D * k + SIGN > bed) && w0 > name.length * 3 + 4;   // the nameplate joins the plate if it fits there with letters of 3.5 mm or more, else it is a piece of its own
+  const keys = snap && split ? snapPlaces(spots.map(q => [q.X * k, q.Y * k, q.W * k, q.D * k])) : null, slot = magnet && !split && Math.min(f.W, f.D) * k >= 14, sink = keys ? (SNAP.depth - 0.05) / step : slot ? 2.15 / step : 0;   // the ground stands 0.05 mm deep in the layer with the pockets
+  const wallOf = mine => {           // the rim's blocks that stand on one piece: outside the plate they start on the bed, else on the plate
+    const g = ground(h), inside = (x, y) => flat ? x >= f.x0 && y >= f.y0 && x < f.x0 + f.W && y < f.y0 + f.D : !!g(x, y), z = (x, y, u, v) => g(x, y) ? zAt(g(x, y), h.H[y * h.w + x], u, v) : low, t = flat ? rim.t / k : Math.min(rim.t / k, 0.4), out = [];
+    const put = (pts, x, y, side) => { const cx = Math.min(f.x0 + f.W - 1, Math.max(f.x0, x)), cy = Math.min(f.y0 + f.D - 1, Math.max(f.y0, y)); if (!mine(cx, cy)) return; const from = cx === x && cy === y ? low - 0.3 / step : floor; out.push(...prism(pts, -1, rim.h / step, from)); if (side) hidden += k * step * ((pts[0][2] + pts[1][2]) / 2 - from); };   // half a square long, two faces
+    for (let y = f.y0; y < f.y0 + f.D; y++) for (let x = f.x0; x < f.x0 + f.W; x++) if (inside(x, y)) {
+      for (const [dx, dy, a, b] of [[0, -1, [0, 0], [1, 0]], [1, 0, [1, 0], [1, 1]], [0, 1, [1, 1], [0, 1]], [-1, 0, [0, 1], [0, 0]]]) { if (inside(x + dx, y + dy)) continue;
+        for (const s of [0, 0.5]) { const [p, q] = [s, s + 0.5].map(e => [0, 1].map(c => a[c] + (b[c] - a[c]) * e)), P = ([u, v], o) => [x + u + dx * o, y + v + dy * o, z(x, y, u, v)]; put([P(p, 0), P(q, 0), P(q, t), P(p, t)], x + dx, y + dy, true); } }
+      for (const [dx, dy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) if (!inside(x + dx, y) && !inside(x, y + dy) && !inside(x + dx, y + dy)) { const u = (dx + 1) / 2, v = (dy + 1) / 2, h0 = z(x, y, u, v);
+        put([[0, 0], [t, 0], [t, t], [0, t]].map(([a, b]) => [x + u + dx * a, y + v + dy * b, h0]), x + dx, y + dy); } }
+    return merged(out); };
+  spots.forEach(({ i, j, X, Y, W, D, hole }, spot) => {
+    const mates = spots.filter(q => q.hole === hole), p = piece(hole ? `hole ${hole.n}` + (mates.length > 1 ? ` piece ${mates.indexOf(spots[spot]) + 1}` : "") : split ? `row ${j + 1} piece ${i + 1}` : "hole", [X, Y], [i, j]), tiles = new Map();
+    if (keys) p.addMm("walls", pal.wall, snapSlab(W * k, D * k, keys.own[spot])); else if (slot) p.addMm("walls", pal.wall, holed([0, 0, W * k, D * k], 5.2, 2.2)); if (sink) hidden += 2 * W * D * k * k;
+    const mine = (x, y) => x >= X && x < X + W && y >= Y && y < Y + D, up2 = z => (z - floor) * step;
+    for (const [n, [r, deep]] of pits) { const x = n % h.w, y = Math.floor(n / h.w), top = up2(zOf(n)); if (mine(x, y)) { p.addMm("walls", pal.wall, pit([(x - X) * k, (y - Y) * k, (x + 1 - X) * k, (y + 1 - Y) * k], r, sink * step, top, top - deep)); hidden += 8 * k * (top - sink * step); } }
+    if (rim) p.add("walls", pal.wall, wallOf(mine));
+    if (loop && !split) { const as = turns(0, 0), at = [6.2, -4], R = (r, z) => circle(as, ...at, r, z); p.addMm("walls", pal.wall, tube([R(6.2, 0), R(6.2, base), R(2.6, base), R(2.6, 0)])); }
+    p.add("walls", pal.wall, body(lain, [X, Y, W, D], floor + sink, plate ? low : null, skin).map(t => t.map(q => [q[0] + X, q[1] + Y, q[2]])));
+    const lay = (what, col, pts, a, b) => { if (!tiles.has(col)) tiles.set(col, [what, []]); tiles.get(col)[1].push(...prism(pts, a, b)); }, extra = [], rails = [];
+    const railed = (n, x, y, rail) => { const z = zOf(n) - SHEET / step, a = (EDGE + press) / k; for (const [u, v] of [[0.5, 0], [0, 0.5]]) extra.push(["base", pal.a, prism([[a, a], [0.5 - a, a], [0.5 - a, 0.5 - a], [a, 0.5 - a]].map(([s, t]) => [x + u + s, y + v + t, z]), -0.3 / step, (SHEET - (rail ? 0.4 : 0)) / step)]); };   // the dark squares that fill the sheet's windows, a little lower under a rail
+    for (let y = Y; y < Y + D; y++) for (let x = X; x < X + W; x++) {
+      const n = y * h.w + x, c = SH[h.S[n]], code = h.O[n]; if (!c) continue;
+      if (pits.has(n)) continue; const [what, tcol, decal] = isObj(code) ? terrain(0) : terrain(code), M = ([u, v]) => [x + u, y + v, zAt(c, h.H[n], u, v)];
+      for (const { t, check } of cellTris(c)) { const odd = check % 2, high = checks && odd && !tcol && !taken.has(n);   // water, sand and the like stay smooth, and so does the ground under a marker
+        if (colours) lay(...tcol ? [what.replace(/ (down|up)-.*/, ""), tcol] : odd ? ["dark squares", pal.a] : ["light squares", pal.b], t.map(M), -skin, high ? up : 0);
+        else if (high) lay("squares", "", t.map(M), -0.1 / hz, up); }
+      if (sheet.has(n)) railed(n, x, y, decal === "rail" && details);
+      if (!details) continue;
+      if (decal === "spikes") for (const q of [[0.25, 0.25], [0.75, 0.25], [0.25, 0.75], [0.75, 0.75]]) { const s = M(q); extra.push(["spikes", "#e84040", lathe([[0, -0.1], [0.16, -0.1], [0.16, 0.02], [0, 0.32]], s[0], s[1], s[2] * hz, 8).map(t => t.map(p => [p[0], p[1], p[2] / hz]))]); }
+      else if (press == null) for (const [pts, fill] of decalPolys(decal, code)) extra.push([...colours === 4 && tcol ? ["dark squares", pal.a] : [decal === "jump" ? "jump strips" : "arrows", fill], prism(pts.map(M), -0.1 / hz, 0.6 / step)]);
+      if (decal === "rail") { const [a, b, s, e] = RAIL[code - 0x28], l = Math.hypot(s - a, e - b), w = Math.max(0.05, 0.42 / k), dx = (e - b) / l * w, dy = -(s - a) / l * w, z0 = M([a, b])[2], z1 = M([s, e])[2];   // at least two 0.4 mm lines wide
+        (sheet.has(n) ? rails : extra).push(["guard rails", "#2ec040", prism([[a + dx, b + dy, z0], [s + dx, e + dy, z1], [s - dx, e - dy, z1], [a - dx, b - dy, z0]].map(([u, v, z]) => [x + Math.min(1, Math.max(0, u)), y + Math.min(1, Math.max(0, v)), z]), sheet.has(n) ? -0.2 / step : -0.1 / hz, 0.2 / hz), n]); }
+    }
+    for (const [col, [what, t]] of tiles) p.add(what, col, merged(t));
+    for (const e of extra) p.add(...e);
+    for (const m of things) { const x = m.cell % h.w, y = Math.floor(m.cell / h.w); if (x >= X && x < X + W && y >= Y && y < Y + D && !(m.x - dot < X || m.x + dot > X + W || m.y - dot < Y || m.y + dot > Y + D)) p.add(m.col === "#ff8a2a" ? "enemies" : m.label ? m.label.toLowerCase() : "markers", m.col, m.tris.map(t => t.map(q => [q[0], q[1], q[2] / hz]))); }
+    if (name && front) { const s = sign(name, w0, SIGN + 0.6, base), down = t => t.map(q => [q[0], q[1] - SIGN, q[2]]); p.addMm("walls", pal.wall, s.block.map(down)); p.addMm("light squares", pal.b, s.letters.map(down)); }
+    p.done();
+    if (press == null) return;
+    const pre = split ? p.title + " " : "", put = (name, col, all) => { if (!all.length) return; const lie = [], stand = []; for (const [a, b] of all) { lie.push(...a); stand.push(...b); }   // lie: as it prints; stand: where it goes
+      const q = piece(pre + name, [X, Y], [i, j], { side: true, placed: { col, tris: new Float32Array(stand.flat(2)) } }); q.addMm(name, col, lie); q.done(); };
+    put("light sheets", pal.b, sheetsOf(h, [...sheet].filter(n => mine(n % h.w, Math.floor(n / h.w))), k, press).map(({ cells, tris }) => { const top = up2(zOf(cells[0])), own = new Set(cells);
+      const all = [...tris, ...rails.filter(r => own.has(r[3])).flatMap(r => r[2].map(t => t.map(q => [(q[0] - X) * k, (q[1] - Y) * k, up2(q[2]) - top + SHEET])))].map(t => t.map(q => q[3] ? [q[0] - X * k, q[1] - Y * k, q[2]] : q));
+      return [all, all.map(t => t.map(q => [q[0], q[1], q[2] + top - SHEET]))]; }));
+    const own = pegs.filter(m => mine(m.cell % h.w, Math.floor(m.cell / h.w))), s = 0.8 * k + 3, per = Math.max(1, Math.floor(Math.min(bed || 200, W * k) / s));
+    put("trees and enemies", "#ffc52e", own.map((m, n) => { const x = m.cell % h.w - X, y = Math.floor(m.cell / h.w) - Y; return [lathe(m.prof, (n % per + 0.5) * s, (Math.floor(n / per) + 0.5) * s, 3), lathe(m.prof, (x + 0.5) * k, (y + 0.5) * k, up2(zOf(m.cell)))]; }));
+  });
+  if (name && !front) { const w = Math.min(bed || 1e9, name.length * 6 + 5), s = sign(name, w, SIGN, base), p = piece("nameplate", [f.x0 + (f.W - w / k) / 2, f.y0 - 1 - SIGN / k], [0, 0], { side: true }); p.addMm("walls", pal.wall, s.block); p.addMm("light squares", pal.b, s.letters); p.done(); }
+  if (keys && keys.n) { const l = 2 * SNAP.reach + 2, w = SNAP.end + 2, per = Math.max(1, Math.floor(Math.min(bed || 200, f.W * k) / l)), most = per * Math.max(1, Math.floor((bed || 1e9) / w));   // no sheet of them longer than the bed
+    for (let from = 0; from < keys.n; from += most) { const n = Math.min(most, keys.n - from), p = piece(from ? `clips ${from / most + 1}` : "clips", [f.x0, f.y0 - 2 - (SIGN + (from + n) / per * w) / k], [0, 0], { side: true });
+    p.addMm("walls", pal.wall, Array.from({ length: n }, (_, i) => snapKey(grip).map(t => t.map(q => [q[0] + (i % per + 0.5) * l, q[1] + (Math.floor(i / per) + 0.5) * w, q[2]]))).flat()); p.done(); } }
+  return { k, cm3, floor: floor * hz, keys: keys ? keys.n : 0, loose: keys ? keys.loose : 0, hidden, sheets: sheet.size, bare: magnet && !slot ? "magnet" : loop && split ? "eye" : "", pieces: slots(pieces) };
+}
+// what a print takes: { g: grams of PLA, min: minutes on a fast printer }, with two walls and 15% inside, from its volume and outer surface. Fitted to
+// Bambu Studio's figures for an X1 Carbon at 0.2 mm (tools/hole3d_check.mjs has them): the grams within 3%, the time within 8%. Colour changes come on top.
+function estimate(h, o, plates = 1) {
+  const p = print(h, { ...o, colours: 0, checks: false }); let v = 0, a = -p.hidden / 100;
+  for (const q of p.pieces) for (const { tris: t } of q.parts) for (let i = 0; i < t.length; i += 9) { const c = cross3([t[i + 3] - t[i], t[i + 4] - t[i + 1], t[i + 5] - t[i + 2]], [t[i + 6] - t[i], t[i + 7] - t[i + 1], t[i + 8] - t[i + 2]]); a += Math.hypot(...c) / 200; v += (t[i] * c[0] + t[i + 1] * c[1] + t[i + 2] * c[2]) / 6000; }
+  const shell = Math.min(v, a * 0.085), g = 1.26 * (shell + 0.15 * (v - shell)); return { g, min: o.checks || o.press ? 8.6 * plates + 0.574 * g + 0.125 * a : 13 * plates + g };   // the edges of all those raised squares take time
+}
+const joined = piece => { const n = piece.parts.reduce((s, p) => s + p.tris.length, 0), out = new Float32Array(n); let at = 0; for (const p of piece.parts) { out.set(p.tris, at); at += p.tris.length; } return out; };
+// a filament for each colour, the same one in every piece: walls 1, light squares 2, dark squares 3, then the others as they come
+function slots(pieces) {
+  const parts = pieces.flatMap(q => q.parts), cols = ["walls", "light squares", "dark squares"].map(n => (parts.find(r => r.name === n) || {}).col); for (const r of parts) if (!cols.includes(r.col)) cols.push(r.col);
+  for (const r of parts) r.slot = cols.indexOf(r.col) + 1; return pieces;
+}
+// a piece as the files of a 3MF: one object made of a part for each colour, with the colours as materials
+function threemf(piece, title) {
+  const esc = v => String(v).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), enc = v => new TextEncoder().encode(`<?xml version="1.0" encoding="UTF-8"?>\n` + v), P = piece.parts, n = P.length + 2;
+  const mesh = t => { const ids = new Map(), v = [], f = []; for (let i = 0; i < t.length; i += 9) { const c = [0, 3, 6].map(j => { const k = `x="${+t[i + j].toFixed(4)}" y="${+t[i + j + 1].toFixed(4)}" z="${+t[i + j + 2].toFixed(4)}"`; let q = ids.get(k); if (q == null) { ids.set(k, q = ids.size); v.push(`<vertex ${k}/>`); } return q; });
+    if (c[0] !== c[1] && c[1] !== c[2] && c[0] !== c[2]) f.push(`<triangle v1="${c[0]}" v2="${c[1]}" v3="${c[2]}"/>`); } return `<mesh><vertices>${v.join("")}</vertices><triangles>${f.join("")}</triangles></mesh>`; };
+  return [["[Content_Types].xml", enc(`<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>`)],
+    ["_rels/.rels", enc(`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>`)],
+    ["3D/3dmodel.model", enc(`<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Title">${esc(title)}</metadata><resources>`
+      + `<basematerials id="1">${P.map(p => `<base name="${esc(p.name)}" displaycolor="${p.col.toUpperCase()}FF"/>`).join("")}</basematerials>`
+      + P.map((p, i) => `<object id="${i + 2}" type="model" name="${esc(p.name)}" pid="1" pindex="${i}">${mesh(p.tris)}</object>`).join("")
+      + `<object id="${n}" type="model" name="${esc(title)}"><components>${P.map((_, i) => `<component objectid="${i + 2}"/>`).join("")}</components></object></resources><build><item objectid="${n}"/></build></model>`)],
+    ["Metadata/model_settings.config", enc(`<config><object id="${n}"><metadata key="name" value="${esc(title)}"/><metadata key="extruder" value="1"/>${P.map((p, i) => `<part id="${i + 2}" subtype="normal_part"><metadata key="name" value="${esc(p.name)}"/><metadata key="extruder" value="${p.slot}"/></part>`).join("")}</object></config>`)]];   // which filament prints which part, as Bambu Studio and OrcaSlicer write it
+}
+// the pieces laid out on as many beds [w, d] (mm) as they need, in rows, 3 mm in from the edge and 4 mm apart; a slicer may pack them tighter
+function plates(p, [w, d]) {
+  const at = [], beds = [], rows = [], own = [], apart = p.pieces.some(q => q.placed), of = q => apart ? q.parts[0].col : "";   // rows: a bed's rows of pieces [bed, y, depth, how far it is filled]; own: a bed's colour, when each is printed alone
+  p.pieces.map((q, i) => [q, i]).sort((a, b) => b[0].size[1] - a[0].size[1]).forEach(([q, i]) => {
+    const [W, D] = q.size, c = of(q); let r = rows.find(r => own[r[0]] === c && D <= r[2] && r[3] + W <= w - 3);
+    if (!r) { let b = beds.findIndex((y, n) => own[n] === c && y + D <= d - 3); if (b < 0) { b = beds.push(3) - 1; own.push(c); } rows.push(r = [b, beds[b], D, 3]); beds[b] += D + 4; }
+    at[i] = [r[0], r[3], r[1]]; r[3] += W + 4; });
+  const across = Math.ceil(Math.sqrt(beds.length)), corner = beds.map((_, b) => [(b % across) * (w + 25), -Math.floor(b / across) * (d + 25)]);
+  const mid = beds.map((y, b) => [(w - 1 - Math.max(...rows.filter(r => r[0] === b).map(r => r[3]))) / 2 + 1, (d - 1 - y) / 2 + 1].map(v => Math.max(0, v)));   // each bed's pieces in its middle
+  return { beds: corner, at: at.map(([b, x, y]) => [corner[b][0] + mid[b][0] + x, corner[b][1] + mid[b][1] + y]) };
+}
+function printMesh(p, bed) {       // the pieces as the view draws them: put together, with a gap where they are cut, or on beds [w, d] mm
+  const lay = bed && plates(p, bed), extra = [], [w, d] = bed || [];
+  if (lay) for (const [x, y] of lay.beds) { const slab = (x0, y0, x1, y1, a, b, col) => prism([[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(q => [q[0] / p.k, q[1] / p.k, 0]), a / p.k, b / p.k).forEach(t => extra.push([t, rgb(col)]));
+    slab(x, y, x + w, y + d, -4, -0.6, "#34323c"); for (let g = 0; g <= w; g += 20) slab(x + g - 0.3, y, x + g + 0.3, y + d, -0.7, -0.3, "#6a6676"); for (let g = 0; g <= d; g += 20) slab(x, y + g - 0.3, x + w, y + g + 0.3, -0.7, -0.3, "#6a6676"); }   // lines 2 cm apart
+  const shown = lay ? p.pieces : p.pieces.filter(q => !/^clips/.test(q.name)), of = q => !lay && q.placed ? [q.placed] : q.parts, n = shown.reduce((s, q) => s + of(q).reduce((a, r) => a + r.tris.length / 3, 0), 0) + extra.length * 3, data = new Float32Array(n * STEP), box = [1e9, 1e9, 0, -1e9, -1e9, 0]; let o = 0;
+  box[2] = box[5] = p.floor; const grow = (X, Y, W, D) => { box[0] = Math.min(box[0], X); box[1] = Math.min(box[1], Y); box[3] = Math.max(box[3], X + W); box[4] = Math.max(box[4], Y + D); };
+  if (lay) for (const [x, y] of lay.beds) grow(x / p.k, y / p.k, w / p.k, d / p.k);
+  for (const [t, c] of extra) { const N = normal(t.flat()); for (const q of t) { data.set([q[0], q[1], p.floor + q[2], ...c, ...N, 0, 0], o); o += STEP; } }
+  shown.forEach((q, i) => { const [X, Y] = lay ? lay.at[i].map(v => v / p.k) : (q.placed ? q.from : q.at).map((v, c) => v + q.grid[c] * 0.8);
+    grow(X, Y, q.size[0] / p.k, q.size[1] / p.k); box[5] = Math.max(box[5], p.floor + q.size[2] / p.k);
+    for (const { col, tris } of of(q)) { const c = rgb(col); for (let i = 0; i < tris.length; i += 9) { const N = normal(tris.subarray(i, i + 9)); for (let j = 0; j < 9; j += 3) { data.set([X + tris[i + j] / p.k, Y + tris[i + j + 1] / p.k, p.floor + tris[i + j + 2] / p.k, ...c, ...N, 0, 0], o); o += STEP; } } } });
+  return { data, land: n, pick: [], marks: [], box };
 }
 function stl(tris, name = "hole") {
   const n = tris.length / 9, buf = new Uint8Array(84 + n * 50), dv = new DataView(buf.buffer);
@@ -310,12 +561,15 @@ function view(cv, over) {
     const f = bufs[name]; if (!f) return; feed(name);
     gl.uniformMatrix4fv(U[0], false, V); gl.uniformMatrix4fv(U[1], false, M); gl.uniform4f(U[2], lit, dim, alpha, simple ? 0 : 1); gl.drawArrays(gl.TRIANGLES, from, n == null ? f.n : Math.min(n, f.n));
   }
+  function setPrint(h, p, bed) {   // the print of hole h instead of the hole; bed: laid out on beds of this size
+    mesh = printMesh(p, bed); bursts = []; hole = h; tr = null; gone = new Map(); cup = null; load("hole", mesh.data); centre();
+  }
+  function centre() { const b = mesh.box; cam.at = [(b[0] + b[3]) / 2, (b[1] + b[4]) / 2, (b[2] + b[5]) / 2]; cam.zoom = 1; }
   function setHole(h, z, keep) {
     const m = meshes(h, z, !simple); mesh = m; bursts = []; hole = h; hz = z; tr = null; gone = new Map(); cup = null; if (!m) return; load("hole", m.data);
     if (!simple) { const { px, w, d } = bake(h, z); if (!light) { light = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, light); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); }
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, d, 0, gl.RGBA, gl.UNSIGNED_BYTE, px); }
-    const [x0, y0, z0, x1, y1, z1] = m.box;
-    if (!keep) { cam.at = [(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2]; cam.zoom = 1; }
+    if (!keep) centre();
   }
   function setPath(path, zk, aim, hits, opens) {   // hits: Map cell -> frame its enemy goes; opens: [cell, frame] of the cup that appears
     tr = path && hole ? track(hole, path, hz, zk, aim) : null; gone = tr && hits || new Map(); cup = null; bursts = []; if (!tr) return;
@@ -382,7 +636,7 @@ function view(cv, over) {
   const pan = (dx, dy) => { if (!last || !mesh) return; const s = 2 * last.tan * Math.hypot(...sub(last.eye, cam.at)) / cv.clientHeight, [x0, y0, z0, x1, y1, z1] = mesh.box, lo = [x0, y0, z0], hi = [x1, y1, z1];
     cam.at = cam.at.map((v, k) => Math.min(hi[k], Math.max(lo[k], v + (last.u[k] * dy - last.r[k] * dx) * s))); };
   init();
-  return { cam, get simple() { return simple; }, set simple(v) { simple = !!v; }, box: () => mesh && mesh.box, setHole, setPath, render, cellAt, project, orbit, pan, init, ball: () => lastBall, free() { const e = gl.getExtension("WEBGL_lose_context"); if (e) e.loseContext(); } };
+  return { cam, get simple() { return simple; }, set simple(v) { simple = !!v; }, box: () => mesh && mesh.box, setHole, setPrint, setPath, render, cellAt, project, orbit, pan, init, ball: () => lastBall, free() { const e = gl.getExtension("WEBGL_lose_context"); if (e) e.loseContext(); } };
 }
-window.Hole3D = { HZ, solid, stl, view, heightAt, track, BALL, meshes, bake };
+window.Hole3D = { HZ, SNAP, SHEET, EDGE, snapKey, snapPlaces, snapSlab, sheetsOf, print, estimate, plates, slots, joined, lettersOf, threemf, stl, view, heightAt, track, BALL, meshes, bake };
 })();

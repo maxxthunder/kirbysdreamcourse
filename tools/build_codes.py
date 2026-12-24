@@ -144,7 +144,7 @@ add("The ability roulette", "An enemy of type $57 starts a roulette; A stops it 
     "$828DD2 steps the ability every 3 frames with sound $43 (MIX); left alone it stops after 100 steps (300 frames). Table $82B6EB gives each enemy type its ability. The roulette is in the normal game; how it works is new. tools/tests/roulette.lua",
     H, "roulette.png")
 add("What each ability does", "Speeds, gravity, friction and timers of all ten, from the code, traced in Mesen", ALL, "new", "mesen",
-    "Fireball dashes at 8000 for 20 frames; Wheel holds 6000 with no friction; UFO holds 1800 on 615 frames of fuel; Hi-Jump relaunches at power 11A9; Stone and Needle stop the ball; Tornado lifts it at 3000 with gravity -32; Spark lowers friction by a sixth; Freeze leaves the physics alone. Tables $80DB6D (slope), $80DC1D (gravity), $80DC49 (friction), $80DD8B-$80DED1 (terrain ignored). Two slips: Needle in the air $82CACF writes the height to the wrong word, the UFO height test $82D257 reads $DA06 for $DA08. tools/tests/ab_phys.lua", H)
+    "Fireball dashes at 8000 for 20 frames; Wheel holds 6000 with no friction; UFO holds 1800 on 615 frames of fuel; Hi-Jump relaunches at power 11A9; Stone and Needle stop the ball; Tornado lifts it at 3000 with gravity -32; Spark lowers friction by a sixth; Freeze leaves the physics alone. Tables $80DB6D (slope), $80DC1D (gravity), $80DC49 (friction), $80DD8B-$80DED1 (terrain ignored). Two slips: Needle in the air $82CACF writes the height to the wrong word; the UFO height test $82D257 reads $DA06 for $DA08, which made no difference on the one ledge tried. tools/tests/ab_phys.lua", H)
 add("Random numbers", "One routine with a fixed seed; it steps only when called, and the roulette does not use it", ALL, "new", "mesen",
     "$8087DD (Japan $8087DF), seeded $79=$0701 $7B=$0001 at boot and reset, first values 00 70 44 F0. Most game frames make no call (tools/tests/rn_calls.lua); star bursts, the map, the 2P ORDER dice and which of Dedede's minions comes out use it, Dedede himself does not. Demos carry their own state. The roulette is a counter: the frame A is pressed decides it", H)
 add("Ability values $0C-$15", "Not abilities: Kirby stays plain and the HUD shows a Kirby face instead of an icon", ALL, "new", "mesen",
@@ -158,9 +158,36 @@ add("Copy protection, second check", "When Kirby rises onto the dance screen, a 
 add("Winning the King Dedede fight", "Dedede has 24 health; at 0 the next shot wins and the ending plays", ALL, "new", "mesen",
     "Health $ED2D set to 24 at $87E6B4; a hit takes $ED49 off ($878783); after each shot $87E7ED goes to the win $87E86D at 0 and $87E8B7 starts the ending. Health set to 0 in Mesen: the next shot won and the ending played to END (tools/tests/dedede.lua)",
     H, "dedede_win.png")
-add("What hurts King Dedede", "Only the ball coming down on him from the air; damage grows with height above the floor (0, 2, 4, 6 or 8)", ALL, "new", "mesen",
-    "$87EEEE checks the ball against a box round him every frame; damage from height ($87EF36, table $87EF88), halved if $EAB9 is set (not run). Ground shots did nothing; all 15 fly shots tried took 6, so four good fly shots win. tools/tests/sd_dd.lua, sd_ddfly.lua",
+add("The shot that never ends", "Course 4 hole 4, aim 79, power 59, a plain ground shot: Kirby bounces off one Gordo forever and the game is stuck", ALL, "new", "mesen",
+    "Still bouncing after 30,000 frames (over eight minutes) on the US cart, and after 9,000 on the European and Japanese ones; no life is lost and Start does not pause. L + R + Select + Start gets out, to the title. Found with 3.5 million random shots in the simulator (tools/odd_shots.mjs), run with tools/tests/bug_endless.lua", H, "endless_shot.png")
+add("A gold medal round on twelve courses", "Shot by shot in the hole viewer, abilities included: extra course 6 in 13 shots, three under gold", ["US"], "new", "mesen",
+    "Found by a search that runs the cart's own ability code, then each of the 16 rounds played in one go on the US cart: 12 gold, 4 silver, 242 shots. The ability in hand goes along to the next hole, which is what makes several of them possible. tools/fewest_shots.mjs, tools/gold_routes.mjs, tools/tests/route.lua", H)
+add("The endless ride with Spark", "Extra course 8 hole 8: seven shots from the tee, no code, and Kirby rolls through the same warp forever", ["US"], "new", "mesen",
+    "Aim, power, side spin, top spin: 157 50 1 4 fly / 147 24 0 6 / 331 62 6 6 with B after 115 frames / 176 14 1 6 fly / 176 62 6 6 / 0 30 6 3 fly / 2 51 2 6 with B after 2. Spark is on one of the hole's own enemies. Still going after 20,000 frames in Mesen (tools/tests/route.lua). With Parasol written into RAM, extra course 6 hole 8 has one that does not end either (20,000 frames in Mesen); no enemy there gives it. In the simulator the ride repeats exactly every 576 frames. L + R + Select + Start is the way out of the first endless shot; not tried here", H, "endless_spark.png")
+add("The fastest way round", "Every hole's quickest route in the hole viewer: all 16 courses in 42 minutes of rolling", ["US"], "new", "mesen",
+    "Frames the ball moves plus 131 before each further stroke, the soonest the next one started with A mashed. On 14 holes a stroke more than the fewest is quicker. A search, so not proven least. tools/route_kinds.mjs", H)
+add("Bumping swaps abilities", "Two players: touch the other ball with no ability in use, and the abilities in hand change places", ["US"], "new", "mesen",
+    "$82C3FB. A bump takes one tomato from the player hit, most abilities two, Spark none; a player still in Needle costs a rolling plain ball two (table $82C41E). Collisions logged in Mesen (tools/tests/bug_2p.lua)", H)
+add("A1A5-34B4", "Player 2's own colours while charging a shot under water", ["US", "EU"], "new", "mesen",
+    "84CB7A:C6. A ball lying in water is tinted purple for player 1 and green for player 2, but while the power gauge runs both get player 1's purple. The green set was made ($98F6C6) and nothing loads it; this points player 2 at it. Run on the US cart with the under-water state set by hand; Europe has the same bytes. tools/tests/p2_water.lua", G, "p2_water.png")
+add("2CA9-3424", "Player 2's own colours while charging a shot under water", ["JP"], "new", "code", "84CB5B:DA, the same change as the US code; not run", G)
+add("A freeze between two players", "Roll through water and into a player you flattened with Wheel in the same shot, and by the code the game stops for good", ["US"], "new", "mesen",
+    "The bounce table $82C728 has no entry for your state $0F against $0E, and the endless loop at $82C600 catches it. Forced by writing the two states as the balls touched; not seen in normal play. tools/tests/bug_2p.lua", H)
+add("The corner slip", "A ball crossing exactly over a corner of four squares can pop up to the next level and stay there", ["US", "EU"], "new", "mesen",
+    "The height of the wrong square is read for one frame. Fly shots that climb this way: course 4 hole 2 (aim 28, power 53, side spin 3, top spin 2), course 6 hole 5 (225, 62, 6, 5), course 7 hole 6 (173, 63, 10, 6); all three matched the US cart from launch to rest", H)
+add("What a damaged save does", "The game checks only a file's progress and a plain checksum, then wipes the file or takes everything else as it is", ["US", "EU"], "new", "mesen",
+    "Boot check $81C310, sum $81C4B7, run on the US cart. Moving 7 from the flags to the progress keeps the sum and opened the map at course 8; medal words of FF show as gold; ranking order and members count are put right at boot; a save of all FF or 44 starts empty. tools/tests/bug_save.lua", H)
+add("A warp on its own", "A hole built with one warp and no partner freezes the game; three and four ends work, at random", ["US", "EU"], "new", "mesen",
+    "No hole has such a group. $82ABF6 draws random numbers for an exit that cannot exist. Built in RAM on the US cart with tools/tests/bug_warp.lua", H)
+add("Beating King Dedede and losing", "If the shot that finishes him also goes out of bounds with no lives left, the fight is lost", ["US", "EU"], "new", "mesen",
+    "$87E7DA looks at the ball before Dedede's health. Run on the US cart with the health and the out flag poked in: 0 lives lost, 2 lives cost one and the next shot won. A whole fight was also won with four shots from button presses alone, 6 off each, the fewest possible. tools/tests/bug_dedede_last.lua, dedede_hits.lua", H)
+add("What hurts King Dedede", "Only the ball coming down on him from the air; damage grows with height above the floor (0, 2, 4 or 6), so four shots are the fewest that can win", ALL, "new", "mesen",
+    "$87EEEE checks the ball against a box round him every frame; damage from height ($87EF36, table $87EF88), halved in the extra game's fight ($EAB9; run: 3 instead of 6). Ground shots did nothing; all 15 fly shots tried took 6, so four good fly shots win. The table has an 8 too, but it starts just where the box round him ends. tools/tests/sd_dd.lua, sd_ddfly.lua",
     H, "dedede_hit.png")
+add("Waiting in the King Dedede fight", "Nowhere is safe: leave the pad alone and a helper hits Kirby after 12 seconds, then Dedede arrives and it is game over, however many lives are left", ["US"], "new", "mesen",
+    "A helper after 719 frames, Dedede 212 later: $8788C2 sets the lives to 0. The helpers only go for Kirby in the front row ($879440), but Dedede's arrival does not look at where Kirby is ($878B9B; both from the code). tools/tests/bug_wait.lua", H, "dedede_wait.png")
+add("Nobody in first place", "A ranking record of all zeros survives the check at power-on: a player with no name, 0 shots, a gold medal, first", ["US"], "new", "mesen",
+    "Every other damaged ranking record tried was put right at boot. tools/tests/bug_save.lua with RANK=1", H, "rank_zero.png")
 add("A cleared course", "The course-clear dance, the medal message, BEST SCORE / YOUR SCORE, then the next course opens on the map", ["US"], "new", "mesen",
     "tools/tests/clear.lua MODE=\"clear\", US cart: the ball really dropped in ($82AE2B sets $DA4A) on hole 8 ($6A62 set). The dance ran the second protection check, which passed. Setting $D956 at the end of a shot is not enough: HOLE IN ONE shows, then the game hangs",
     H, "course_clear.png")
@@ -213,6 +240,14 @@ add("The prototype's songs", "Twelve songs, none shared with Dream Course: the t
     "Song blocks 1-14 of the loader $8480B4 (table $8480C9); 8 = 11 and 9 = 13. Each clip boots with block N in place of the title's block 1, the title's demo countdown and effects NOPed, recorded in BizHawk (tools/emu/record_audio.py). Which screen asks for each is in docs/tee.md", S,
     audio=["tee/song_%02d.mp3" % n for n in range(1, 15) if n not in (11, 13)])
 N = "Unused content"
+add("A song the prototype never asks for", "A short opening in the sound driver that no request was found for. It runs into the loop the hole-result tunes use", ["TEE"], "new", "code",
+    "Entry 7 (8 is the same) of the driver's own song table ($0440 in APU RAM, $9AA5EA in the ROM); no request in the code asks for it. The other clips are its three sisters, which the hole's result picks: over par, par to two under, better still. Recorded in BizHawk with each song's pointer put in the entry the title starts (tools/emu/record_audio.py)", N,
+    audio=["tee/unheard_song.mp3", "tee/over_par.mp3", "tee/par_or_better.mp3", "tee/hole_in_one.mp3"])
+add("Eight sound effects the prototype never asks for", "Left in the sound driver: the code asks for the other 84 of its 92", ["TEE"], "new", "code",
+    "Effects $29, $2A, $2B, $36, $47, $49, $4A and $57 of the driver's table ($1519 in APU RAM); every request in the code read (tools/tee_effects.py). Recorded in BizHawk with the number in the title's last effect request (tools/emu/record_audio.py)", N,
+    audio=["tee/effect_%s.mp3" % n for n in ("29", "2a", "2b", "36", "47", "49", "4a", "57")])
+add("An older menu's lettering", "Game Select, Stroke, Exercise, Match, World, Floor, 1 2 3 4 Player, S.Pro: graphics in the prototype for a menu it no longer has", ["TEE"], "new", "code",
+    "A packed block at $9299C0, 234 tiles, right after the title's tilemap. Nothing found points at it and no run unpacked it. Drawn here in its own greys, as no palette is known", N, "tee_old_menu.png")
 add("$EDEF", "A debug flag nothing sets in the US and European carts: the Japanese ANG-DIR flag at a new address", ["US", "EU"], "new", "mesen",
     "Tested at $80F1B5 as a demo starts (Japan $ED35 at $80EDCB); when set, the controller picture task $849426 and its graphics are skipped. Found with tools/unset.py; the Japanese cart has none beyond the debug menu's own flags", N)
 add("Debug settings in the save file", "The Japanese debug menu's settings were kept in battery RAM", ["JP"], "new", "code",
@@ -241,8 +276,10 @@ add("Japan only: a second GAME END", "Entry $15 of the game-over object's table 
 add("Sound effects nothing requests", "Five effects have no request anywhere: BUTUKAR2, DE TOBI, SELECT STOP, SPIN Y and SPIN Y2", ALL, "new", "code",
     "Effects $0A, $12, $56, $5D, $5E (names from the Japanese sound test, $88E818). The SOUND ROOM can still play them; a scripted run requested every effect and track (tools/emu/cov.lua MODE=\"sound\"), not listened to. A missed table is not ruled out. Clips: recorded from the US cart in BizHawk, each requested through $80B542 by a stub in place of the title's music request (tools/emu/record_audio.py)", N,
     audio=["kdc/butukar2.mp3", "kdc/de_tobi.mp3", "kdc/select_stop.mp3", "kdc/spin_y.mp3", "kdc/spin_y2.mp3"])
-add("Kirby sprite layout nothing points to", "A layout between player 1's frames 8 and 9 that no frame table uses", ALL, "new", "code",
-    "$899684 (Japan $8B9CC0): player 2's frame 8 byte for byte, but reading player 1's priority word. Not drawn, since it would show player 2's tiles. Kirby's from-behind animation, which the pose groups never ask for, is used by the course 3 and 5 intros (tools/tests/ps_p86.lua)", N)
+add("The prototype's screen drawer in Kirby Bowl", "The routine that drew Special Tee Shot's text and menus is still there, moved to the new game's memory, and nothing calls it", ["JP"], "new", "code",
+    "$88A1C6-$88A6F3 = the prototype's $828004-$828531: 619 of its first 620 instructions are the same, only the variables' addresses differ. The prototype calls it 91 times. The US and European carts do not have it", N)
+add("A dropped Kirby pose", "For one of his 47 poses in play, frame 8, no use was found, and behind it is a layout nothing points to. Its picture seems to be gone", ALL, "new", "code",
+    "Frame 8 ($899645) is in no animation and in none of the code's own tables (tools/poses.py). The layout at $899684 (Japan $8B9CC0): player 2's frame 8 byte for byte, but reading player 1's priority word. Not drawn, since it would show player 2's tiles. Kirby's from-behind animation, which the pose groups never ask for, is used by the course 3 and 5 intros (tools/tests/ps_p86.lua)", N)
 add("Title jingle BYOON", "Track $81 has no request in the US and European carts", ALL, "known", "code",
     "The Japanese cart requests it at $889D18. Clip: the US cart's title asking for $81 instead of $82, recorded in BizHawk (tools/emu/record_audio.py)", N, audio=["kdc/byoon.mp3"])
 add("Debug map select screen", "The US and European carts still hold the Japanese debug map select's screen, though its code is gone", ["US", "EU"], "new", "mesen",
@@ -370,8 +407,8 @@ add("Ranking ties", "A tie goes to the member who has played the course fewer ti
     "$81C9A9. The five built-in entries per course are named by pictures that look like Poppy Bros. Jr., Gordo, Bomber, Kirby and Meta Knight; none reaches gold", "How it plays", "ranking_pictures.png")
 add("Hole in one", "The only way to gain a life (up to 99)", ALL, "new", "mesen",
     "$80F615 (Japan $80F21B). Tomatoes come back one per enemy knocked out and one per hole cleared, at most 4", "How it plays", "hole_in_one.png")
-add("Player 1 gives up a 2P course", "From the code it counts as a draw, where player 2 giving up counts as player 1's win", ALL, "new", "code",
-    "The 2P pause menu's COURSE SELECT SCREEN ($81BE24) adds to $D7FE + ((turn x 2) XOR 2): player 2 giving up was run and gave P1 WIN; player 1's case lands on the draw tally", "How it plays")
+add("Giving up a 2P course", "Whoever gives up loses, player 1 or 2; level on stars at the end is a draw", ALL, "new", "mesen",
+    "$81BE24 adds a win for the other player. Both run on the US cart (tools/tests/sc_giveup.lua); the draw is from the code ($80F816). Both balls dropping into the cup on one shot also ends the hole as usual (tools/tests/bug_bothcup.lua)", "How it plays")
 
 add("Kirby Bowl against the US cart", "The game plays the same: every hole, rule, medal table, demo and timing match; the title, intro, Japanese sentences and one track differ", ["US", "EU", "JP"], "new", "mesen",
     "Byte and code comparison (tools/jpdiff.py, tools/codediff.py) and Mesen screens. Holes 8-2 and 8-6 are stored differently but play the same. Full list in docs/kdc_regions.md", "Region differences", "jp_us_title.png")
@@ -403,9 +440,9 @@ for n in range(1, 9):
 for n in range(1, 5):
     add("2P course %d" % n, "All eight holes of 2P course %d" % n, ALL, "known", "code",
         "Indexes %d-%d of the same tables" % (120 + 8 * n, 127 + 8 * n), M, "holes/course_2p_%d.png" % n)
-add("Kirby Bowl's test courses", "Eleven holes only the Japanese cart has (MAPE4-E7, MAPF1-F7): small test boards, one a hill covered in conveyors", ["JP"], "new", "code",
-    "Indexes 180-191 of $8AA670; the US cart has a MAPF0 filler there. Read from the data and drawn by the hole viewer (its Test courses list), not played. MAPE5 has a tee in each corner",
-    "Unused content", "holes/jp_182.png")
+add("Kirby Bowl's test courses", "Twelve holes only the Japanese cart has (MAPE4-E7, MAPF0-F7): small test boards, one an empty Dedede room", ["JP"], "known", "mesen",
+    "Indexes 180-191 of $8AA670. New here: all twelve were put in place of course 1 hole 1 and took a shot in Mesen (tools/tests/co_hole.lua); none hangs. Eleven are drawn by the hole viewer (its Test courses list)",
+    "Unused content", "jp_test_courses.png")
 OLD2P = {"83": ("2P course 1 hole 4", "$A4A6FA", "other enemy placement"), "a2": ("2P course 3 hole 3", "$A3F463", "other enemies and no Kracko"),
          "a6": ("2P course 3 hole 7", "$A48A51", "Gordos on rails instead of the UFO, and always-turning tiles"),
          "b1": ("2P course 4 hole 2", "$A4A6DA", "other enemy placement"), "b3": ("2P course 4 hole 4", "$A3FA40", "a Gordo code no reachable hole uses, on a rail row")}
@@ -422,7 +459,17 @@ for e in C:
         if e["code"].startswith(key) and ver in e["versions"] and (gif != "roulette.gif" or "roulette" in e["effect"]): e["gif"] = "gif/" + gif
     if e.get("patch") in ("kdc_wobble.ips",): e["gif"] = "gif/wobble.gif"
     if e.get("patch") == "kdc_practice.ips": e["gif"] = "gif/retry_hole.gif"
+    if e["code"] == "The shot that never ends": e["gif"] = "gif/endless_shot.gif"
     if e["code"] == "The ball was not re-timed for 50 Hz": e["gif"] = "gif/eu_50hz.gif"
+
+# the ★ New badge: only what the latest update added. Start this list over with each update
+LATEST = {"A1A5-34B4", "2CA9-3424", "The prototype's screen drawer in Kirby Bowl", "The shot that never ends", "A gold medal round on twelve courses", "The endless ride with Spark", "The fastest way round", "Bumping swaps abilities",
+    "A freeze between two players", "The corner slip", "What a damaged save does", "A warp on its own", "Beating King Dedede and losing",
+    "Waiting in the King Dedede fight", "Nobody in first place", "A song the prototype never asks for", "Eight sound effects the prototype never asks for",
+    "An older menu's lettering", "A dropped Kirby pose", "Giving up a 2P course"}
+for e in C:
+    if e["code"] in LATEST: e["fresh"] = 1
+assert not LATEST - {e["code"] for e in C}, LATEST - {e["code"] for e in C}
 
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "kdc_codes.json")
 json.dump(C, open(out, "w", encoding="utf-8"), indent=1, ensure_ascii=False)

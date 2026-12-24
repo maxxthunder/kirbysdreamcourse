@@ -59,7 +59,7 @@ at the Japanese address.
 | Effect | US / Europe | Japan | Status |
 |---|---|---|---|
 | ★ No life lost when the tomatoes run out | `C2E5-4F64` (`80F876:AD`) | `C264-4D01` (`818821:AD`) | new, verified on all three |
-| ★ The shot counter never goes up | `82AD-14AF` (`80C50B:BD`) | `82AC-4D0D` (`80C0A1:BD`) | new, verified on all three (two shots). From the code, not played: a finished hole is then stored as 0 shots and never counts as a hole-in-one |
+| ★ The shot counter never goes up | `82AD-14AF` (`80C50B:BD`) | `82AC-4D0D` (`80C0A1:BD`) | new, verified on all three (two shots). A finished hole is then stored as 0 shots and never counts as a hole-in-one (from the code); a course total of 0 wins gold and first place (run with the scores poked in) |
 | Start with 5 / 7 / 9 lives | `D0A9-4F6D` `D1A9-4F6D` `D6A9-4F6D` (official) | ★ `D083-37D4` `D183-37D4` `D683-37D4` | Japan new; all three verified in Japan, 9 lives on all three carts |
 | Infinite tomatoes | `82CF-4D6E` (official) | ★ `82CB-CD63` (`83AA92:BD`) | Japan new, verified |
 | Never gain tomatoes | `82CD-4D0E` (official) | ★ `82C6-CD03` (`83AA81:BD`) | Japan new, verified; the official code too. Both also stop the refill to 4 after a lost life |
@@ -184,7 +184,7 @@ Python 3. `MESEN` = a portable Mesen 2 `Mesen.exe`, `SCRATCH` = a scratch folder
   side-by-side shots into the halves of the page's before/after sliders (`docs/img/cmp/`)
 - `tools/gif.py` turns a test's frame dumps into a GIF (`docs/img/gif/`, from `tools/tests/gif_*.lua`);
   `tools/peaks.py` writes the sound board's waveforms (`docs/audio/peaks.json`, needs ffmpeg)
-- `docs/js/holeview.js` is the page's hole viewer: it unpacks any hole and draws it in
+- `docs/js/holeview.js` is the hole viewer (`holes.html`): it unpacks any hole and draws it in
   the game's view; `node tools/holeview_check.mjs` checks its unpacker against `tools/holes.py` on all three carts
 - `node tools/hole_data.mjs` writes `docs/js/holes.bin`, the US layouts and physics tables the viewer runs on without a
   ROM, and compares random shots on it with the cart (`--check` only compares)
@@ -192,14 +192,29 @@ Python 3. `MESEN` = a portable Mesen 2 `Mesen.exe`, `SCRATCH` = a scratch folder
   handlers and launch, ported instruction by instruction with every table read from the ROM. `node tools/ballsim_check.mjs`
   (`--ver eu`) compares it pass by pass with Mesen traces (`tools/tests/bs_trace.lua`, saved in `tools/tests/bs_traces/`):
   319 shots on 59 holes, 112,404 passes, none different; needs `roms/`
+- `node tools/odd_shots.mjs [shots a hole]` searches for shots that never end, climb a level or slip through something, and
+  first checks the ones these notes name
 - `node tools/find_aces.mjs [shots a hole]` searches for holes in one with the simulator and writes `docs/js/aces.js`,
-  the hole viewer's list; `tools/ballsim_check.mjs` replays each
-- `docs/js/hole3d.js` is the viewer's 3D view (one hole or a whole course), ball cam and STL export (WebGL, no library), with sun,
-  shadows, sky and its own plain shapes; none of the game's graphics are in it. `node tools/hole3d_check.mjs`
-  checks that the printed solid is closed and holds the volume its heights add up to, on made-up holes and on every
-  cart hole in `roms/`, and that the simulator's rolling ball lies on the drawn surface
-- `tools/hole_pics.py` renders every hole with the hole viewer in headless Edge or Chrome (`docs/img/holes/`, with
-  `holes.json`): the course maps, Kirby Bowl's test courses and the old 2P layouts; needs `roms/`
+  the hole viewer's list (hole 52's shots are put in order by hand: the first is one that went in on the real game);
+  `tools/ballsim_check.mjs` replays each
+- `node tools/fewest_shots.mjs` searches for the shortest route through each hole, `--abilities [held]` with abilities. For those
+  `tools/ability.mjs` runs the cart's own ability code on the simulator's memory in a small 65816 (`tools/cpu65816.mjs`; run on its
+  own it plays the cart's ball update against the port). `node tools/gold_routes.mjs [plan]` turns such routes into the viewer's best
+  rounds (`docs/js/goldroutes.js`), or without a plan plays that file again; `tools/tests/route.lua` with `ROUND=1` plays a
+  whole course of them on the real game
+- `node tools/route_kinds.mjs easy|fast` searches for the most forgiving and the fastest routes (`docs/js/routekinds.js`), `check` plays them again;
+  `tools/jp_holes.mjs` puts Kirby Bowl's own holes in a copy of the US cart for these searches; `tools/tests/bug_2p.lua` plays random two-player strokes
+- `freecadcmd tools/snap_fit.py` (FreeCAD) makes the test piece for snap-together prints (`docs/print/`) and checks the site's clips and pockets as
+  exact solids: they go in, can't drop out, hold the pieces together, and their arms don't bend further than PLA takes
+- `docs/js/hole3d.js` is the viewer's 3D view (one hole or a whole course), ball cam and 3D prints
+  (STL or 3MF, in colours; WebGL, no library), with sun, shadows, sky and its own plain shapes; none of the game's
+  graphics are in it. `node tools/hole3d_check.mjs` checks that every part of a print is closed and that the solid, its
+  colours and its cut pieces hold the volume the heights add up to, on made-up holes and on every cart hole in `roms/`,
+  and that the simulator's rolling ball lies on the drawn surface (`us 1/3`: a third of one cart, to run side by side)
+- `tools/hole_pics.py` draws the course maps and the old 2P layouts with the hole viewer in
+  headless Edge or Chrome (`docs/img/holes/`); needs `roms/`
+- `node tools/press_test.mjs` makes the test pieces for press-in colours and the marble hole's cup, `docs/print/press_test.stl` and `cup_test.stl`
+- `tools/print_pics.py` draws the pictures of the ready-made prints on `print.html` (`docs/img/prints/`) the same way
 - `tools/stories.py` writes the stories (`stories/`, their share pictures in `docs/img/stories/`);
   `node tools/check_stories.mjs` checks their pictures, links, share tags and that every quoted code is in these notes
 - `tools/webp.py` makes the lossless WebP copies the page loads (the PNGs stay for these notes);
