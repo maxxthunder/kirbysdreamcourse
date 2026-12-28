@@ -17,10 +17,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+1+Code:wght@600&display=swap">
-<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "IMG" || !/\.gif$/.test(i.src) || !matchMedia("(prefers-reduced-motion: reduce)").matches) return; const c = document.createElement("canvas"); c.width = i.naturalWidth; c.height = i.naturalHeight; c.getContext("2d").drawImage(i, 0, 0); try { i.src = c.toDataURL(); } catch (x) {} }, true);</script>
 <link rel="stylesheet" href="story.css">
+<style>
+/* the site's menu, the same on every page (tools/menu.py) */
+#site { display: flex; gap: 8px; }
+#site a { flex: 1; text-align: center; padding: 9px 4px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  font: 800 16px/1.4 var(--body); text-decoration: none; white-space: nowrap; }
+#site a:hover { border-color: var(--pink); }
+#site a[aria-current] { border-color: var(--pink); background: var(--pink-soft); }
+@media (max-width: 600px) { #site { gap: 5px; } #site a { font-size: 14px; padding: 12px 2px; } }
+</style>
 </head>
 <body>
+<nav id="site" aria-label="Site"><a href="../">Codes</a><a href="../holes.html">Play</a><a href="../make.html">Make</a><a href="../print.html">3D print</a><a href="../stories/" aria-current=page>Stories</a><a href="../#tools">Tools</a></nav>
 <nav><a href="../index.html#tee">← Codes: Special Tee Shot (prototype)</a> · <a href="./">All stories</a></nav>
 <main>
   <p class="kicker">Story · Special Tee Shot (prototype)</p>
@@ -36,7 +47,8 @@
   </div>
   <h2>A row the cursor can't reach</h2>
   <p>When you hold a SPECIAL, a menu opens before the shot (Start while aiming reopens it). The row everyone sees is SELECT SHOT: NORMAL or SPECIAL. Above it sits <b>SELECT BALL: NORMAL or SUPER</b>.</p>
-  <p>The cursor starts on a row chosen by a flag, and can only go back up to the ball row when that flag is set. But the menu clears the flag first, so the row never shows. One place does set it, on the hole-end screen, when a value is −11 or less; what that value is was not found.</p>
+  <p>The cursor starts on a row chosen by a flag, and can only go back up to the ball row when that flag is set. But the menu clears the flag first, so the row never shows.</p>
+  <p>The flag was meant to be won. One player who finishes a class at 11 under par or better gets it, and the menu throws it away: <a href="tee-prizes.html">two prizes the game takes back</a>.</p>
   <figure>
     <img src="../docs/img/tee_select_ball.png" width="776" height="224" alt="Three shot menus: none, SELECT BALL with the code, then SELECT SHOT" loading="lazy">
     <figcaption>The shot menu: as it is (none while aiming), with <code>83E94F:00</code> (SELECT BALL), then SELECT SHOT.</figcaption>
@@ -53,10 +65,15 @@
   <p>A third set is chosen by nothing. It lands flat with no hop, keeps its speed (1757) and stops after 192.</p>
   <details>
     <summary>Where it is</summary>
-    <p>The menu is <code>$83E93D</code>; the ball row stores <code>$C855</code> (NORMAL 1, SUPER 0). <code>$83E948</code> clears <code>$EAFC</code>, which the cursor needs; <code>$84CA83</code> sets it when <code>$EAB6</code> is −11 or less. The sets are picked at <code>$808E4D</code>; NORMAL is <code>$82864E</code>. Checked with <code>tools/tests/ph_c855.lua</code> and <code>tools/tests/ph_trace.lua</code>.</p>
+    <p>The menu is <code>$83E93D</code>; the ball row stores <code>$C855</code> (NORMAL 1, SUPER 0). <code>$83E948</code> clears <code>$EAFC</code>, which the cursor needs; <code>$84CA83</code> sets it when the class score <code>$EAB6</code> is −11 or less. The sets are picked at <code>$808E4D</code>; NORMAL is <code>$82864E</code>. Checked with <code>tools/tests/ph_c855.lua</code> and <code>tools/tests/ph_trace.lua</code>.</p>
   </details>
 
-  <p class="meta" style="border:0"><a href="./">More stories →</a></p>
+  <h2>Next story</h2>
+  <ul class="list" style="margin-top:12px">
+    <li><a href="eu-50hz-ball.html"><img src="../docs/img/stories/eu-50hz-ball.webp" alt="" loading="lazy"><div><small>Kirby&#x27;s Dream Course (Europe)</small><b>Europe re-timed the game, but not the ball</b>
+      <span>The European cart runs at 50 Hz, and its waits, dances and last fight were re-timed. The ball was not: every shot takes 1.2 times as long.</span></div></a></li>
+  </ul>
+  <p class="meta" style="border:0;margin-top:18px"><a href="./">All 17 stories →</a></p>
 </main>
 </body>
 </html>

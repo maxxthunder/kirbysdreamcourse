@@ -1,0 +1,281 @@
+# Special Tee Shot, bank $82: text drawer, hole start, hole objects, drawing order, launchers, aiming, hole intro
+828000 draw_layer_select  # long entry of the next
+828004 draw_layer_select_near  # A = background layer: its map size from $45,X and VRAM base go to $3D and the drawer's variables
+82804E draw_script  # A = script, X/Y = place: starts the text and tile map drawer; 66 calls
+828082 draw_script_next  # one byte of the script: a tile, a move or a mode change
+828188 draw_script_add_unreached  # ? only the branch at $82816E leads here, and there AND #$0001 is assembled 16 bits wide but run with an 8-bit A, so a BRK would come first
+828434 draw_xy_to_cell  # column and row to the VRAM address
+82847B draw_cell_to_xy  # and back, by the map size
+8284D4 draw_cell_to_xy_signed  # the same for a signed step
+8284F4 draw_sign_extend  # byte to word
+828502-828509 draw_map_offsets  # ? words by map size, read by the drawer
+82850A-828511 draw_half_offsets  # words by $0980
+828512-828519 draw_map_steps  # ? words by map size, read by the drawer
+82851A-828521 draw_map_limits  # ? words by map size, read by draw_cell_to_xy
+828522-828531 draw_wrap_steps  # two words by map size: what to add where a row or column wraps
+828532 shot_sign_make  # ? objects $43, $41 and $3F before a stroke, $46 too with fewer than 3 balls left; loads the number tiles
+8285CF out_sign_make  # ? object $45 when the ball is out of bounds and balls are left
+8285E8 make_object_off_screen  # long entry of the next
+8285EC make_object_off_screen_near  # object A at X = Y = -$50; its script moves it in
+8285F8 make_object_off_screen_order  # long entry of the next
+8285FC make_object_off_screen_order_near  # the same, X = the drawing order in $0990
+828608-828609 gravity_word  # what the ball's z speed loses in the air
+82860A-82860B slope_pull  # speed a pass from a slope
+82860C-82860D slope_friction  # speed lost on a slope, $80EE35; docs/tee.md
+828644-82864D ball_super  # five words of ball constants, the SUPER ball of the hidden menu row; picked at $808E4D by $C855
+82864E-828657 ball_normal  # five words, the ordinary ball
+828658-828661 ball_third  # ? the third set, after SUPER and NORMAL; no use seen
+828612-828613 bowl_bounce_least  # slower than this the bounce in the bonus hole ends, $80C0FE
+828616-828619 bowl_middles  # x + y from the middle that counts as in, rolling and landing, read by bonus_hole_drop_in
+82861C-828620 putt_spin_bytes  # by the spin chosen ($C919), read at $80F5D0 on
+828621-82862A fly_spin_words  # by the spin chosen, read at $80F5FF
+828632-828633 shortest_bounce  # a shorter hop ends the bouncing, $80A723
+82869E-8286A3 speed_caps  # ? by the kind of ball ($C857), read at $809913
+828642-828643 wind_scale  # the wind's push is multiplied by this at $80E7A0
+828640-828641 look_step  # points a frame that the camera moves while looking around
+8286EE play_hole_music  # asks for the song of the class and hole
+828716-828735 hole_music  # read by play_hole_music
+828736 farther_ball  # 2P: A = the player whose ball is farther from the cup; a tie goes to the other player
+828780 distance_squared_to_cup  # from ball X, by $C937 and $C93B
+8287C4 menu_bg_setup  # background registers for the class menu, from $84C315
+828803 overview_bg_setup  # the same for the hole's overview, from $808D2F
+828842 load_hole_tiles  # five packed tables from the pointers at $85CE33 on to $7F0000-$7F0C00 and $7F8600, by hole
+8288F8 load_hole_layers  # four packed layers from the pointers at $85CA73 on to $C9E3 (shapes), $D1E3 (heights), $D9E3 and $E1E3 (codes)
+828980 swap_switch_maps  # exchanges the $800 bytes at $EB10 and $F310 when the floor switch flips
+82899B wind_new  # wind_strength and wind_direction at random by wind_choice, at the start of every hole
+8289CB-8289CF wind_least  # by wind_choice: 0, 1, 4, 7, 0
+8289D0-8289D4 wind_spread  # by wind_choice: how many strengths: none, 3, 3, 3, 10
+8289D5-8289D9 wind_masks  # by wind_choice: the mask of the random byte
+8289DA wind_change  # 2P with the fifth wind only: before player 1's stroke the strength moves by -3 to +3 and the direction may turn
+828A32 make_hole_objects  # walks the code layer, counts the codes and makes an object for each cell_object_types entry
+828BCC note_bumper  # code $01: cell and object to the list at $73C9
+828BF0 set_up_launcher  # codes $F0-$FB, four at most: a record at $742D on
+828C85 launcher_find_pipe  # which way the pipe goes and how long it is, by the pipe codes $45-$4A next to it
+828D1C launcher_pipe_ym  # counts pipe cells towards smaller y
+828D2A launcher_pipe_ym_end  # writes that end, $6000 into the cell
+828D41 launcher_pipe_yp  # towards larger y
+828D4F launcher_pipe_yp_end  # that end, $B000 into the cell
+828D66 launcher_pipe_xp  # towards larger x
+828D74 launcher_pipe_xp_end  # that end, $9C00 into the cell
+828D8B launcher_pipe_xm  # towards smaller x
+828D99 launcher_pipe_xm_end  # that end, $5000 into the cell
+828DB9 launcher_cell_code  # the terrain code at $04, $06
+828DD2 make_cell_object  # the object for a code at the middle of its cell, at the corner's height
+828EEB wave_seen  # ? codes $D0-$EC: C set if this code has had its object already
+828F3D launcher_start_place  # where on its pipe the launcher stands
+828FE2 hole_code_at  # the terrain code of cell X, Y
+828FFB-829018 corner_heights  # a word per cell shape, read by make_cell_object
+829019-82909A cell_object_types  # 65 pairs of code and object number, read by make_hole_objects
+82909B find_waves  # ? codes $D0-$EF: rows of the same code, counted in $6569-$656F by direction
+8290EC note_wave  # ? one row by its direction
+82911A note_wave_x  # ? along x, first cell to last
+829146 note_wave_x_back  # ? along x, the other way round
+829171 note_wave_y  # ? along y
+8291A6 note_wave_y_back  # ? along y, the other way round
+8291DB build_waves  # ? the lists that move the rows, at $6571/$6891 (along) and $6931/$6C51 (back)
+82923B build_wave_last  # ? the last row found of one direction, if there is one
+829254 build_wave_steps  # ? wait 10, 40 steps a cell, wait 60, end; then the shorter list
+8292EE add_wave_moves  # ? 40 numbers in turn for one cell
+829301 add_wave_looks  # ? 8 words for one cell
+82931D make_lifts  # ? codes $70-$79, the platforms that rise and sink: object $14 in pieces; no stored hole has these codes
+8293B2 make_lift_70  # ? code $70, one piece
+8293B7 make_lift_75  # ? code $75, one piece
+8293DE make_lift_73  # ? code $73, along y
+8293E8 make_lift_78  # ? code $78, along y
+82944A make_lift_72  # ? code $72, along x
+829454 make_lift_77  # ? code $77, along x
+8294FA make_lift_skip  # codes $71, $74, $76 and $79, the other cells of a big lift
+8294FF load_special_places  # the hole's list from $85D6E1 to $73A1 (count) and $73AD (cells)
+829538 ball_draw_order  # drawing order of the ball (ball_draw_order_now) and its shadow ($C80B)
+8295E0-8295E7 ball_draw_orders  # words by player and by who is in front, read by ball_draw_order
+8295E8 post_side  # codes $05 and $06 (posts): post_side_answer = 0 or 1, before or behind the one that X, Y is at; -1 for none
+8296C6 post_side_box  # C clear: the point is in the post's box $0A-$0E
+8296E8 draw_order_at  # A = 2 to 7 for a point: goes over the objects near by
+829735 draw_order_at_next  # the next object of the list
+8297B9 draw_order_lift_single  # ? codes $70 and $75
+82981C draw_order_lift_y  # ? codes $73 and $78
+8298C3 draw_order_lift_x  # ? codes $72 and $77
+829967 draw_order_wave  # ? codes $D0-$EF
+8299DA draw_order_pickup  # code $BB: a box 64 wide
+8299EC draw_order_cup  # against the cup's object $C9C7
+829A3E draw_order_box  # C clear: the point $02/$04 is in the object's box $14-$18; the US routine's forerunner
+829A64-829A67 draw_order_words_unused  # two words, $20 and $50; no reader found. The test at $829B1D compares with $0050 where #$0050 seems meant
+829A68 ball_behind_slab  # ? only on holes with code $50: is the ball hidden by a floating slab
+829B46 bumper_height_index  # ? index into the 32 x 32 quarter table at $8580E9 from the place in the cell
+829B80 halve_speed  # all three speeds, on hitting water fast
+829B9C half_signed  # A / 2 with its sign
+829BAC eighth_speed  # all three speeds, on sinking
+829BDA special_item_touch  # from the script of object $3A ($819DBA): the ball in its cell gives one more special, sound $3B
+829C54 ball_wall_spark  # after a wall hit (bit 2 of $B7D1): object $56 and a random sound, as in the US version
+829D09-829D18 wall_sounds  # eight sound words, read by ball_wall_spark
+829D19-829D28 spark_cell_steps  # x and y step to the wall's cell by side
+829D29-829D38 spark_kinds  # by side and place
+829D39-829D4C guard_rail_steps  # ? by rail code from $A1 and the step from the last cell: can the ball have crossed there; read at $80C35F as $829D35,X
+829D4D-829D5C guard_rail_partners  # ? by step: the rails that join on, read at $80C376-$80C383
+829D5D-829DEC guard_rail_crossings  # ? four 6 x 6 tables by the two rails: which half the ball is in, read at $80C3FA
+829DED-829DF4 guard_rail_crossing_list  # ? pointers to the four, read at $80C3E6
+829DF5 pickup_take  # code $BB: hides the figure and counts it (pickups_held; $9F1F in the bonus stage). The fourth in 1P puts code $BA, the bonus hole, at the cell kept in $6451
+829E93 pickup_touch  # 1: ball in the middle half of the cell and low enough
+829ECC switch_hit  # shows what the switch does and flips it: code $98 floor_flipped, else water_flipped
+829FE5 camera_to_switch_work  # camera to the place that changes, and a wait
+82A02E camera_back  # to $9D6B and $9D6D again
+82A048 hidden_stub_unused  # two bare returns; no pointer found
+82A04F read_9FA1_unused  # loads $9FA1 and returns; no caller found
+82A05F place_other_ball_unused  # only from the next: the place to the ring, then to the screen
+82A088 other_ball_to_ring_unused  # 2P: the other ball's cell and height for drawing; no caller found
+82A126 dissolve_start  # A tiles, X = loader number, Y = source: changes tiles pixel by pixel, 64 steps; US 809120 does the same
+82A1CA dissolve_tiles  # one pixel's row in every tile; US 8092B1
+82A21B dissolve_mix  # one word: the source's pixel over the copy; US 809304
+82A235-82A244 pixel_bits  # words by pixel, read by dissolve_tiles
+82A245-82A254 pixel_masks  # the same inverted
+82A255 pick_flaps  # which flaps, codes $14-$1F, the hole has: flap_kinds_present, flaps_step_hook and flaps_show_hook
+82A2EB flaps_step  # each pass of the ball: through flaps_step_hook
+82A2EE flaps_show  # each frame: through flaps_show_hook
+82A2F1 fill_timed_flap_angles  # the list at $6D3F of the timed flaps
+82A330 fill_trap_flap_steps  # the list at $7367 of the trap flaps, which wait for the ball
+82A36B fill_bytes  # A, Y times from X
+82A373 flap_tiles_send_step  # queues the DMA of one step
+82A3A3 timed_flaps_step_far  # JML, a value of flaps_step_hook
+82A3A7 timed_flaps_show_far  # JML, a value of flaps_show_hook
+82A3AB timed_flap_object_far  # JML, from the object script at $819A2D
+82A3AF trap_flaps_step_far  # JML, a value of flaps_step_hook
+82A3B3 trap_flaps_show_far  # JML, a value of flaps_show_hook
+82A3B7 trap_flap_object_far  # JML, from the object script at $819A42
+82A3BB flap_tiles_send  # tiles of the flaps of codes $14-$17
+82A3DF flap_tiles_send_rest_far  # from the object script at $819A49
+82A3E6 flap_tiles_send_rest  # the other rows a pass later
+82A44A-82A469 flap_tile_places  # VRAM addresses, read by the two above
+82A46A timed_flaps_step  # codes $14, $16, $1C-$1F: next entry of $6D3F
+82A4BC timed_flaps_show  # sends the tiles unless a switch is at work ($6D5F)
+82A50A timed_flap_object  # the object's part of it
+82A51B trap_flaps_step  # codes $15, $17-$1B, by $7391
+82A532 trap_flaps_wait  # state 0: until $7393 says the ball touched one
+82A545 trap_flaps_rise  # state 1
+82A56B trap_flaps_hold  # state 2
+82A585 trap_flaps_fall  # state 3, then back to 0
+82A5B3 trap_flaps_show  # sends the tiles of $7399
+82A5D5 trap_flap_object  # the object's part of it
+82A5FB flap_4_tiles_send  # tiles of the four way flaps, codes $18-$1F
+82A63B flap_4_tiles_send_rest_far  # from the object script at $819B23
+82A642 flap_4_tiles_send_rest  # the other rows a pass later
+82A65B-82A66A flap_4_tile_places  # VRAM addresses, read by the two above
+82A66B launchers_clear  # no launcher in use
+82A687 launchers_frame  # each frame: chase, swallow, fire
+82A802 launcher_in_use  # Z clear if the launcher holds a ball
+82A80B launcher_camera_target  # the camera's goal while one holds the ball
+82A84C launcher_go_on  # with the ball inside: on to its start place, $400 a frame, by its way
+82A86A launcher_go_on_ym  # way 0, towards smaller y
+82A8A0 launcher_go_on_yp  # way 2, towards larger y
+82A8D8 launcher_go_on_xm  # way 1, towards smaller x
+82A90B launcher_go_on_xp  # way 3, towards larger x
+82A952 launchers_step  # each pass of the ball: the four that are chasing
+82A97D launcher_step  # one launcher towards the ball's landing place, by its way
+82A99F launcher_step_ym  # way 0: limits in order for y
+82A9C2 launcher_step_yp  # way 2: limits swapped
+82A9F3 launcher_load_y  # goal and place, y
+82AA08 launcher_step_xm  # way 1: limits in order for x
+82AA2D launcher_step_xp  # way 3: limits swapped
+82AA60 launcher_load_x  # goal and place, x
+82AA75 launcher_chase_ball  # speeds up, brakes and stays between the ends of the pipe
+82ABDC launcher_to_screen  # world place to $C7D3 and $C7D7
+82AC11 launcher_swallow  # the ball drops in: frames and waits
+82AC58-82AC64 launcher_swallow_frames  # read by launcher_swallow
+82AC65-82AC69 launcher_swallow_waits  # read by launcher_swallow
+82AC6A launcher_fire_frames  # the frames of the shot
+82AD20-82AD27 launcher_fire_pictures  # read by launcher_fire_frames
+82AD28-82AD2B launcher_fire_waits  # read by launcher_fire_frames
+82AD2C launcher_muzzle_place  # where the smoke and the ball come out
+82AD61 launcher_ball_in  # from the object script at $81913D: the ball is inside
+82AD74 launcher_shoot  # after the wait: speed by code from launcher_shots, 45 degrees up
+82ADF4-82AE23 launcher_shots  # power and direction for each code from $F0 to $FB
+82AE24 match_hole_score  # 2P match: a player's score for the hole
+82AE45-82AE4A match_hole_scores  # ? read by match_hole_score
+82AE4B match_hole_decided  # 2P match: 0 not yet, 1 halved, 2 won, winner to $9E19
+82AEF0 match_hole_decided_wait  # the same, then a wait if it is
+82AF0E balls_off_floor  # after the switch took the floor of codes $9A and $9B away: both balls
+82AF4A ball_off_floor  # puts one ball on the solid cell nearer to the cup
+82B035-82B03C floor_side_x  # ? x inside the cell by side, read by ball_off_floor
+82B03D-82B044 floor_side_y  # ? y inside the cell by side
+82B045 find_solid_cell  # from the ball in direction A to the first cell that is not $9A or $9B
+82B067 find_solid_yp  # direction 0
+82B06B find_solid_xp  # direction 1
+82B06F find_solid_ym  # direction 2
+82B073 find_solid_xm  # direction 3
+82B092 sides_to_cup  # squared distance to the cup from both cells, to $14 and $16
+82B0E1 wait_then_button  # 60 frames, then up to 60 more or a button
+82B103 keep_ball_screen_place  # $C7D9-$C7DF to $C7E1-$C7E7
+82B11C ring_ball_to_screen  # the ball of ring slot $9FC9 to the screen
+82B14E ring_shadow_to_screen  # its shadow, at the ground's height
+82B180 aim_loop  # until A: aim, look around, overview, the other player's panel; forerunner of US 81A619
+82B407 aim_show_own_status  # back from the next
+82B412 aim_show_other_status  # 2P, L or R held: the panel shows the other player
+82B491 guide_refresh  # after a change of aim works the guide out again; forerunner of US 81A956
+82B4C5 guide_draw  # the dotted line and its end
+82B4F6 guide_draw_far  # long entry
+82B4FA aim_overview  # X: the hole's overview, then back
+82B53D look_move_camera_far  # long entry
+82B541 look_move_camera_quiet  # ? enters the next without its first test
+82B544 look_move_camera  # B and the cross move the camera by look_step; forerunner of US 81B9A2
+82B5B0 aim_input  # Left and Right turn, Up and Down pick fly or putt, faster when held; forerunner of US 81B555
+82B722 aim_sounds  # starts and stops the turning sound
+82B76E aim_sound_tap  # for one step
+82B788 aim_sound_stop_far  # long entry; no caller found
+82B78C aim_sound_stop  # the turning sound off
+82B7A5 camera_glide_far  # long entry of camera_glide
+82B812 find_tee  # the cell of code $03 to tee_x and tee_y; $07 with other_tee, which is never set
+82B87E find_cup  # the cells of codes $4C and $4D, pick_cup takes one; $4E and $4F with other_tee, which is never set
+82B913 pick_cup  # one of the cups found, at random, to cup_cell_x and cup_cell_y
+82B99F-82B9A6 cup_twin_codes  # read by pick_cup
+82B9A7 make_cup_objects  # the pin and the cup, $C9C3 and $C9C5
+82BA27 hole_out_sign_make  # ? objects $44, $42 and $40 after the ball is in
+82BAA0 load_shot_number_tiles  # from the object script at $81A1B9
+82BAA5 hole_out_sign_end  # new scripts for the signs, the pin and the cup, then waits until they are gone
+82BAFD make_cup_effect  # ? object $60, from the script at $81AEA2
+82BB04 cup_object_order_3  # drawing order 3, from the script at $81AC4D
+82BB0E cup_object_order_2  # drawing order 2, from the script at $81AC5B
+82BB13 member_awards_make  # ? up to 8 objects $9C by the member's best class in battery memory
+82BB4D member_award_place  # ? from the script at $81BF9A: picture and place of one
+82BBB4-82BBCB member_award_frames  # ? read by member_award_place
+82BBCC-82BBFB member_award_places  # ? x and y, read by member_award_place
+82BBFC sound_menu_move  # sound $26
+82BC01 sound_menu_pick  # sounds $27 and $50 in turn
+82BC1D sound_menu_refuse  # sound $28
+82BC22 sound_menu_yes  # sound $45
+82BC27 sound_menu_back  # sound $46
+82BC2C hole_intro  # the overview with the hole's name; R and L change the hole if hole_select_switch is not 0
+82BD01-82BD02 hole_select_switch  # hidden: 0; read at $82BC70
+82BD03 overview_load  # the picture and the places
+82BD17 hole_select_new_hole  # hidden: loads the hole that R or L picked
+82BD67 overview_picture_far  # long entry
+82BD6B hole_intro_setup  # the screen of the intro
+82BD88 overview_show  # from play: X leaves it with 1, Y with 0
+82BE0D overview_scroll_loop_unused  # scrolls the overview with the cross; nothing leads here
+82BE1F overview_picture  # by hole from $85D782
+82BE3A overview_setup  # tee, cup and balls to the overview
+82BE72 overview_find_tee  # places both balls on the tee
+82BEA7 overview_scroll_start  # the picture's offset by hole, $85D8E9
+82BEDE overview_marker_places  # cup, player 1 and player 2
+82BF3E to_overview_place  # a world place to the small picture
+82BF91 overview_label_sides  # which side of its marker a label goes, so that they do not cover each other
+82C0CF overview_sort_markers  # three markers by height on the screen
+82C12C overview_scroll_by_pad_far_unused  # long entry; no caller found
+82C130 overview_scroll_by_pad_unused  # the cross moves the overview; only for the unused loop
+82C18C overview_scroll_apply  # the new scroll, limited; only for the unused loop
+82C1C6 overview_draw_markers_far  # long entry
+82C1CA overview_draw_markers  # blinking cup and player labels
+82C2C6-82C2C9 overview_cup_frames  # read by overview_draw_markers
+82C2CA-82C2D9 overview_p1_frames  # by label side and blink
+82C2DA-82C2E9 overview_p2_frames  # by label side and blink
+82C2EA sign_extend_byte  # byte to word
+82C2FA-82C309 overview_hidden_masks  # ? which markers are left out, by finished players
+82C30A-82C311 overview_label_layouts_a  # ? pointers to four layouts
+82C312-82C319 overview_label_layouts_b  # ? the other four
+82C323 shade_open  # ? the packed table $85BA95 to $9FD1, HDMA channel 4: a shade opens in steps; from $839541
+82C389 shade_close  # ? and closes
+82C3AC shade_nmi_step  # ? in the NMI: channel 4 to the table of this step
+82C3C1-82C3D4 shade_tables  # ? ten addresses $1C3 apart from $9FD1, by shade_step
+82C3D5 spotlight_open  # ? the same with the table $85C15F and a last one that moves; sound $56; from $84D668
+82C454 spotlight_nmi_step  # ? its NMI step
+82C47D-82C48E spotlight_tables  # ? nine addresses
+82C48F spotlight_shift  # ? moves the last table along to spotlight_x
+82C4D5-82FFFF bank_82_end_fill  # not code: rows of $00 and $FF with stray bits

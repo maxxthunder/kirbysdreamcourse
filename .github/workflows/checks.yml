@@ -16,14 +16,16 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: "24"
-      - name: index.html, holes.html and print.html are built from the template and the card data
+      - name: index.html, holes.html, print.html and make.html are built from the template and the card data
         run: |
           python tools/build_page.py
-          git diff --exit-code index.html holes.html print.html || { echo "a page is out of date: run python tools/build_page.py"; exit 1; }
+          git diff --exit-code index.html holes.html print.html make.html || { echo "a page is out of date: run python tools/build_page.py"; exit 1; }
       - name: The page's script runs, and its tools give the Python tools' answers
         run: node tools/check_page.mjs
       - name: The hole viewer's and shot simulator's scripts parse
         run: node --check docs/js/holeview.js && node --check docs/js/ballsim.js && node --check docs/js/hole3d.js && node --check docs/js/aces.js && node --check docs/js/routes.js && node --check docs/js/goldroutes.js && node --check docs/js/routekinds.js
+      - name: The hole maker draws, saves and shares holes, and shuffled games can be finished (no ROM)
+        run: node tools/check_make.mjs && node tools/randomizer_check.mjs 10
       - name: The hole viewer's data file holds what the viewer and simulator need (holes in one go in, no ROM)
         run: node tools/hole_data.mjs --check
       - name: The 3D-print solid is closed and has the right volume (made-up holes)
@@ -32,3 +34,5 @@ jobs:
         run: python tools/check_notes.py
       - name: Stories' pictures, share tags, back links and quoted codes
         run: node tools/check_stories.mjs
+      - name: The book's pictures, links, holes and quoted codes, and its PDF
+        run: node tools/check_book.mjs

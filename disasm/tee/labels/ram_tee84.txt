@@ -1,0 +1,143 @@
+# RAM of the routines in bank $84; the ball, actors and screen registers are left to the banks that own them
+7E611D song_block_now  # song_block_request
+7E6121 hole_tiles_switched  # hole_tiles_send
+7E632F object_screen_x  # place on the screen
+7E636F object_screen_y  # place on the screen
+7E642F pickup_count  # x 2, pickup_setup
+7E6431 pickup_screen_x  # by item
+7E6441 pickup_screen_y  # by item
+7E6451 bonus_hole_cells  # by item: map place where code $BA stood
+7E6461 pickup_height_low  # by item
+7E6471 pickup_height  # by item
+7E6569 wave_count_xp  # cells with codes $D0-$D4
+7E656B wave_count_xm  # ? codes $D8-$DC
+7E656D wave_count_yp  # ? codes $E0-$E4
+7E656F wave_count_ym  # ? codes $E8-$EC
+7E6D23 lift_frame_a_shown  # as lift_frame_a, for the picture
+7E6D25 lift_frame_b_shown  # as lift_frame_b, for the picture
+7E6D27 lift_frame_c_shown  # as lift_frame_c, for the picture
+7E6D29 lift_frame_d_shown  # as lift_frame_d, for the picture
+7E6D2B objects_palette_pulse_level  # ? objects_palette_pulse adds $0401
+7E6D37 objects_palette_set  # 0-3
+7E6D39 dash_tile_step  # dash_tile_frame
+7E6D5D flap_pass_timer  # flap_pass_wait_in, flap_pass_wait_out
+7E6D63 flap_exit_screen_x  # flap_pass_to_partner, for flap_pass_camera
+7E6D65 flap_exit_screen_y  # the same
+7E739F lifts_moving  # ? set by actors $30-$33
+7E73A1 special_place_count  # places in special_item_places
+7E73A3 special_place_now  # number of the place
+7E73A9 special_item_timer  # 60 frames a place
+7E73AB special_item_frame  # $FFFF hides it
+7E73AD special_item_places  # x and y as bytes
+7E744D launcher_lane_end_part_x  # by launcher
+7E7455 launcher_lane_end_part_y  # by launcher
+7E745D launcher_height_low  # by launcher
+7E7465 launcher_height  # by launcher
+7E7475 launcher_lane_start_part_x  # by launcher
+7E747D launcher_lane_start_part_y  # by launcher
+7E748D launcher_speed  # by launcher
+7E74A5 launcher_part_x  # by launcher
+7E74AD launcher_part_y  # by launcher
+7E74B5 launcher_animation  # by launcher: low byte timer, high byte step
+7E74BD launcher_held  # by launcher: stands still
+7E74DF launcher_next  # 0-3, launcher_patrol_frame
+7EC947 cup_picture_x  # screen place of the cup's cell, set at $82B992; cup_screen_x is $20 further on
+7EC953 cup_marker_slot  # ? $FFFF none
+7EEA87 cover_wall_near  # a wall found
+7EEA89 cover_shadow_drawn  # ball_cover
+7EEA8B cover_ball_piece  # number in cover_piece_lists
+7EEA8D cover_shadow_piece  # number in cover_piece_lists
+7EEA8F cover_cell_x  # wall's cell
+7EEA91 cover_cell_part_x  # ? and its part
+7EEA93 cover_cell_y  # wall's cell
+7EEA95 cover_cell_part_y  # ? and its part
+7EEA97 cover_height  # high word
+7EEA99 cover_height_low  # low word
+7EEA9B cover_screen_x  # place of the piece
+7EEA9D cover_screen_y  # place of the piece
+7EEA9F cover_wall_height  # wall_height_at_ball
+7EEAA1 ball_frame_seen  # frame in front of a wall
+7EEAA3 ball_frame_behind  # frame when it is behind one, by player
+7EEAA9 cover_side  # 0 none, 1, 2
+7EEAB6 result_1p  # player 1 against par, less the bonus strokes; match play: holes won
+7EEAB8 result_2p  # player 2
+7EEABA strokes_1p  # player 1 against par, bonus strokes not taken off
+7EEABC winner  # 0 player 1, 1 player 2, 2 draw: work_out_winner
+7EEABE bonus_strokes_total  # taken off the score, bonus_card_count
+7EEAC0 score_card_kind  # 0 after a hole or in a pause, 1 at the end
+7EEAC2 score_card_holes  # how many to fill in
+7EEAC4 score_card_number_colour  # 0 par, 1 under, 2 over
+7EEAC6 score_card_buttons  # that close it
+7EEAC8 score_card_delay  # frames before they count
+7EEAF6 classes_open  # highest class to choose
+7EEB02 ranking_slide_left_2  # of the second box, wind_window_move
+7EEB04 ranking_slide_right_2  # the same
+7EEB10 sort_scores  # rank_class; other screens keep other things here
+7EEB90 sort_members  # ? second list
+7EEC10 sort_list_3  # ? third list
+7EEC90 sort_list_4  # ? fourth list
+7EED10 sort_list_5  # ? fifth list
+7EFBFA sound_pair_toggle  # sound_menu_pick and finished_step_sound: which of two sounds is next
+7EFC44 class_cursor_1p_x  # class_cursors_find
+7EFC46 class_cursor_1p_y  # the same
+7EFC48 class_cursor_1p_shadow_x  # the same
+7EFC4A class_cursor_1p_shadow_y  # the same
+7EFC4C class_cursor_1p_slot  # actors made by class_cursor_make
+7EFC4E class_cursor_1p_shadow_slot  # the same
+7EFC50 class_cursor_2p_x  # $FFFF: one player
+7EFC52 class_cursor_2p_y  # the same
+7EFC54 class_cursor_2p_shadow_x  # the same
+7EFC56 class_cursor_2p_shadow_y  # the same
+7EFC58 class_cursor_2p_slot  # $FFFF none
+7EFC5A class_cursor_2p_shadow_slot  # the same
+7EFC5C class_scroll_table_1  # HDMA table to $210D
+7EFC63 class_scroll_table_2  # HDMA table to $2111
+7EFC6A window_table  # HDMA table, from wind_window_table
+7EFC7E class_page  # 1 classes 0-3, 0 classes 4-7
+7EFC80 class_choice  # 0-7
+7EFC82 class_choice_last  # to see a change
+7EFC88 wind_word_slot  # actor $86
+7EFC8A menu_answer  # 0 taken, $FFFF back
+7EFC8C wind_window_step  # wind_window_move
+7EFC8E class_ball_state  # 0 on its way or gone, 1 leaves, 2 has arrived
+7EFC92 class_choice_page  # class_choice / 4
+7EFC96 try_again  # 1 yes or still to ask, 2 no
+7EFC98 player_out_of_balls  # 1 or 2, 0 none
+7EFC9A winner_unused  # as winner, for the unused two-player result page
+7EFC9C round_result_2p_shown  # set only by round_result_2p_unused
+7EFC9E class_opened  # 1 a new class, 2 all four extra ones (never)
+7EFCA0 classes_all_done  # kept at $700040; only set when classes_open reaches 8, which no longer happens
+7EFCA2 new_class_slot  # actor $7D
+7EFCA4 round_end_blinker_slot  # actor $7E
+7EFCA6 new_class_sign_slot  # actor $82
+7EFCAA result_face_1  # result_faces_first
+7EFCAC result_face_2  # result_faces_second
+7EFCB2 result_pose  # result_random_pose_unused
+7EFCB4 result_ball_slot  # ball that bursts
+7EFCC6 round_scene_step  # ? steps the scenes' actors wait for
+7EFCC8 round_end_answer  # 1 class select, 2 members list
+7EFCD2 finished_scene_over  # set by the script of actor $9B
+7EFCD4 letter_star_there  # the star has reached its letter
+7EFCD6 letter_star_frames  # frames it takes
+7EFCD8 letter_star_x  # letter_star_send
+7EFCDA letter_star_y  # letter_star_send
+7EFCDC big_text_values  # bytes for "@n": sign, tens, ones
+7EFCF8 spotlight_x  # spotlight_follow
+7E6CF9 wave_place_up_timer  # updates left on that entry
+7E6CFB wave_height_up_timer  # the same
+7E6CFD wave_place_down_timer  # the same
+7E6CFF wave_height_down_timer  # the same
+7E6D0F wave_place_up_shown  # the eight again for the picture
+7E6D11 wave_height_up_shown  # the same
+7E6D13 wave_place_down_shown  # the same
+7E6D15 wave_height_down_shown  # the same
+7E6D17 wave_place_up_shown_timer  # the same
+7E6D19 wave_height_up_shown_timer  # the same
+7E6D1B wave_place_down_shown_timer  # the same
+7E6D1D wave_height_down_shown_timer  # the same
+7E9CF3 flap_pass_ground_z  # kept while the ball is held
+7E9CF5 flap_pass_ground_z_whole  # the same
+7E9CFB bonus_cup_x  # ? cell from $85C8E3, bonus_game_setup
+7E9CFD bonus_cup_y  # ? cell from $85C933
+7E9ECD bonus_game_number  # class x 10 + hole, index of its tables
+7E9CF9 bonus_cup_map_place  # ? its place in the maps, bonus_game_setup

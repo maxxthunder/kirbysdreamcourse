@@ -1,0 +1,501 @@
+# Bank $80 of the US cart. Read from the code; "?" where a name rests on inference (callers, pictures, shape). Format: tools/disasm.py.
+# "actor" is one of the 16 slots at $087E that a byte script (script_step) moves and draws; "object" is one of the 64 slots at
+# $4E1C whose script is 65816 code. "layout" is a list of sprites that makes one picture.
+
+# interrupts, frame work
+80FF00 reset_vector  # the vector at $FFFC: native mode, then reset
+80FF06 nmi_vector  # the vector at $FFEA: jumps to nmi
+80819E nmi  # NMI: sprites, colours, DMA list, hook, fade, scroll, HDMA and pads if $4B says the frame is ready, else a short path; music each time
+808216 nmi_fade  # adds the step in $80 to the brightness in $7E every so many frames ($7F), ends at 15 or with the screen off; then one register write if $96 asks for it
+808250 nmi_send_palette  # CGRAM from $0400 by $A0: 1 background half, 2 sprite half, 3 both (table $808288)
+8082A8 nmi_send_sprites  # OAM from $0600, $220 bytes, channel 0
+8082CE nmi_read_pads  # held $4F, new $5F, with repeat $57 for both pads, the current player's at $67-$6B; L+R+Start+Select restarts through $16D9
+808347 nmi_send_scroll  # $86-$91 to $210D-$2112
+808386 nmi_send_dma_queue  # the 8-byte records from $22 to $24 in the ring at $0200, one DMA each
+8083D2 nmi_send_hdma  # takes a waiting HDMA channel, then $420C from $16 unless the screen is off
+8083E7 hdma_start_queued  # five register bytes $18-$1C to the channel at $1D, its bit $1F into $16
+8083FC hdma_start_queued_now  # the same outside the NMI
+80840C nmi_call_hook  # calls the routine in $20 once
+80841A save_return_point  # keeps return address, flags, D and S at A, returns 0; long jump target
+80843E jump_to_return_point  # restores what save_return_point kept at A: goes on after that call, with X in A
+80845F wait_vblank  # long entry of the next
+808463 wait_vblank_near  # waits for the NMI ($4D), or for $4212 if NMIs are off, sets $4B; in a demo runs the pad playback and leaves through $16CF when it ends
+8084BA screen_off_wait  # long entry of the next
+8084BE screen_off_wait_near  # sets bit 7 of $7E, HDMA off, waits for a frame
+8084D6 screen_on_wait_unused  # long entry of the next; no caller found
+8084DA screen_on_wait_near_unused  # clears bit 7 of $7E and waits; only $8084D6 calls it
+8084B1 set_brightness_unused  # low four bits of A to $7E; no caller found
+8084EF set_bg_mode_unused  # low four bits of $83 and $2105; no caller found
+808508 set_sprite_setup_unused  # size A and tile address X to $82 and $2101; no caller found
+808528 set_sprite_gap_unused  # bits 3-4 of $82 and $2101; no caller found
+808542 bg1_setup  # A map size, X tile address, Y map address to $210B, $2107; scroll to 0
+808598 bg2_setup  # the same for $210B, $2108
+8085EC bg3_setup  # the same for $210C, $2109
+808642 bg4_setup  # the same for $210C, $210A
+8086E6 dma_queue_add  # A = 8-byte record: into the ring at $0200, waits once $1400 bytes are due; at once on channel 1 with the screen off
+808768 transfer_buffer_take  # long entry of the next
+80876C transfer_buffer_take_near  # A bytes from the ring $2000-$27FF, address back in A; waits a frame if there is no room
+808799 hdma_queue  # long entry of the next
+80879D hdma_queue_near  # A = channel, X = 5-byte record: into $18-$1F for the next NMI
+80902C screen_off_now  # $80 to $7E and $2100
+80903A bg_setup_all  # 18-byte record at X in A's bank: mode, sprite setup, then map and tiles of the four backgrounds
+809091 window_1_hdma  # HDMA channel 4, one value pair a line to $2126/$2127 from the table at A
+8090A9 windows_hdma  # HDMA channel 4, two pairs a line to $2126-$2129 from the table at A
+8090C1 window_hdma_off  # takes channel 4 out of $16
+8090C8 load_palette  # A bytes from bank $98 at X to colour Y of the copy at $0400, marks the half in $A0
+8090E7 load_palette_list  # words of size, source, colour from A's bank up to $FF, each through load_palette
+809120 dissolve_start  # record at X/Y: tile bytes, count, source, VRAM; A = 1 fades the tiles in, 0 out; returns the slot; called by the water switch
+809208 dissolve_step  # one more of the 64 pixels of every tile, then the DMA; returns 0 after the last
+80924E dissolve_step_near  # looks up the pixel in dissolve_order and sends the work copy
+809271-8092B0 dissolve_order  # read by $80924E: the order of a tile's 64 pixels
+8092B1 dissolve_tiles  # the pixel's row in every tile, both plane pairs
+809304 dissolve_mix  # one word: the source's pixel over the copy, or cleared
+80FF0A dma_modes  # read by dma_queue_add and the NMI: 3 bytes each, DMA mode, register, $2115
+
+# sprites of the frame
+808823 sprites_begin  # empties the sprite buffer and the ten draw lists
+808860 sprites_begin_16  # the same after REP #$20
+808866 sprites_finish  # draws the ten lists, hides the rest, ends the high table
+808887 sprites_hide_rest  # Y = $E0 to all 128 sprites; sprites_finish enters it where the free ones start
+808A1A sprites_add_layout_unused  # long entry of the next; no caller found
+808A1E sprites_add_layout_near_unused  # an older layout_draw: A = layout, X, Y = place; only $808A1A calls it
+808AE1 draw_lists_clear_unused  # hidden: the tail of sprites_begin on its own; no caller
+808B02 draw_list_add  # layout A at X, Y into the draw list $2880
+808B09 draw_list_add_c0  # layout $C0 at $C2, Y into draw list A
+808B22 draw_list_0_add  # layout, x and y to the first of ten lists of 64; list 0 is drawn first, so in front
+808B39 draw_list_1_add  # list at $2A06
+808B50 draw_list_2_add  # list at $2B88
+808B67 draw_list_3_add  # list at $2D0A
+808B7E draw_list_4_add  # list at $2E8C
+808B95 draw_list_5_add  # list at $300E
+808BAC draw_list_6_add  # list at $3190
+808BC3 draw_list_7_add  # list at $3312
+808BDA draw_list_8_add  # list at $3494
+808BF1 draw_list_9_add  # list at $3616
+808C08 draw_lists_draw  # each entry of the ten lists through layout_draw, layouts from bank $89
+808D89 layout_draw  # layout Y at $36, $38 into the sprite buffer; $80 links on, $7E takes the palette from RAM
+808ED8 sprites_draw_players  # calls $819FC3, which draws the players' actors in the right order, when $2882 is not negative
+808EAC write_ram_check_words  # copies ninten to $7E0000 and halken to $7EFFFA
+
+# waiting and fading
+808F2F shuffled_list_place_unused  # next free place of the list, only for shuffled_list_unused
+808F4A frame_sprites_only_unused  # hidden: a frame without objects; no caller
+808F5B frame_screen  # one frame of a screen without play: objects, Kirby animations, sprites, wait
+808FAA frames_screen  # A times frame_screen
+808FC2 fade_in_screen  # one brightness step a frame, frame_screen up to 15
+808FC8 fade_in_screen_wait  # frame_screen until the brightness is 15
+808FD8 fade_out_screen  # frame_screen until the screen is off
+808FDE fade_out_screen_wait  # its loop
+808FFE fade_out_play  # frame_play until the screen is off
+
+# the actors: byte scripts
+80933C actors_init  # all 16 slots and 32 threads free, no frame hook
+8093C3 actor_args_reset_unused  # default arguments for actor_make; no caller found
+8093DD actor_make  # A = animation, X, Y = place, $085C-$0866 more; returns the slot in X, $FFFF if none
+80944F actor_restart_unused  # new animation A for slot X; no caller found
+80948F actor_set_script_unused  # hidden: a second entry to actor_make's tail; no caller
+8094C7 actors_run  # each frame: scripts, frame hook, then move, place, called routine and drawing of every slot
+80954B actor_run_threads  # script_step for each thread of slot X
+8095B6 script_ops  # read by script_step: a handler for each byte $00-$3C
+809630 script_ops_short  # read by script_step: bytes $70-$FF, bits 4-6 pick the handler, the low four are a wait
+809640 script_op_00_end  # frees the actor
+809651 script_op_01_loop  # pushes a count and the place
+809675 script_op_02_loop_end  # counts down, goes back until 0
+80969B script_op_03_goto_far  # place and bank
+8096D3 script_op_04_call_far  # pushes place and bank
+8096F8 script_op_05_return_far  # ends the thread if the stack is empty
+809711 script_op_06_wait  # frames
+809A3A script_op_07_thread  # starts another thread for the same actor at the address given
+809A74 script_op_08_routine  # sets the 65816 routine called each frame, $0B3E/$0B5E
+809A88 script_op_09_stop  # waits $FFFF frames on itself
+8099BA script_op_0A_if_zero  # goes to the address if the thread's variable is 0
+8099C8 script_op_0B_if_not_zero  # goes to the address if it is not
+809A20 script_op_0C_end_thread  # and the actor with its last thread
+809AF2 script_op_0D_change_word  # AND, OR, ADD or XOR on a RAM word, by script_changes
+809B35 script_op_0E_set_field  # a word to one of the actor's four variables
+8099D6 script_op_10_switch  # goes to the address numbered by the thread's variable
+8099FB script_op_11_switch_call  # calls it
+809B5A script_op_12_set_byte  # a byte to RAM
+809A6B script_op_13_end_next_thread  # ends the thread after this one
+809ADA script_op_14_change_field  # as $0D on one of the actor's variables
+809B6A script_op_15_set_word  # a word to RAM
+809B77 script_op_16_leave_if_zero  # out of a loop if the thread's variable is 0
+809B8F script_op_17_leave_if_not_zero  # the other way round
+809AB6 script_op_18_change_byte  # as $0D on a byte; reads its handler table through the data bank, so from $7E9B10, not the ROM
+809697 script_op_19_goto  # in the same bank
+8096A6 script_op_1A_call  # pushes the place
+8096BD script_op_1B_return  # ends the thread if the stack is empty
+809B98 script_op_1C_frames  # sets the table of layouts, $0B9E/$0BBE
+809BAC script_op_1D_set_var  # the thread's variable $0D7E
+809BB6 script_op_1E_var_from_word  # from a RAM word
+809BC4 script_op_1F_var_to_field  # to one of the actor's variables
+809BDC script_op_20_var_from_field  # from one of them
+809BF4 script_op_21_wait_field  # waits as many frames as one says
+809C24 script_op_22_draw_routine  # sets $0BFE
+809C2E script_op_23_place_routine  # sets $0BDE
+80966E script_op_24_loop_var  # as $01, count from the thread's variable
+809C38 script_op_25_move_routine  # sets $0C1E
+809C0C script_op_26_frame_from_field  # frame number from one of the actor's variables
+809AEA script_op_27_change_var  # as $0D on the thread's variable
+809731 script_op_28_set_x  # $091E
+809741 script_op_29_set_y  # $093E
+809751 script_op_2A_set_z  # $095E
+809912 script_op_2B_add_x  # $091E
+809920 script_op_2C_add_y  # $093E
+80992E script_op_2D_add_z  # $095E
+8097DF script_op_2E_add_speed_x  # signed 8.8 to $09DE/$0A3E
+809804 script_op_2F_add_speed_y  # to $09FE/$0A5E
+809829 script_op_30_add_speed_z  # to $0A1E/$0A7E
+80984E script_op_31_set_layer_x  # position of a background layer, $0FBE
+809861 script_op_32_set_layer_y  # $0FC6
+809874 script_op_33_set_layer_speed_x  # $0FDE/$0FEE, used only by bg_auto_scroll_unused
+809898 script_op_34_set_layer_speed_y  # $0FE6/$0FF6
+8098BC script_op_35_add_layer_speed_x  # $0FDE/$0FEE
+8098E7 script_op_36_add_layer_speed_y  # $0FE6/$0FF6
+80993C script_op_37_add_layer_x  # $0FBE
+809950 script_op_38_add_layer_y  # $0FC6
+809964 script_op_39_stop_moving  # the three speeds to 0
+809979 script_op_3A_stop_layer  # a layer's two speeds to 0
+809761 script_op_3B_set_xyz  # all three
+80998E script_op_3C_set_draw_list  # $0B1E
+80971D script_op_8x_frame  # frame number, $FF hides the actor
+809A92 script_op_9x_next_frame  # adds 1
+809A98 script_op_Ax_previous_frame  # takes 1 off
+809A9E script_op_Bx_add_frame  # signed byte
+809785 script_op_Cx_speed_x  # signed 8.8 to $09DE/$0A3E
+8097A3 script_op_Dx_speed_y  # to $09FE/$0A5E
+8097C1 script_op_Ex_speed_z  # to $0A1E/$0A7E
+80999A script_op_Fx_call  # calls a 65816 routine with the thread's variable and keeps what it returns; $70-$7F too
+809B10-809B17 script_changes  # read by the change ops: four words, $9B18 AND, $9B1F OR, $9B26 ADD, $9B2E XOR
+809B1F script_change_or  # second entry of script_changes
+809B26 script_change_add  # third entry
+809B2E script_change_xor  # fourth entry
+809B4C-809B53 script_fields  # read by the field ops: four words, $0A9E, $0ABE, $0ADE, $0AFE
+809C42 actor_find_free  # first free slot between $0868 and $086A, taken off the free list
+809C75 actor_free_far_unused  # long entry of the next; hidden: no caller
+809C79 actor_free  # slot X with its threads
+809C95 actor_link  # puts the slot at the end of the list in use
+809CB1 actor_unlink  # takes it out
+809CCD actor_to_free_list  # head at $086E
+809CD7 actor_free_threads  # its chain of threads to the free list $0870
+809CF3 actor_before  # the slot before X, in Y
+809D09 thread_take  # from the free list $0870, carry set if none
+809D18 thread_free  # thread Y of actor X
+809D25 thread_unlink  # takes it out of the actor's chain
+809D44 thread_before  # the thread before Y, in X
+809D5A thread_number_unused  # hidden: how many threads come before Y; no caller
+809D72 thread_by_number_unused  # hidden: the A-th thread; no caller
+809D80 script_byte_far_unused  # reads an argument byte; no caller found
+809D87 script_byte_unused  # hidden: the same, near; no caller
+809D8E script_word_far_unused  # hidden: reads a word; no caller
+809D93 script_word_unused  # hidden: the same, near; no caller
+809D98 actor_call_routine  # jumps to the address in $0876
+809D9B actor_no_routine  # sets the called routine to the bare RTL at $8094C6
+809E33 actor_move  # default of $0C1E: speed x and y to the position
+809E5C actor_place  # default of $0BDE: position less the scroll of layer 1 gives the place on the screen
+809E7F actor_place_no_scroll_unused  # hidden: the same without scroll; no caller
+809E8E actor_draw  # default of $0BFE: the frame's layout into its draw list if near the screen
+809EBD actor_draw_now  # the same for slot X at once; used by $819FC3 for the players
+809F0B after_actors_none  # the only routine ever put in $087A: an RTS
+809F0C-809F17 actor_animations  # read by actor_make: four long pointers to scripts
+
+# packed data in pieces
+80A032 stream_to_vram  # A = bank, X = source, Y = work RAM: object 1 unpacks $B1 bytes a frame and sends each piece to $B7 with DMA mode $B5
+80A097 stream_to_vram_object  # script of object type $01
+80A144 stream_unpack_200  # the next with pieces of $200 bytes
+80A14E stream_unpack  # object 0 unpacks $B1 bytes a frame to Y; $AB is 0 when done
+80A17A stream_unpack_object  # script of object type $00
+80A1FD decompress_piece_start_unused  # clears $AB first; no caller found
+80A206 decompress_piece  # decompress, but stops after $B1 bytes and goes on from $AB-$AF
+
+# arithmetic
+80A367 mul_s16_u16  # X signed by A unsigned: corrects mul_s16 when A's top bit is set
+80A3E1 square_u8_unused  # low byte of A times itself; no caller found
+80A3E2 mul_u8  # low bytes of A and X by the CPU multiplier
+80A481 div_u16_u8  # long entry of the next; $84A539 counts the UFO's seconds with it
+80A485 div_u16_u8_near  # A by X: quotient in A, remainder in X; only $80A481 calls it
+80A4A4 shift_right_signed_unused  # hidden: A down by X bits with its sign; no caller
+80A4B3 cosine_deg  # of A degrees, from cosine_table
+80A4BA sine_deg  # of A degrees, from sine_table
+80A594 fixed_to_8_8  # X:A as 16.16, rounded to 8.8
+
+# sound
+80AA28 upload_sound_driver  # the sound chip's boot protocol: waits, sends the blocks at $80AA99, starts them
+80AA99 sound_driver_blocks  # sent by the routine above: size, address, bytes
+80B4F1 music_start  # the start half of play_music, for a track that music_load has sent
+80B521 music_load  # the upload half of play_music
+80B5A4 sound_beats_channel  # carry set if effect X's priority is at least that of what channel Y / 2 plays
+80B5B1 sound_take_channel  # its priority and length to $1008,Y and $100E,Y
+80B5CA sound_stop_effects_unused  # hidden: 0 to port 1; no caller
+80B5D6 sound_stop  # music port to 0, no effect on any channel
+80B5F1 music_volume_full  # $FF
+80B5F4 music_volume_set  # A to $1003 and port 2
+80B600 music_volume_change  # adds signed A, stops at 0 and $FF
+80B620 music_volume_fade  # every NMI: $1003 by $1017 a frame until $1016
+80B651 upload_samples  # A = 0: sound_samples, sound_effect_data, sound_sample_directory; 1: sound_instruments, sound_note_tables. The two lists are in sample_uploads
+80B69B upload_music  # A = track less $7E: its stream in sound_uploads
+80B6B4 apu_send_blocks  # words with a counter handshake; a size of 0 ends
+80B6F1 apu_end_upload  # waits for the last block, clears the ports
+80B70A apu_begin_upload  # sends $FF until the driver answers $EEDD
+80B7C9-80B846 sound_channels  # read by play_sound: a byte per effect, bits 0-2 the channels it takes
+80B847-80B8C4 sound_priorities  # a byte per effect
+80B8C5-80B942 sound_lengths  # a byte per effect, frames until its channel is free
+
+# camera and scrolling
+80B943 camera_update  # picks the moving ball's side; a pass that starts, one that closes in, then one that stays on the ball
+80B9CE camera_close_in  # camera_follow until within 2 pixels, then locks on
+80BA35 camera_on_ball  # straight to the ball plus the look-ahead
+80BAB4 camera_look_ahead  # 10 times the ball's step, at most $70 and $60, reached by a 32nd a frame
+80BB8B map_draw_all  # 32 rows of both backgrounds round the camera
+80BBAA map_column_number_far_unused  # hidden: long entry of the next; no caller
+80BBAE map_column_number  # $86 / 8 to $38B8
+80BBBF map_row_number_far_unused  # hidden: long entry of the next; no caller
+80BBC3 map_row_number  # $88 / 8 to $38BA
+80BBD4 map_draw_row_far_unused  # long entry of the next; no caller found
+80BBD8 map_draw_row  # 33 tiles of row $38BA from $7F3000 and $7F9800 to VRAM $5000 and $5800
+80BD87 map_draw_column  # 32 tiles of column $38B8
+80BEF2 map_draw_scrolled  # the rows and columns the camera has uncovered since the last frame
+80BF4D camera_to_scroll  # the camera to both backgrounds' scroll, with NMIs held off
+
+# setting up a game, a hole and a turn
+80C025 screen_reset  # no objects, Kirby animations or actors, empty sprite buffer
+80C036 new_game  # course 1, hole 1, 2 lives, 4 tomatoes (6 each in 2P), no wins or scores
+80C0A1 course_quit_reset  # after leaving a course: lives as they were kept in $D7F8, tomatoes and abilities as new
+80C0C5 course_begin  # hole 1, scores cleared, at least 2 lives, tomatoes; 2P totals of the last course to $D7E4
+80C12C set_first_player  # who starts the next hole: 1P player 1, 2P the last one in the cup ($6B84) once there is a total
+80C14A set_players  # $6A58 and the other to $1801-$1807
+80C15F hole_begin  # the hole's index and hole_reset
+80C168 hole_reset  # clears the hole's state, loads its layers and the players' start values
+80C2D0 frame_flags_clear  # $6942-$6958, at the end of every frame
+80C307 load_hole_graphics  # screen setup, tiles, sprites, colours, HUD, windows, map layers
+80C342 place_players  # player 1, and player 2 in 2P, on the tee
+80C35B make_player_actors  # Kirby and his shadow, hidden
+80C3CB place_on_tee  # ball in the middle of the start cell $6B64/$6B66 at height $6B68
+80C459 hole_objects_begin  # the hole's objects from its codes, switches, water, backdrop
+80C490 start_hole_view  # music, camera on the player, whole map, the two Kirby animations
+80C4EC make_backdrop_object  # object $7E, which animates the course's backdrop; slot to $4E1A
+80C4F7 delete_backdrop_object  # that slot
+80C4FF count_shot  # one more shot, at most 99, then shot_begin
+80C50E shot_begin  # constants, ball, aim, ability and camera state before a stroke
+80C5F1 aim_begin  # gauge length, aiming colours, full power for the guide, Kirby's aiming pose
+80C611 stroke_begin  # after the gauge: ball in play, who moves, wall and wobble state cleared
+80C75A turn_begin  # 2P: puts the ball back, waits for the camera; carry clear passes the turn on ($D79A is 1, or no tomatoes left)
+80C79A low_tomatoes_wait  # under 3 tomatoes Kirby shows it for 80 frames, 116 with one left
+80C80E refill_tomatoes_2p  # by the byte at $80DD5C, 30 frames each; 1 if the protection check failed
+80C8A8 camera_to_player  # frames until the camera is on the current player
+80C8C0 player_frames_reset  # Kirby and shadow actor to frame 0
+80C8D9 ball_from_player  # the player's stored place to the ball, its cell and slope class
+80C902 aim_at_cup  # the direction of the cup rounded to 45 degrees
+80C958 player_palette_reset  # the current player's own colours
+80C967 play_hole_music  # demo $99 or $7E, boss $7E, else the byte for the hole in the course's list
+80CA3D windows_hud  # windows and colour maths as they are during play
+80CA5A windows_clear_both  # both windows empty, for sprites and colour
+80CA70 windows_clear_1  # window 1 empty, for the colour window
+
+# loaders with a number; a number past the end hangs
+80CA9C decompress_7f0000  # A/X to $7F0000
+80CA9F decompress_7f  # A/X to $7F at Y
+80CAA9 decompress_and_send  # A/X to $7F0000, then the DMA list Y in bank $80
+80CABC screen_setup  # A = one of 18 records in screen_setups
+80CAC7 screen_setups  # read by screen_setup: words to 18-byte records for bg_setup_all
+80CBF9 load_by_stream  # A = 0-3: big graphics unpacked over some frames
+80CC0B stream_cup  # the cup close-up by $6B86, and Kirby for it; caller $828BC0
+80CC30 stream_hole_in_one  # caller $83D2BF, a hole finished with one shot
+80CC3D stream_sun_moon  # the sun, or by night the moon, when a $58/$59 tile flips $6A2E
+80CC69 stream_out_of_bounds  # what carries a ball back, another set by night; caller $839589
+80CC81 load_background  # A = 0-6: background tiles
+80CC9D tiles_hole  # number 0, two sets
+80CCC0 tiles_hole_again  # number 1, after the score card shown over a hole
+80CCDF tiles_water  # number 2: the water's tiles, or blanks if $69CA is set
+80CD03 tiles_score_screen  # number 3, also the members list
+80CD19 tiles_name_entry  # ? number 4; the picture reads NAME ENTRY, called by the members list set-up
+80CD2F tiles_map  # number 5, the course map
+80CD45 tiles_dance  # number 6, called by dance_screen
+80CD5B load_map_background  # A = 0: more tiles of the course map
+80CD6B tiles_map_2  # number 0 of the above
+80CD89 load_text_tiles  # A = 0-4: tiles of the text layer
+80CDA1 tiles_hud  # number 0: 2P or 1P set; in 1P the player's name from $7EEABB
+80CDE3 tiles_font  # number 1: letters and figures
+80CDF9 tiles_hud_course_map  # ? number 2: blanks and the 2P set, called from the course map's set-up
+80CE2F tiles_members_backdrop  # ? number 4, called only by the members list set-up
+80CE45 load_sprites  # A = $00-$1A: sprite tiles
+80CE89 sprites_common  # number $00: numbers, stars, faces
+80CE9F sprites_6100_again  # number $01: puts back VRAM $6100 after the gauge or the sun and moon
+80CEB0 sprites_6400_again  # number $02: puts back VRAM $6400 after the gauge
+80CEC1 sprites_cup_in_kirby  # ? number $1A: by who holed out last, $6B84
+80CEE3 sprites_gauge_bar  # number $04: the power bar's steps
+80CEF4 sprites_gauge  # number $03: the gauge's frame for one of three lengths, $ECF9
+80CF47 sprites_cleared_hole  # ? number $08, first thing after a cleared hole ($83C7CF)
+80CF60 sprites_cup  # number $0D: what stream_cup unpacked, by $6B86
+80CFA2 sprites_cup_kirby  # ? number $0E: the second part of stream_cup
+80CFB3 sprites_name_entry  # ? number $05: pencil, rubber and numbers, called by the members list set-up
+80CFDF sprites_hole_start  # number $06: the opening of the first shot, for the player at the tee
+80D01E sprites_who_holed  # number $07: player 1, player 2 or both, by $D956 and $D958
+80D054 sprites_both_players  # number $0A: the set for both
+80D05C sprites_result_card  # number $09: the card's numbers
+80D085 sprites_hole_in_one  # number $0B: what stream_hole_in_one unpacked
+80D096 sprites_sun_moon  # number $0C: what stream_sun_moon unpacked
+80D0D6 sprites_out_of_bounds  # number $10: what stream_out_of_bounds unpacked
+80D0E7 sprites_opening_step  # number $12: picture Y of 8, a set per player; only object $68, made for the first shot, asks for it
+80D21C sprites_lost_life  # number $15: just before the object that shows it
+80D22D sprites_flyers  # number $11: only if the hole has codes $AC-$AF
+80D2AB sprites_fight  # number $16: the King Dedede fight
+80D2D0 unpack_shot_sprites  # number $17: to $39DA as the gauge starts
+80D2DE sprites_map  # number $18: the course map
+80D2F4 unpack_fight_gauge  # number $19: to $7F0000 for the gauge of the fight
+80D2FE load_colours  # A = $00-$1F: palettes from bank $98; the table has a 33rd entry, $20, that hangs (load_colours_hang)
+80D34C colours_boot  # number $1E: the first screen after power on
+80D369 colours_all  # number $00: all 256
+80D37E colours_hole  # number $01: backdrop and ground, day or night
+80D39A colours_map_select  # number $1F
+80D3A7 colours_players  # number $02: both players
+80D3AD colours_player_1  # number $03: duller in the water
+80D3C4 colours_player_2  # number $04: duller in the water
+80D3DB colours_fireball  # number $05: called by fireball_start, the player whose turn it is
+80D403 colours_score_screen  # number $07: normal or extra game; also the members list
+80D43F colours_hud  # number $09: 1P or 2P
+80D454 colours_hud_message  # ? number $0A: the text strip while the HUD is hidden
+80D461 colours_aiming  # number $0B: called by aim_begin
+80D46E colours_cup_in  # ? number $0C: called with sprites_who_holed
+80D47B colours_dance  # number $0D: 1P or 2P
+80D4A7 colours_game_over_step  # number $0E: one of several rows, by Y
+80D4BB colours_score_card  # number $10: 1P or 2P
+80D4D0 colours_cleared_course  # ? number $0F: called by $83C787, the end of the last hole
+80D4DD colours_backdrop  # number $11: by course, day or night
+80D544 colours_sun_moon  # number $13: day or night
+80D559 colours_sprite_row_b1  # number $14: puts the row back after the gauge or the sun and moon
+80D566 colours_map  # number $15: normal or extra courses
+80D588 colours_map_sprites  # number $16
+80D595 colours_game_over  # number $17
+80D5AA colours_player_1_dry  # number $1A: without asking for water; lost lives
+80D5B7 colours_flyers  # number $18: with sprites_flyers
+80D5C4 colours_out_of_bounds  # number $19: the player in $69C2, day or night
+80D5F1 colours_fight_row_b0  # number $1B
+80D5FE colours_fight_sprites  # number $1C
+80D60B colours_fight_ground  # number $1D
+80D618 load_card_map  # A = 0-2: tile map of a score screen
+80D62C map_score_screen  # number 0
+80D642 map_score_card  # number 1: the 2P one, or one of three by Y
+80D6A8 load_backdrop  # the course's backdrop, tiles and map; DEMO PLAY has its own
+80D6E2 load_backdrop_tiles  # tiles by course; leaves the map's address for decompress
+80D712 load_backdrop_other  # the same to other places in VRAM, for the score screen
+80D7B5 load_switch_tiles  # A = 0-2: a switch in its present state
+80D7C5 tiles_day_night_switch  # by $6A2E
+80D7E7 tiles_turning_switch  # by $6A2A
+80D809 tiles_water_switch  # by $69CA
+80D82B load_ground_colours  # A = 0 day, 1 night
+80D839 colours_ground_day  # list by course
+80D851 colours_ground_night  # list by course
+80DD60 gauge_lengths  # read by $83DFC0: $3F, $3A, $32 by $ECF9
+
+# the objects
+80DF81 objects_init  # all 64 slots free, the RAM routines copied
+80E009 object_list_add  # read by make_object: the five lists, lowest first in line
+80E013 object_list_0_add  # type list $00
+80E022 object_list_1_add  # list $02
+80E031 object_list_2_add  # list $04
+80E040 object_list_3_add  # list $06
+80E04F object_list_4_add  # list $08
+80E060 object_delete  # slot Y
+80E08E object_list_0_drop  # its place in the list to $FFFF
+80E098 object_list_1_drop  # the same
+80E0A2 object_list_2_drop  # the same
+80E0AC object_list_3_drop  # the same
+80E0B6 object_list_4_drop  # the same
+80E0C0 objects_run  # each frame: lists made again, then script when its wait is over, step routine and draw routine of every object
+80E100 object_list_0_collect  # part of objects_run: slot Y into its list
+80E114 object_list_1_collect  # the same
+80E128 object_list_2_collect  # the same
+80E13C object_list_3_collect  # the same
+80E150 object_list_4_collect  # the same; then the run itself
+80E434 object_call  # jumps to the address in $1EDE
+80E437 object_frame_and_wait_unused  # low byte of A the frame, high byte the wait; no caller found
+80E445 object_wait  # ends the object's turn: its script goes on after this call in A + 1 frames
+80E458 object_suspend  # slot Y out of every list, kept in $679C
+80E46B objects_suspend  # all of them, for the score card over a hole
+80E487 object_resume  # slot Y
+80E49A objects_resume  # all of them
+80E4B6 make_object_map_y  # make_object_2 with Y counted up from the map's foot
+80E526 make_object_screen  # as make_object_2, drawn by its place on the screen
+80E55A object_draw  # moves it, then its frame's layout, scrolled with the map
+80E5A2 object_draw_screen  # the same without the scroll
+80E5A6 object_draw_screen_still  # the same without moving
+80E5E2 object_move  # speed to position, 16.16
+80E60B draw_layout_map  # layout $C0 at X, Y of the map into draw list A, if near the screen
+80E635 draw_layout_screen  # the same on the screen
+80E654 object_find_type  # slot of the first object of type A in Y, $FFFF if none
+80E667 objects_delete_type  # every object of type A
+80E67F copy_ram_routines  # the twelve below to $1018-$120E
+80E710 object_clear_path  # drift, two orbits and $639C to 0
+80E732 object_make_part  # becomes ram_make_part: the byte after the call to object_make_part_a
+80E74A object_make_part_a  # another object of this object's own type at its place, A in $589C for its script to branch on, parent in $581C
+80E78D object_frame_wait  # becomes ram_animate_wait
+80E7BB object_set_place  # becomes ram_set_5F1C: x and y
+80E7E1 object_set_angle  # becomes ram_set_5A1C: angle and its step
+80E800 object_set_radius  # becomes ram_set_5B1C: speed along the angle and its step
+80E81F object_set_pull  # becomes ram_set_5C1C: direction and strength of a pull that adds up
+80E844 object_set_drift  # becomes ram_set_591C: steady x and y speed
+80E861 object_set_path  # becomes ram_set_5A_5B_5C: angle, radius and pull
+80E8AE object_stop_path  # becomes ram_clear_5A_5B_5C
+80E8C7 object_set_angle_radius  # becomes ram_set_5A_5B
+80E8FA object_set_angle_pull  # becomes ram_set_5A_5C
+80E933 object_set_radius_pull  # becomes ram_set_5B_5C
+80E96C object_path_draw  # object_path, then object_draw
+80E974 object_path_draw_screen  # object_path, then object_draw_screen
+80E97C object_path  # speed = length $5B1C at angle $5A1C, plus drift, plus the growing pull at $5C1C
+80EA26 polar_to_xy  # length A at angle X, 256 to the turn: x to $00, y to $02
+80EA76 mul_u16_middle  # A times Y, the product's bits 8-23
+80EABA polar_cosine  # read by polar_to_xy: words, 256 = 1, 256 to the turn
+80EB3A polar_sine  # read by polar_to_xy, 64 words on: 0, then negative, so angles go up the screen
+
+# the game's flow
+80F0E2 game_main  # after boot: random seed, NMIs on, the first screen, then the title
+80F0FF title_restart  # keeps the soft reset's return point $16D9
+80F120 title_loop  # save check, title, then demo, DEMO PLAY, dance or the file select
+80F15D attract_demo  # flips $6A66 and goes on the same either way
+80F16B demo_play  # the DEMO PLAY menu, then the demo picked
+80F18E demo_next  # the next of the title's demos
+80F196 demo_run  # sets up a demo's hole and enters the hole loop
+80F1DB game_new  # new game, file select
+80F1E7 course_choose  # the pause menu's COURSE SELECT comes back here; order of play and the fight branch off
+80F256 hole_start  # sets up the next hole
+80F278 stroke_loop  # once a stroke, 1P or 2P
+80F2B3 stroke_2p  # turn_begin until a player can play
+80F30F stroke_play  # aim, stroke, then out of bounds, out of tomatoes or in the cup
+80F3D4 stroke_after_2p  # the same checks in 2P
+80F456 game_over  # wipes battery RAM if the protection check failed; GAME END or back to the course choice
+80F48C hole_cleared  # scores, result card, next hole; a demo goes back to the title
+80F509 course_cleared  # last hole: dance, medal, scores; 2P the winner
+80F55B players_order_at_cup  # 2P, one ball in: the other player's draw list by whether he is above or below the cup
+80F59A players_put_back  # both players through the next, HUD shown
+80F5AF player_put_back  # out of bounds: ability and speed cleared, the state from before the stroke back
+80F5E5 hole_cleared_awards  # life for a hole in one, tomatoes, or the 2P points; then the count on the HUD
+80F6BE load_player_name  # the file's name picture to $7EEABB in the HUD's colours
+80F6FE load_mode_name  # there DEMO for A = 0, MAP SELECT for 1
+80F73B shot_from_player  # the player's stored values to the working ones
+80F7F1 swap_players  # 2P: $1801-$180B to the other player
+80F830 lose_tomatoes  # out of bounds with lives left: all at once, with sound $54
+80F85C lose_life_no_tomatoes  # the count, sound, sprite, then the refill
+80F8C5 lose_life  # one off the count, then the refill
+80F8DA refill_tomatoes  # 8 tries of one each 10 frames, up to 4
+80F8F9 check_tomatoes_gone  # both players
+80F906 check_tomatoes_gone_player  # at 0, once and only in bounds: object $13 for him
+80F92F nmi_hook_map_scroll  # the only $20 hook: puts $210B and the map's HDMA right; set by $83A63D
+
+# loader entries that nothing asks for, and the ends of the loaders' tables
+80CC9B load_background_hang  # entry 7: a branch to itself
+80CD69 load_map_background_hang  # entry 1: the same
+80CD9F load_text_tiles_hang  # entry 5: the same
+80CE87 load_sprites_hang  # entry $1B: the same
+80D34A load_colours_hang  # entry $20: the same
+80D62A load_card_map_hang  # entry 3: the same
+80CE19 tiles_font_other_unused  # number 3 of load_text_tiles, the letters the map select unpacks for itself; every caller passes a constant, none 3
+80CE26-80CE2E dma_font_other  # read by the loader above through decompress_and_send
+80D0C0 sprites_map_part_unused  # number $0F of load_sprites, a part of what $18 loads; every caller passes a constant, none $0F
+80D0CD-80D0D5 dma_map_part  # read by the loader above
+80D246 sprites_7c90_unused  # number $13 of load_sprites: a few tiles to VRAM $7C90 or, for player 2, $7E90; no caller passes $13
+80D3F1 colours_player_other_unused  # number $06 of load_colours: other colours for the current player's ball; no caller passes 6
+80D537 colours_course_3_unused  # number $12 of load_colours: the third course's backdrop colours by day, whatever the course; no caller passes $12
+80D696-80D6A7 dma_unused_graphics  # read by load_unused_graphics: two DMA lists
+80E05E object_delete_number_unused  # doubles A into Y, then object_delete; no caller found
+80D425 colours_name_editor  # number $08: only the name editor $81E0E1 asks for it

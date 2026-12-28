@@ -43,7 +43,7 @@ if __name__ == "__main__":
     for tag, i1, i2, j1, j2 in ops(A, B):
         if tag == "equal": same += i2 - i1; continue
         ra = "%06X-%06X" % (A[i1][0], A[i2 - 1][0]) if i2 > i1 else "-"
-        rb = "%06X-%06X" % (B[j1][0], B[j2 - 1][0]) if j2 > j1 else "@%06X" % B[j1][0]
+        rb = "%06X-%06X" % (B[j1][0], B[j2 - 1][0]) if j2 > j1 else "@%06X" % B[j1][0] if j1 < len(B) else "@end"
         print("%-7s A %s (%d)  B %s (%d)" % (tag, ra, i2 - i1, rb, j2 - j1))
         if tag == "replace" and i2 - i1 <= 4 and j2 - j1 <= 4:
             print("        ", " | ".join(x[1] for x in A[i1:i2]), " -> ", " | ".join(x[1] for x in B[j1:j2]))

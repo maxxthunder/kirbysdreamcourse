@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://maxxthunder.github.io/kirbysdreamcourse/stories/">
 <meta property="og:title" content="Stories · Kirby's Dream Course Codes and Secrets">
 <meta property="og:description" content="Short reads on the best finds in Kirby's Dream Course, Kirby Bowl and the Special Tee Shot prototype.">
-<meta property="og:image" content="https://maxxthunder.github.io/kirbysdreamcourse/docs/img/stories/course3-intro_og.png">
+<meta property="og:image" content="https://maxxthunder.github.io/kirbysdreamcourse/docs/img/stories/bugs-of-1995_og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://maxxthunder.github.io/kirbysdreamcourse/stories/">
 <meta name="theme-color" content="#17121c">
@@ -17,38 +17,64 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+1+Code:wght@600&display=swap">
-<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "IMG" || !/\.gif$/.test(i.src) || !matchMedia("(prefers-reduced-motion: reduce)").matches) return; const c = document.createElement("canvas"); c.width = i.naturalWidth; c.height = i.naturalHeight; c.getContext("2d").drawImage(i, 0, 0); try { i.src = c.toDataURL(); } catch (x) {} }, true);</script>
 <link rel="stylesheet" href="story.css">
+<style>
+/* the site's menu, the same on every page (tools/menu.py) */
+#site { display: flex; gap: 8px; }
+#site a { flex: 1; text-align: center; padding: 9px 4px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  font: 800 16px/1.4 var(--body); text-decoration: none; white-space: nowrap; }
+#site a:hover { border-color: var(--pink); }
+#site a[aria-current] { border-color: var(--pink); background: var(--pink-soft); }
+@media (max-width: 600px) { #site { gap: 5px; } #site a { font-size: 14px; padding: 12px 2px; } }
+</style>
 </head>
 <body>
-<nav><a href="../index.html">← Codes and secrets</a></nav>
+<nav id="site" aria-label="Site"><a href="../">Codes</a><a href="../holes.html">Play</a><a href="../make.html">Make</a><a href="../print.html">3D print</a><a href="../stories/" aria-current=page>Stories</a><a href="../#tools">Tools</a></nav>
 <main>
   <p class="kicker">Kirby's Dream Course Codes and Secrets</p>
   <h1>Stories</h1>
   <p class="lede">The best finds in the three carts and the prototype, one at a time: what is hiding there, how it was found, and how to see it yourself.</p>
   <ul class="list">
-    <li><a href="course3-intro.html"><small>Kirby&#x27;s Dream Course (USA)</small><b>Kirby from behind: the frames that looked unused</b>
-      <span>Seven frames of Kirby facing away never come up in the game&#x27;s pose tables. They are the course 3 and 5 intros, which load them their own way.</span></a></li>
-    <li><a href="tee-super-ball.html"><small>Special Tee Shot (prototype)</small><b>The SUPER ball nobody could pick</b>
-      <span>Special Tee Shot&#x27;s shot menu has a second row, SELECT BALL, that the cursor can never reach. One Game Genie code opens it, and SUPER is a ball that stops where it lands.</span></a></li>
-    <li><a href="eu-50hz-ball.html"><small>Kirby&#x27;s Dream Course (Europe)</small><b>Europe re-timed the game, but not the ball</b>
-      <span>The European cart runs at 50 Hz, and its waits, dances and enemies were re-timed. The ball was not: every shot takes 1.2 times as long.</span></a></li>
-    <li><a href="jp-debug-menu.html"><small>Kirby Bowl (Japan)</small><b>Kirby Bowl&#x27;s debug menu, without a patch</b>
-      <span>The Japanese cart keeps a debug menu and a map select that nothing calls. Game Genie codes open both, and the menu&#x27;s settings were even kept in the save.</span></a></li>
-    <li><a href="us-map-select.html"><small>Kirby&#x27;s Dream Course (USA)</small><b>The map select screen the US cart kept</b>
-      <span>Kirby Bowl&#x27;s debug map select left its screen behind in the US and European carts. With the Japanese code ported over, it works again.</span></a></li>
-    <li><a href="switched-off.html"><small>Kirby&#x27;s Dream Course (USA)</small><b>Switched off by one byte: the wobble and the spin decay</b>
-      <span>Two pieces of ball physics sit in the cart, switched off the same way, it looks: the call to each lands one byte short, on a bare return.</span></a></li>
-    <li><a href="random-numbers.html"><small>Kirby&#x27;s Dream Course (USA)</small><b>Where Dream Course rolls the dice</b>
-      <span>One routine makes every random number, seeded the same way each time. The roulette and King Dedede use none; his minions do.</span></a></li>
-    <li><a href="jp-old-2p-holes.html"><small>Kirby Bowl (Japan)</small><b>Five 2P holes with their old enemies</b>
-      <span>Kirby Bowl keeps older enemy layouts for five two-player holes, in slots only the debug map select reaches. A patch puts them back in play.</span></a></li>
-    <li><a href="jp-medal-draft.html"><small>Kirby Bowl (Japan)</small><b>The medal message that was rewritten</b>
-      <span>Behind Kirby Bowl&#x27;s medal messages sit drafts with no pointer, one of them a longer message about EXTRA and MAP SELECT, and a menu title saying the place is closed for refurbishment.</span></a></li>
-    <li><a href="gold-rounds.html"><small>Kirby&#x27;s Dream Course (USA)</small><b>Ten enemies, one shot, and a ride that never ends</b>
-      <span>We let the cart&#x27;s own ball physics play millions of shots. Out came gold medal rounds shot by shot, a ten-enemy hole in one, and a warp Kirby never gets out of.</span></a></li>
-    <li><a href="retry-the-hole.html"><small>Kirby&#x27;s Dream Course (USA)</small><b>Practice a hole without losing a life</b>
-      <span>Four Game Genie codes make the pause menu&#x27;s COURSE SELECT SCREEN restart the hole you&#x27;re on, and three more stop every life loss. Together they make a practice mode.</span></a></li>
+    <li><a href="../book/"><img src="../book/img/cover.webp" alt=""><div><small>All of it in one place</small><b>The book</b>
+      <span>Every hole with a picture, every find, everything that was cut, and what changed from cart to cart. To read here, or as a PDF to print.</span></div></a></li>
+  </ul>
+  <ul class="list">
+    <li><a href="bugs-of-1995.html"><img src="../docs/img/stories/bugs-of-1995.webp" alt="" loading="lazy"><div><small>Kirby&#x27;s Dream Course (USA)</small><b>It wasn&#x27;t you: four bugs from 1995</b>
+      <span>A Gordo you can roll through, a warp that throws Wheel at the wall, a hit from nobody, and a King Dedede who shrugs off a hit. Four slips in the US cart, filmed.</span></div></a></li>
+    <li><a href="dedede-unseen.html"><img src="../docs/img/stories/dedede-unseen.webp" alt="" loading="lazy"><div><small>Kirby&#x27;s Dream Course (USA)</small><b>The laugh King Dedede never got to have</b>
+      <span>King Dedede has a pose that is loaded for every fight and never shown, and a whole spin that is not even loaded. Game Genie codes bring both out.</span></div></a></li>
+    <li><a href="gold-rounds.html"><img src="../docs/img/stories/gold-rounds.webp" alt="" loading="lazy"><div><small>Kirby&#x27;s Dream Course (USA)</small><b>Ten enemies, one shot, and a ride that never ends</b>
+      <span>We let the cart&#x27;s own ball physics play millions of shots. Out came gold medal rounds shot by shot, a ten-enemy hole in one, and a warp Kirby never gets out of.</span></div></a></li>
+    <li><a href="tee-bonus-stage.html"><img src="../docs/img/stories/tee-bonus-stage.webp" alt="" loading="lazy"><div><small>Special Tee Shot (prototype)</small><b>The bonus stage Kirby never got</b>
+      <span>Collect four golden figures in Special Tee Shot and a bowl opens in the floor. Drop in, and you are on a small course in the dark with 60 seconds on the clock. The later games dropped it.</span></div></a></li>
+    <li><a href="tee-super-ball.html"><img src="../docs/img/stories/tee-super-ball.webp" alt="" loading="lazy"><div><small>Special Tee Shot (prototype)</small><b>The SUPER ball nobody could pick</b>
+      <span>Special Tee Shot&#x27;s shot menu has a second row, SELECT BALL, that the cursor can never reach. One Game Genie code opens it, and SUPER is a ball that stops where it lands.</span></div></a></li>
+    <li><a href="eu-50hz-ball.html"><img src="../docs/img/stories/eu-50hz-ball.webp" alt="" loading="lazy"><div><small>Kirby&#x27;s Dream Course (Europe)</small><b>Europe re-timed the game, but not the ball</b>
+      <span>The European cart runs at 50 Hz, and its waits, dances and last fight were re-timed. The ball was not: every shot takes 1.2 times as long.</span></div></a></li>
+    <li><a href="jp-debug-menu.html"><img src="../docs/img/stories/jp-debug-menu.webp" alt="" loading="lazy"><div><small>Kirby Bowl (Japan)</small><b>Kirby Bowl&#x27;s debug menu, without a patch</b>
+      <span>The Japanese cart keeps a debug menu and a map select that nothing calls. Game Genie codes open both, and the menu&#x27;s settings were even kept in the save.</span></div></a></li>
+    <li><a href="us-map-select.html"><img src="../docs/img/stories/us-map-select.webp" alt="" loading="lazy"><div><small>Kirby&#x27;s Dream Course (USA)</small><b>The map select screen the US cart kept</b>
+      <span>Kirby Bowl&#x27;s debug map select left its screen behind in the US and European carts. With the Japanese code ported over, it works again.</span></div></a></li>
+    <li><a href="switched-off.html"><img src="../docs/img/stories/switched-off.webp" alt="" loading="lazy"><div><small>Kirby&#x27;s Dream Course (USA)</small><b>Switched off by one byte: the wobble and the spin decay</b>
+      <span>Two pieces of ball physics sit in the cart, switched off the same way, it looks: the call to each lands one byte short, on a bare return.</span></div></a></li>
+    <li><a href="random-numbers.html"><img src="../docs/img/stories/random-numbers.webp" alt="" loading="lazy"><div><small>Kirby&#x27;s Dream Course (USA)</small><b>Where Dream Course rolls the dice</b>
+      <span>One routine makes every random number, seeded the same way each time. The roulette and King Dedede use none; his minions do.</span></div></a></li>
+    <li><a href="jp-old-2p-holes.html"><img src="../docs/img/stories/jp-old-2p-holes.webp" alt="" loading="lazy"><div><small>Kirby Bowl (Japan)</small><b>Five 2P holes with their old enemies</b>
+      <span>Kirby Bowl keeps older enemy layouts for five two-player holes, in slots only the debug map select reaches. A patch puts them back in play.</span></div></a></li>
+    <li><a href="jp-medal-draft.html"><img src="../docs/img/stories/jp-medal-draft.webp" alt="" loading="lazy"><div><small>Kirby Bowl (Japan)</small><b>The medal message that was rewritten</b>
+      <span>Behind Kirby Bowl&#x27;s medal messages sit drafts with no pointer, one of them a longer message about EXTRA and MAP SELECT, and a menu title saying the place is closed for refurbishment.</span></div></a></li>
+    <li><a href="retry-the-hole.html"><img src="../docs/img/stories/retry-the-hole.webp" alt="" loading="lazy"><div><small>Kirby&#x27;s Dream Course (USA)</small><b>Practice a hole without losing a life</b>
+      <span>Four Game Genie codes make the pause menu&#x27;s COURSE SELECT SCREEN restart the hole you&#x27;re on, and three more stop every life loss. Together they make a practice mode.</span></div></a></li>
+    <li><a href="tee-wind.html"><img src="../docs/img/stories/tee-wind.webp" alt="" loading="lazy"><div><small>Special Tee Shot (prototype)</small><b>Before Kirby, there was weather</b>
+      <span>Special Tee Shot has wind that blows the ball off the course, evenings, nights, and a cup that switches day and night. A hidden hole select lets you see it all.</span></div></a></li>
+    <li><a href="tee-prizes.html"><img src="../docs/img/stories/tee-prizes.webp" alt="" loading="lazy"><div><small>Special Tee Shot (prototype)</small><b>Two prizes the game takes back</b>
+      <span>Play Special Tee Shot well enough and it hands you a SUPER ball, then four extra classes. It takes both away again before you see them. A few codes give them back.</span></div></a></li>
+    <li><a href="course3-intro.html"><img src="../docs/img/stories/course3-intro.webp" alt="" loading="lazy"><div><small>Kirby&#x27;s Dream Course (USA)</small><b>Kirby from behind: the frames that looked unused</b>
+      <span>Seven frames of Kirby facing away never come up in the game&#x27;s pose tables. They are the course 3 and 5 intros, which load them their own way.</span></div></a></li>
+    <li><a href="from-tee-to-dream.html"><img src="../docs/img/stories/from-tee-to-dream.webp" alt="" loading="lazy"><div><small>Special Tee Shot (prototype)</small><b>From Tee Shot to Dream Course: what survived</b>
+      <span>Between the 1992 prototype and Kirby Bowl most of the program was written again. But the ball still obeys the same laws, and on flat ground it rolls just as far.</span></div></a></li>
   </ul>
 </main>
 </body>

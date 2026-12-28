@@ -1,0 +1,39 @@
+# RAM of the pose scripts, the King Dedede fight, the game over screen and the enemies (read in banks $85-$87)
+7E17F9 pose_slot  # kirby_pose_build: 0, 2, 4 or 6, which tiles and colours the pose goes to
+7E6830 anim_player  # first word of the script table: 0 or 2 is the player ($14 in the script at $87D7F7), $FFFF a free slot
+7E6840 anim_variable  # address of the word a script looks at
+7E6850 anim_last_value  # that word when the entry was picked; a new value starts another entry
+7E6860 anim_table  # the script's table of entries
+7E6870 anim_place  # where the script is
+7E6880 anim_wait  # frames left
+7E6890 anim_hook  # routine to run every frame, 0 for none
+7E68A0 anim_return  # kirby_op_gosub keeps the place here
+7E68B0 anim_loop_count  # kirby_op_loop
+7E68C0 anim_loop_place  # kirby_op_loop
+7E6976 enemies_held  # enemy_animation_hold: not 0 while the enemies stand still
+7E697E enemies_waiting  # obj_enemy adds one, enemy_main takes it off
+7E6986 continue_star  # object number of the star in the continue scene
+7E6988 continue_words_gone  # continue_scroll: 1 when the words are off the screen
+7E698A dance_started  # set by the dance routines
+7E698C dance_number_x2  # dance_scripts and the copies' tables
+7E699C warp_in_done  # obj_warp_in
+7E69C0 out_scene_done  # ends the scene of a ball that is out
+7E69C2 out_player_x2  # whose ball is out
+7E69C4 dedede_stage  # obj_dedede goes by it
+7EECE3 game_over_answered  # by a button or by the timer
+7EECED intro_done  # a course intro script has ended
+7EED0B dedede_arrived  # 1 when King Dedede is at the ball
+7EED1D dedede_frame_wanted  # dedede_set_frame
+7EED20 dedede_frame_shown  # compared with the wanted one
+7EED23 dedede_screen_x  # in dots
+7EED25 dedede_screen_y  # in dots
+7EED41 dedede_entrance_done  # fight_entrance waits for it
+7EED47 dedede_hit  # set where the ball hits him ($87EF77)
+7EED4B dedede_dma_1  # obj_dedede_dma: bit 0 and up, tiles asked for
+7EED4D dedede_dma_2  # obj_dedede_dma
+7EED4F dedede_dma_3  # obj_dedede_dma
+7EED51 minion_slot_1  # object number of the first enemy, $FFFF for none
+7EED53 minion_slot_2  # and of the second
+7EED55 minion_hit_p1  # ? minion_hit_test: an enemy touched the ball
+7EED57 minion_hit_p2  # ? the same for the second word
+7EED9D ending_letters_state  # obj_ending_letters and Kirby take turns by it

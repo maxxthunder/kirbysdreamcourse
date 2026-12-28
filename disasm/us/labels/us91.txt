@@ -1,0 +1,9 @@
+94EC9A-94ED11 dance_digits  # read at $83C571-$83C5AD: three rows of ten digits of two map words, X = digit (0-9, 10 is blank and skipped) x 4
+94F07C-94F129 map_panel_words  # read at $839A79 and $839AAC: 3 x 9 words, the same for the extra game (X from $36), 3 x 11 words for picked course 8 (X from $6C)
+94F1AA-94F221 course_select_digits  # read at $83D7C7 and $83D7CE: ten digits of two words one under the other, three sets by X = 0, $28, $50
+94F348-94F3A7 map_panel_course_digits  # read at $839ACD-$839AF0: three rows of eight digits of two words, X = $D7C0 (0-14) x 2
+94F406-94F42D wins_digits_p1  # read at $83AB8D and $83AB94: ten digits of two words
+94F42E-94F455 wins_digits_p2  # read at $83AB9E and $83ABA5: ten digits of two words
+94F496-94F4D1 map_lives_digits  # read at $839B1B-$839B29: ten digits of three words
+98D36A-98D3D5 gauge_power_colours  # read at $849275-$849283: nine sets (step 0-8, $849224) of 6 bytes for each player
+92CE7D ball_smallest_unused  # picture, 288 bytes, 9 tiles: a fourth, smallest size of the outlined ball; only in the lists at $87ABAB and $87CA18, which no script or code sends

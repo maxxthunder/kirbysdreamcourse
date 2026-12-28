@@ -329,11 +329,20 @@ function print(h, { mm = 150, cell = 0, hz = HZ.look, base = 3, plate = true, ma
   return { k, cm3, floor: floor * hz, keys: keys ? keys.n : 0, loose: keys ? keys.loose : 0, hidden, sheets: sheet.size, bare: magnet && !slot ? "magnet" : loop && split ? "eye" : "", pieces: slots(pieces) };
 }
 // what a print takes: { g: grams of PLA, min: minutes on a fast printer }, with two walls and 15% inside, from its volume and outer surface. Fitted to
-// Bambu Studio's figures for an X1 Carbon at 0.2 mm (tools/hole3d_check.mjs has them): the grams within 3%, the time within 8%. Colour changes come on top.
-function estimate(h, o, plates = 1) {
+// Bambu Studio's figures for an X1 Carbon at 0.2 mm (tools/hole3d_check.mjs has them): the grams within 3%, the time within 8%. In colours each change of
+// filament adds 1.85 minutes and 0.33 g thrown away, for a printer with one nozzle; { changes, waste } say how many and how much.
+function changes(pieces) {         // on a plate with these on it: the colours each 0.2 mm layer needs, starting with the one the layer below ended on
+  const cols = [...new Set(pieces.flatMap(q => q.parts.map(r => r.col)))], top = Math.ceil(Math.max(...pieces.map(q => q.size[2])) / 0.2) + 1, on = cols.map(() => new Int32Array(top + 1));
+  for (const q of pieces) for (const { tris: t, col } of q.parts) { const l = on[cols.indexOf(col)]; for (let i = 0; i < t.length; i += 9) { const a = Math.min(t[i + 2], t[i + 5], t[i + 8]), b = Math.max(t[i + 2], t[i + 5], t[i + 8]), from = Math.max(0, Math.floor(a / 0.2 + 0.01)); l[Math.min(from, Math.max(0, Math.ceil(b / 0.2 - 0.01) - 1))]++; l[Math.max(from + 1, Math.ceil(b / 0.2 - 0.01))]--; } }
+  let n = 0, ends = null; for (let z = 0, sum = cols.map(() => 0); z < top; z++) { const now = []; on.forEach((l, c) => { if (sum[c] += l[z]) now.push(c); }); if (!now.length) continue;
+    const goes = ends && now.filter(c => ends.includes(c)); n += now.length - (ends && goes.length ? 1 : 0) - (ends ? 0 : 1); ends = now.length > 1 && goes && goes.length === 1 ? now.filter(c => c !== goes[0]) : now; }
+  return n;
+}
+function estimate(h, o, plates = 1, laid = []) {   // laid: the pieces on each plate, for their colours
   const p = print(h, { ...o, colours: 0, checks: false }); let v = 0, a = -p.hidden / 100;
   for (const q of p.pieces) for (const { tris: t } of q.parts) for (let i = 0; i < t.length; i += 9) { const c = cross3([t[i + 3] - t[i], t[i + 4] - t[i + 1], t[i + 5] - t[i + 2]], [t[i + 6] - t[i], t[i + 7] - t[i + 1], t[i + 8] - t[i + 2]]); a += Math.hypot(...c) / 200; v += (t[i] * c[0] + t[i + 1] * c[1] + t[i + 2] * c[2]) / 6000; }
-  const shell = Math.min(v, a * 0.085), g = 1.26 * (shell + 0.15 * (v - shell)); return { g, min: o.checks || o.press ? 8.6 * plates + 0.574 * g + 0.125 * a : 13 * plates + g };   // the edges of all those raised squares take time
+  const shell = Math.min(v, a * 0.085), g = 1.26 * (shell + 0.15 * (v - shell)); const n = o.colours ? laid.reduce((s, q) => s + changes(q), 0) : 0;
+  return { g: g + 0.33 * n, changes: n, waste: 0.33 * n, min: 1.85 * n + (o.checks || o.press ? 8.6 * plates + 0.574 * g + 0.125 * a : 13 * plates + g) };   // the edges of all those raised squares take time
 }
 const joined = piece => { const n = piece.parts.reduce((s, p) => s + p.tris.length, 0), out = new Float32Array(n); let at = 0; for (const p of piece.parts) { out.set(p.tris, at); at += p.tris.length; } return out; };
 // a filament for each colour, the same one in every piece: walls 1, light squares 2, dark squares 3, then the others as they come
@@ -363,7 +372,7 @@ function plates(p, [w, d]) {
     at[i] = [r[0], r[3], r[1]]; r[3] += W + 4; });
   const across = Math.ceil(Math.sqrt(beds.length)), corner = beds.map((_, b) => [(b % across) * (w + 25), -Math.floor(b / across) * (d + 25)]);
   const mid = beds.map((y, b) => [(w - 1 - Math.max(...rows.filter(r => r[0] === b).map(r => r[3]))) / 2 + 1, (d - 1 - y) / 2 + 1].map(v => Math.max(0, v)));   // each bed's pieces in its middle
-  return { beds: corner, at: at.map(([b, x, y]) => [corner[b][0] + mid[b][0] + x, corner[b][1] + mid[b][1] + y]) };
+  return { beds: corner, on: at.map(([b]) => b), at: at.map(([b, x, y]) => [corner[b][0] + mid[b][0] + x, corner[b][1] + mid[b][1] + y]) };
 }
 function printMesh(p, bed) {       // the pieces as the view draws them: put together, with a gap where they are cut, or on beds [w, d] mm
   const lay = bed && plates(p, bed), extra = [], [w, d] = bed || [];
@@ -404,7 +413,7 @@ function smooth(ts) {              // rounded shapes: each corner's normal, aver
   return ts.map((t, i) => t.map(p => unit(at.get(key(p)).filter(n => dot(n, N[i]) > 0.6).reduce((a, n) => a.map((v, k) => v + n[k]), [0, 0, 0]))));
 }
 function meshes(h, hz, full) {
-  const { SH, zAt, terrain, isObj, cellTris, decalPolys, RAIL } = HV(), g = ground(h), out = [], pick = [], marks = markers(h, hz);
+  const { SH, zAt, terrain, isObj, cellTris, decalPolys, RAIL, edgeRails } = HV(), g = ground(h), out = [], pick = [], marks = markers(h, hz);
   const pal = { ...PAL, ...h.pal }, checks = [pal.b, pal.a].map(rgb);
   const tri = (a, b, c, col, up, m = FLAT, e = 0) => { let n = normal([...a, ...b, ...c]); if (up && n[2] < 0) n = n.map(v => -v); [a, b, c].forEach((p, i) => out.push(...p, ...col, ...n, m, e ? e[i] : 0)); };
   let lo = 1e9, hi = -1e9, x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
@@ -427,12 +436,13 @@ function meshes(h, hz, full) {
     }
     if (full && decal === "spikes") for (const [u, v] of [[0.25, 0.25], [0.75, 0.25], [0.25, 0.75], [0.75, 0.75]]) for (const t of lathe([[0.11, 0], [0, 0.3]], x + u, y + v, M(u, v)[2], 8)) tri(...t, rgb("#e84040"), 0, SHINY);
     else for (const [pts, fill] of decalPolys(decal, code)) for (let k = 1; k + 1 < pts.length; k++) tri(...[pts[0], pts[k], pts[k + 1]].map(([u, v]) => M(u, v, 0.02)), rgb(fill), true);
-    if (decal === "rail") { const [a, b, s, e] = RAIL[code - 0x28], p = M(a, b), q = M(s, e), p2 = M(a, b, 0.2), q2 = M(s, e, 0.2), col = rgb("#2ec040");
+    const col = rgb("#2ec040"), bar = ([a, b, s, e], up, w) => { const p = M(a, b), q = M(s, e), p2 = M(a, b, up), q2 = M(s, e, up);   // a fence, or a rail on an edge
       if (!full) { tri(p, q, q2, col); tri(p, q2, p2, col); } else {   // a bar, square across
-        const d = unit([q[0] - p[0], q[1] - p[1], 0]), A = (P, k) => [P[0] - d[1] * k, P[1] + d[0] * k, P[2]], w = 0.05;
+        const d = unit([q[0] - p[0], q[1] - p[1], 0]), A = (P, k) => [P[0] - d[1] * k, P[1] + d[0] * k, P[2]];
         for (const k of [-w, w]) { const t = [A(p, k), A(q, k), A(q2, k), A(p2, k)]; if (k > 0) t.reverse(); tri(t[0], t[1], t[2], col, 0, SHINY); tri(t[0], t[2], t[3], col, 0, SHINY); }
         for (const [t0, t1, f] of [[p, p2, 1], [q, q2, -1]]) { tri(A(t0, w * f), A(t0, -w * f), A(t1, -w * f), col, 0, SHINY); tri(A(t0, w * f), A(t1, -w * f), A(t1, w * f), col, 0, SHINY); }
-        tri(A(p2, -w), A(q2, -w), A(q2, w), col, true, SHINY); tri(A(p2, -w), A(q2, w), A(p2, w), col, true, SHINY); } }
+        tri(A(p2, -w), A(q2, -w), A(q2, w), col, true, SHINY); tri(A(p2, -w), A(q2, w), A(p2, w), col, true, SHINY); } };
+    if (decal === "rail") bar(RAIL[code - 0x28], 0.2, 0.05); for (const r of edgeRails(h, i)) bar(r, 0.1, 0.04);
   }
   const land = out.length / STEP;     // the markers follow the ground, each drawn on its own: a shot takes enemies away
   for (const m of marks) {
@@ -538,6 +548,17 @@ const SKYF = HEAD + `varying vec2 Q; uniform vec3 a, b, c; uniform vec3 o;   // 
 void main() { vec2 q = vec2(Q.x * o.x, Q.y * 2.2) * 1.3 + 7. + o.yz; float f = vn(q) * .5 + vn(q * 2.1) * .28 + vn(q * 4.3) * .14 + vn(q * 9.) * .07, y = Q.y * .5 + .5, k = smoothstep(.5, .66, f + (.35 - y) * .22);
   gl_FragColor = vec4(mix(mix(b, a, y * y * (3. - 2. * y)), mix(c * .88, c, smoothstep(.55, .8, f)), k * .9), 1.); }`;
 const ID = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+// labels that would lie on top of each other: the later one moves up, tee and cup first; a plain "Enemy" or "Turn" with no room near it is left out
+// ls: [{ x, y (baseline), label, big }], lh: a line's height, wide: a label's width
+function spread(ls, lh, wide) {
+  const rank = l => l.label === "Enemy" || l.label === "Turn" ? 2 : l.big || l.label === "Tee" || l.label === "Cup" ? 0 : 1, put = [];
+  for (const l of [...ls].sort((a, b) => rank(a) - rank(b))) {
+    const w = wide(l) / 2; let y = l.y, hit;
+    while ((hit = put.find(p => Math.abs(p.x - l.x) < p.w + w + lh / 4 && Math.abs(p.y - y) < lh))) y = hit.y - lh - 0.01;
+    if (rank(l) < 2 || l.y - y < 0.7 * lh) put.push({ ...l, y, w });
+  }
+  return put;
+}
 function view(cv, over) {
   const gl = cv.getContext("webgl", { antialias: true }); if (!gl) return null;
   const o2 = over.getContext("2d");
@@ -566,7 +587,7 @@ function view(cv, over) {
   }
   function centre() { const b = mesh.box; cam.at = [(b[0] + b[3]) / 2, (b[1] + b[4]) / 2, (b[2] + b[5]) / 2]; cam.zoom = 1; }
   function setHole(h, z, keep) {
-    const m = meshes(h, z, !simple); mesh = m; bursts = []; hole = h; hz = z; tr = null; gone = new Map(); cup = null; if (!m) return; load("hole", m.data);
+    const m = meshes(h, z, !simple); mesh = m; bursts = []; hole = h; hz = z; tr = null; gone = new Map(); cup = null; if (!m) { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); o2.clearRect(0, 0, over.width, over.height); return; } load("hole", m.data);
     if (!simple) { const { px, w, d } = bake(h, z); if (!light) { light = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, light); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); }
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, d, 0, gl.RGBA, gl.UNSIGNED_BYTE, px); }
     if (!keep) centre();
@@ -588,7 +609,7 @@ function view(cv, over) {
       for (const X of [-1, 1]) for (const Y of [-1, 1]) for (const Z of [-1, 1]) { const p = [X * (x1 - x0) / 2, Y * (y1 - y0) / 2, Z * (z1 - z0) / 2]; d = Math.max(d, dot(b, p) + Math.max(Math.abs(dot(r, p)) / asp, Math.abs(dot(u, p))) / (tan * m)); } }
     return d;
   }
-  function render(t, ballCam, labels, bg, secs = 0) {   // secs: a clock for the water; t: the frame to show (a fraction is between two), null without a shot
+  function render(t, ballCam, labels, bg, secs = 0, under = null) {   // secs: a clock for the water; under: draws below the labels; t: the frame to show (a fraction is between two), null without a shot
     const dpr = Math.min(2, window.devicePixelRatio || 1), W = Math.round(cv.clientWidth * dpr), H = Math.round(cv.clientHeight * dpr); if (!W || !H || !mesh) return;
     if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } over.width = W; over.height = H;
     const asp = W / H, tan = Math.tan(17.5 * Math.PI / 180); let eye, at = cam.at, ball = null, i = 0;
@@ -617,10 +638,13 @@ function view(cv, over) {
         for (let k = 0; k < n; k++) { const g = k * 2.39996, w = far3 * (0.25 + 0.75 * (k + 1) / n) * Math.sqrt(a), z = 0.15 + far3 * (0.9 * a - 0.8 * a * a) * (1 + k % 3 / 2), s = 0.11 * (1 - a * 0.7), R2 = r.map(v => v * s), U2 = u.map(v => v * s);
           show("star" + k % 3, V, [...R2, 0, ...U2, 0, ...b.map(v => v * s), 0, p[0] + Math.cos(g) * w, p[1] + Math.sin(g) * w, p[2] + z, 1], 0, 1, 1); } }
     }
+    if (under) under(o2);
     if (!labels || ballCam) return;
     const far2 = hole.parts && cam.zoom < 2.5;   // a course from afar: only the holes' signs
     o2.textAlign = "center"; o2.lineWidth = 3 * dpr; o2.strokeStyle = "#1a1020"; o2.fillStyle = "#fff"; o2.lineJoin = "round";
-    for (const m of open ? [...mesh.marks, { label: cup.label, at: cup.pos }] : mesh.marks) if (m.label && here(m) && !(far2 && !m.big)) { o2.font = `bold ${(m.big ? 15 : 12) * dpr}px sans-serif`; const p = project(m.at); if (p) { o2.strokeText(m.label, p[0] * dpr, p[1] * dpr); o2.fillText(m.label, p[0] * dpr, p[1] * dpr); } }
+    const font = m => { o2.font = `bold ${(m.big ? 15 : 12) * dpr}px sans-serif`; }, ls = [];
+    for (const m of open ? [...mesh.marks, { label: cup.label, at: cup.pos }] : mesh.marks) if (m.label && here(m) && !(far2 && !m.big)) { const p = project(m.at); if (p) ls.push({ x: p[0] * dpr, y: p[1] * dpr, label: m.label, big: m.big }); }
+    for (const l of spread(ls, (hole.parts ? 17 : 13) * dpr, l => { font(l); return o2.measureText(l.label).width; })) { font(l); o2.strokeText(l.label, l.x, l.y); o2.fillText(l.label, l.x, l.y); }
   }
   function project(p) {            // a point's place on the canvas in CSS pixels, null behind the camera
     const V = last.V, c = [0, 1, 3].map(k => V[k] * p[0] + V[4 + k] * p[1] + V[8 + k] * p[2] + V[12 + k]); return c[2] > 0 ? [(c[0] / c[2] + 1) / 2 * cv.clientWidth, (1 - c[1] / c[2]) / 2 * cv.clientHeight] : null;
@@ -638,5 +662,5 @@ function view(cv, over) {
   init();
   return { cam, get simple() { return simple; }, set simple(v) { simple = !!v; }, box: () => mesh && mesh.box, setHole, setPrint, setPath, render, cellAt, project, orbit, pan, init, ball: () => lastBall, free() { const e = gl.getExtension("WEBGL_lose_context"); if (e) e.loseContext(); } };
 }
-window.Hole3D = { HZ, SNAP, SHEET, snapKey, snapPlaces, snapSlab, print, estimate, plates, slots, joined, lettersOf, threemf, stl, view, heightAt, BALL, meshes, bake };
+window.Hole3D = { HZ, SNAP, SHEET, snapKey, snapPlaces, snapSlab, print, estimate, plates, slots, joined, lettersOf, threemf, stl, view, heightAt, BALL, meshes, bake, spread };
 })();

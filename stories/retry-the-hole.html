@@ -17,10 +17,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+1+Code:wght@600&display=swap">
-<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "IMG" || !/\.gif$/.test(i.src) || !matchMedia("(prefers-reduced-motion: reduce)").matches) return; const c = document.createElement("canvas"); c.width = i.naturalWidth; c.height = i.naturalHeight; c.getContext("2d").drawImage(i, 0, 0); try { i.src = c.toDataURL(); } catch (x) {} }, true);</script>
 <link rel="stylesheet" href="story.css">
+<style>
+/* the site's menu, the same on every page (tools/menu.py) */
+#site { display: flex; gap: 8px; }
+#site a { flex: 1; text-align: center; padding: 9px 4px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  font: 800 16px/1.4 var(--body); text-decoration: none; white-space: nowrap; }
+#site a:hover { border-color: var(--pink); }
+#site a[aria-current] { border-color: var(--pink); background: var(--pink-soft); }
+@media (max-width: 600px) { #site { gap: 5px; } #site a { font-size: 14px; padding: 12px 2px; } }
+</style>
 </head>
 <body>
+<nav id="site" aria-label="Site"><a href="../">Codes</a><a href="../holes.html">Play</a><a href="../make.html">Make</a><a href="../print.html">3D print</a><a href="../stories/" aria-current=page>Stories</a><a href="../#tools">Tools</a></nav>
 <nav><a href="../index.html#us">← Codes: Kirby&#x27;s Dream Course (USA)</a> · <a href="./">All stories</a></nav>
 <main>
   <p class="kicker">Story · Kirby&#x27;s Dream Course (USA)</p>
@@ -35,7 +46,7 @@
     <figcaption>Pause, COURSE SELECT SCREEN, and back on the tee of hole 3.</figcaption>
   </figure>
   <h2>Never lose a life</h2>
-  <p>Three more codes stop every life loss in the game: when the tomatoes run out, out of bounds (an official code), and the King Dedede fight's own life loss. A separate event in the fight still empties the lives and ends it.</p>
+  <p>Three more codes stop every life loss in the game: when the tomatoes run out, out of bounds (an official code), and the King Dedede fight's own life loss. If King Dedede himself reaches the tee, that still empties the lives and ends the fight.</p>
   <p>The seven together make a practice mode, and there is a patch for it. Run with all seven, the retry went back to hole 3, and when the last tomato ran out the lives stayed at 5 and the tomatoes refilled.</p>
   <figure>
     <img src="../docs/img/retry_hole.png" width="516" height="224" alt="The pause menu, and the tee of hole 3 after a retry" loading="lazy">
@@ -48,10 +59,15 @@
   </div>
   <details>
     <summary>Where it is</summary>
-    <p>Retry: <code>80F1F1:BA 80F1F2:84 80F1F4:80 80F1F5:49</code>; the option's return <code>$80F1F0</code> goes to the course start <code>$80F23F</code>. Kirby Bowl: <code>8A3D-CDA7</code> <code>603D-CFD7</code> <code>6D3D-CF67</code> <code>093D-CFA7</code>. From the code, a 2P give-up restarts the hole too (not run). The fight event that still ends it is <code>$8788C2</code>. Run with <code>tools/tests/pr2_retry.lua</code>; on the European cart the out-of-bounds byte is the same but was not exercised.</p>
+    <p>Retry: <code>80F1F1:BA 80F1F2:84 80F1F4:80 80F1F5:49</code>; the option's return <code>$80F1F0</code> goes to the course start <code>$80F23F</code>. Kirby Bowl: <code>8A3D-CDA7</code> <code>603D-CFD7</code> <code>6D3D-CF67</code> <code>093D-CFA7</code>. From the code, a 2P give-up restarts the hole too (not run). King Dedede's arrival sets the lives to 0 at <code>$8788C5</code>. Run with <code>tools/tests/pr2_retry.lua</code>; on the European cart the out-of-bounds byte is the same but was not exercised.</p>
   </details>
 
-  <p class="meta" style="border:0"><a href="./">More stories →</a></p>
+  <h2>Next story</h2>
+  <ul class="list" style="margin-top:12px">
+    <li><a href="tee-wind.html"><img src="../docs/img/stories/tee-wind.webp" alt="" loading="lazy"><div><small>Special Tee Shot (prototype)</small><b>Before Kirby, there was weather</b>
+      <span>Special Tee Shot has wind that blows the ball off the course, evenings, nights, and a cup that switches day and night. A hidden hole select lets you see it all.</span></div></a></li>
+  </ul>
+  <p class="meta" style="border:0;margin-top:18px"><a href="./">All 17 stories →</a></p>
 </main>
 </body>
 </html>

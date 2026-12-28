@@ -1,0 +1,392 @@
+818B5B t 818D34 8380F9  # 158 long pointers to the scripts of the animations, read by actor_make at $8380F0
+818F32 t 818F38 818B8E  # script of animation $11: ops of script_step, checked to their ends
+818F39 t 818F3C 818D68  # 2 addresses of sprite layouts, a frame each, of animation $11
+818F3D t 818F96 818F39  # 2 sprite layouts named by the table at $818F39 (animation $11): 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+818F97 t 818F9B 818B9D  # script of animation $16: ops of script_step, checked to their ends
+818F9C t 818FA6 818B91  # script of animation $12: ops of script_step, checked to their ends
+818FA7 t 818FB1 818B94  # script of animation $13: ops of script_step, checked to their ends
+818FB2 t 818FBC 818B97  # script of animation $14: ops of script_step, checked to their ends
+818FBD t 818FC7 818B9A  # script of animation $15: ops of script_step, checked to their ends
+818FC8 t 818FCF 818D6B  # 4 addresses of sprite layouts, a frame each, of animations $12, $13, $14, $15
+818FD0 t 81906F 818FC8  # 4 sprite layouts named by the table at $818FC8 (animations $12, $13, $14, $15): 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+819070 t 819076 818CF9  # script of animation $8A: ops of script_step, checked to their ends
+819077 t 81908E 818ED3  # 12 addresses of sprite layouts, a frame each, of animation $8A
+81908F t 81912E 819077  # 12 sprite layouts named by the table at $819077 (animation $8A): 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+81912F t 819189 818CFC  # script of animation $8B, 7 pieces: ops of script_step, checked to their ends
+81918A t 8191CA 818CFF  # script of animation $8C, 5 pieces: ops of script_step, checked to their ends
+819209 t 81921A 818CB4  # script of animation $73: ops of script_step, checked to their ends
+81921B t 81922C 818CB1  # script of animation $72: ops of script_step, checked to their ends
+81922D t 81923E 818CAE  # script of animation $71: ops of script_step, checked to their ends
+81923F t 819250 818CAB  # script of animation $70: ops of script_step, checked to their ends
+819251 t 819262 818CA8  # script of animation $6F: ops of script_step, checked to their ends
+819263 t 819274 818CA5  # script of animation $6E: ops of script_step, checked to their ends
+819275 t 819286 818CA2  # script of animation $6D: ops of script_step, checked to their ends
+819287 t 8192C8 818C9F  # script of animation $6C, 4 pieces: ops of script_step, checked to their ends
+8192D9 t 819350 818D35  # 60 addresses of sprite layouts, a frame each, of animations $00, $53, $5D, $5F, $6C, $6D and others
+819351 t 81947C 8192D9  # 60 sprite layouts named by the table at $8192D9 (animations $00, $53, $5D, $5F, $6C, $6D and others): 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+819482 t 819486 83D5A5  # 1 sprite layout named by code: 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+8194B3 t 8194DE 818B64  # script of animation $03: ops of script_step, checked to their ends
+8194E3 t 8194F6 818D3B  # 10 addresses of sprite layouts, a frame each, of animations $02, $03
+8194F7 t 819528 8194E3  # 10 sprite layouts named by the table at $8194E3 (animations $02, $03): 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+819530 t 819543 818D41  # 10 addresses of sprite layouts, a frame each, of animations $04, $8C
+819544 t 819575 819530  # 10 sprite layouts named by the table at $819530 (animations $04, $8C): 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+819594 t 81959C 818C7E  # script of animation $61: ops of script_step, checked to their ends
+81959D t 8195A4 818E58  # 4 addresses of sprite layouts, a frame each, of animation $61
+8195A5 t 8195F4 81959D  # 4 sprite layouts named by the table at $81959D (animation $61): 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+8195F5 t 8195FB 818C81  # script of animation $62: ops of script_step, checked to their ends
+8195FC t 819605 818E5B  # 5 addresses of sprite layouts, a frame each, of animation $62
+819606 t 81969B 8195FC  # 5 sprite layouts named by the table at $8195FC (animation $62): 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+8196AC t 8196B0 818B82  # script of animation $0D: ops of script_step, checked to their ends
+8196B1 t 8196B5 818B85  # script of animation $0E: ops of script_step, checked to their ends
+8196B6 t 8196BA 818B88  # script of animation $0F: ops of script_step, checked to their ends
+8196BB t 8196E2 818D56  # 20 addresses of sprite layouts, a frame each, of animations $0B, $0C, $0D, $0E, $0F, $56
+8196E3 t 8198F4 8196BB  # 20 sprite layouts named by the table at $8196BB (animations $0B, $0C, $0D, $0E, $0F, $56): 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+8198F5 t 819930 818C5D  # script of animation $56, 6 pieces: ops of script_step, checked to their ends
+819961 t 819969 818B8B  # script of animation $10: ops of script_step, checked to their ends
+81996A t 819971 818D65  # 4 addresses of sprite layouts, a frame each, of animation $10
+819972 t 8199C1 81996A  # 4 sprite layouts named by the table at $81996A (animation $10): 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+8199C2 t 8199C4 818BB5  # script of animation $1E: ops of script_step, checked to their ends
+8199D1 t 8199D9 818BBB  # script of animation $20: ops of script_step, checked to their ends
+8199DA t 8199DD 818D8F  # 2 addresses of sprite layouts, a frame each, of animations $1E, $1F
+8199DE t 819A19 8199DA  # 2 sprite layouts named by the table at $8199DA (animations $1E, $1F): 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+819A1A t 819A22 818BC1  # script of animation $22: ops of script_step, checked to their ends
+819A24 t 819A29 818BC4  # script of animation $23: ops of script_step, checked to their ends
+819A2A t 819A30 819A21  # script of animation $22: ops of script_step, checked to their ends
+819A31 t 819A37 818BC7  # script of animation $24: ops of script_step, checked to their ends
+819A39 t 819A3C 818BCA  # script of animation $25: ops of script_step, checked to their ends
+819A3D t 819A45 819A36  # script of animation $24: ops of script_step, checked to their ends
+819A46 t 819A4C 818BE5  # script of animation $2E: ops of script_step, checked to their ends
+819A4D t 819A50 818D9B  # 2 addresses of sprite layouts, a frame each, of animations $22, $23, $24, $25
+819A51 t 819AB4 819A4D  # 2 sprite layouts named by the table at $819A4D (animations $22, $23, $24, $25): 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+819AB5 t 819AD2 80D074  # 2 sprite layouts named by code: 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+819AD3 t 819ADB 818BCD  # script of animation $26: ops of script_step, checked to their ends
+819ADC t 819AE4 818BD0  # script of animation $27: ops of script_step, checked to their ends
+819AE5 t 819AED 818BD3  # script of animation $28: ops of script_step, checked to their ends
+819AEE t 819AF3 818BD6  # script of animation $29: ops of script_step, checked to their ends
+819AF4 t 819AFA 819ADA  # script of animation $26: ops of script_step, checked to their ends
+819AFB t 819B01 818BD9  # script of animation $2A: ops of script_step, checked to their ends
+819B03 t 819B09 818BDC  # script of animation $2B: ops of script_step, checked to their ends
+819B0B t 819B11 818BDF  # script of animation $2C: ops of script_step, checked to their ends
+819B13 t 819B16 818BE2  # script of animation $2D: ops of script_step, checked to their ends
+819B17 t 819B1F 819B00  # script of animation $2A: ops of script_step, checked to their ends
+819B20 t 819B26 818BE8  # script of animation $2F: ops of script_step, checked to their ends
+819B27 t 819B2E 818DA7  # 4 addresses of sprite layouts, a frame each, of animations $26, $27, $28, $29, $2A, $2B and others
+819B2F t 819BCE 819B2D  # 4 sprite layouts named by the table at $819B27 (animations $26, $27, $28, $29, $2A, $2B and others): 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+819BCF t 819C1E 80A092  # 3 sprite layouts named by the table at $80A090: 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+819C1F t 819C3C 818BEB  # script of animation $30: ops of script_step, checked to their ends
+819C3D t 819C5A 818BEE  # script of animation $31: ops of script_step, checked to their ends
+819C5B t 819C78 818BF1  # script of animation $32: ops of script_step, checked to their ends
+819C79 t 819C96 818BF4  # script of animation $33: ops of script_step, checked to their ends
+819C97 t 819C99 818BF7  # script of animation $34: ops of script_step, checked to their ends
+819C9A t 819C9C 818BFA  # script of animation $35: ops of script_step, checked to their ends
+819C9D t 819C9F 818BFD  # script of animation $36: ops of script_step, checked to their ends
+819CA0 t 819CA2 818C00  # script of animation $37: ops of script_step, checked to their ends
+819CA3 t 819CA5 818C03  # script of animation $38: ops of script_step, checked to their ends
+819CA6 t 819CA8 818C06  # script of animation $39: ops of script_step, checked to their ends
+819CA9 t 819CB8 818DC5  # 8 addresses of sprite layouts, a frame each, of animations $30, $31, $32, $33, $34, $35 and others
+819CB9 t 819DB2 819CA9  # 8 sprite layouts named by the table at $819CA9 (animations $30, $31, $32, $33, $34, $35 and others): 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+819DE5 t 819DE9 818BA9  # script of animation $1A: ops of script_step, checked to their ends
+819DEA t 819DEF 818D83  # 3 addresses of sprite layouts, a frame each, of animation $1A
+819DF0 t 819DFE 819DEA  # 3 sprite layouts named by the table at $819DEA (animation $1A): 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+819DFF t 819E05 818BA6  # script of animation $19: ops of script_step, checked to their ends
+819F09 t 819F09 818D32  # script of animation $9D: ops of script_step, checked to their ends
+819F0A t 819F10 818BAC  # script of animation $1B: ops of script_step, checked to their ends
+819F11 t 819F1A 818D86  # 5 addresses of sprite layouts, a frame each, of animation $1B
+819F1B t 819F42 819F19  # 1 sprite layout named by the table at $819F11 (animation $1B): 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+819F77 t 81A190 818C18  # script of animation $3F, 17 pieces: ops of script_step, checked to their ends
+81A191 t 81A24A 818C1B  # script of animation $40, 7 pieces: ops of script_step, checked to their ends
+81A24B t 81A259 82BAC3  # script of an actor, set by code, 2 pieces: ops of script_step, checked to their ends
+81A25A t 81A28D 818C9C  # script of animation $6B: ops of script_step, checked to their ends
+81A28E t 81A2BD 818CB7  # script of animation $74, 4 pieces: ops of script_step, checked to their ends
+81A2BE t 81A2DC 818CBA  # script of animation $75, 2 pieces: ops of script_step, checked to their ends
+81A2DD t 81A2F7 81A2AE  # script of animation $74: ops of script_step, checked to their ends
+81A2F8 t 81A305 81A2C3  # script of animation $75, 2 pieces: ops of script_step, checked to their ends
+81A306 t 81A345 818DF2  # 32 addresses of sprite layouts, a frame each, of animations $3F, $40, $74, $75
+81A346 t 81A531 81A306  # 32 sprite layouts named by the table at $81A306 (animations $3F, $40, $74, $75): 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+81A532 t 81A539 818E76  # 4 addresses of sprite layouts, a frame each, of animation $6B
+81A53A t 81A5B1 81A532  # 4 sprite layouts named by the table at $81A532 (animation $6B): 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+81A5D5 t 81A5F2 818C21  # script of animation $42: ops of script_step, checked to their ends
+81A5F3 t 81A634 818C2A  # script of animation $45: ops of script_step, checked to their ends
+81A653 t 81A67C 818DF8  # 21 addresses of sprite layouts, a frame each, of animations $41, $42, $43, $44, $45, $46
+81A67D t 81A7EC 81A655  # 22 sprite layouts named by the table at $81A653 (animations $41, $42, $43, $44, $45, $46): 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+81A7ED t 81A819 818C51  # script of animation $52, 2 pieces: ops of script_step, checked to their ends
+81A830 t 81A8B7 818E2B  # 68 addresses of sprite layouts, a frame each, of animation $52
+81A8B8 t 81ABDD 81A8D2  # 64 sprite layouts named by the table at $81A830 (animation $52): 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+81ABDE t 81ABE0 818C5A  # script of animation $55: ops of script_step, checked to their ends
+81ABE1 t 81ABE2 818E34  # 1 addresses of sprite layouts, a frame each, of animation $55
+81ABE3 t 81AC00 81ABE1  # 1 sprite layout named by the table at $81ABE1 (animation $55): 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+81AC1F t 81AC2B 82BADD  # script of an actor, set by code: ops of script_step, checked to their ends
+81AC3F t 81ACC8 82BA2B  # script of an actor, set by code, 3 pieces: ops of script_step, checked to their ends
+81ACC9 t 81AD18 818D47  # 40 addresses of sprite layouts, a frame each, of animations $06, $09
+81AD19 t 81AD2A 81AC40  # 9 addresses of sprite layouts, a frame each, of a script
+81AD2B t 81AD32 81AD29  # 1 sprite layout named by the table at $81AD19: 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+81AE67 t 81AE73 82BAD0  # script of an actor, set by code: ops of script_step, checked to their ends
+81AE8B t 81AEC2 82BA38  # script of an actor, set by code, 3 pieces: ops of script_step, checked to their ends
+81AEC3 t 81AF22 818D4A  # 48 addresses of sprite layouts, a frame each, of animations $07, $0A
+81AF23 t 81B12A 81AEC3  # 26 sprite layouts named by the table at $81AEC3 (animations $07, $0A): 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+81B12B t 81B19D 818B5E  # script of animation $01, 4 pieces: ops of script_step, checked to their ends
+81B19E t 81B1CA 818CF6  # script of animation $89, 3 pieces: ops of script_step, checked to their ends
+81B1CB t 81B20A 818D38  # 32 addresses of sprite layouts, a frame each, of animations $01, $89
+81B20B t 81B462 81B1CB  # 32 sprite layouts named by the table at $81B1CB (animations $01, $89): 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+81B463 t 81B4B9 818CD8  # script of animation $7F, 4 pieces: ops of script_step, checked to their ends
+81B4BA t 81B50C 818CDB  # script of animation $80, 4 pieces: ops of script_step, checked to their ends
+81B50D t 81B55A 818CDE  # script of animation $81, 4 pieces: ops of script_step, checked to their ends
+81B55B t 81B581 81B47B  # script of animation $7F: ops of script_step, checked to their ends
+81B585 t 81B5A6 818CBD  # script of animation $76: ops of script_step, checked to their ends
+81B5A7 t 81B5C5 818CC0  # script of animation $77: ops of script_step, checked to their ends
+81B5CE t 81B611 818CC3  # script of animation $78, 3 pieces: ops of script_step, checked to their ends
+81B61B t 81B61C 81B5B6  # script of animation $77: ops of script_step, checked to their ends
+81B630 t 81B631 81B5B8  # script of animation $77: ops of script_step, checked to their ends
+81B632 t 81B63D 81B596  # script of animation $76: ops of script_step, checked to their ends
+81B63E t 81B63F 81B5BA  # script of animation $77: ops of script_step, checked to their ends
+81B640 t 81B65A 81B598  # script of animation $76: ops of script_step, checked to their ends
+81B65B t 81B65C 81B5BC  # script of animation $77: ops of script_step, checked to their ends
+81B65D t 81B66F 81B59A  # script of animation $76: ops of script_step, checked to their ends
+81B670 t 81B671 81B5BE  # script of animation $77: ops of script_step, checked to their ends
+81B672 t 81B684 81B59C  # script of animation $76: ops of script_step, checked to their ends
+81B685 t 81B686 81B5C0  # script of animation $77: ops of script_step, checked to their ends
+81B687 t 81B692 81B59E  # script of animation $76: ops of script_step, checked to their ends
+81B693 t 81B694 81B5C2  # script of animation $77: ops of script_step, checked to their ends
+81B695 t 81B6AF 81B5A0  # script of animation $76: ops of script_step, checked to their ends
+81B6B0 t 81B6B1 81B5C4  # script of animation $77: ops of script_step, checked to their ends
+81B6B2 t 81B6E0 81B5A2  # script of animation $76, 3 pieces: ops of script_step, checked to their ends
+81B6E1 t 81B7D0 81B5F9  # script of animation $78, 20 pieces: ops of script_step, checked to their ends
+81B7D1 t 81B848 818CC6  # script of animation $79, 3 pieces: ops of script_step, checked to their ends
+81B849 t 81B8A1 818CCC  # script of animation $7B: ops of script_step, checked to their ends
+81B8A2 t 81B967 81B823  # script of animation $79, 10 pieces: ops of script_step, checked to their ends
+81B968 t 81BA7B 81B882  # script of animation $7B, 13 pieces: ops of script_step, checked to their ends
+81BA7C t 81BA97 81B811  # script of animation $79: ops of script_step, checked to their ends
+81BA98 t 81BAB4 81B877  # script of animation $7B: ops of script_step, checked to their ends
+81BAB5 t 81BAD0 81B83F  # script of animation $79: ops of script_step, checked to their ends
+81BAD1 t 81BAED 81B89E  # script of animation $7B: ops of script_step, checked to their ends
+81BAEE t 81BB65 81BA85  # script of animation $79, 8 pieces: ops of script_step, checked to their ends
+81BB66 t 81BC0B 81BAA2  # script of animation $7B, 8 pieces: ops of script_step, checked to their ends
+81BC0C t 81BC83 81BABE  # script of animation $79, 8 pieces: ops of script_step, checked to their ends
+81BC84 t 81BD2B 81BADB  # script of animation $7B, 8 pieces: ops of script_step, checked to their ends
+81BD2C t 81BD90 81BACF  # script of animation $79, 2 pieces: ops of script_step, checked to their ends
+81BD91 t 81BDAC 818CE1  # script of animation $82: ops of script_step, checked to their ends
+81BDAD t 81BDBA 818E97  # 7 addresses of sprite layouts, a frame each, of animations $76, $77, $78, $79, $7A, $7B and others
+81BDBB t 81BDE7 81BDAD  # 7 sprite layouts named by the table at $81BDAD (animations $76, $77, $78, $79, $7A, $7B and others): 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+81BDE8 t 81BDF6 818CD2  # script of animation $7D: ops of script_step, checked to their ends
+81BDF7 t 81BE0B 818CD5  # script of animation $7E: ops of script_step, checked to their ends
+81BE0C t 81BE20 818CEA  # script of animation $85: ops of script_step, checked to their ends
+81BE21 t 81BE35 818CED  # script of animation $86: ops of script_step, checked to their ends
+81BE36 t 81BE50 818C0F  # script of animation $3C: ops of script_step, checked to their ends
+81BE96 t 81BEA9 818C87  # script of animation $64: ops of script_step, checked to their ends
+81BEAA t 81BEBD 818C8A  # script of animation $65: ops of script_step, checked to their ends
+81BEBE t 81BED1 818C8D  # script of animation $66: ops of script_step, checked to their ends
+81BED2 t 81BEE3 818C90  # script of animation $67: ops of script_step, checked to their ends
+81BEE4 t 81BEF7 818C93  # script of animation $68: ops of script_step, checked to their ends
+81BEF8 t 81BF0B 818C96  # script of animation $69: ops of script_step, checked to their ends
+81BF0C t 81BF1F 818C99  # script of animation $6A: ops of script_step, checked to their ends
+81BF20 t 81BF21 818E61  # 1 addresses of sprite layouts, a frame each, of animation $64
+81BF22 t 81BF23 818E64  # 1 addresses of sprite layouts, a frame each, of animations $65, $68
+81BF24 t 81BF25 818E67  # 1 addresses of sprite layouts, a frame each, of animation $66
+81BF26 t 81BF27 818E6A  # 1 addresses of sprite layouts, a frame each, of animation $67
+81BF28 t 81BF29 818E70  # 1 addresses of sprite layouts, a frame each, of animation $69
+81BF2A t 81BF2B 818E73  # 1 addresses of sprite layouts, a frame each, of animation $6A
+81BF2C t 81BF30 81BF20  # 1 sprite layout named by the table at $81BF20 (animation $64): 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+81BF31 t 81BF35 81BF22  # 1 sprite layout named by the table at $81BF22 (animations $65, $68): 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+81BF36 t 81BF3A 81BF24  # 1 sprite layout named by the table at $81BF24 (animation $66): 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+81BF3B t 81BF3F 81BF26  # 1 sprite layout named by the table at $81BF26 (animation $67): 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+81BF40 t 81BF44 81BF28  # 1 sprite layout named by the table at $81BF28 (animation $69): 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+81BF45 t 81BF49 81BF2A  # 1 sprite layout named by the table at $81BF2A (animation $6A): 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+81BF4A t 81BF70 818C72  # script of animation $5D: ops of script_step, checked to their ends
+81BF99 t 81BFA8 818D2F  # script of animation $9C, 2 pieces: ops of script_step, checked to their ends
+81BFA9 t 81BFD8 818F09  # 24 addresses of sprite layouts, a frame each, of animation $9C
+81BFD9 t 81C37A 81BFA9  # 24 sprite layouts named by the table at $81BFA9 (animation $9C): 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+81C53D t 81C541 81FC68  # 1 sprite layout named by code: 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+81C5BA t 81CA6E 84A720  # 56 sprite layouts named by the table at $84A720: 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+81CAAB t 81CB04 82C2CA  # 6 sprite layouts named by the table at $82C2C6: 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+81CB0F t 81CB5E 82C30E  # 8 sprite layouts named by the table at $82C30A: 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+81CB5F t 81CB86 81CB8B  # 4 sprite layouts named by the table at $81CB87: 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+81CBD2 t 81CBDB 83CD90  # 2 sprite layouts named by code: 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+81CC13 t 81CC24 818C60  # script of animation $57: ops of script_step, checked to their ends
+81CC25 t 81CC4E 818E3A  # 21 addresses of sprite layouts, a frame each, of animation $57
+81CC4F t 81CD39 81CC2B  # 16 sprite layouts named by the table at $81CC25 (animation $57): 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+81CD3A t 81CD44 818C12  # script of animation $3D: ops of script_step, checked to their ends
+81CD45 t 81CD46 818DEC  # 1 addresses of sprite layouts, a frame each, of animation $3D
+81CD47 t 81CD73 81CD45  # 1 sprite layout named by the table at $81CD45 (animation $3D): 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+81CE14 t 81CE4C 818C15  # script of animation $3E: ops of script_step, checked to their ends
+81CE4D t 81CE74 818DEF  # 20 addresses of sprite layouts, a frame each, of animation $3E
+81CE75 t 81CF14 81CE4D  # 16 sprite layouts named by the table at $81CE4D (animation $3E): 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+81CF70 t 81CF74 818C33  # script of animation $48: ops of script_step, checked to their ends
+81CFA9 t 81CFC2 818C42  # script of animation $4D, 2 pieces: ops of script_step, checked to their ends
+81CFC3 t 81CFE1 818C3C  # script of animation $4B, 2 pieces: ops of script_step, checked to their ends
+81CFE2 t 81D022 818C3F  # script of animation $4C, 5 pieces: ops of script_step, checked to their ends
+81D042 t 81D064 818C45  # script of animation $4E, 3 pieces: ops of script_step, checked to their ends
+81D065 t 81D08B 818C48  # script of animation $4F, 3 pieces: ops of script_step, checked to their ends
+81D08C t 81D0AE 818C4B  # script of animation $50, 3 pieces: ops of script_step, checked to their ends
+81D0AF t 81D0D5 818C4E  # script of animation $51, 3 pieces: ops of script_step, checked to their ends
+81D0D6 t 81D0F1 818E1F  # 14 addresses of sprite layouts, a frame each, of animations $4E, $4F, $50, $51, $5E
+81D106 t 81D137 81D0DE  # 10 sprite layouts named by the table at $81D0D6 (animations $4E, $4F, $50, $51, $5E): 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+81D2AD t 81D2B3 818C63  # script of animation $58: ops of script_step, checked to their ends
+81D2B4 t 81D2BD 818E3D  # 5 addresses of sprite layouts, a frame each, of animation $58
+81D2BE t 81D321 81D2B4  # 5 sprite layouts named by the table at $81D2B4 (animation $58): 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+81D322 t 81D331 818C69  # script of animation $5A: ops of script_step, checked to their ends
+81D342 t 81D359 818E40  # 12 addresses of sprite layouts, a frame each, of animations $59, $5A
+81D35A t 81D4BC 81D342  # 12 sprite layouts named by the table at $81D342 (animations $59, $5A): 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+81D4BD t 81D54D 818CF3  # script of animation $88, 5 pieces: ops of script_step, checked to their ends
+81D5A2 t 81D6CB 818C57  # script of animation $54, 16 pieces: ops of script_step, checked to their ends
+81D6CC t 81D6DA 818CE4  # script of animation $83: ops of script_step, checked to their ends
+81D6DB t 81D6EC 818CE7  # script of animation $84: ops of script_step, checked to their ends
+81D6ED t 81D6FE 818EC1  # 9 addresses of sprite layouts, a frame each, of animation $84
+81D6FF t 81D866 81D6ED  # 9 sprite layouts named by the table at $81D6ED (animation $84): 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+81D88D t 81D8A4 818D1D  # script of animation $96: ops of script_step, checked to their ends
+81D8A5 t 81D8A6 818EF7  # 1 addresses of sprite layouts, a frame each, of animation $96
+81D8A7 t 81D8DD 81D8A5  # 1 sprite layout named by the table at $81D8A5 (animation $96): 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+81D8DE t 81D8EB 818D20  # script of animation $97: ops of script_step, checked to their ends
+81D8EC t 81D8FB 818D23  # script of animation $98: ops of script_step, checked to their ends
+81D8FC t 81D90A 818D26  # script of animation $99: ops of script_step, checked to their ends
+81D90B t 81D91A 81D8E1  # script of animation $97: ops of script_step, checked to their ends
+81D91B t 81D920 818EFA  # 3 addresses of sprite layouts, a frame each, of animations $97, $98, $99
+81D921 t 81D9C5 81D91B  # 3 sprite layouts named by the table at $81D91B (animations $97, $98, $99): 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+81D9C6 t 81D9F4 818D1A  # script of animation $95, 4 pieces: ops of script_step, checked to their ends
+81D9F5 t 81DA12 818EF4  # 15 addresses of sprite layouts, a frame each, of animation $95
+81DA13 t 81DB3E 81D9F5  # 15 sprite layouts named by the table at $81D9F5 (animation $95): 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+81DB3F t 81DB4D 818D29  # script of animation $9A: ops of script_step, checked to their ends
+81DB4E t 81DBA1 818D02  # script of animation $8D, 2 pieces: ops of script_step, checked to their ends
+81DBA2 t 81DBF2 818D05  # script of animation $8E: ops of script_step, checked to their ends
+81DBF3 t 81DC20 81DB6D  # script of animation $8D: ops of script_step, checked to their ends
+81DC21 t 81DC69 818D0B  # script of animation $90: ops of script_step, checked to their ends
+81DC6A t 81DCB2 818D0E  # script of animation $91: ops of script_step, checked to their ends
+81DCB3 t 81DCC4 81DC0C  # script of animation $8D, 2 pieces: ops of script_step, checked to their ends
+81DCC5 t 81DCCB 818D11  # script of animation $92: ops of script_step, checked to their ends
+81DCCC t 81DCF7 81DB6F  # script of animation $8D: ops of script_step, checked to their ends
+81DCF8 t 81DCFE 818D14  # script of animation $93: ops of script_step, checked to their ends
+81DCFF t 81DD69 81DB71  # script of animation $8D: ops of script_step, checked to their ends
+81DD6A t 81DD70 818D17  # script of animation $94: ops of script_step, checked to their ends
+81DD71 t 81DD99 81DB74  # script of animation $8D: ops of script_step, checked to their ends
+81DD9A t 81DDDA 818D08  # script of animation $8F: ops of script_step, checked to their ends
+81DDDB t 81DE01 81DD72  # script of animation $8D: ops of script_step, checked to their ends
+81DE02 t 81DE96 818D2C  # script of animation $9B, 6 pieces: ops of script_step, checked to their ends
+81DE97 t 81DF48 818EDC  # 89 addresses of sprite layouts, a frame each, of animations $8D, $8E, $8F, $90, $91, $92 and others
+81DF49 t 81ED53 81DE97  # 89 sprite layouts named by the table at $81DE97 (animations $8D, $8E, $8F, $90, $91, $92 and others): 5 bytes a sprite, bit 7 of the last ends one (layout_draw)
+848299 t 8482D8 8096EB  # 32 places of ten colours by class and hole, read by colours_hole_intro
+849BBB t 849BDA 8094C7  # 16 places of colours by landscape, read by colours_landscape
+919B2E z 919DB8 80916F  # sprites of a landscape, packed, its bank from code
+91C45B z 91C877 849B6D  # landscape tiles, packed, its bank from code
+91C878 z 91CBD9 849B6F  # landscape tiles, packed, its bank from code
+91CBDA z 91CF38 849B71  # landscape tiles, packed, its bank from code
+91CF39 z 91D1F9 849B73  # landscape tiles, packed, its bank from code
+91D1FA z 91D4BC 849B75  # landscape tiles, packed, its bank from code
+91D4BD z 91D7C6 849B77  # landscape tiles, packed, its bank from code
+91D7C7 z 91DB3D 849B79  # landscape tiles, packed, its bank from code
+938000 t 93839F 848D40  # graphics of the waves, $3A0 bytes by wave_tiles_send, step 0
+9383A0 t 93873F 848D60  # graphics of the waves, $3A0 bytes by wave_tiles_send, step 16
+938AE0 t 938E7F 848D62  # graphics of the waves, $3A0 bytes by wave_tiles_send, step 17
+938E80 t 93921F 848D42  # graphics of the waves, $3A0 bytes by wave_tiles_send, step 1
+939220 t 9395BF 848D64  # graphics of the waves, $3A0 bytes by wave_tiles_send, step 18
+9395C0 t 93995F 848D46  # graphics of the waves, $3A0 bytes by wave_tiles_send, step 3
+939960 t 939CFF 848D66  # graphics of the waves, $3A0 bytes by wave_tiles_send, step 19
+939D00 t 93A09F 848D48  # graphics of the waves, $3A0 bytes by wave_tiles_send, step 4
+93A0A0 t 93A43F 848D68  # graphics of the waves, $3A0 bytes by wave_tiles_send, step 20
+93A440 t 93A7DF 848D4A  # graphics of the waves, $3A0 bytes by wave_tiles_send, step 5
+93A7E0 t 93AB7F 848D6A  # graphics of the waves, $3A0 bytes by wave_tiles_send, step 21
+93AB80 t 93AF1F 848D4C  # graphics of the waves, $3A0 bytes by wave_tiles_send, step 6
+93AF20 t 93B2BF 848D6C  # graphics of the waves, $3A0 bytes by wave_tiles_send, step 22
+93B2C0 t 93B65F 848D4E  # graphics of the waves, $3A0 bytes by wave_tiles_send, step 7
+93B660 t 93B9FF 848D6E  # graphics of the waves, $3A0 bytes by wave_tiles_send, step 23
+93BA00 t 93BD9F 848D50  # graphics of the waves, $3A0 bytes by wave_tiles_send, step 8
+93BDA0 t 93C13F 848D70  # graphics of the waves, $3A0 bytes by wave_tiles_send, step 24
+93C140 t 93C4DF 848D52  # graphics of the waves, $3A0 bytes by wave_tiles_send, step 9
+93C4E0 t 93C87F 848D72  # graphics of the waves, $3A0 bytes by wave_tiles_send, step 25
+93D011 z 93D75D 80915E  # packed, unpacked by the code at $80915E
+93E29E t 93E33D 848DED  # graphics, $A0 bytes by dash_tile_send, piece 18
+93E33E t 93E3DD 848DEF  # graphics, $A0 bytes by dash_tile_send, piece 19
+93EE0B t 93EF0A 84834F  # graphics, $100 bytes by the DMA list at $84834C
+93EF0B t 93EF8A 839645  # graphics, $80 bytes by tile_anim_3_step, picture 0
+93EF8B t 93F00A 839647  # graphics, $80 bytes by tile_anim_3_step, picture 1
+93F00B t 93F08A 839649  # graphics, $80 bytes by tile_anim_3_step, picture 2
+93F08B t 93F10A 83964B  # graphics, $80 bytes by tile_anim_3_step, picture 3
+948E2E z 948FC2 809228  # packed, unpacked by the code at $809228
+949725 t 949924 839710  # graphics, $200 bytes by tile_anim_2_step, picture 4
+949925 t 949B24 839712  # graphics, $200 bytes by tile_anim_2_step, picture 5
+949B25 t 949D24 839716  # graphics, $200 bytes by tile_anim_2_step, picture 7
+94B431 t 94B470 80938C  # graphics, $40 bytes by the DMA list at $809389
+94B471 t 94B4B0 809394  # graphics, $40 bytes by the DMA list at $809391
+94B4B1 t 94B4F0 80939D  # graphics, $40 bytes by the DMA list at $80939A
+94B4F1 t 94B530 8093A5  # graphics, $40 bytes by the DMA list at $8093A2
+94BE38 t 94BF37 809337  # graphics, $100 bytes by the DMA list at $809334
+94BF38 t 94C037 80933F  # graphics, $100 bytes by the DMA list at $80933C
+94C238 t 94C337 809359  # graphics, $100 bytes by the DMA list at $809356
+94C338 t 94C437 809361  # graphics, $100 bytes by the DMA list at $80935E
+94C838 t 94C9B7 8093E0  # graphics, $180 bytes by the DMA list at $8093DD
+94C9B8 t 94CB37 8093E8  # graphics, $180 bytes by the DMA list at $8093E5
+958000 t 9583FF 84856A  # graphics, $400 bytes by the DMA list at $848567
+959220 t 95949F 848316  # graphics, $280 bytes by the DMA list at $848313
+9594A0 t 95971F 84831F  # graphics, $280 bytes by the DMA list at $84831C
+9599A0 t 959C1F 8483C8  # graphics, $280 bytes by the DMA list at $8483C5
+97A0A0 t 97CE7F 8484E7  # graphics, $2DE0 bytes by the DMA list at $8484E4
+98D559 z 98D77A 84E1F4  # ? maps of the class's end, packed, its bank from code
+98D77B z 98D99C 84E1F6  # ? maps of the class's end, packed, its bank from code
+98D99D z 98DB31 84E1F8  # ? maps of the class's end, packed, its bank from code
+9981D3 z 9983A6 84826B  # ground colours by day, packed, its bank from code
+9983A7 z 998579 84826D  # ground colours by day, packed, its bank from code
+99857A z 998750 84826F  # ground colours by day, packed, its bank from code
+998751 z 9987CE 848279  # ground colours at sunset, packed, its bank from code
+9987CF z 99884B 84827B  # ground colours at sunset, packed, its bank from code
+99884C z 9988CB 84827D  # ground colours at sunset, packed, its bank from code
+9988CC z 99894B 84827F  # ground colours at sunset, packed, its bank from code
+9989CA z 998A48 84828B  # ground colours by night, packed, its bank from code
+998A49 z 998AC4 84828D  # ground colours by night, packed, its bank from code
+998AC5 z 998B43 84828F  # ground colours by night, packed, its bank from code
+998B74 t 998BA3 849B8D  # colours of a landscape by day, 48 bytes by colours_landscape, landscape 1
+998BA4 t 998BD3 849B8F  # colours of a landscape by day, 48 bytes by colours_landscape, landscape 2
+998BD4 t 998C03 849B91  # colours of a landscape by day, 48 bytes by colours_landscape, landscape 3
+998C04 t 998C33 849B93  # colours of a landscape by day, 48 bytes by colours_landscape, landscape 4
+998C34 t 998C63 849B95  # colours of a landscape by day, 48 bytes by colours_landscape, landscape 5
+998C64 t 998C93 849B97  # colours of a landscape by day, 48 bytes by colours_landscape, landscape 6
+998C94 t 998CC3 849B99  # colours of a landscape by day, 48 bytes by colours_landscape, landscape 7
+998CC4 t 998CF3 849BAB  # colours of a landscape at sunset, 48 bytes by colours_landscape, class 0
+998CF4 t 998D23 849BAD  # colours of a landscape at sunset, 48 bytes by colours_landscape, class 1
+998D24 t 998D53 849BAF  # colours of a landscape at sunset, 48 bytes by colours_landscape, class 2
+998D54 t 998D83 849BB1  # colours of a landscape at sunset, 48 bytes by colours_landscape, class 3
+998DB4 t 998DE3 849BBD  # colours of a landscape by night, 48 bytes by colours_landscape, landscape 1
+998DE4 t 998E13 849BBF  # colours of a landscape by night, 48 bytes by colours_landscape, landscape 2
+998E14 t 998E43 849BC1  # colours of a landscape by night, 48 bytes by colours_landscape, landscape 3
+998E44 t 998E73 849BC3  # colours of a landscape by night, 48 bytes by colours_landscape, landscape 4
+998E74 t 998EA3 849BC5  # colours of a landscape by night, 48 bytes by colours_landscape, landscape 5
+998EA4 t 998ED3 849BC7  # colours of a landscape by night, 48 bytes by colours_landscape, landscape 6
+998ED4 t 998F03 849BC9  # colours of a landscape by night, 48 bytes by colours_landscape, landscape 7
+99912D z 99915A 8096BC  # packed, unpacked by the code at $8096BC
+99927A t 999283 8482A3  # 10 bytes of colours of the hole intro by class and hole, by colours_hole_intro, entry 5
+999284 t 99928D 8482A7  # 10 bytes of colours of the hole intro by class and hole, by colours_hole_intro, entry 7
+99928E t 999297 8482A9  # 10 bytes of colours of the hole intro by class and hole, by colours_hole_intro, entry 8
+999298 t 9992A1 8482B3  # 10 bytes of colours of the hole intro by class and hole, by colours_hole_intro, entry 13
+9992A2 t 9992AB 8482B7  # 10 bytes of colours of the hole intro by class and hole, by colours_hole_intro, entry 15
+9992AC t 9992B5 8482B9  # 10 bytes of colours of the hole intro by class and hole, by colours_hole_intro, entry 16
+9992B6 t 9992BF 8482C3  # 10 bytes of colours of the hole intro by class and hole, by colours_hole_intro, entry 21
+9992C0 t 9992C9 8482C7  # 10 bytes of colours of the hole intro by class and hole, by colours_hole_intro, entry 23
+9992CA t 9992D3 8482C9  # 10 bytes of colours of the hole intro by class and hole, by colours_hole_intro, entry 24
+9992D4 t 9992DD 8482D3  # 10 bytes of colours of the hole intro by class and hole, by colours_hole_intro, entry 29
+9992DE t 9992E7 8482D7  # 10 bytes of colours of the hole intro by class and hole, by colours_hole_intro, entry 31
+999478 t 9994B7 8094F2  # 64 bytes of colours of the bonus stage, by colours_bonus
+9994B8 t 9994BF 8094FE  # 8 bytes of colours of the bonus stage, by colours_bonus
+9994C0 t 9994FF 80964B  # 64 bytes of colours, by colours_round_end
+99998E t 999997 8096A4  # 10 bytes of colours, by colours_name_editor
+999A14 t 999AD3 8394A3  # colours of the golfer: 48 bytes a player and dry or wet, 6 a picture, by golfer_palette
+999B10 t 999B33 839B18  # moving colours of a hole: three of 12 bytes, by course_palette_step, set 1
+999B58 t 999B7B 839B1C  # moving colours of a hole: three of 12 bytes, by course_palette_step, set 3
+999B7C t 999B9F 839B1E  # moving colours of a hole: three of 12 bytes, by course_palette_step, set 4
+999BA0 t 999BC3 839B20  # moving colours of a hole: three of 12 bytes, by course_palette_step, set 5
+999BC4 t 999BE7 839B22  # moving colours of a hole: three of 12 bytes, by course_palette_step, set 6
+999BE8 t 999C0B 839B24  # moving colours of a hole: three of 12 bytes, by course_palette_step, set 7
+999C0C t 999C2F 839B26  # moving colours of a hole: three of 12 bytes, by course_palette_step, set 8
+999C30 t 999C53 839B28  # moving colours of a hole: three of 12 bytes, by course_palette_step, set 9
+999C54 t 999C77 839B2A  # moving colours of a hole: three of 12 bytes, by course_palette_step, set 10
+999C78 t 999C9B 839B2C  # moving colours of a hole: three of 12 bytes, by course_palette_step, set 11
+999CCC t 999CDB 84B1B2  # 16 bytes of colours, by copy_colours at $84B1BA
+999CDC t 999D1B 84B1EA  # 64 bytes of colours, by copy_colours at $84B1EF
+999D1C t 999D27 839598  # 12 bytes of colours, by copy_colours at $83959D
+999D28 t 999D47 8395B3  # four of 8 bytes of colours, by hole_in_one_palette_step
+999D5E t 999D63 84E481  # 6 bytes of colours, by copy_colours at $84E486
+999D6A t 999D6F 84E4A4  # 6 bytes of colours, by copy_colours at $84E4A9
+99AFD8 z 99B24E 84ADBC  # packed, unpacked by the code at $84ADBC
+99B3D7 z 99B537 849B4D  # backdrop maps, packed, its bank from code
+99B538 z 99B6B2 849B4F  # backdrop maps, packed, its bank from code
+99B6B3 z 99B862 849B51  # backdrop maps, packed, its bank from code
+99B863 z 99B9F0 849B53  # backdrop maps, packed, its bank from code
+99B9F1 z 99BB6D 849B55  # backdrop maps, packed, its bank from code
+99BB6E z 99BCAE 849B57  # backdrop maps, packed, its bank from code
+99BCAF z 99BE3F 849B59  # backdrop maps, packed, its bank from code

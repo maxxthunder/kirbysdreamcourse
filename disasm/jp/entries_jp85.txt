@@ -1,0 +1,48 @@
+# Pointer tables of banks $85-$89 the tracer cannot measure, the twins of the ones in ../us/entries.txt
+# Object types, $00-$FE, 4 bytes each: script, list ($80DB82 reads it as it makes an object); $80ECF2 is code again
+80E8F6 p 255 4
+# Course intros by course: player 1's ($869340) and the ones of the shadows, words
+8693B0 p 32 2
+86BBE3 p 32 2
+# The dances' step scripts, by dance: three Kirbys and their shadows
+85CD6D p 12 3
+85CDB0 p 12 3
+85CE5A p 12 3
+85CE9D p 12 3
+85CF46 p 12 3
+85CF89 p 12 3
+85D23E p 12 3
+85D285 p 12 3
+85D2FE p 12 3
+85D345 p 12 3
+85D3BE p 12 3
+85D405 p 12 3
+# Per-frame and draw routines that only an object's slot points to (LDA #address / STA object_step_routine,Y or _draw_), and
+# three called from Kirby's scripts; each stands where the US cart has the routine of the same name
+859EBD 0 0
+85B926 0 0
+85C024 0 0
+85C193 0 0
+899E31 0 0
+899E74 0 0
+899F08 0 0
+89A934 0 0
+87BC15 0 0
+87CF27 0 0
+87CF2C 0 0
+# Called by the animations that show a thrown Kirby, as in the US cart
+8791F3 0 0
+87920B 0 0
+87B395 0 0
+87B3AD 0 0
+# Debug menu, page 3: the routines its six rows point to (row records at $88FAC3-$88FB28, kind 4, jumped to at $88F859)
+88FB29 0 0
+88FB58 0 0
+88FBBF 0 0
+88FC2D 0 0
+88FC8C 0 0
+88FCF3 0 0
+# The prototype's screen drawer, $82804E there (docs/tee.md); no caller
+88A210 0 0
+# A whole routine nothing calls: the map select
+88E141 0 0

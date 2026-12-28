@@ -1,0 +1,339 @@
+# Work RAM and battery RAM that the code in bank $83 uses. "?" marks a name that rests partly on inference.
+# A name is used where an operand gives the address in full or through the data bank; direct page operands never get one.
+7E0982 actor_arg_field_0  # actor_make: the four variables a new actor starts with
+7E0984 actor_arg_field_1  # actor_make
+7E0986 actor_arg_field_2  # actor_make
+7E0988 actor_arg_field_3  # actor_make
+7E098A actor_arg_parent  # actor_make: what its place counts from, as in $0A60
+7E098C actor_arg_first_slot  # actor_find_free: slots from here
+7E098E actor_arg_last_slot  # actor_find_free: up to here
+7E0990 actor_arg_draw_list  # actor_make
+7E0992 actors_first  # actors_run: first slot in use
+7E0994 actors_free  # head of the free list
+7E0996 threads_free  # head of the free threads
+7E0998 actor_animation  # negative if the slot is free
+7E09FC actor_next  # list in use or free
+7E0A60 actor_parent  # 0 none, $8000 + layer or $C000 + actor
+7E0AC4 actor_thread  # its first thread
+7E0B28 actor_screen_x  # actors_run
+7E0B8C actor_screen_y  # actors_run
+7E0BF0 actor_x  # position
+7E0C54 actor_y  # position
+7E0CB8 actor_x_fraction  # actors_run
+7E0D1C actor_y_fraction  # actors_run
+7E0D80 actor_speed_x  # whole part, added each frame
+7E0DE4 actor_speed_y  # whole part
+7E0E48 actor_speed_x_fraction  # script_op_58_speed_x
+7E0EAC actor_speed_y_fraction  # script_op_60_speed_y
+7E0F10 actor_move_once_x  # script_op_48_add_x: added in the next frame and cleared
+7E0F74 actor_move_once_y  # script_op_50_add_y
+7E0FD8 actor_field_0  # script_fields: four variables of its own
+7E103C actor_field_1  # script_fields
+7E10A0 actor_field_2  # script_fields
+7E1104 actor_field_3  # script_fields
+7E1168 actor_routine  # script_op_09_routine: called each frame
+7E11CC actor_routine_bank  # its bank
+7E1230 actor_frame  # negative hides it
+7E1294 actor_frames  # script_op_1D_frames: table of layouts
+7E12F8 actor_frames_bank  # its bank
+7E135C actor_draw_list  # list its sprites go to
+7E13C0 thread_next  # next thread of the actor
+7E142E thread_stack  # bytes on its stack
+7E149C thread_wait  # frames
+7E150A thread_place  # address in its script
+7E1578 thread_bank  # bank of its script
+7E15E6 thread_variable  # script ops $1E-$26
+7E1654 thread_stack_bytes  # 16 bytes a thread
+7E19C4 layer_x  # script_op_78_set_layer_x: a word per layer
+7E19CC layer_y  # script_op_80_set_layer_y
+7E19D4 layer_x_fraction  # actors_run
+7E19DC layer_y_fraction  # actors_run
+7E19E4 layer_speed_x  # script_op_88_layer_speed_x
+7E19EC layer_speed_y  # script_op_90_layer_speed_y
+7E19F4 layer_speed_x_fraction  # script_op_88_layer_speed_x
+7E19FC layer_speed_y_fraction  # script_op_90_layer_speed_y
+7E1A04 layer_move_once_x  # script_op_C0_add_layer_x
+7E1A0C layer_move_once_y  # script_op_C8_add_layer_y
+7E1A14 actor_running  # slot whose script or routine runs
+7E1A16 thread_running  # its thread
+7E1A18 actor_running_kept  # ? cleared and tested by actors_run, set by actor_set_script
+7E1A1A actor_running_next  # actors_run: the slot after it, corrected by actor_unlink
+7E1A1C thread_running_next  # actor_run_threads: corrected by thread_unlink
+7E1A1E actor_routine_pointer  # actor_call_routine jumps through it
+7E1A20 actor_routine_pointer_bank  # its bank
+7E1A22 layers_held  # not 0: actors_run leaves the layers alone
+7E1A28 two_players  # 1 with two players
+7E1A2A player  # whose turn it is, 0 or 1
+7E1A2C player_x2  # doubled copy
+7E3000 draw_list  # $818574: list a layout goes to
+7E3F4A tile_anim_1_place  # tile_anim_1_step
+7E3F4C tile_anim_2_place  # tile_anim_2_step: which picture
+7E3F4E tile_anim_2_wanted  # ball_event_touch: how often tile_anim_2_step is to run
+7E3F50 tile_anim_2_running  # taken from $3F4E as it starts
+7E3F52 tile_anim_2_wait  # ? tile_anim_2_step: low byte frames, high byte rounds
+7E3F54 tile_anim_2_count  # 12 rounds
+7E3F56 hole_in_one_palette_place  # ? $8395A2
+7E3F5A shadows_hidden_in_cup  # ? up by 1 once the ball is in the cup, 0 for a new hole's flag
+7E3F5C darken_wait  # frames to the next level
+7E3F5E darken_level  # 0-6, darken_level_set
+7E3F60 darken_request  # bit 0 darken, bit 1 lighten
+7E3F62 darken_phase  # which of the two runs
+7E3F64 darken_busy  # not 0 while either runs
+7E3F66 darken_held  # special_taken_scene: not 0 stops it
+7E3F68 course_palette_place  # 0-3, course_palette_step
+7E3F6A hit_object_slot  # the actor hit_object_blink is for
+7E3F6C special_palette_place  # 0-3, special_ball_palette_cycle
+7E3F6E special_palette_on  # special_ball_palette_reset has something to do
+7E3F70 golfer_slot  # negative if he is not there
+7E3F72 swing_phase  # 0 aiming, 1 gauge, 2 swing
+7E3F74 golfer_step  # golfer_idle_step and golfer_swing_step
+7E3F76 golfer_swing  # 1 swings, 2 has hit
+7E3F78 golfer_frame  # his picture
+7E3F7A golfer_step_way  # 1 or -1, added to golfer_step
+7E3F7E golfer_way  # ? which way he looks, by $808E7A
+7E3F80 golfer_actor  # ? the slot freed when the gauge is left
+7E3F98 map_column  # being drawn
+7E3F9A map_row  # being drawn
+7E3F9C map_column_drawn  # last frame's
+7E3F9E map_row_drawn  # last frame's
+7E3FA2 look_ahead_goal_x  # camera_look_ahead at $83A02C
+7E3FA4 look_ahead_goal_y  # the same
+7E3FA6 look_ahead_x  # the same
+7E3FA8 look_ahead_y  # the same
+7E40B6 backdrop_bands_table  # backdrop_bands_start: HDMA table, three bytes a band
+7E40CA backdrop_bands  # which bands, negative none
+7E40CC backdrop_band_speeds  # five words
+7E40D6 backdrop_band_places  # five words
+7E40E0 new_ball_sign_1  # ? slots made at $828532 and $82BA27, freed in ball_place_scene
+7E40E2 new_ball_sign_2  # ? the same
+7E40E4 new_ball_sign_3  # ? the same
+7E40E6 new_ball_sign_4  # ? the same
+7E40EC ball_lost_scene  # 1 while a ball is replaced, $FFFF none left
+7E40F4 award_frames  # balls_award
+7E40F6 award_sign  # balls_award: slot of the counter
+7E40F8 award_places  # balls_award: how far each ball is along the arc
+7E4108 award_skipped  # balls_award: A or Start pressed
+7E410C award_flying  # balls_award: balls on their way
+7E410E award_arrived  # balls_award: balls that are there
+7E4110 award_wait  # balls_award
+7E4112 award_count  # balls_award
+7E73A5 special_item_slot  # the special ball lying on the course
+7E73A7 special_taken  # set at $829C43 as the ball touches it
+7E73C1 special_taken_done  # set by the script of animation $3B at its end
+7E73C3 special_taken_running  # special_taken_palette_step runs
+7E73C5 special_taken_place  # 0-3, special_taken_palette_step
+7E73C7 special_flash_place  # 0-4, special_taken_flash_palette
+7E73C9 walls_cell_x  # $828BCC: cell of each object of code 1, a word each
+7E73E9 walls_cell_y  # the same
+7E7409 walls_slot  # its actor
+7E7445 launcher_lane_end  # the lane's one end, x in the high byte, y in the low
+7E746D launcher_lane_start  # its other end
+7E9D47 flag_size_way  # flag_size_step: 1 smaller, 2 larger
+7E9D65 water_switched  # ? turned round at $829F64 by the cells of code $99; then cells of code $B8 count no more
+7E9D71 hazard_touched  # ball_event_touch: set for cell code 6
+7E9D7F camera_ahead_held  # camera_look_ahead does nothing while it is not 0
+7E9D83 launcher_wait  # frames
+7E9DA5 launcher_state  # 0 free, 1 caught, 2 carried, 3 going home
+7E9E05 class_group  # course_class / 4, by round_counts_init: 0 the four normal classes, 1 the extra ones. wrong_cup_enter compares the pair a cup code is from with it; find_cup only copies it
+7E9E07 course_class  # 0-3, the extra ones 4-7
+7E9E0D hole  # being played, from 0
+7E9E11 last_hole  # set by set_last_hole
+7E9E15 turns_done  # turn_next: up by 1 each time
+7E9E1F hole_index  # among all holes: class x 10 + hole
+7E9E21 hole_index_x2  # doubled copy
+7E9E31 ball_out  # ? the ball left the course
+7E9E5F ball_kind_p1  # kept $C855
+7E9E61 ball_kind_p2  # ? the second player's
+7E9E77 new_ball_p1  # kept $EA61
+7E9E79 new_ball_p2  # the second player's
+7E9E87 ball_list_p1  # kept draw list of the ball
+7E9E89 ball_list_p2  # the second player's
+7E9E8B shadow_list_p1  # kept draw list of the shadow
+7E9E8D shadow_list_p2  # the second player's
+7E9E93 marker_wanted_p1  # turn_next: the resting ball is to be shown
+7E9E95 marker_wanted_p2  # the second player's
+7E9E97 ball_on_9A_p1  # cell_9A_9B_note: 1 on code $9A, 2 on $9B
+7E9EA1 ball_cell_x_p1  # player_ball_save: the resting ball's cell
+7E9EA5 ball_cell_y_p1  # the same
+7E9EA9 ball_cell_x_p2  # the second player's
+7E9EAD ball_cell_y_p2  # the same
+7E9EAF award_flags  # award_flags_set: a word for each ball won
+7E9EB7 award_hole_in_one  # award_flags_set
+7E9EBD special_taken_count  # special_taken_scene
+7E9EBF award_hole_in_one_special  # award_flags_set
+7E9EC7 bonus_hits_kept  # bonus_result_show: a word per player
+7E9ECB bonus_stage_due  # 1 as the ball drops into the bowl of code $BA ($80C2D7, from $80C095 and $80C0F2); the bonus stage follows
+7E9EFF bonus_cells_x  # bonus_cells_clear
+7E9F0F bonus_cells_y  # bonus_cells_clear
+7E9F29 player_flags  # of the player whose turn it is
+7E9F2D ball_x  # fraction
+7E9F31 ball_y  # fraction
+7E9F35 ball_z  # fraction
+7E9F39 speed_x  # a pass
+7E9F3B speed_y  # a pass
+7E9F3D speed_z  # a pass
+7E9F53 wind_direction  # 0-7
+7E9F55 wind_strength  # 0 none
+7E9F75 ground_z  # height of the ground under the ball, fraction
+7E9F79 terrain_code  # of the cell under the ball
+7E9FC1 ball_frozen  # special_taken_scene: no passes while it is not 0
+7E9FC7 ring_write  # place in the ring the next pass goes to
+7E9FC9 ring_shown  # place shown now
+7EB5D1 ring_slope  # shape and height of the cell
+7EB7D1 ring_wall_flags  # $80E4F0: bit 0 in the air, 1 in the cup, 2 rail hit, 4 dropped in the cup, 5 corner kicker; the others launchers and which wall was hit
+7EB9D1 ring_quarter  # of the cell
+7EC5D1 ring_spin  # spin_sound_step
+7EC7D1 picture_x  # position_to_screen's answer, on the hole's picture: fraction
+7EC7D3 picture_x_whole  # its whole part
+7EC7D5 picture_y  # fraction
+7EC7D7 picture_y_whole  # its whole part, up from the bottom
+7EC7D9 ball_picture_x  # ball_screen_set: fraction
+7EC7DB ball_picture_x_whole  # the ball's place on the hole's picture
+7EC7DD ball_picture_y  # fraction
+7EC7DF ball_picture_y_whole  # up from the bottom
+7EC7F1 slowing_slot  # ? place in the ring the ball began to stop at
+7EC7F7 ball_actor  # ball_actor_make
+7EC7F9 shadow_actor  # shadow_actor_make
+7EC7FB marker_actor_p1  # player_markers_make, negative none
+7EC7FD marker_actor_p2  # the second player's
+7EC801 special_flash_slot  # ? special_taken_scene frees it
+7EC803 special_flash_slot_2  # ? the same
+7EC807 shadow_frame  # the shadow's
+7EC813 trail_slot_x2  # ? ball_effects_step: twice $9FC9
+7EC817 ball_wait  # ball_play_back stands still while it is not 0
+7EC81B shadow_hidden  # not 0: no shadow
+7EC823 hit_object_step  # hit_object_blink's place, 0 idle
+7EC825 ball_palette_wanted  # a word per player
+7EC829 ball_palette_shown  # ball_palette_update
+7EC82D trail_on  # the script of animation $4B runs while it is not 0
+7EC82F special_ball_on  # ? the ball in play is a special one
+7EC831 special_ball_used  # ? it was, and is plain again after this
+7EC835 trail_count  # pieces so far, trail_step
+7EC837 trail_toggle  # 0 or 1, which animation of the pair
+7EC839 trail_kind  # 0-6
+7EC83F landing_x  # landing_place_note
+7EC841 landing_y  # landing_place_note
+7EC843 flag_raised  # flag_size_step goes to this
+7EC845 flag_raised_before  # flag_size_step
+7EC847 trail_ring_place  # 0-22, trail_ring_step
+7EC849 spin_before  # spin_sound_step
+7EC84B ball_roll_place  # 0-3, ball_play_back
+7EC84D special_look_held  # the script of animation $87
+7EC84F sand_sound_on  # ? ground_sounds: the sound of terrain 4 was sent, cleared on terrain 8
+7EC851 ground_sound_side  # ground_sounds: 0 or 1, the two sounds of terrain $C in turn
+7EC853 burst_place  # 0-3, bounce_burst
+7EC859 guide_landed  # guide_simulate: the ball has met the ground
+7EC85F guide_end  # guide_simulate: place in the ring its passes end at
+7EC871 guide_end_x  # guide_end_place: on the hole's picture, where the camera goes
+7EC873 guide_end_y  # the same
+7EC87D aim_ground  # 1 for the shot along the ground
+7EC87F guide_dot_place  # guide_running_dots: how far the dots have run
+7EC881 guide_dot_wait  # frames to their next step
+7EC885 aim_degrees  # 0-359
+7EC887 launch_angle  # 0 for a ground shot
+7EC889 guide_length  # passes the guide's ball is run
+7EC899 guide_shown  # guide_marks draws while it is not 0
+7EC89B guide_end_cell_x  # guide_end_place: fraction or edge of the cell
+7EC89D guide_end_cell_x_whole  # the cell
+7EC89F guide_end_cell_y  # the same
+7EC8A1 guide_end_cell_y_whole  # the cell
+7EC8A3 guide_end_z  # height
+7EC8A5 guide_end_z_whole  # its whole part
+7EC8B5 guide_end_quarter  # by the aim, which way the ball leaves the cell
+7EC8B7 guide_mark_x  # guide_end_mark: place on the screen
+7EC8B9 guide_mark_y  # the same
+7EC8BB guide_mark_shift_x  # +-2 by quarter
+7EC8BD guide_mark_shift_y  # 2 or 4
+7EC8BF look_x_max  # look_set_limits
+7EC8C1 look_y_max  # look_set_limits
+7EC8CF ground_mark_count  # marks in the four lists after it
+7EC8D1 ground_mark_x  # ground_mark_queue
+7EC8DB ground_mark_y  # ground_mark_queue
+7EC8E5 ground_mark_layout  # ground_mark_queue
+7EC8EF ground_mark_list  # ground_mark_queue
+7EC8FB look_arrows_slot  # look_arrows_make
+7EC8FD look_arrows_changed  # look_arrows_pick
+7EC8FF gauge_step  # 0-$3F
+7EC901 gauge_way  # 1 or -1
+7EC905 gauge_x  # gauge_draw
+7EC907 gauge_y  # gauge_draw
+7EC909 panel_map_row  # power_panel_open keeps the row for power_panel_close
+7EC90B aim_point_x  # the end of the guide on the hole's picture
+7EC90D aim_point_y  # the same
+7EC90F shot_sound_loop  # ? power_gauge sets $0201 for a special shot, trail_stop clears it
+7EC913 shot_sound  # from shot_sounds
+7EC915 spin_meter_speed  # ? frames a step of the spin meter, 3, 5 or 7
+7EC917 spin_meter_wait  # frames left
+7EC919 spin_meter  # 0-4, 2 none
+7EC91B side_held  # Left or Right held on the spin meter
+7EC91F panel_x  # power_panel_window
+7EC921 panel_y  # power_panel_window
+7EC923 spin_meter_place  # 0-7 in spin_meter_steps
+7EC935 cup_x_fraction  # fraction
+7EC939 cup_y_fraction  # fraction
+7EC93D cup_z  # fraction
+7EC93F cup_z_whole  # its height
+7EC949 cup_picture_y  # the cup's place, up
+7EC957 hole_result  # hole_result_show: 1 up to 4 balls, 5 hole in one
+7EC959 result_letter_slots  # hole_result_show
+7EC9BD result_letter_last  # hole_result_show
+7EC9BF result_letter_step  # result_letter_arc
+7EC9C3 flag_actor  # animation $06
+7EC9C5 cup_actor  # animation $07
+7EE1E3 cell_codes  # a byte per cell: terrain and objects
+7EEA03 special_item_x  # the same
+7EEA05 special_item_y  # on the hole's picture
+7EEA07 special_taken_slot  # special_taken_flash_make
+7EEA09 special_flash_done  # special_taken_flash_palette after five steps
+7EEA0D ball_icons  # ball_icons_draw: 10 map words
+7EEA17 special_icons_low  # their lower halves
+7EEA61 new_ball  # the shot is taken with a new ball
+7EEA63 aim_panel_right  # aim_panel_open: which side it is on
+7EEA71 aim_panel_is_open  # aim_panel_open, aim_panel_close
+7EEA73 wind_arrow_slot  # aim_panel_open
+7EEA75 ball_hop_done  # ball_place_scene waits for it
+7EEA77 ball_starts_in_water  # ? ball_in_water of the player, taken by ball_place_scene
+7EEA79 ball_cell_code  # code of the cell the ball rests on, as a shot starts
+7EEA7D shot_menu_column  # shot_menu
+7EEA7F shot_menu_row  # shot_menu
+7EEA81 shot_menu_again  # shot_menu_reopen
+7EEA83 before_ball  # ? $849BDB: something stands before the ball
+7EEA85 ball_behind  # ? $849BDB: the ball keeps its frame
+7EEAA5 ball_covered  # $849BDB: ball and shadow drawn otherwise
+7EEAAD hole_pars  # a byte per hole
+7EEACA demo_on  # the shot comes from a demo
+7EEAD6 title_choice  # title_palette_set
+7EEAD8 draw_number  # members' screens and hud_show_numbers: what is to be drawn, or a count
+7EEADA draw_column  # members_map_address
+7EEADC draw_row  # members_map_address
+7EEADE draw_colour  # members_digit_draw: 0-2
+7EEAE0 draw_map  # members_map_address: added to the place
+7EEAE2 member_drawn  # member_row_draw
+7EEAE4 members_list_line  # 0-4, the cursor's line
+7EEAE6 members_list_first  # member in the first line
+7EEAE8 member_chosen  # members_list_input
+7EEAEA members_choice  # members_menu
+7EEAEC member_p1  # members_play
+7EEAEE member_p2  # members_play
+7EEAF0 member_points_p1  # extra_specials: one more special ball for every 10
+7EEAF2 member_points_p2  # the second player's
+7EEAF4 member_x2  # member the battery RAM routines work on, doubled
+7EEAF8 last_class_open  # members_check: 3, with the extra classes 7
+7EEAFC ball_row_on  # shot_menu: 0 SELECT SHOT, 1 SELECT BALL
+7EEAFE ranking_slide_left  # ranking_slide_window: the window's edges, also used by the course screen
+7EEB00 ranking_slide_right  # the same
+700000 member_class  # battery RAM, a word per member
+700020 member_medal_sum  # ? a word per member, par_total_draw shows it
+700040 member_class_step  # ? a word per member, added to his class in member_rank_draw
+700060 member_checksums  # member_checksum
+700080 member_pictures  # $40 bytes a member
+700440 member_medals  # member_medals_erase
+700900 ranking_1  # ranking_page_draw: 110 bytes a class
+700C70 ranking_2  # the same
+700FE0 ranking_3  # the same
+701350 ranking_4  # the same
+7016C0 ranking_5  # the same
+701A30 ranking_order  # ranking_page_draw
+701B30 members_free  # members_check: how many are empty
+701B42 extra_classes_mark  # $5963 here and $DA7E in the next word open the extra classes
+701B44 extra_classes_mark_2  # $84CAAA writes both

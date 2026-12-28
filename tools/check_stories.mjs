@@ -36,10 +36,11 @@ const index = readFileSync(join(dir, 'index.html'), 'utf8');
 
 for (const s of list) {
   const name = s.file;
-  for (const k of ['file', 'title', 'summary', 'cart', 'og']) if (!s[k]) bad.push(`stories.json: ${name} has no ${k}`);
+  for (const k of ['file', 'title', 'summary', 'cart', 'og', 'pic']) if (!s[k]) bad.push(`stories.json: ${name} has no ${k}`);
   if (!CARTS.includes(s.cart)) bad.push(`stories.json: ${name} has an unknown cart ${s.cart}`);
   if (!existsSync(join(dir, name))) { bad.push(`stories.json lists stories/${name}, which isn't there`); continue; }
   png(s.og, name);
+  if (!existsSync(join(root, 'docs/img', s.pic))) bad.push(`${name}: missing ${s.pic}`);
   if (!index.includes(`href="${name}"`)) bad.push(`stories/index.html does not link ${name}`);
   const page = readFileSync(join(dir, name), 'utf8');
   const title = page.match(/<title>([^<]*)<\/title>/)?.[1];
@@ -62,11 +63,11 @@ for (const f of [...pages, 'index.html']) {
   for (const [, u] of page.matchAll(/(?:src|href)="([^"]+)"/g)) {
     if (/^(https?:|mailto:|#)/.test(u)) continue;
     const p = normalize(join(dir, u.split('#')[0]));
-    if (!existsSync(p) || (u.split('#')[0] !== './' && statSync(p).isDirectory())) bad.push(`stories/${f}: link to a missing file ${u}`);
+    if (!existsSync(p) || (statSync(p).isDirectory() && !existsSync(join(p, 'index.html')))) bad.push(`stories/${f}: link to a missing file ${u}`);
   }
 }
 const ogs = existsSync(join(root, 'docs/img/stories')) ? readdirSync(join(root, 'docs/img/stories')) : [];
-for (const f of ogs) if (!list.some(s => s.og === `docs/img/stories/${f}`)) bad.push(`docs/img/stories/${f} belongs to no story`);
+for (const f of ogs) if (!list.some(s => s.og === `docs/img/stories/${f}` || s.pic === `stories/${f}`)) bad.push(`docs/img/stories/${f} belongs to no story`);
 
 if (bad.length) { console.log(bad.join('\n')); process.exit(1); }
 console.log(`stories ok: ${list.length} stories, their pictures, share pictures, links and quoted codes`);

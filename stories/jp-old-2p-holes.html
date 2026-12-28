@@ -17,16 +17,27 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+1+Code:wght@600&display=swap">
-<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "IMG" || !/\.gif$/.test(i.src) || !matchMedia("(prefers-reduced-motion: reduce)").matches) return; const c = document.createElement("canvas"); c.width = i.naturalWidth; c.height = i.naturalHeight; c.getContext("2d").drawImage(i, 0, 0); try { i.src = c.toDataURL(); } catch (x) {} }, true);</script>
 <link rel="stylesheet" href="story.css">
+<style>
+/* the site's menu, the same on every page (tools/menu.py) */
+#site { display: flex; gap: 8px; }
+#site a { flex: 1; text-align: center; padding: 9px 4px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  font: 800 16px/1.4 var(--body); text-decoration: none; white-space: nowrap; }
+#site a:hover { border-color: var(--pink); }
+#site a[aria-current] { border-color: var(--pink); background: var(--pink-soft); }
+@media (max-width: 600px) { #site { gap: 5px; } #site a { font-size: 14px; padding: 12px 2px; } }
+</style>
 </head>
 <body>
+<nav id="site" aria-label="Site"><a href="../">Codes</a><a href="../holes.html">Play</a><a href="../make.html">Make</a><a href="../print.html">3D print</a><a href="../stories/" aria-current=page>Stories</a><a href="../#tools">Tools</a></nav>
 <nav><a href="../index.html#jp">← Codes: Kirby Bowl (Japan)</a> · <a href="./">All stories</a></nav>
 <main>
   <p class="kicker">Story · Kirby Bowl (Japan)</p>
   <h1>Five 2P holes with their old enemies</h1>
   <p class="lede">Kirby Bowl has hole slots that only its debug map select can reach. Five of them hold older enemy layouts for two-player holes that are still in the game.</p>
-  <p class="meta">1 min read · New finding · From the notes: <a href="../docs/kdc_play.md">kdc_play.md</a></p>
+  <p class="meta">2 min read · New finding · From the notes: <a href="../docs/kdc_play.md">kdc_play.md</a></p>
 
   <h2>Same holes, other enemies</h2>
   <p>Each hole is stored as packed layers: shape, objects, height, edges and so on. The slots past the real courses hold spare object layers, and five of them fit a current 2P hole exactly. They agree on its rails, rotating tiles and tee, but place other enemies. Loaded in place of the real ones in an emulator, each hole plays.</p>
@@ -35,7 +46,7 @@
     <img src="../docs/img/jp_old2p_a6.png" width="960" height="336" alt="Hole MAPA6 as it is, and with its old object layer" loading="lazy">
     <figcaption>MAPA6 as it is (top) and with its old object layer (bottom), across the hole.</figcaption>
   </figure>
-  <p>The other ten spare layers fit no current hole's size: layouts of holes whose ground is gone, read from the data only. The US and European carts have none of this; their spare slots repeat King Dedede's room or hold a lone tee.</p>
+  <p>The other ten spare layers fit no current hole's size: layouts of holes whose ground is gone, read from the data only. The US and European carts have none of this; their spare slots repeat King Dedede's room or hold a lone tee. Kirby Bowl has one more that may be an older draft (?), of 2P course 1, hole 7: a Gordo on a loop of rail round the tee, and no trees.</p>
   <h2>Playing them</h2>
   <p><code>kirbybowl_old2p.ips</code> points the five holes' object layers at the old ones, 10 bytes in all, so a normal 2P game plays them. The 2P extra holes keep theirs, since each old layer is much closer to the normal hole's. All five were played with the patched cart, and the copy-protection result stayed 0.</p>
   <figure>
@@ -47,7 +58,12 @@
     <p>Slots 224–238 hold the object layers. Old layers: MAPA6 <code>$A48A51</code>, MAPB3 <code>$A3FA40</code> (Gordo code <code>8D</code>), MAPA2 <code>$A3F463</code>, MAPB1 <code>$A4A6DA</code>, MAP83 <code>$A4A6FA</code>. The patch changes the table at <code>$8AAC70</code>. Run with <code>tools/tests/co_hole.lua</code> and <code>tools/tests/kp_old2p.lua</code>.</p>
   </details>
 
-  <p class="meta" style="border:0"><a href="./">More stories →</a></p>
+  <h2>Next story</h2>
+  <ul class="list" style="margin-top:12px">
+    <li><a href="jp-medal-draft.html"><img src="../docs/img/stories/jp-medal-draft.webp" alt="" loading="lazy"><div><small>Kirby Bowl (Japan)</small><b>The medal message that was rewritten</b>
+      <span>Behind Kirby Bowl&#x27;s medal messages sit drafts with no pointer, one of them a longer message about EXTRA and MAP SELECT, and a menu title saying the place is closed for refurbishment.</span></div></a></li>
+  </ul>
+  <p class="meta" style="border:0;margin-top:18px"><a href="./">All 17 stories →</a></p>
 </main>
 </body>
 </html>

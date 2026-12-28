@@ -1,0 +1,342 @@
+# Bank $81: the ball, the aim and its guide, the shot panel, saves and rankings, the members screens.
+# Format: tools/disasm.py; "sim" is docs/js/ballsim.js. A note that starts with "?" is partly inferred.
+# Buttons are named from the pad word: $8000 B, $4000 Y, $2000 Select, $1000 Start, $0F00 the cross, $80 A, $40 X, $20 L, $10 R.
+
+# the ball: moving, landing, rolling (sim)
+8187B2 ball_step_back  # puts x and y ($DA10-$DA16) back to one pass earlier, then the cell; every bounce starts with it
+8187CA ball_cell_back  # the cell half of it: $DA1C-$DA2A to $D9FC-$DA0A
+8187FB ball_water_check  # clears $D9EE unless $82C85F says the cell is water
+818805 ball_move_air  # adds the speed to x, y, z, then takes 1/256 off speed x and y (not for UFO, ability $0A)
+8188AF ball_air_hit  # a pass in the air that met a wall (bounce_off_wall) or a step (bounce_off_step, spin cleared)
+8188F9 land_code_0  # landing handler of code $00: clears $6A68, $6A42 and $69D8, then runs into land_plain
+81892B ball_land  # puts the ball on the ground, bounces it, adds the fly spin, and stops the bouncing if it was under $80DCFD passes in the air
+81899F ball_gravity  # speed z plus $DA38
+8189AA ball_fell_out  # z under 0: below -17 sets $D9D2 (out) and stops the ball
+8189C2 ball_move_ground  # adds the speed to x and y and keeps the ball at the ground's height
+818A03 ball_roll_hit  # the rolling twin of ball_air_hit; a step down goes to ball_leave_ground
+818A47 roll_code_0  # rolling handler of code $00: clears $6A68, $6A36, $6A42 and $69D8, then runs into roll_plain
+818B78 ball_leave_ground_before  # ball_leave_ground from the slope of the pass before, $DA24
+818B7B ball_leave_ground  # speed z from speed x and y on the slope in A (slope_normals_x, _y), sets $D9EC
+818BE1 friction_part_unused  # A times the friction, high byte, rounded: the piece roll_plain has inline twice; no caller
+818C12-818C2B friction_kinds  # read at $8180E1 by slope class: 0 flat, 2, 4 or 6, added to the ability x 8
+818C48 hit_stop_step  # hitting a step on side 0 or 1 (moving to higher y or lower x) with |x| + |y| speed of $300 or more: hit_stop_wait, 2 frames
+818C79 hit_stop_landing  # landing with speed z of $900 or more: the same, 4 frames
+818C95 hit_stop_wait  # ? shows pose $0C for Y frames with frame_play, keeping the pad presses made meanwhile
+818CE2 landing_adds_spin  # a fly shot's first landing: adds spin_side and spin_top to the speed and clears them
+818D21 side_spin_turn  # turns the speed by spin_side; ground_side_spin runs into it, Tornado steers with it from $82D69F
+818DAB matrix_speed_far  # JSR matrix_speed, RTL; for $82E6F8, a hit on something round
+818DAF matrix_speed  # speed times the 3 x 3 matrix at direct page $4C-$5C
+818E5B ball_direction_keep_unused  # ball_direction that keeps a direction already in $D9DA; no caller
+818E60 ball_direction  # speed to degrees in $D9DA, sprite directions $D9E0 and $D9DE; at rest it keeps the last, $D9E2
+818E98-818FFF direction_steps  # a byte per degree, read by ball_direction and the facing routines
+81925E edge_height_difference  # the new cell's edge height less the old one's, from height and shape (edge_heights)
+819286 corner_side_test  # diagonal move: carry says which of the two sides it crossed first (two products compared)
+8192AC wall_on_side  # side X of cell Y: if layer 4 has a wall there, sets $D9E6 and the spark's place $D9E8
+8192D0-81930F ball_wall_spark_places  # read by wall_on_side, shape x 4 + side
+819310-81938F edge_heights  # read by edge_height_difference, shape x 4 + side
+819390 bounce_off_wall  # step back, then bounce with matrix 9 + $D9E6
+8193A4 wobble_off  # a bare RTS, called by the stub one byte short of the wobble
+8193D1 bounce_off_step  # step back, ball put on the edge it met ($D9E4), bounce with matrix 9 + side, part of the speed lost ($DA40)
+8193EA step_edge_y_low  # side 2: y fraction 0
+8193F2 step_edge_x_high  # side 3: x fraction $FFFF
+8193FA step_edge_y_high  # side 0: y fraction $FFFF
+819402 step_edge_x_low  # side 1: x fraction 0
+819534 ground_flat  # ball_cell, slope class 0: the constant $5A82
+819539 ground_rises_x  # ball_cell, class 4: height by x
+81953E ground_rises_y  # class 1: by y
+819543 ground_falls_x  # class 2: by 1 - x
+81954B ground_falls_y  # class 3: by 1 - y
+81955F ground_height_store  # ball_cell's end: the height in the cell plus the cell's own to $DA06-$DA08
+819595 ground_corner_hang  # classes 1-4 in the corner shapes ($10 up): a branch to itself, never ran
+819597 ground_corner_flat  # class 0 in a corner shape: loads 0, then runs into the next one; never ran
+81959A ground_corner_x_y  # class 8: height by x + y
+8195A3 ground_corner_y  # class 5: by 1 - x + y
+8195AF ground_corner_x  # class 7: by 1 - y + x
+8195BB ground_corner_far  # class 6: by 2 - x - y
+819661 point_cell  # ball_cell for any point: x, y in $00-$07, ground height to $08, shape, slope and code to $0C-$14; for an object at $84E008
+8196EE point_flat  # the entries of point_cell are those of ball_cell
+8196F3 point_rises_x  # as ground_rises_x
+8196F7 point_rises_y  # as ground_rises_y
+8196FB point_falls_x  # as ground_falls_x
+819702 point_falls_y  # as ground_falls_y
+819715 point_height_store  # as ground_height_store, to $08-$0A
+819748 point_corner_hang  # as ground_corner_hang
+81974A point_corner_flat  # as ground_corner_flat
+81974D point_corner_x_y  # as ground_corner_x_y
+819754 point_corner_y  # as ground_corner_y, but adds 1 to the complement
+81975F point_corner_x  # as ground_corner_x, but adds 1
+81976A point_corner_far  # as ground_corner_far, but adds 1
+81980B slope_leave_test  # rolling: carry set if the ball takes off where two slopes meet, A = the slope it leaves
+81984B slope_leave_y_down  # $6A78 = 0: crossed straight to lower y; the list by old and new cell quarter
+81987D slope_leave_x_up  # $6A78 = 1: to higher x
+8198AF slope_leave_y_up  # $6A78 = 2: to higher y
+8198E1 slope_leave_x_down  # $6A78 = 3: to lower x
+819913 slope_leave_x_up_y_down  # $6A78 = 4: past a corner; the list by the side crossed first, $6A74
+819920 slope_leave_x_up_y_up  # $6A78 = 5
+819930 slope_leave_x_down_y_up  # $6A78 = 6
+819940 slope_leave_x_down_y_down  # $6A78 = 7
+81994F slope_leave_scan  # goes through the pairs of cell quarters in the list and compares their slope classes
+819B45-819B60 slope_leave_shapes  # a byte per shape, not 0 if the ball can take off from it
+819B61 landing_spin_objects  # ? objects $29 or $2B for a fly shot landing with top or side spin well off neutral
+819BD5 spin_off_neutral  # A = panel spin: negative if under 4 or over 8
+819BE5 ball_sound  # plays $6A6C; on a landing picks sound 1, 2 or 3 by speed z, or $68F0 + 4
+819D81-819E60 slope_classes  # words by shape x 4 + cell quarter, read by ball_cell
+819E61-819E72 slope_normals_x  # read by ball_leave_ground, a word per slope class
+819E73-819E84 slope_normals_y  # the same for y
+819E85-819E96 slope_pulls_x  # read by roll_plain, a word per slope class
+819E97-819EA8 slope_pulls_y  # the same for y
+
+# drawing the balls
+819FC3 ball_draw_both  # every frame through $808ED8: both balls and shadows in the right order; only one in the Dedede fight
+81A08A draw_player_extra_first  # ? the queued extra image of player X if $6A98,X is 0, before the ball
+81A095 draw_player_extra_last  # ? the same if $6A98,X is over 0, after the ball
+81A0A0 draw_player_extra  # ? draws image $6AA4 at $6A9C, $6AA0 once and sets $6A98 to $FFFF; queued by objects at $85AF8E, $85B22B
+81A0C7 player_draw_order  # which ball is nearer the front, by y - x; 0 or 2, an index for ball_draw_both
+81A121 ball_sprite_update  # ? after the ball update: screen place, frame and priority of the ball; runs the out of bounds wait ($6A88, music $90)
+81A23E ball_shadow_update  # ? the shadow's screen place, its frame by slope class, none over the void
+81A2A7 shot_phase_hook_unused  # jumps by $6AC0 to three entries that are all a bare RTL; no caller
+81A2BA shot_phase_hook_none_1  # the bare RTL of the one above
+81A2BB shot_phase_hook  # ? the same again; it ran, its address is in the bytes at $8799FF and $879A0A
+81A2CE shot_phase_hook_none_2  # the bare RTL of the one above
+81A2CF ball_place_load  # ball x, y, z to $40-$4A and its sprite's x and y to X and Y, for $82E26B
+81A2FE ball_wall_spark  # after a wall hit: object $46 at the wall and sound 7, then clears $D9E6
+81A406 ball_wall_spark_far  # JML ball_wall_spark
+81A40A sprite_setup_unused  # fills $0866-$086A and makes a sprite with $8093DD; no caller
+81A430 ball_screen_keep  # $6A80-$6A86 to $DA56-$DA5C, the ball's screen place
+81A449 ball_screen_copy  # $DA56-$DA5C on to $DA5E-$DA64
+81A462 shadow_screen_keep  # ? $6A82 and $6A86 to $DA66 and $DA68
+81A46F ball_to_screen  # ball_world_to_screen for the ball
+81A492 shadow_to_screen  # ? ball_world_to_screen for the ground under the ball, or the water's surface ($69D2)
+81A4C6 ball_world_to_screen  # x, y, z in $40-$4B to the screen: x + y across, y - x and the height up; $6A80-$6A87. A height under 0 sets $D9D2
+81A5CD shot_end_test  # 30 passes under the speed $DA46 on the ground set $D9BE; at once in the Dedede fight or in the cup
+
+# aiming
+81A619 aim_loop  # until A: turn the aim, Y looks around, B sets the guide's spin, Select the scores, Start the pause menu; $80F325
+81A815 aim_loop_dedede  # the fight's own, without those menus; carry set if the fight cut it short; $87E78E
+81A956 guide_refresh  # after a change of aim ($6AE0) works the guide out again, then guide_tick
+81A970 guide_rebuild  # launch_velocity, guide_build and sound $53
+81A98F guide_tick  # fly shot: 16 frames later works it out with all its bounces ($6ACC), then draws it
+81A9B8 guide_build  # sets the ball up as if shot, runs it ahead by the kind of shot, puts it back
+81AA3E-81AA43 guide_lengths  # passes at most: ground 40, long ground 80, fly 496
+81AA44 guide_run_ground  # $6AD6 = 0: a dot every 3 passes, ends where the ball leaves the ground or $6AD2 passes are up
+81AA3A guide_build_end  # where the three below return to (the address is pushed at $81AA30): clears $D9D2
+81AA9A guide_ground_edge_y_up  # left the course at side 2: ends the line on the cell's edge
+81AA9D guide_ground_edge_y  # side 0
+81AAA2 guide_ground_edge_x_up  # side 1
+81AAA5 guide_ground_edge_x  # side 3
+81AAC7 guide_ground_landed  # $6AC6 = 1: the guide ends
+81AACA guide_ground_bounced  # $6AC6 = 2 or 3, a step or a wall: next colour
+81AACD guide_ground_dot  # counts down to the next dot
+81AAF1 guide_run_long  # $6AD6 = 1, Down on a ground shot: as the ground one, but follows the ball off the course's edge
+81AB41 guide_long_edge_y_up  # the edge it left by, as in guide_run_ground
+81AB43 guide_long_edge_y  # side 0
+81AB47 guide_long_edge_x_up  # side 1
+81AB49 guide_long_edge_x  # side 3
+81ABA1 guide_long_landed  # $6AC6 = 1: the guide ends
+81ABA4 guide_long_bounced  # $6AC6 = 2 or 3: next colour
+81ABA7 guide_long_dot  # counts down to the next dot
+81ABCB guide_run_fly  # $6AD6 = 2: a dot every 5 passes; once it rolls it goes on as guide_run_ground
+81AC0F guide_fly_landed  # $6AC6 = 1: a marker at each landing, until $6ACE of them
+81AC1E guide_fly_bounced  # $6AC6 = 2 or 3: next colour
+81AC21 guide_fly_dot  # counts down to the next dot
+81AC3D guide_over_void  # notes where the ball left the course; carry set once it is under 0
+81AC93 guide_add_dot  # the ball's place to the lists at $B746-$D346 and on screen to $39DA-$45DA, colour by bounces ($6AC8)
+81AD97 guide_add_marker  # the marker at a landing or the guide's end; the first one is where the camera goes ($6AAA)
+81AE36 guide_draw_markers  # draws the $6ACA markers
+81AEAF guide_draw_dots  # draws every 4th dot and its shadow, a step on every 5 frames, so the line runs
+81B0BE guide_left_ground_unused  # inside the guide's air pass, after an RTS: sets $6AC6 to 4; nothing jumps to it
+81B1F2 guide_roll  # aiming_guide's pass on the ground
+81B406 guide_leave_ground_before  # as ball_leave_ground_before
+81B409 guide_leave_ground  # as ball_leave_ground
+81B555 aim_input  # Left and Right 1 degree, held 15 frames 3 a frame; L and R to the next 45; Up and Down the kind of shot
+81B617 aim_up_long  # $6AD6 = 1: back to the short guide
+81B62E aim_up_ground  # $6AD6 = 0: a fly shot, launch_angle 60
+81B65C aim_up_fly  # $6AD6 = 2: nothing
+81B661 aim_input_down  # the Down half of aim_input
+81B67F aim_down_ground  # $6AD6 = 0: the long guide
+81B696 aim_down_long  # $6AD6 = 1: nothing
+81B6A4 aim_down_fly  # $6AD6 = 2: a ground shot, launch_angle 0
+81B6EC loft_step_unused  # the twin of aim_next_45 for launch_angle: the next multiple of 30 degrees up or down, 60 at most; no caller
+81B729-81B890 aim_steps  # a byte per degree: the next multiple of 45 for L (low half) and R (high half), read by aim_next_45
+81B891-81B8EA loft_steps_unused  # the same per degree of launch_angle from 0, for loft_step_unused
+81B8EB look_set_limits  # how far Y may move the camera, from the hole's size; $6AB2-$6AB8
+81B908 look_draw_arrows  # blinking arrows at the screen's edges the camera can still move to
+81B9A2 look_move_camera  # the cross moves the camera, within the limits
+81BA0E launch_velocity_of  # launch_velocity with the power in A; Hi-Jump calls it
+81BA63 launch_axis  # sine or cosine in A times $02, for speed x and y
+81BA8A camera_glide  # an eighth of the way to x = A, y = X, at most 10 and 5 a frame; $6AB0 = 1 when there
+81BAF3 aim_keep_ball  # ball x, y, z to $6AE2-$6AEC
+81BB18 aim_return_ball  # and back
+81BB4A aim_facing  # $6ABE = 360 - the aim + 112 degrees, the way the player looks
+81BB62 guide_priority  # ? sprite priority of a guide dot, one more if it is behind a ball
+81BBC5 watch_ball  # turns the waiting player to the ball that moves, in steps of 45 degrees; from the animations of both players
+81BCA0 player_set_facing  # $6ABE to the sprite directions $D7CC and $D7C4
+81BCB6 aim_show_scores  # Select: fades to the score card drawn by $83C8DD and back on Select
+81BDAD pause_menu_input  # Up, Down, A, B, Start; the choices end the course through $80843E
+81BE68 pause_menu_mark  # writes tile Y beside line A
+81BE7A shot_panel_make  # makes object $0D and clears the handles $6B4A-$6B4E
+
+# the shot panel
+81BE91 shot_panel  # object type $0D: the power gauge and spin; A starts the gauge and stops it, B goes back to aiming
+81C100 shot_panel_remove  # takes its three objects away; the Dedede fight, when it cuts the shot short
+81C1C7 gauge_spin_repeat  # zero when a held Left or Right may step the spin again, every 8 frames
+81C2E6 launch_power_gauge  # launch_power with the gauge's step, $6B3A
+
+# saves and rankings
+81C369 save_count_members  # members to $701B38, resets the shared part if there are none, renumbers the list
+81C394-81C3B3 rank_course_offsets  # 350 bytes a course, 25 records
+81C3B4-81C3F3 rank_record_offsets  # 14 bytes a record
+81C3F4-81C415 rank_order_offsets  # 30 bytes a course; the 17th word is the end
+81C436 save_clear_shared  # $701B3A, the list places and the words at $701938 to 0, the next list place to 1, all rankings to $4444
+81C47B save_write_checksums  # of all five files
+81C494 save_check_files  # wipes each file whose checksum is wrong; before the members list and each course
+81C52D save_count_play  # one more play of the course for the member, at most 999, and the checksum
+81C562 save_erase_file  # file A: progress $9999, flags, courses, name and its ranking records
+81C5DA save_renumber_files  # sorts the files by list place and numbers them 1, 2, 3 ...
+81C65B save_course_result  # last hole of a course: total, medal if better, progress, ranking; what happened to $EC4B
+81C793 medal_saved  # the member's medal for the course
+81C7AF unlock_flags_all  # set_unlock_flags for the five files, ORed; for the title menu
+81C7E5 unlock_flags_member  # set_unlock_flags for the file in $EAB7
+81C895 rank_all_courses  # rank_course for the 16 courses, then the checksums; from the boot check
+81C8A8 rank_eight_courses  # the same for the eight normal or extra ones
+81C961 rank_course  # sorts course A: its 25 records and 5 built-in ones, writes records and order back
+
+# sounds of the members screens
+81C854 members_sound_choose  # $51: a menu line, L or R on a name, ranking details
+81C859 members_sound_ok  # $45: a file taken, a name saved, an erase confirmed
+81C85E members_sound_back  # $77: B, or a choice with no file
+81C863 members_sound_move  # $44: the cursor
+81C868 members_sound_refused  # $3C: A on a file that cannot be used
+81C86D namepic_sound_open  # $76: the name editor opens
+81C872 namepic_sound_clear  # $7C: the picture wiped
+81C877 namepic_sound_stamp  # $04: a stamp put down
+81C87C namepic_sound_draw  # $53: the pencil
+81C881 namepic_sound_erase  # $0B: the pencil with B
+81C886 namepic_sound_shift  # $46: the picture moved
+81C88B rank_sound_page  # $55: Left or Right to the next course
+81C890 members_play_sound  # play_sound, RTS
+
+# name pictures and their editor
+81CF37 namepic_load_all  # name pictures 0-9 made into tiles and sent to VRAM
+81CF56-81CF67 namepic_dma_lists  # the two DMA lists of namepic_load_all
+81CF68 namepic_make  # picture A into 16-colour tiles
+81CF7A namepic_pointers  # picture A: source to $20 and its place in RAM to $24; 0-4 members, 5-9 built-in, 10 DEMO
+81CF94-81CFA9 namepic_banks  # the source banks, $70 or $81
+81CFC0-81CFD5 namepic_places  # the tiles' places in bank $7E
+81CFD6 stamps_load  # the seven stamps small, with a background, and at double size, to VRAM
+81D094 stamp_add_background  # the middle of a stamp ORed into the background unpacked from $928FDE
+81D107-81D114 stamp_sources  # a word per stamp, bank $81
+81D40F stamp_put  # the picked stamp at the cursor, ORed into the picture, then redrawn
+81D4AA stamp_shift_rows  # copies it moved up or down by $04 rows
+81D4DC stamp_shift_columns  # moves it left or right by $00 pixels
+81D528-81D537 stamp_by_choice  # the stamp for each place of the wheel ($EC83); 0 is the pencil
+81D538 tiles_to_4_colours  # 12 tiles of 32 bytes to 16: keeps the first two bit planes
+81D55A picture_to_tiles  # 32 x 24 one-bit picture at $20 to tiles at $24: A the colour of the dots, X of the rest, Y of the frame
+81D64E-81D68D picture_colours  # plane masks by colour, for picture_to_tiles and namepic_plot
+81D68E-81D74D picture_byte_order  # where each of the 96 bytes goes in the tiles
+81D74E-81D7AD picture_frame  # the one-bit frame round the picture
+81D7AE namepic_save  # the edited picture back to one bit, into the file's name at $70002E
+81D7C2 picture_from_tiles  # the first bit plane without the frame, to $24
+81D7EA namepic_double  # picture_double for the picture being edited, $39DA
+81D7F4 picture_double  # tiles at $10 to twice the size at $3DDA
+81D8CB-81D8DA picture_double_bits  # half a byte to a byte with each dot twice
+81D8E3 namepic_window  # A = 0 opens the editor's window, 1 closes it
+81D94F namepic_window_move  # 56 frames of the window's HDMA table, $4DDC
+81D999 namepic_object  # object type $9A: the editor's pointer, stamp wheel and colour cycles
+81DA01 namepic_colour_cycles  # its frame routine: five palette cycles
+81DB02 namepic_draw_pointer  # its drawing: the wheel, the lit button and the pencil or stamp at the cursor
+81DC20 namepic_update  # A = 0 loads the name and shows it, 1 shows it, 2 shows it at double size
+81DC30 namepic_load  # entry 0: the file's name into tiles at $39DA
+81DC60 namepic_send  # entry 1: DMA of the small picture
+81DC71 namepic_send_double  # entry 2: DMA of the large one
+81DC82 namepic_make_blank  # an empty picture with its frame at $3BBA, for the wipe button
+81DCB2 namepic_shift_input  # with X held the cross moves the whole picture, going round at the edges
+81DD37 namepic_shift  # by X across and Y down
+81DD85 namepic_shift_row  # one row a dot left or right
+81DE1F namepic_shift_column  # one column of tiles a dot up or down
+81DE37 namepic_column_up  # a byte column of it up
+81DEB6 namepic_shift_column_down  # the down half of namepic_shift_column
+81DEC7 namepic_column_down  # a byte column of it down
+81DF46 namepic_plot  # one dot at the cursor in colour A
+81DFD9 namepic_cursor  # the cross moves the cursor; the box under it to $EC7B, the pencil's sound while it draws
+81E0C7-81E0DE namepic_boxes  # the picture and the two buttons: left, top, right, bottom
+81E0E1 namepic_editor  # the name editor; carry set if saved. $81F30C (rename) and $81FA89 (new member)
+81E161 namepic_press_a  # A, by the box
+81E176 namepic_a_ok  # A on OK: saves
+81E199 namepic_a_wipe  # A on the wipe button: the blank picture
+81E1C3 namepic_a_none  # no box: carry clear
+81E1C5 namepic_a_picture  # A on the picture: a dot, or a stamp
+81E1ED namepic_press_b  # B, by the box
+81E202 namepic_b_ok  # B on OK: leaves without saving; with Y held saves and sets $EC87
+81E265 namepic_b_invert  # B on the wipe button: turns the picture into its negative
+81E273 namepic_b_none  # no box: carry clear
+81E275 namepic_b_picture  # B on the picture: rubs a dot out
+81E298 namepic_invert  # swaps dots and ground inside the frame
+81E300 namepic_wheel  # L and R turn the wheel to the pencil or one of seven stamps, $EC83
+81E3F6-81E475 stamp_wheel_x  # read by namepic_draw_pointer, 128 steps round
+81E476-81E4F5 stamp_wheel_y  # the same for y
+81E4F6-81E795 stamp_pictures  # seven one-bit pictures, 32 x 24
+
+# the members screens
+81EA36 members_object  # object type $98: the medal editor's buttons and what members_draw draws
+81EBB1 members_draw  # moves the background; the extra game's mark; blinking arrows left and right of the ranking
+81EC27 members_medals_object  # object type $99: a file's row of medals
+81EC48 members_medals_draw  # its drawing: the member's eight medals, normal or extra
+81ECA3 members_medal_draw  # one medal
+81ED48 members_setup  # music $94, graphics, name pictures and objects of the members screens
+81EDE6 members_blend_on  # main screen BG1, BG3 and objects over BG2, half colour addition
+81EE0F members_blend_off  # the name editor's screen, no colour maths
+81EE32 members_send_map  # tile map A of nine by DMA; A = 5 and 6 take the half in Y
+81EE53 members_map_menu  # 0: the first screen, $7F3000 and $7F9800
+81EE6E members_map_files  # 1: the file list
+81EE81 members_map_files_back  # ? 2: $7FA000 alone, the second half of 1
+81EE92 members_map_taken  # ? 3: the file taken
+81EEB5 members_map_erase  # ? 4: the question before an erase
+81EED8 members_map_ranking  # 5: a ranking page to half Y
+81EF1F members_map_ranking_empty  # 6: half Y cleared
+81EF53 members_map_namepic  # ? 7: the name editor
+81EF6E members_map_empty  # 8: everything cleared
+81EF8B members_scroll_y_down  # $0088 less 256 in 16 frames
+81EF93 members_scroll_y_up  # $0088 more
+81EF9B members_scroll_x_down  # $0086 less
+81EFA3 members_scroll_x_up  # $0086 more
+81EFE0 members_map_address  # column $EC71, row $EC73 of the map at $EC6F to $BC
+81EFF9 members_box_lit  # gives the box $EC71-$EC77 palette 2
+81F03D members_box_plain  # the same with palette 3
+81F081 members_draw_number_blanks  # draws A with $EC7F digits, blanks for leading zeros
+81F08B members_draw_number  # draws A with $EC7F digits
+81F0AC members_draw_digit  # one digit, three tiles high, and a step left
+81F0D0 members_draw_name  # name picture A - 1, 4 x 3 tiles
+81F112 members_draw_progress  # ? the 6 x 3 tiles for the progress word in A, blank for $9999
+81F171 rank_draw_title  # ? 7 x 2 tiles for course A, over the ranking page
+81F1C9-81F1D2 save_name_offsets  # $60 bytes a file
+81F213 members_draw_files  # the five rows, with a medals object each
+81F25E-81F262 members_file_rows  # the map row of each file
+81F263 members_draw_file  # one row: number, name, progress
+81F2A8 members_remove_medals  # the five medals objects
+81F2B4 members_remove_medals_3  # only the first three of them
+81F2C3 members_remove_object  # object A of the list at $EC3D
+81F2D8 members_play  # choice 0: pick a file and go on to the map; with L or R held change its name
+81F38C members_erase  # choice 2: pick a file, ask, erase it
+81F420 members_erase_ask  # Left or Right and A; not zero for yes
+81F4DB rank_drop_erased  # moves the emptied records to the end of each course's order
+81F547 members_pick_file  # Up, Down, A, B; carry set with a file in $EAB7. In the extra game it must have silver on every normal course
+81F64D rank_cursor_record  # rank_record_pointer for the line under the cursor
+81F659 rank_record_pointer  # line A of the course $EC89 to a pointer at $00: a saved record or a built-in one
+81F6B6 members_ranking  # choice 3: the ranking pages; Left and Right the course, Up and Down the line, A the card, B back
+81F76C rank_line_up  # carry set if it moved
+81F798 rank_line_down  # stops at the last record; carry set if it moved
+81F7E0 rank_show_page_middle  # draws the page and sends it to $5000, for score_screen
+81F7EC rank_show_page  # draws the page and sends it to the half for odd or even courses
+81F7FC rank_draw_page  # title, five lines and the lit one
+81F87B rank_draw_line  # place, name, total, times played and medal
+81F92B rank_show_card  # A on a line: that record's score card, until A or B
+81FA49 members_new  # choice 1: the first free file, the name editor, then progress 0
+81FAD0 members_menu_input  # Up, Down and A over the four choices, $EAB5
+81FB34 members_show_menu  # map 0 and the choices' colours
+81FB3A members_menu_colours  # lights the choice $EAB5; only "new" without a member
+81FB84 map_load_progress  # the member's progress to $D7BC, $D7BE and $D7C0 for the course map
+81FBD5 map_load_medals  # the member's 16 medals to $EC4F
+81FBF5 members_screen  # the whole of it, one-player game only; $80F1E3
+81FC13 members_menu_loop  # waits for a choice and jumps to it
+81FC2B members_done  # fades out and sets the course map up for the member taken

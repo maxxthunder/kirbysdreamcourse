@@ -1,0 +1,37 @@
+# RAM that bank $82 owns, from the code named in r3.txt. "?" as there.
+7E69CC water_depth_here  # 0 land, 1 shore, 2 water; set by water_depth
+7E69CE water_surface  # height of the water, fraction; water_level
+7E69D0 water_surface_whole  # its whole part
+7E69D8 on_water_surface  # 1: the ball is on the water, on ice or as Wheel or UFO
+7E69DA water_frozen  # 1 from Freeze meeting water until melt_ice
+7E69DC water_skips  # skips left less one, $FFFF none
+7E69DE enemy_list  # up to 16 indexes into $B4B8, $FFFF ends it
+7E69FE cup_object  # object of the last enemy, which becomes the cup; $FFFF before
+7E6A0A cup_index  # its index into $B4B8
+7E6A22 gordo_touched  # so that one touch counts once
+7E6A2E second_scene  # flipped by the switch $58
+7E6A32 scene_switch_armed  # a word per player
+7E6A3A scene_switch_left  # 3 at the start of the hole, counts down as balls arm it
+7E6A42 warp_visited  # a word per player: no second warp before leaving the tile
+7E6A48 warping  # 1 while a ball is in a warp: its objects stop
+7E6A4A parked_objects  # slots stopped during a warp
+7E6A54 parked_top  # place of the last of them
+7E6B64 tee_x  # cell; find_tee
+7E6B66 tee_y  # cell
+7E6B6A tee_cell  # index in the layers, $FFFF none
+7E6B80 cup_bottom  # height the ball drops to, fraction
+7E6B82 cup_bottom_whole  # its whole part
+7EABB8 cell_object_index  # a byte per cell: index into $B4B8; make_cell_object
+7EB4B8 object_codes  # a word per object of the hole, $FFFF ends it
+7EB4F8 object_slots  # its slot
+7EB538 object_cell_x  # its cell
+7EB578 object_cell_y  # its cell
+7EB638 object_screen_x  # its place on the hole's picture
+7EB678 object_screen_y  # its place on the picture
+7EB6B8 rail_gordo_count  # Gordos on rails
+7EB6BA rail_gordo_list  # their indexes into $B4B8
+7ED77A ufo_dropping  # UFO: 0 flying, 1 coming down by B, 2 knocked down; Wheel uses it too
+7ED9C2 no_rest  # set where the ball must not come to rest ($81A5CD), as on a Gordo's rail
+7EDA76 bounce_press_kind  # 0 A, 2 Y, $FFFF none; bounce_press
+7EDA78 bounce_press_lock  # frames until the next press counts
+7EDA7A bounce_press_window  # frames this press still counts

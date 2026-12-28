@@ -3,6 +3,59 @@
 Changes to the Kirby's Dream Course codes page and research notes.
 
 ## Unreleased
+- The Play page opens in a round, on the hole that is picked: every stroke goes on from where the ball lies, and Next hole follows the cup.
+  Practice shots has the single shots from the tee; the listed shots and links to a shot play as before. `make.html`: on a touch screen
+  a swipe on the board moves the page and a tap draws; a switch lets a swipe draw.
+- Fixes: a stroke of your own after a shown route starts a new list; a stroke while a video is being saved ends the video; Can it be finished? waits until
+  the 3D view is there; the site's scripts are always the newest when online, so that a new page never runs with old ones.
+- Save editor: it works out from the checksums whether a save is from Dream Course or Kirby Bowl. Before, a Kirby Bowl save
+  opened as a broken one until the cart was changed by hand. The Game Genie box says when an address is not in the ROM.
+- After a round of trying the site as different visitors. Codes page: it always opens on the front page; what a code does is the heading, the code under it; the search
+  says how many cards match, knows plain words ("cheat", "infinite lives", "level select") and goes up to the matches; the Game Genie box takes codes with spaces between
+  them and says when one is for the Action Replay. Hole viewer: − and + beside Aim and Power, spin in steps to the left or right, the list of strokes, where the ball lies and
+  which way the nearest enemy is, where everything is in words, links to your own strokes or a listed route, no shot controls in King Dedede's room. 3D prints: colour changes
+  and the filament they waste are in the estimate, the P1 and X1 beds without their blocked corner, long beds used in full, which test piece to print first, the picture stays in sight on a phone.
+  `make.html` says the column, row, slope and rails of a square. GIFs stand still for those who asked for less motion. Darker yellow in the light theme.
+- Quicker fastest routes on ten holes: the search had passed over shots that were already in the other lists. All ten went in on the real game (`tools/route_kinds.mjs listed`,
+  and `check` now compares the lists). All 16 courses take 41.8 minutes.
+- A book: an illustrated guide to Kirby's Dream Course, Kirby Bowl and the Special Tee Shot prototype, with every hole in it, the secrets, what was cut, the
+  differences between the carts, the bugs and the lost holes. As web pages in `book/` and as one PDF to print (`tools/book.py`, `tools/book/`, `tools/check_book.mjs`).
+- Two shorter routes without abilities, course 7 hole 3 and extra course 5 hole 1, two shots each instead of three; both dropped on the real game.
+- Corrected: the enemies, Gordos and Kracko on the holes were not sped up in Europe, only the waits, the dances, the star rides and the last fight; the European boot
+  warning is not longer than the US one; arrows turn the ball at the speed it has; the turning tiles' switch stops them or starts them, a ball rolling over it is
+  enough; which abilities sand, arrows, dash tiles and jump strips leave alone; the big flyer in the hole viewer is Kracko.
+- Nineteen bugs of the US and European game, each made to happen in Mesen, some played with the pad (only the hole or the way into the fight set by a script), some with the balls or abilities placed by hand: a Gordo you can roll
+  through, Wheel turning back after a warp, King Dedede arriving although you hit him, won lives lost with COURSE SELECT SCREEN. Fourteen have a Game Genie code
+  against them or part of them (`docs/kdc_play.md`, `tools/tests/bug_*.lua`, `show_bugs_*.lua`).
+- King Dedede's unused pictures, on the screen with Game Genie codes: a pose that looks like a laugh, and eight frames in which he curls up and turns round once.
+- Much more of the Special Tee Shot prototype: its bonus stages, played from power-on with the pad, and what its ground can do (launcher, waves, belts,
+  bridges). Seen with codes or values set by a script: the wind, a hidden hole select, evening and night, the extra classes opening after Master, SELECT BALL as the
+  reward for a very good round, flaps that swallow the ball, and lifts no hole uses. New Game Genie codes for much of it (`docs/tee.md`, `tools/tests/show_*.lua`).
+- From the code, not run: more pictures, lists and routines nothing asks for, scraps of other data behind the last bytes of some of the US cart's banks, ends that
+  stand twice in Kirby Bowl's, the eleven blocks of a hole, the settings each player has in a two-player game (`docs/kdc_hidden.md`, `docs/kdc_play.md`).
+- The program compared cart against cart, read from the code: Kirby Bowl against the US cart, the European cart against the US one, and what became of
+  the prototype's 1,517 routines (new page `docs/kdc_versions.md`, `tools/versions.py`).
+- All three programs as named source that builds the same ROM again: after the US cart also Kirby Bowl and the prototype, every routine named
+  (`disasm/us/`, `disasm/jp/`, `disasm/tee/`, `tools/asm.py`, `tools/rebuild_check.py`). Of the US cart half a percent of the bytes is still unknown, of Kirby Bowl 1.1%, of the prototype 0.1%.
+- 24 new cards on the codes page, most with a moving picture, and a section for bugs. Six new stories: the bonus stage, the wind, two prizes the
+  prototype takes back, King Dedede's unseen pictures, four bugs from 1995, and what survived from Special Tee Shot to Dream Course.
+- Corrected: terrain codes 58 and 59 are the day and night switch of the 2P holes, not landing counters (from the code); the lives value in RAM is the number on the screen, not one less; the controller pictures with coloured buttons are Kirby Bowl's own, and the US
+  cart is the one that changed them; Kirby Bowl's debug loader reads fourteen settings, not thirteen; the prototype has nine sound effects that are never heard, not eight.
+- Make your own hole on the new page `make.html`: draw it on a board, play it in 3D right there with the game's own ball physics, ask whether it can be
+  finished and see the shots, share it as a link that holds the whole hole, keep it in the browser or as a file. No ROM needed, not even for a
+  patch that puts your holes on the cart: the page has a list of which tile goes where, numbers only (`docs/js/tiles.json`, `tools/make_template.html`, `docs/js/editor.js`, `tools/check_make.mjs`).
+- Shuffle the game, on the same page: a word gives a patch that puts the holes and enemies in a new order, and a list of what went where. Every hole is
+  played once to see that it can be finished (`docs/js/randomizer.js`, `tools/randomizer_check.mjs`).
+- 64 new holes, eight courses of eight: play them on `make.html`, or put them on the US cart with `patches/kdc_new_courses.ips`. Each one was played to the cup on the
+  real game with the shots the page shows (`courses/`, `tools/courses.mjs`, `tools/tests/new_courses.lua`).
+- New holes on the real game: `docs/js/holewrite.js` writes a hole the way the cart keeps it, `tools/make_hole.mjs` makes the patch from a small text file.
+- Corrected: two abilities had each other's names. The code 47 enemy gives Spark and the code 49 one Freeze.
+- The Palette flash card gave way to a launch angle you could choose.
+- Names in the hole viewer no longer lie on top of each other or under the aim arrow: a crowded one moves up, and a plain "Enemy" with no room is left
+  out. A cart's stories fold into one line, so the search is near the top, and each story ends with the next one and its picture.
+- Friendlier for a first visit. The codes page opens on six finds worth seeing first and the stories, all with pictures; press Codes in the menu to get
+  back there from a cart. Long sections on a cart show six cards and a "Show all" button (a search still shows every match). The print page starts with
+  the ready-made prints. Every page has the same menu at the top (`tools/menu.py`).
 - More to print on `print.html`: a marble hole with a real cup and a rim, press-in colours for printers with one colour, a keychain, a fridge magnet, a
   coaster and a desk tray, six of them ready made. Build your own course from any holes: tap them, put them in order, share the link. Every print now says
   how much filament and time it takes, fitted to Bambu Studio's own figures. Test pieces find the gap for press-in colours and show how a ball drops in the cup (`tools/press_test.mjs`).
@@ -31,7 +84,7 @@ Changes to the Kirby's Dream Course codes page and research notes.
   game with the same total and medal. A button in the hole viewer plays each hole's shots, B presses included (`tools/gold_routes.mjs`,
   `docs/js/goldroutes.js`; the abilities run from the cart's own code in `tools/ability.mjs` and `tools/cpu65816.mjs`).
 - Shots that never end, with an ability: seven shots from the tee on extra course 8 hole 8, no code, leave Kirby riding a warp forever
-  with Spark. Another needs Parasol, which no enemy of that course gives. Thirteen shorter routes without abilities.
+  with Freeze. Another needs Parasol, which no enemy of that course gives. Thirteen shorter routes without abilities.
 - The fewest shots found for all 128 one-player holes, no abilities used: the hole viewer plays each route from tee to cup and
   shows each course's total beside its gold medal limit. Every route was replayed on the real game (`tools/fewest_shots.mjs`, `docs/js/routes.js`).
 - More bugs looked at: the shot that never ends is on the European and Japanese carts too; waiting in the King Dedede fight ends in

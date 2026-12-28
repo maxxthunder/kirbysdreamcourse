@@ -1,0 +1,7 @@
+# the prototype's handlers per kind of cell and other code nothing traced reached
+80DFEE p 256 2  # ball in the air: a routine for each cell code, JMP (abs,X) at $80DFEB; the check before it stops at $0100
+80E1FA p 256 2  # ball on the ground: the same, JMP at $80E1F7
+80EE7B p 4 2  # by $9D1B, JMP at $80EE78
+80EED9 p 4 2  # by $9D1B, JMP at $80EED6
+818ACF 0 0  # closes the two windows opened at $818A48; begins after the five bytes at $818ACA, nothing calls it
+858000 0 0  # the graphics viewer of docs/tee.md, run in Mesen

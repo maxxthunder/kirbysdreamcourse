@@ -17,10 +17,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+1+Code:wght@600&display=swap">
-<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "IMG" || !/\.gif$/.test(i.src) || !matchMedia("(prefers-reduced-motion: reduce)").matches) return; const c = document.createElement("canvas"); c.width = i.naturalWidth; c.height = i.naturalHeight; c.getContext("2d").drawImage(i, 0, 0); try { i.src = c.toDataURL(); } catch (x) {} }, true);</script>
 <link rel="stylesheet" href="story.css">
+<style>
+/* the site's menu, the same on every page (tools/menu.py) */
+#site { display: flex; gap: 8px; }
+#site a { flex: 1; text-align: center; padding: 9px 4px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  font: 800 16px/1.4 var(--body); text-decoration: none; white-space: nowrap; }
+#site a:hover { border-color: var(--pink); }
+#site a[aria-current] { border-color: var(--pink); background: var(--pink-soft); }
+@media (max-width: 600px) { #site { gap: 5px; } #site a { font-size: 14px; padding: 12px 2px; } }
+</style>
 </head>
 <body>
+<nav id="site" aria-label="Site"><a href="../">Codes</a><a href="../holes.html">Play</a><a href="../make.html">Make</a><a href="../print.html">3D print</a><a href="../stories/" aria-current=page>Stories</a><a href="../#tools">Tools</a></nav>
 <nav><a href="../index.html#us">← Codes: Kirby&#x27;s Dream Course (USA)</a> · <a href="./">All stories</a></nav>
 <main>
   <p class="kicker">Story · Kirby&#x27;s Dream Course (USA)</p>
@@ -49,7 +60,12 @@
     <p>The routine is <code>$8087DD</code>, state <code>$79</code> and <code>$7B</code>; seeded at <code>$80BF90</code> and <code>$80BFD3</code>. Minion pick <code>$878A66</code>; ORDER shuffle <code>$83DBD1</code>. Run with <code>tools/tests/rn_sites.lua</code>, <code>tools/tests/rn_ctrl.lua</code> and <code>tools/tests/rn_dd.lua</code>. The Japanese minion code was not run.</p>
   </details>
 
-  <p class="meta" style="border:0"><a href="./">More stories →</a></p>
+  <h2>Next story</h2>
+  <ul class="list" style="margin-top:12px">
+    <li><a href="jp-old-2p-holes.html"><img src="../docs/img/stories/jp-old-2p-holes.webp" alt="" loading="lazy"><div><small>Kirby Bowl (Japan)</small><b>Five 2P holes with their old enemies</b>
+      <span>Kirby Bowl keeps older enemy layouts for five two-player holes, in slots only the debug map select reaches. A patch puts them back in play.</span></div></a></li>
+  </ul>
+  <p class="meta" style="border:0;margin-top:18px"><a href="./">All 17 stories →</a></p>
 </main>
 </body>
 </html>

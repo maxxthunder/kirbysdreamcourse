@@ -1,0 +1,695 @@
+# Same routines as in the US cart, but not the same code
+858DE0 obj_fireball_flame  # type $23, US 858327 without a draw routine of its own
+858E56 fireball_flame_depth  # same code as US 8583A9
+858E79 fireball_flame_watch  # same code as US 8583CC
+85B27B game_end_scene_set_5  # ? set 5 of the GAME END scene, a figure at $36,$7D; same code as US 85A7E4
+86B520 intro_ball_follow  # US 86B520, which also puts the ball's draw list one below the object's
+8791F3 p1_thrown_look_1  # same code as US 879E75
+87920B p1_thrown_look_2  # same code as US 879E8D
+87B395 p2_thrown_look_1  # same code as US 87BD16
+87B3AD p2_thrown_look_2  # same code as US 87BD2E
+# Left over behind the last routine of the bank
+85F235-85F240 old_tail_85  # last 12 bytes of the bank's code again, from a build where it stood 12 bytes on ($F22C for $F220); no caller
+86FC8E-86FC9D old_tail_86  # last 16 bytes of the bank's code again, from a build 16 bytes longer; no caller
+88FD1D-88FD28 old_tail_88  # last 12 bytes of the bank's code (debug_tm_select) again; no caller
+# The title: the logo with an empty cup, then Kirby leaps out of it (object types 3 to 8, made from bank $83)
+889E7F obj_title_kirby  # type 3: Kirby in the cup of the logo, made as he has landed in it; two small animations by chance
+889ED4 title_kirby_draw  # per-frame routine: his body, layout $8A83 at $80,$64
+889EE9 title_kirby_arm  # ? layout $8AB6 or $8AAE: eight half waves of 8 frames, then waits
+889F67-889F6A title_kirby_chances  # read at $889EFC and $889F88: a value of 0 waits again, two of four
+889F6B-889F6E title_kirby_waits  # read at $889F10 and $889F9C: 90, 180, 60 or 120 frames
+889F6F-889F72 title_kirby_arm_layouts  # two words, read at $889F32
+889F73 title_kirby_blink  # layout $8ABE over his face, twice for 8 frames, then waits
+889C38 obj_title_kirby_leap  # type 4: Kirby leaps out of the cup by himself and lands in it, plays TITLE ($82), makes types 3 and 7; A or Start only skips it ($83B4D3)
+889CDA title_kirby_leap_step  # moves and draws him; ends when $EA86 is set
+889D05 title_kirby_cup_draw  # draw while he is in the cup: layout $8AAE
+889D18 obj_title_logo  # type 5: plays BYOON ($81), shakes the logo, then lets it move
+889DBC title_logo_scroll  # draw routine: its place goes to bg2_x, bg2_y; ends when $EA86 is set
+889DDE obj_title_leap_star  # type 6: a small star that flies off left or right as he leaps and lands
+889E56 title_leap_star_draw  # moves and draws it on the screen
+889FF0 title_cursor  # type 8, same code as US 84F9E1
+88A02C title_make_leap_stars  # makes type 6 twice, 1 and 0 in object_part
+# The prototype's screen drawer, called by nothing (docs/tee.md)
+88A1C6 draw_layer_select  # $828004 of the prototype, ending in RTL: picks the background layer to draw on; no caller
+88A210 draw_script  # $82804E there: starts the text and tile map drawer
+88A244 draw_script_next  # $828082 there: one byte of the script
+88A34A draw_script_add_unreached  # ? $828188 there; the branch to it is assembled wrong here too, so it is never reached
+88A5F6 draw_xy_to_cell  # $828434 there
+88A63D draw_cell_to_xy  # $82847B there
+88A696 draw_cell_to_xy_signed  # $8284D4 there
+88A6B6 draw_sign_extend  # $8284F4 there
+88A6C4-88A6CB draw_map_offsets  # $828502 there
+88A6CC-88A6D3 draw_half_offsets  # $82850A there
+88A6D4-88A6DB draw_map_steps  # $828512 there
+88A6DC-88A6E3 draw_map_limits  # $82851A there
+88A6E4-88A6F3 draw_wrap_steps  # $828522 there, read at $88A1F3
+# The map select and sound test, called by nothing (docs/kdc_hidden.md)
+88E141 debug_map_select  # the screen: four rows, map, hole, sound and music; loops at $88E1CB
+88E1DF-88E1EF debug_map_dma_text  # ? sent at $88E17C
+88E1F0-88E208 debug_map_dma_back  # sent at $88E18D
+88E209 debug_map_strips_start  # three strips of the background and the HDMA table that scrolls them
+88E230-88E234 debug_map_hdma  # channel for $210F, table at $7EECE5, read at $88E228
+88E235-88E23E debug_map_strip_table  # copied to $7EECE5 at $88E221
+88E23F debug_map_strips_move  # half a pixel a frame, the middle strip the other way
+88E26A debug_map_press_a  # A or Start: starts the hole on the upper two rows, plays the sound or the track on the others
+88E2AA debug_map_press_y  # Y: starts the hole from any row
+88E2B3 debug_map_start  # fades out, 4 tomatoes a player (6 for two), jumps to hole_start
+88E300 debug_map_change  # the row's routine by $ECD9
+88E31D debug_map_change_map  # Left/Right, 0 to $1F and round again
+88E34F debug_map_change_hole  # 0 to 7
+88E381 debug_map_change_sound  # 0 to $7D
+88E3B3 debug_map_change_music  # 0 to $21, track $7E on
+88E3E5 debug_map_repeat  # N when the held button counts again: every 10th frame, every 4th with B held
+88E400 debug_map_move  # Up/Down: row $ECD9, colours the old row and the new one
+88E441 debug_map_row_lit  # sends the dma list of row A, colour word $2000
+88E44C debug_map_row_plain  # the same, $2400
+88E457-88E4B2 debug_map_row_dma  # two tables of four pointers, their lists and the two colour words
+88E4B3 debug_map_volume  # L and R: music volume down and up while held, one step a press with Select held
+88E4DA debug_map_frame  # strips, then a frame
+88E4E2 debug_map_draw_all  # the four rows and the volume
+88E4FE debug_map_draw_map  # 16 letters of $88E52A by the map in $06, colours in X
+88E52A-88E729 debug_map_names  # 32 names of 16 letters, ONE PLAYER MAP 1 to EXTRA TEST MAP 4, read at $88E50A
+88E72A-88E732 debug_map_name_dma  # sent at $88E522
+88E733 debug_map_draw_hole  # two digits, hole + 1
+88E75A-88E762 debug_map_hole_dma  # sent at $88E752
+88E763 debug_map_draw_sound  # 16 letters of $88E818
+88E78F-88E797 debug_map_sound_dma  # sent at $88E787
+88E798 debug_map_draw_music  # 16 letters of $88EFF8
+88E7C4-88E7CC debug_map_music_dma  # sent at $88E7BC
+88E7CD debug_map_draw_volume  # music_volume in three digits
+88E80F-88E817 debug_map_volume_dma  # sent at $88E807
+88E818-88EFF7 debug_sound_names  # 126 sound names of 16 letters, read at $88E76F
+88EFF8-88F217 debug_music_names  # 34 track names of 16 letters, $7E on, read at $88E7A4
+# The debug menu, called by nothing (docs/kdc_hidden.md)
+88F218 debug_flags_load  # fourteen words from battery RAM $701B2E on; anything out of range, or X + Select, resets them; no caller
+88F356 debug_flags_save  # writes them back as the menu closes
+88F3C2 debug_menu  # the menu over the paused game, until Start
+88F46A debug_menu_send  # tile map to video RAM
+88F47B debug_menu_page  # A pages on or back, draws the page
+88F49E debug_menu_move  # A rows down or up, past the heading (kind 5)
+88F4D8 debug_menu_change  # adds the step in A to the row's value, by its kind
+88F4F2 debug_change_yes_no  # kind 0, which no row uses
+88F4F9 debug_change_decimal  # kind 1, which no row uses
+88F504 debug_change_hex  # kind 2, which no row uses
+88F50F debug_change_1_0  # kind 3
+88F516 debug_change_call  # kind 4: the row has its own routine
+88F51B debug_change_done  # kind 5, and the end of the others
+88F522 debug_menu_step  # step for the button held with Left or Right; Y 0 decimal, 1 hex
+88F563-88F58A debug_menu_steps  # 1, 10, 100, 1000, 10000 and the same below 0, then in hex, read at $88F55E
+88F58B debug_cursor_draw  # the cursor in front of the row
+88F5A0 debug_cursor_clear  # takes it away
+88F5BC debug_menu_clear  # blanks the page's part of the tile map
+88F5DF debug_menu_draw  # every row of page $60
+88F611 debug_row_draw  # row $6A: place, kind, value, text
+88F644 debug_row_yes_no  # kind 0: the value's address
+88F64C debug_row_decimal  # kind 1: address, least, most
+88F661 debug_row_hex  # kind 2
+88F669 debug_row_1_0  # kind 3
+88F671 debug_row_call  # kind 4: the routine's address
+88F679 debug_row_text  # draws the text up to its end mark /@, then the value
+88F6BD debug_value_yes_no  # kind 0: draws the value as it is
+88F6C5 debug_value_decimal  # kind 1
+88F6CD debug_value_hex  # kind 2
+88F6D5 debug_value_1_0  # kind 3
+88F6DD debug_value_call  # kind 4
+88F6E3 debug_value_none  # kind 5
+88F6E4 debug_text_here  # draws the text at $86 and keeps the place
+88F6EE debug_text  # draws the text at $86 up to its end mark
+88F70E debug_digits_here  # five digits $40-$44, keeps the place
+88F718 debug_digits  # the same and goes on after them
+88F736 debug_digit  # one digit, $10 a blank
+88F745-88F766 debug_digit_tiles  # sixteen digits and a blank, read at $88F73B
+88F767 debug_row_place  # tile map place of row and column to $76
+88F777 debug_toggle_yes_no  # ( $7A ) switched if A is 1, drawn as YES/NO
+88F79D-88F7AC debug_text_yes_no  # the two texts, read at $88F783 and $88F78F
+88F7AD debug_add_decimal  # ( $7A ) plus A, kept from $7C to under $7E, drawn
+88F7C9 debug_draw_decimal  # A in digits, no zeros in front
+88F7EF debug_add_hex  # ( $7A ) plus A, drawn in hex
+88F7F4 debug_draw_hex  # the value at ($7A) in four hex digits; also called by TM SELECT at $88FD0E
+88F823 debug_toggle_1_0  # ( $7A ) switched if A is 1, drawn as 1/0
+88F849-88F858 debug_text_1_0  # the two texts, read at $88F82F and $88F83B
+88F859 debug_call_row  # jumps to the row's routine at ($80)
+88F85F-88F91E debug_letter_tiles  # a tile word per character up to $5F, read at $88F695 and $88F6FD
+88F91F-88F92A debug_menu_pages  # 3, then a long pointer per page, read at $88F3E3 and $88F5EA
+88F92B-88F9DA debug_page_1  # seven rows: pointers, then x, y, kind, address and text
+88F9DB-88FA90 debug_page_2  # seven rows
+88FA91-88FB28 debug_page_3  # seven rows
+88FB29 debug_fullshotlevel  # row routine: $ED3B, 0 to $3F, then launch_power
+88FB58 debug_stock_updown  # row routine: lives 0 to 99, dashes in a two-player game
+88FB9F-88FBBE debug_stock_texts  # read at $88FB67 and $88FB75
+88FBBF debug_shot_updown  # row routine: $D9B4, 1 to 99, and shots one more; dashes with two players
+88FC0D-88FC2C debug_shot_texts  # read at $88FBCE and $88FBDC
+88FC2D debug_vital_updown  # row routine: tomatoes 0 to 999, or twelve shared out between two players
+88FC8C debug_vital_super  # row routine: tomatoes with the bigger steps; dashes with two players
+88FCD3-88FCF2 debug_vital_texts  # read at $88FC9B and $88FCA9
+88FCF3 debug_tm_select  # row routine: $ED3D, 0 to $17, written to the layer register at once
+# The story the title plays when left alone (docs/kdc_text.md), called at $80ED78
+89D156 opening_story  # loads the frame and the letters, plays OPENING DEMO ($83), runs story_play
+89D259-89D283 story_dma  # three lists, sent at $89D1A9, $89D198 and $89D1BA
+89D284-89D290 story_window  # window 1 of the picture, read at $89D201
+89D291-89D295 story_hdma  # channel for $210D, table at $7E120F, read at $89D21D
+89D296-89D29F story_strip_table  # copied, two bytes too many, to $7E120F at $89D20B
+89D2A0 story_play  # five parts out of four scenes, by story_scenes
+89D352-89D356 story_scenes  # by part: scene 0, 1, 2, 3, 2, read at $89D2C2
+89D357-89D35B story_fades_in  # by part: steps, read at $89D316
+89D35C-89D360 story_fades_out  # by part, $FF ends the story, read at $89D32F
+89D361-89D365 story_slides  # by part: 1 slides the new scene in, read at $89D2DC
+89D366-89D36A story_pages_x  # by scene: page of the tile maps, read at $89D2E8 and $89D442; the fifth has no scene
+89D36B story_send_scene  # the scene's object pictures, into the half the last one does not use
+89D382-89D3CD story_scene_dma  # four pointers and their lists, read at $89D379
+89D3CE story_slide  # two pixels a frame up to the next page, then 30 frames
+89D3EA story_fade  # A 1 lighter or -1 darker, X steps of the fixed colour, one a frame
+89D42F story_make_objects  # the part's objects
+89D478-89D539 story_objects  # five pointers, then x, y and object type up to $FFFF, read at $89D434
+89D53A story_frames  # A frames
+89D543 story_frame  # hooks the next NMI, then a frame
+89D54E-89D7D0 story_text  # fifteen pages and an empty one
+89D7D1-89D820 story_text_spare  # the last 80 bytes of the text again, no pointer
+898000 obj_story_text  # type $E5: the pages in turn
+89805A-898081 story_page_times  # frames a page stays, read at $898016
+898082-8980A7 story_pages  # read at $89801F
+8980A8 obj_story_kirby  # type $E6: Kirby in all five parts, and his shadow
+898109 story_kirby_to_2  # on to the second part; the end of each part jumps through $641C
+898119 story_kirby_to_3  # on to the third
+898129 story_kirby_to_4  # on to the fourth
+89813F story_kirby_to_5  # on to the fifth
+89814F story_kirby_rest  # after it; the fifth part deletes him instead, so nothing gets here
+898164 obj_story_sun_moon  # type $EA: the sun or the moon, by part
+89818D obj_story_cloud_1  # type $E8: a large cloud
+898192 obj_story_cloud_2  # type $E9: a small one
+8981F8 story_kirby_shadow_draw  # layout $9141 below him while he shows
+898215 story_kirby_1  # part 1: walks in, hops and jumps between the trees; $EDD5 starts what waits for him
+898344 story_sun  # part 1: the sun stands still
+89836B obj_story_butterfly  # ? type $EE: four of them, by object_part
+8983A2 story_butterfly_1  # makes the other three; its way over the picture
+8983F8 story_butterfly_1b  # five flutters, then up
+898423 story_butterfly_1c  # three
+89844E story_butterfly_1d  # one, then down
+898465 story_butterfly_1e  # three, then sits
+8984CD story_butterfly_1f  # three, then left
+8984F8 story_butterfly_1g  # fourteen, then gone
+898512 story_butterfly_flutter  # one flutter, 24 frames, then on through $641C
+898557 story_butterfly_4  # flies off to the left
+8985A2 story_butterfly_4b  # again and again
+8985A4 story_butterfly_2  # its way
+8985E2 story_butterfly_2b  # five flutters, then up right
+89860D story_butterfly_2c  # three, then one in place
+89863E story_butterfly_2d  # then left
+898655 story_butterfly_2e  # again and again
+898657 story_butterfly_3  # slowly to the left
+89869C story_butterfly_3b  # again and again
+89869E story_kirby_2  # part 2: at home in his window, then out of the chimney
+8988D2 story_moon  # part 2: the moon, then sun and moon in turn, twice
+898930 story_sun_rises  # after the moon has set
+898946 story_sun_sets  # after 76 frames
+898964 story_moon_rises  # after the sun has set
+89897A story_moon_stays  # after 84 frames the second round
+8989C9 story_light_down  # from the top along a curve, 40 frames
+8989F0 story_light_up  # to the top, 40 frames
+898A17 obj_story_flower  # ? type $EB: withers in three steps while the nights go by
+898A77 obj_story_house  # ? type $ED: one large still picture at $7C,$8B in part 2
+898ABC obj_story_day_colours  # type $EC: night to day and back, twice
+898B55 story_day_step  # next step: 14 colours at $29 and 14 at $39, from $C156 or $C412 on
+898B93 story_day_lighter  # per-frame routine: the fixed colour with it
+898BC2 story_day_darker  # the way back
+898BF4 story_kirby_3  # part 3: looks at the sky through his telescope
+898DB5 story_kirby_3_draw  # draw: the telescope in front of him
+898DE5-898DF0 story_telescopes  # six layouts, read at $898DBC
+898DF1 story_moon_still  # parts 3, 4 and 5: the moon over the hills
+898E24 obj_story_far_dedede  # ? type $F0: a tiny figure that comes from the left to the star and goes on with it
+898E76 story_far_dedede_walk  # twelve steps
+898EA7 story_far_dedede_stop  # ten in place
+898EE4 story_far_dedede_step  # one step, 16 frames, then on through $641C
+898F0B obj_story_far_star  # type $EF: the last star, taken away to the right after 520 frames
+898F60 story_kirby_4  # part 4: the view through the telescope moves; he is not shown
+89904D story_telescope_draw  # draw routine: the round window's place goes to bg2_x
+89905D obj_story_dedede  # type $E7: King Dedede pulls the star along on a rope
+899265 story_dedede_draw  # draw: he, the rope and the star
+89929A obj_story_free_star  # type $F1: the star flies up as the rope breaks
+8992FC obj_story_rope_puff  # ? type $F2: three pictures where the rope broke
+89934F story_kirby_5  # part 5: looks up, gets on the star
+899424 obj_story_dedede_flung  # ? type $F3: a tiny figure flies off, then the ground shakes as the star lands
+899509 object_draw_screen_unused  # moves and draws its layout on the screen; no pointer to it
+899527 obj_story_star  # type $F4: the star falls, bounces, carries Kirby away
+89976D story_star_colours  # per-frame routine: two sets of three colours in turn
+8997AB obj_story_star_spark  # type $F5: eight stars as it takes off, one a direction
+89980E-89982D story_spark_speeds  # x and y for each, read at $8997BD
+89982E obj_story_star_dust  # type $F6: by $539C
+899847 story_dust_make_slow  # kind 0: eleven pieces while the star shakes
+899869 story_dust_fall  # kind 1: a piece that falls
+8998CB-8998EA story_dust_places  # sixteen, read at $89989A
+8998EB-89990A story_dust_speeds  # sixteen, read at $8998A5
+89990B story_dust_make_fast  # kind 2: thirty pieces behind the flying star
+89992D story_dust_trail  # kind 3: a piece that stays behind
+899987 story_dust_make  # makes a piece of kind A at the star
+8999AE-8999B5 story_trail_places  # eight, read at $899955
+8999B6-8999C5 story_trail_speeds  # eight words, read at $899966
+8999C6 story_scene_watch  # per-frame routine: ends the object when its part is over ($531C against $EDCF)
+8999D5 story_draw_map_moving  # draw: its path, then its layout, on the map
+8999DD story_draw_map  # the same without the path
+8999E4 story_draw_screen_moving  # its path, then its layout, on the screen
+8999F3 story_layout  # layout, list and place for the draw routines
+# Tables and code of US names
+87DF1C-87DF6B demo_captions  # US 88D8EC: a long pointer per demo, read at $88A108
+89D118-89D155 fight_won_dma  # six lists, sent at $89D05A to $89D0AF
+899D99-899DB0 fight_stage_times  # US 878951, read at $899AE6 and $899E87
+899DB1-899DC0 dedede_way_times  # US 878969, read at $899B12 and $899B74
+899DC1-899DD0 dedede_step_times  # US 878979, read at $899B19 and $899B90
+899DD1-899DE0 minion_kinds  # US 878989, read at $899EDE
+899DE1-899DF0 dedede_speeds  # US 878999, read at $899B4A
+899DF1-899E10 dedede_knock_speeds  # US 8789A9, read at $899C2A
+899E11-899E30 dedede_knock_brakes  # US 8789C9, read at $899C31
+8693B0 course_intro_scripts  # US 8693B0: a word per course, jumped through at $8693AD
+878E5C p1_animations  # US 879ADE: 51 scripts; the third word of kirby_animations
+87B00F p2_animations  # US 87B990: the same of p2_kirby_animations
+879223 p1_thrown_frames_1  # US 879EA5, read at $8791F7
+879233 p1_thrown_frames_2  # US 879EB5, read at $87920F
+879243 p1_thrown_lists_1  # US 879EC5, read at $879201
+879253 p1_thrown_lists_2  # US 879ED5, read at $879219
+87B3C5 p2_thrown_frames_1  # US 87BD46, read at $87B399
+87B3D5 p2_thrown_frames_2  # US 87BD56, read at $87B3B1
+87B3E5 p2_thrown_lists_1  # US 87BD66, read at $87B3A3
+87B3F5 p2_thrown_lists_2  # US 87BD76, read at $87B3BB
+87D461 pose_lists  # US 87DDE2, pointer at $87D1CC
+88C8AE-88CB4D stamp_pictures  # US 81E4F6, pointers at $88B4BF
+88CC0E builtin_name_pictures  # US 81E856, pointer at $88B36C
+85A4D2-85A4D9 rising_bytes_859A3B  # US 859A3B: eight rising bytes, no reader found there either
+88D277-88D28F members_erase_dma  # three transfers, sent at $88D270
+88D29E-88D2D6 members_ranking_dma  # three pointers and their lists, read at $88D293
+89A789-89A798 minion_knock_speeds  # ? speed along x and height, read at $89A7FB and $89A802
+88FD29-88FDDF filler_88  # $FF and $00 in stripes of 32, the empty end of the bank
+# Tables of the US cart, by their readers
+85CD6D dance_scripts  # US 85C2D6, read at $85CD5E
+878FEF bubble_offsets  # US 879C71, read at $878FD7 and $87B185
+878FF5 bubble_waits  # US 879C77, read at $878FD0 and $87B17E
+879A9C next_facing  # US 87A71E, read at $879A91 and $87BC18
+879ECC p1_plain_frames  # US 87AB4E, read at $879EB4
+879EDC p1_plain_lists  # US 87AB5E, read at $879EC3
+87C03A p2_plain_frames  # US 87C9BB, read at $87C022
+87C04A p2_plain_lists  # US 87C9CB, read at $87C031
+87D1B1 pose_groups  # US 87DB32, read at $87D14D
+87DD6A-87DDA2 demo_play_dma  # US 82F751, read at $87DC70
+87DDDF-87DE06 demo_play_icon_places  # US 82F7C6, read at $87DDA5
+88A778-88A797 rank_course_offsets  # US 81C394, read at $88ACD9 and $88AD03
+88A798-88A7D7 rank_record_offsets  # US 81C3B4, read at $88AD4C and $88AE0B
+88A7D8-88A7F9 rank_order_offsets  # US 81C3F4, read at $88AE52 and $88D899
+88AAED-88AB2C medal_limits  # US 81C735, read at $88AB38 and $88DC97
+88AE6F builtin_ranking  # US 81CAB7, read at $88AD3A and $88DA3F
+88B30E-88B31F namepic_dma_lists  # US 81CF56, read at $88B2FF and $88C5E1
+88B34C-88B361 namepic_banks  # US 81CF94, read at $88B33A
+88B362 name_pictures  # US 81CFAA, read at $88B334
+88B378-88B38D namepic_places  # US 81CFC0, read at $88B340
+88B4BF-88B4CC stamp_sources  # US 81D107, read at $88B394 and $88B3F8
+88B8E0-88B8EF stamp_by_choice  # US 81D528, read at $88B7F6
+88BA06-88BA45 picture_colours  # US 81D64E, read at $88B918 and $88B935
+88BA46-88BB05 picture_byte_order  # US 81D68E, read at $88B45C and $88B972
+88BB06-88BB65 picture_frame  # US 81D74E, read at $88B994 and $88BB89
+88BC83-88BC92 picture_double_bits  # US 81D8CB, read at $88BBD0 and $88BBDB
+88C47F-88C496 namepic_boxes  # US 81E0C7, read at $88C448 and $88C451
+88C7AE-88C82D stamp_wheel_x  # US 81E3F6, read at $88BEC9 and $88BF0B
+88C82E-88C8AD stamp_wheel_y  # US 81E476, read at $88BEDA and $88BF1C
+88D581-88D58A save_name_offsets  # US 81F1C9, read at $88A97D and $88BB6B
+88D616-88D61A members_file_rows  # US 81F25E, read at $88D5D7
+899FCB dedede_health_palettes  # US 878B83, read at $899F4C
+89AAF8-89AB1F minion_speeds  # US 8796B0, read at $89AAE9
+89CC05 dedede_frames  # US 87EBE4, read at $89CBBD
+89CFA9-89CFB8 dedede_damage  # US 87EF88, read at $89CF75
+# Routines of the US cart: every instruction the same but for addresses and shifted object numbers
+858000 cup_tomato_rises  # same code as US 84EF28
+858099 enemy_tomato_rises  # same code as US 84EFC1
+858123 rising_tomato_draw  # same code as US 84F04B
+85813E enemy_to_star_puff  # same code as US 84F066
+858191 scene_switch_visitor  # same code as US 84F0B9
+8581AE scene_switch_visitor_0  # same code as US 84F0D6
+85872C scene_switch_extra  # same code as US 84F654
+85873F scene_switch_companion  # same code as US 84F667
+858787 scene_switch_companion_frame  # same code as US 84F6AF
+85879E scene_switch_companion_animate  # same code as US 84F6C6
+8587ED scene_switch_companion_send  # same code as US 84F715
+858843 scene_switch_companion_palette  # same code as US 84F76B
+858891 scene_switch_puff  # same code as US 84F7B9
+8588C3 scene_switch_trail_piece  # same code as US 84F7EB
+858949 scene_switch_trail_chance  # same code as US 84F871
+8589B0 stars_change_owner  # same code as US 84F8D8
+8589EE stars_change_owner_blink  # same code as US 84F916
+858A11 stars_swap_owners  # same code as US 84F939
+858AB9 obj_dust_burst  # same code as US 858000
+858B7E dust_burst_place  # same code as US 8580C5
+858BAD obj_burnt_colours  # same code as US 8580F4
+858BF7 burnt_colours_step  # same code as US 85813E
+858C18 burnt_colours_watch  # same code as US 85815F
+858C54 obj_smoke_trail  # same code as US 85819B
+858C7C smoke_trail_2  # same code as US 8581C3
+858C98 smoke_trail_3  # same code as US 8581DF
+858CB4 smoke_trail_4  # same code as US 8581FB
+858CD0 smoke_trail_end  # same code as US 858217
+858CD6 smoke_trail_watch  # same code as US 85821D
+858D2C obj_smoke_puff  # same code as US 858273
+858D70 smoke_puff_place  # same code as US 8582B7
+858E90 obj_tornado_wind  # same code as US 8583F0
+858F10 obj_tornado_sand  # same code as US 858470
+858FBD obj_freeze_mist  # same code as US 85851D
+85904F obj_hi_jump_puff  # same code as US 8585AF
+859151 obj_spark_colours  # same code as US 8586B1
+85922A obj_spark_bolts  # same code as US 85878A
+8592EC obj_spark_sparkles  # same code as US 858855
+8593E1 obj_shot_dust  # same code as US 85894A
+85942A obj_landing_puff  # same code as US 858993
+859486 obj_sand_spray  # same code as US 8589EF
+8594EE obj_sand_splash  # same code as US 858A57
+859589 obj_sand_landing_burst  # same code as US 858AF2
+859665 obj_recover_hop  # same code as US 858BCE
+859754 recover_hop_frame  # same code as US 858CBD
+859849 obj_hit_star  # same code as US 858DB2
+8598F1 obj_water_skip_end  # same code as US 858E5A
+85992D obj_water_skip_splash  # same code as US 858E96
+85997E obj_splash_small  # same code as US 858EE7
+8599C4 obj_splash_big  # same code as US 858F2D
+8599D4 obj_splash_medium  # same code as US 858F3D
+859A23 obj_splash_big_drops  # same code as US 858F8C
+859A93 obj_wheel_water_start  # same code as US 858FFC
+859ADC obj_wheel_water_spray  # same code as US 859045
+859BBD obj_enemy  # same code as US 859126
+859E44 enemy_animate_48  # same code as US 8593AD
+859EBD enemy_animate_49  # same code as US 859426
+859F34 enemy_animate_4c  # same code as US 85949D
+859FC3 enemy_animate_common  # same code as US 85952C
+85A315 enemy_fly_resume  # same code as US 85987E
+85A329 enemy_fly_step  # same code as US 859892
+85A467 obj_last_enemy_descend  # same code as US 8599D0
+85A5CD obj_game_over_timer  # same code as US 859B36
+85A63E obj_falling_star  # same code as US 859BA7
+85A742 obj_game_over_logo  # same code as US 859CAB
+85A77D obj_continue_shadow  # same code as US 859CE6
+85A7B8 obj_continue_choice_blink  # same code as US 859D21
+85A819 obj_star_burst  # same code as US 859D82
+85A8DB obj_star_burst_piece  # same code as US 859E44
+85A8FA obj_continue_hand  # same code as US 859E63
+85AA34 continue_hand_up  # same code as US 859F9D
+85AA80 continue_hand_down  # same code as US 859FE9
+85AB86 obj_sleep_z  # same code as US 85A0EF
+85ABF3 obj_continue_kirby  # same code as US 85A15C
+85ACF9 continue_scene_make  # same code as US 85A262
+85AF0F continue_scene_star  # same code as US 85A478
+85B007 game_end_scene_make  # same code as US 85A570
+85B029 game_end_scene_kirby  # same code as US 85A592
+85B329 game_end_scene_star  # same code as US 85A892
+85B3A8 game_end_puffs_1  # same code as US 85A911
+85B47E game_end_puffs_2  # same code as US 85A9E7
+85B515 game_end_debris_make  # same code as US 85AA7E
+85B533 continue_debris_make  # same code as US 85AA9C
+85B549 game_end_debris_1  # same code as US 85AAB2
+85B5C3 game_end_debris_2  # same code as US 85AB2C
+85B5DA continue_debris_2  # same code as US 85AB43
+85B633 game_end_debris_3  # same code as US 85AB9C
+85B694 game_end_debris_4  # same code as US 85ABFD
+85B6AB continue_debris_4  # same code as US 85AC14
+85B704 game_end_debris_5  # same code as US 85AC6D
+85B71B continue_debris_3  # same code as US 85AC84
+85B76F game_end_debris_6  # same code as US 85ACD8
+85B7D0 game_end_snore  # same code as US 85AD39
+85B831 game_end_snore_end  # same code as US 85AD9A
+85B837 obj_ufo  # same code as US 85ADA0
+85B926 ufo_follow_ball  # same code as US 85AE8F
+85BC99 obj_parasol_fold  # same code as US 85B202
+85BCB7 parasol_fold_wait_draw  # same code as US 85B220
+85BDB5 parasol_floating  # same code as US 85B31E
+85BDEF parasol_float_loop  # same code as US 85B358
+85BF3D parasol_rolling  # same code as US 85B4A6
+85BF7F parasol_roll_loop  # same code as US 85B4E8
+85C024 parasol_roll_draw  # same code as US 85B58D
+85C0B0 parasol_landed  # same code as US 85B619
+85C0EC parasol_landed_loop  # same code as US 85B655
+85C193 parasol_landed_draw  # same code as US 85B6FC
+85C64A obj_dance_rise  # same code as US 85BBB3
+85C788 obj_dance_open  # same code as US 85BCF1
+85C7B2 dance_open_stars  # same code as US 85BD1B
+85C8DE dance_p1_main  # same code as US 85BE47
+85C956 dance_p1_win  # same code as US 85BEBF
+85C96D dance_p1_medal  # same code as US 85BED6
+85C97D dance_p1_split  # same code as US 85BEE6
+85C9E4 dance_p2_main  # same code as US 85BF4D
+85CA5A dance_p2_win  # same code as US 85BFC3
+85CA71 dance_p2_split  # same code as US 85BFDA
+85CBA0 obj_medal  # same code as US 85C109
+85CC16 medal_turning_2  # same code as US 85C17F
+85CD07 medal_sparkle_1  # same code as US 85C270
+85CD12 medal_sparkle_2  # same code as US 85C27B
+85CD1D medal_sparkle_3  # same code as US 85C286
+85CD28 medal_sparkle_4  # same code as US 85C291
+85CDD4 dance_left_copy  # same code as US 85C33D
+85CDF4 dance_left_start  # same code as US 85C35D
+85CEC1 dance_music_start  # same code as US 85C42A
+85CED5 dance_right_copy  # same code as US 85C43E
+85CEF5 dance_right_start  # same code as US 85C45E
+85D1C4 dance_p2_shadow  # same code as US 85C72D
+85D2A9 dance_left_shadow  # same code as US 85C812
+85D369 dance_right_shadow  # same code as US 85C8D2
+85D429 dance_shadow_follow  # same code as US 85C992
+85D438 dance_shadow_setup  # same code as US 85C9A1
+85D489 obj_dance_split  # same code as US 85C9F2
+85E7E1 dance_shadow_finish_d  # same code as US 83EF31
+85E7FD dance_shadow_finish_d_first  # same code as US 83EF4D
+85E85F dance_shadow_finish_d_second  # same code as US 83EFAF
+86824B intro_cup_open  # same code as US 86824B
+8682FD obj_intro_logo  # same code as US 8682FD
+86831A obj_intro_spark_sparkles  # same code as US 86831A
+868371 obj_intro_parasol_fold  # same code as US 868371
+8683FB intro_parasol_fold_draw  # same code as US 8683FB
+868421 intro_kracko_setup  # same code as US 868421
+86844C intro_kracko_draw_unused  # same code as US 86844C
+868489 obj_intro_kracko  # same code as US 868489
+8684E6 intro_kracko_attack  # same code as US 8684E6
+8685B5 obj_intro_lightning  # same code as US 8685B5
+868691 intro_lightning_draw  # same code as US 868691
+868712 obj_intro_gordo  # same code as US 868712
+86876C intro_gordo_draw  # same code as US 86876C
+8687CF obj_intro_tree  # same code as US 8687CF
+8688D6 obj_intro_dizzy_stars  # same code as US 8688D6
+86897D intro_dizzy_stars_follow  # same code as US 86897D
+86898C obj_intro_walker  # same code as US 86898C
+8689D2 intro_walker_path_6  # same code as US 8689D2
+868A01 intro_walker_path_5  # same code as US 868A01
+868A6F intro_walker_path_4  # same code as US 868A6F
+868AF8 intro_walker_path_3  # same code as US 868AF8
+868B66 intro_walker_path_0  # same code as US 868B66
+868BDB intro_walker_path_1  # same code as US 868BDB
+868CC0 obj_intro_trio  # same code as US 868CC0
+868D4A obj_intro_trio_part  # same code as US 868D4A
+868EAA obj_intro_dedede  # same code as US 868EAA
+86915B intro_dedede_draw_1  # same code as US 86915B
+869190 intro_dedede_draw_2  # same code as US 869190
+8691DC intro_dedede_draw_part  # same code as US 8691DC
+8691F3 obj_intro_flames  # same code as US 8691F3
+869269 intro_flames_rise  # same code as US 869269
+8692CE intro_flames_follow  # same code as US 8692CE
+8692DD obj_intro_dust_burst  # same code as US 8692DD
+869340 course_intro  # same code as US 869340
+869440 course_8_intro  # same code as US 869440
+8694A5 course_8_intro_2  # same code as US 8694A5
+8699E6 intro_tornado_start  # same code as US 8699E6
+869A18 course_4_intro  # same code as US 869A18
+869A6F course_4_intro_2  # same code as US 869A6F
+869ABB course_4_intro_5  # same code as US 869ABB
+869CC7 course_4_intro_6  # same code as US 869CC7
+869CED course_4_intro_7  # same code as US 869CED
+869D54 course_4_intro_11  # same code as US 869D54
+869DEF course_7_intro  # same code as US 869DEF
+86A1B4 intro_kirby_leaves_3  # same code as US 86A1B4
+86A2EA course_3_intro  # same code as US 86A2EA
+86A539 course_1_intro  # same code as US 86A539
+86AA48 intro_parasol_draw  # same code as US 86AA48
+86AA61 course_5_intro  # same code as US 86AA61
+86AF44 course_2_intro  # same code as US 86AF44
+86B12F course_2_intro_2  # same code as US 86B12F
+86B18E course_2_intro_4  # same code as US 86B18E
+86B1F1 course_2_intro_5  # same code as US 86B1F1
+86B3E0 intro_ability_star_far  # same code as US 86B3E0
+86B3E4 intro_ability_star  # same code as US 86B3E4
+86B40E intro_hi_jump_puffs  # same code as US 86B40E
+86B48F intro_spark_start  # same code as US 86B48F
+86BC23 intro_kirby_leaves_1  # same code as US 86BC2A
+86BE0C intro_kirby_leaves_2  # same code as US 86BE13
+86C43D obj_intro_kirby_2  # same code as US 86C444
+86C4D2 course_2p3_intro_p2  # same code as US 86C4D9
+86C9FB course_2p4_intro_p2  # same code as US 86CA02
+86CE80 intro_dust_burst_make  # same code as US 86CE87
+86CE97 course_2p2_intro_p2  # same code as US 86CE9E
+86D369 obj_intro_kirby_2_leaves  # same code as US 86D370
+86D435 course_2p1_intro_p2  # same code as US 86D43C
+86DF0C course_2p3_intro  # same code as US 86DF13
+86E4CD course_2p3_intro_wait  # same code as US 86E4D4
+86E4E0 course_2p4_intro  # same code as US 86E4E7
+86E7D8 course_2p4_intro_objects  # same code as US 86E7DF
+86E881 intro_p1_colours  # same code as US 86E888
+86E8BB course_2p2_intro  # same code as US 86E8C2
+86ED07 intro_wait_forever  # same code as US 86ED0E
+86ED1C course_2p1_intro  # same code as US 86ED23
+86F0DE intro_four_flames  # same code as US 86F0E5
+86F166 obj_intro_shadow  # same code as US 86F16D
+86FBBC course_4_intro_shadow  # same code as US 86FBC3
+86FBF8 course_5_intro_shadow  # same code as US 86FBFF
+878709 out_carrier_animate_2  # same code as US 85EB9B
+8787EA out_carrier_part_watch  # same code as US 85EC7C
+878820 obj_out_kirby  # same code as US 85ECB2
+878B8F obj_out_splash  # same code as US 85F021
+878BED obj_out_splash_2  # same code as US 85F07F
+878C4E obj_out_dizzy_stars  # same code as US 85F0E0
+878FAF p1_make_bubbles  # same code as US 879C31
+879A8E p1_next_facing  # same code as US 87A710
+87B15D p2_make_bubbles  # same code as US 87BADE
+87BC15 p2_next_facing  # same code as US 87C596
+87CF27 kirby_script_remove_object  # same code as US 87D8A8
+87CF2C kirby_script_recolour_tiles  # same code as US 87D8AD
+888000 obj_warp_in  # same code as US 85CE17
+88809D obj_warp_out  # same code as US 85CEB4
+888210 dash_dust_dir_0_piece_1  # same code as US 85D027
+888257 dash_dust_dir_0_piece_2  # same code as US 85D06E
+88829E dash_dust_dir_0_piece_3  # same code as US 85D0B5
+8882D4 dash_dust_dir_0_piece_4  # same code as US 85D0EB
+88831F dash_dust_dir_1_piece_1  # same code as US 85D136
+888366 dash_dust_dir_1_piece_2  # same code as US 85D17D
+8883AD dash_dust_dir_1_piece_3  # same code as US 85D1C4
+8883EF dash_dust_dir_1_piece_4  # same code as US 85D206
+88843A dash_dust_dir_2_piece_1  # same code as US 85D251
+88847C dash_dust_dir_2_piece_2  # same code as US 85D293
+8884BE dash_dust_dir_2_piece_3  # same code as US 85D2D5
+888500 dash_dust_dir_2_piece_4  # same code as US 85D317
+88854B dash_dust_dir_3_piece_1  # same code as US 85D362
+88858D dash_dust_dir_3_piece_2  # same code as US 85D3A4
+8885CF dash_dust_dir_3_piece_3  # same code as US 85D3E6
+888605 dash_dust_dir_3_piece_4  # same code as US 85D41C
+888650 dash_dust_dir_4_piece_1  # same code as US 85D467
+888697 dash_dust_dir_4_piece_2  # same code as US 85D4AE
+8886D9 dash_dust_dir_4_piece_3  # same code as US 85D4F0
+88870F dash_dust_dir_4_piece_4  # same code as US 85D526
+88875F dash_dust_dir_5_piece_1  # same code as US 85D576
+8887A6 dash_dust_dir_5_piece_2  # same code as US 85D5BD
+8887E3 dash_dust_dir_5_piece_3  # same code as US 85D5FA
+888819 dash_dust_dir_5_piece_4  # same code as US 85D630
+888869 dash_dust_dir_6_piece_1  # same code as US 85D680
+8888AB dash_dust_dir_6_piece_2  # same code as US 85D6C2
+8888ED dash_dust_dir_6_piece_3  # same code as US 85D704
+88891E dash_dust_dir_6_piece_4  # same code as US 85D735
+888969 dash_dust_dir_7_piece_1  # same code as US 85D780
+8889AB dash_dust_dir_7_piece_2  # same code as US 85D7C2
+8889ED dash_dust_dir_7_piece_3  # same code as US 85D804
+888A23 dash_dust_dir_7_piece_4  # same code as US 85D83A
+888A69 dash_dust_dir_8_piece_1  # same code as US 85D880
+888AAB dash_dust_dir_8_piece_2  # same code as US 85D8C2
+888AF2 dash_dust_dir_8_piece_3  # same code as US 85D909
+888B28 dash_dust_dir_8_piece_4  # same code as US 85D93F
+888B78 dash_dust_dir_9_piece_1  # same code as US 85D98F
+888BBA dash_dust_dir_9_piece_2  # same code as US 85D9D1
+888BFC dash_dust_dir_9_piece_3  # same code as US 85DA13
+888C32 dash_dust_dir_9_piece_4  # same code as US 85DA49
+888C7D dash_dust_dir_a_piece_1  # same code as US 85DA94
+888CBF dash_dust_dir_a_piece_2  # same code as US 85DAD6
+888D01 dash_dust_dir_a_piece_3  # same code as US 85DB18
+888D37 dash_dust_dir_a_piece_4  # same code as US 85DB4E
+888D82 dash_dust_dir_b_piece_1  # same code as US 85DB99
+888DC4 dash_dust_dir_b_piece_2  # same code as US 85DBDB
+888E06 dash_dust_dir_b_piece_3  # same code as US 85DC1D
+888E3C dash_dust_dir_b_piece_4  # same code as US 85DC53
+888E82 dash_dust_dir_c_piece_1  # same code as US 85DC99
+888EC4 dash_dust_dir_c_piece_2  # same code as US 85DCDB
+888F06 dash_dust_dir_c_piece_3  # same code as US 85DD1D
+888F3C dash_dust_dir_c_piece_4  # same code as US 85DD53
+888F87 dash_dust_dir_d_piece_1  # same code as US 85DD9E
+888FC9 dash_dust_dir_d_piece_2  # same code as US 85DDE0
+88900B dash_dust_dir_d_piece_3  # same code as US 85DE22
+889041 dash_dust_dir_d_piece_4  # same code as US 85DE58
+88908C dash_dust_dir_e_piece_1  # same code as US 85DEA3
+8890CE dash_dust_dir_e_piece_2  # same code as US 85DEE5
+889110 dash_dust_dir_e_piece_3  # same code as US 85DF27
+889146 dash_dust_dir_e_piece_4  # same code as US 85DF5D
+889191 dash_dust_dir_f_piece_1  # same code as US 85DFA8
+8891D3 dash_dust_dir_f_piece_2  # same code as US 85DFEA
+889210 dash_dust_dir_f_piece_3  # same code as US 85E027
+889241 dash_dust_dir_f_piece_4  # same code as US 85E058
+8892A0 lost_life_kirby  # same code as US 85E0B7
+889494 lost_life_star_1  # same code as US 85E2AB
+88952C lost_life_star_2  # same code as US 85E343
+8895C4 lost_life_star_3  # same code as US 85E3DB
+88965C lost_life_star_4  # same code as US 85E473
+8896F4 lost_life_star_5  # same code as US 85E50B
+88978C lost_life_star_6  # same code as US 85E5A3
+889824 lost_life_star_7  # same code as US 85E63B
+8898BC lost_life_star_8  # same code as US 85E6D3
+889954 obj_bubble_stream  # same code as US 85E76B
+8899D8 bubble_stream_next  # same code as US 85E7EF
+889A6C obj_bubble_burst  # same code as US 85E883
+889ABC bubble_burst_end  # same code as US 85E8D3
+889AC2 obj_bubble  # same code as US 85E8D9
+889ADF bubble_end  # same code as US 85E8F6
+88A046 demo_menu_cursor  # same code as US 839409
+88BEBA namepic_draw_pointer  # same code as US 81DB02
+88BFE8 namepic_load  # same code as US 81DC30
+88C018 namepic_send  # same code as US 81DC60
+88C029 namepic_send_double  # same code as US 81DC71
+88C5BA namepic_b_ok  # same code as US 81E202
+88CFDF members_medals_object  # same code as US 81EC27
+88D000 members_medals_draw  # same code as US 81EC48
+88D20B members_map_menu  # same code as US 81EE53
+88D226 members_map_files  # same code as US 81EE6E
+88D239 members_map_files_back  # same code as US 81EE81
+88D24A members_map_taken  # same code as US 81EE92
+88D26D members_map_erase  # same code as US 81EEB5
+88D30B members_map_namepic  # same code as US 81EF53
+88D326 members_map_empty  # same code as US 81EF6E
+899A05 obj_fight_status  # same code as US 8785BD
+899A2F fight_status_draw  # same code as US 8785E7
+899AE3 obj_dedede  # same code as US 87869B
+899E31 dedede_reached_colours  # same code as US 8789E9
+899E74 minion_timer  # same code as US 878A2C
+899F08 dedede_draw  # same code as US 878AC0
+899FD9 dedede_stop  # same code as US 878B91
+899FE3 dedede_arrives  # same code as US 878B9B
+89A05D obj_dedede_hit_star  # same code as US 878C15
+89A0C7 dedede_hit_star_draw  # same code as US 878C7F
+89A0F0 obj_dedede_entrance  # same code as US 878CA8
+89A2DE dedede_entrance_draw  # same code as US 878E96
+89A2F4 dedede_entrance_draw_2  # same code as US 878EAC
+89A332 fight_camera_nudge  # same code as US 878EEA
+89A33A dedede_send_graphics  # same code as US 878EF2
+89A342 obj_dedede_dma  # same code as US 878EFA
+89A436 dedede_beaten_2  # same code as US 878FEE
+89A449 dedede_beaten_3  # same code as US 879001
+89A45C dedede_beaten_4  # same code as US 879014
+89A46F dedede_beaten_5  # same code as US 879027
+89A482 dedede_beaten_6  # same code as US 87903A
+89A5A3 dedede_beaten_up  # same code as US 87915B
+89A5A8 dedede_beaten_down  # same code as US 879160
+89A5B3 dedede_beaten_smoke  # same code as US 87916B
+89A5C6 dedede_beaten_draw  # same code as US 87917E
+89A5DC obj_dedede_smoke  # same code as US 879194
+89A67E obj_fight_win_kirby  # same code as US 879236
+89A772 fight_win_kirby_draw  # same code as US 87932A
+89A799 obj_minion  # same code as US 879351
+89A867 minion_attack  # same code as US 87941F
+89A934 minion_knocked  # same code as US 8794EC
+89A9F3 minion_walk_straight  # same code as US 8795AB
+89AA26 minion_walk_sidestep  # same code as US 8795DE
+89AABB minion_to_floor  # same code as US 879673
+89AAD0 minion_at_row  # same code as US 879688
+89AADF minion_set_speed  # same code as US 879697
+89AB20 minion_walk_frame  # same code as US 8796D8
+89AB40 minion_stop  # same code as US 8796F8
+89AB4D minion_move  # same code as US 879705
+89ABE0 minion_hit_test  # same code as US 879798
+89ACBB minion_draw  # same code as US 879873
+89ADB3 minion_depth  # same code as US 87996B
+89AE46 obj_fight_won_text  # same code as US 85F20E
+89AF3F obj_fight_won_colours  # same code as US 85F307
+89AF81 fight_won_send_palette  # same code as US 85F349
+89AF8E obj_fight_won_star  # same code as US 85F356
+89B0A3 obj_ending_kirby  # same code as US 85F46B
+89B1B5 ending_kirby_draw  # same code as US 85F57D
+89B1DB ending_scroll  # same code as US 85F5A3
+89B1F2 obj_ending_letters  # same code as US 85F5BA
+89B30C ending_letters_draw  # same code as US 85F6D4
+89B324 obj_ending_colours  # same code as US 85F6EC
+89B39B ending_sky_scroll  # same code as US 85F763
+89B3AB ending_colours_cycle  # same code as US 85F773
+89B428 obj_ending_text  # same code as US 85F7F0
+89CBA7 dedede_set_frame  # same code as US 87EB86

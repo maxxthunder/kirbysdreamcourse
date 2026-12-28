@@ -26,6 +26,8 @@ PAIRS = {
     "rng_dedede.png": ("Random state as is", "Changed", 256, 4),
     "angdir.png": ("As is", "ANG-DIR set", 256, 0),
     "jp_us_title.png": ("Kirby Bowl", "US", 256, 2),
+    "show_dedede_pose.png": ("As is", "With the code", 256, 4),
+    "show_wind_super_reward.png": ("As is", "With the code", 256, 4),
     "eu_card.png": ("US", "Europe", 256, 4),
 }
 

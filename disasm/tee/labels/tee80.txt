@@ -1,0 +1,431 @@
+# The prototype, bank $80 from $808000 to $80BFFF. Read from the code; "?" where a name rests on inference (callers, pictures, shape).
+# Format: tools/disasm.py. Names are those of the US cart where the routine is the forerunner of one there.
+# "land" and "roll" routines are called by the code of the cell under the ball ($80DFE2 in the air, $80E1EE on the ground).
+
+# start, interrupts
+808000-808003 build_settings  # first byte 0 starts the pad recording at power-on; $808002 and $808003 are read by $83A9BD
+808004 full_restart  # the L+R+Select+Start check for pad 1 jumps here: everything again from the first logo
+808030 reset  # the vector at $FFFC
+808181 nmi  # the vector at $FFEA: sprites, colours, HDMA, DMA queue, brightness, hook, one register write, scroll, pads, sound timer
+8081EC nmi_send_palette  # colours from $0300 by $BE: 1 background half, 2 sprite half, 3 both
+808223-808242 palette_halves  # source, CGRAM address and size by $BE * 8, read by nmi_send_palette
+808243 nmi_send_sprites  # OAM from one of two sprite buffers, by $20
+80826F-808272 sprite_buffers  # addresses of the two sprite buffers, read by nmi_send_sprites
+808273 nmi_read_pads  # held $51, new $59, with repeat $55 for both pads, the current player's at $5D-$61; the restart combinations; recording and playback
+808337 record_start  # keeps the pad's changes from now on at the pointer in A and Y
+808351 playback_start  # plays such a recording from the pointer in A and Y; the attract demo is one
+808362 playback_stop  # clears $7D
+808366 nmi_send_scroll  # $9B-$A6 to $210D-$2112, one byte of a pair at a time
+8083FA nmi_send_dma_queue  # the 8-byte records from $12 to $13 in the ring at $0200, one DMA each
+80843E-808473 dma_modes  # DMA control, register and VRAM step by the first byte of a record, 3 bytes each, read by nmi_send_dma_queue
+808474 nmi_send_hdma  # takes a waiting HDMA channel, then $420C from $06 unless the screen is off
+8084AE nmi_send_brightness  # $95 to $2100 if it changed
+8084BC nmi_call_hook  # jumps to the routine in $10 once
+80850F jump_by_b7_unused  # JMP ($00B7); no caller found
+808512 band_narrower_unused  # ? one step of the counters $0942-$094D, which look like the rows of an HDMA table; no caller found
+808543 band_blend_setup_unused  # ? colour maths and windows for them ($2130, $2125, $2132); no caller found
+808559 band_wider_unused  # ? the step the other way; no caller found
+808596 queue_register_byte_unused  # long entry of the next; no caller found
+80859A queue_register_byte_near_unused  # A to $BC, X to $BA: the NMI writes that byte to that register; only $808596 calls it
+8085A2 nmi_send_byte  # the write asked for in $BA and $BC
+
+# sound
+8085B1 play_sound  # long entry of the next
+8085B5 play_sound_near  # A = $03nn: effect nn to port 3 unless one of higher priority still counts down in $C2; bit 7 toggles each time
+8085E5 sound_port_write  # long entry of the next
+8085E9 sound_port_write_near  # low byte of A to the sound port in the high byte
+8085F9 sound_send_f0  # ? $F0 to port 0: stops the music, by its callers
+808601 sound_send_f1  # ? $F1 to port 0: fades it out, by its callers
+808609 sound_reset  # clears the ports and the effect timer
+808625 nmi_sound_timer  # counts $C2 down, then clears the priority in $C1
+
+# arithmetic
+808634 interpolate  # ? long entry of the next
+808638 interpolate_near  # ? value for A between the two ends in $3F18-$3F1C
+808664 copy_colours  # A bytes from $99:X to colour Y of the copy at $0300, and marks its half as changed
+808683 mul_s16_u8  # long entry of the next
+808687 mul_s16_u8_near  # A signed * X, product at $3F1E
+8086AC mul_s16_u16  # long entry of the next
+8086B0 mul_s16_u16_near  # mul_s16 with A taken as unsigned, X signed
+8086C0 mul_s16  # long entry of the next
+8086C4 mul_s16_near  # A * X signed, 32 bits at $3F1E
+80872D square_u8  # copies A to X, then the next: A * A
+80872E mul_u8  # long entry of the next
+808732 mul_u8_near  # low bytes of A and X, product in A
+808745 mul_u16  # long entry of the next
+808749 mul_u16_near  # A * X unsigned, 32 bits at $3F1E
+80879F mul_u16_u8  # long entry of the next
+8087A3 mul_u16_u8_near  # A * X unsigned, 24 bits at $3F1E
+8087D1 div_u16_u8  # long entry of div_u16_u8_near
+8087F4 div_u48_u16  # 48 bits at $3F1E by A, bit by bit
+80885A shift_right_4_signed  # A / 16
+808866 cosine_deg  # sine of A + 90
+808872 sine_deg  # A in degrees, from sine_table
+808879 direction_deg  # long entry of the next
+80887D direction_deg_near  # direction of the vector A, X in degrees, exact division
+808912 direction_deg_fast  # long entry of the next
+808916 direction_deg_fast_near  # the same with an 8-bit division
+80896A div_to_256ths  # A / X in 256ths, scaled down first
+80899D-80899E word_0100_unused  # ? the word $0100; no reader found
+
+# screens and rounds
+80899F boot_seed_random  # NMI on, random numbers seeded, sound driver uploaded
+8089D6 screen_reset  # long entry of the next
+8089DA screen_reset_near  # sound, objects, colour maths and backgrounds; back to one player
+8089F3 course_begin  # long entry of the next
+8089F7 course_begin_near  # clears what lasts a round, then hole_state_clear
+808AAC hole_state_clear  # clears what lasts one hole
+808AE1 load_hole  # sizes and view of the hole, its landscape, course layers and objects
+808B31 hole_screen  # graphics, words, colours and map of the hole, with the switches as they start
+808BC9 shot_begin  # long entry of the next
+808BCD shot_begin_near  # clears what lasts one shot, ball constants and guide state
+808CC8 aim_begin  # long entry of the next
+808CCC aim_begin_near  # clears the aiming state and loads its colours
+808D0D stroke_begin  # graphics and colours for the stroke
+808D19 test_spin_unused  # reads $C5D1 and returns either way; no caller found
+808D1F ball_look_clear  # clears $C82F, $C831, $C839 and $C83B after a ball out of the course
+808D2F hole_intro_screen  # the overview before a hole: background 2, text 10, sprites 11, colours 4
+808D55 name_editor_screen  # the mode 7 background and the Write, OK and Erase buttons
+808D96 members_screen_load  # background 3, text 1, sprites 18, colours 6
+808DF0 load_ball_set  # long entry of the next
+808DF4 load_ball_set_near  # five ball constants by the ball picked, $9F97-$9F9F; the wall factors and the stop speeds
+808E4D-808E52 ball_set_list  # addresses in bank $82 of the sets of SUPER, NORMAL and a third, by $C857
+808E53 ball_pose_pick  # ? sprite frames for the two balls by special shot, player and lie
+808EC7-808ECE ball_pose_frames  # words by special shot and player, read by ball_pose_pick
+808ECF decompress_7f  # long entry of the next
+808ED3 decompress_7f_near  # A:X unpacked to $7F:Y
+
+# graphics by number
+808EDF load_background  # long entry of the next
+808EE3 load_background_near  # A 0-3 through the jump table at $808EEF
+808EF7 tiles_hole  # background tiles of a hole
+808EFF tiles_score_card  # score panel, digits and the RESULT words
+808F07-808F0F dma_score_card  # DMA list of tiles_score_card
+808F10 tiles_backdrop_twice  # the patterned backdrop to two places in VRAM
+808F15 tiles_backdrop  # the same once
+808F1E decompress_and_send_near  # Y:X unpacked to $7F:0000, then the DMA list A
+808F34-808F4D dma_tiles_hole  # DMA lists of tiles_hole ($808F34) and of the backdrop ($808F3D, $808F45)
+808F4E decompress_and_send  # long entry of decompress_and_send_near
+808F52 load_text_tiles  # A 0-10 through the jump table at $808F5E
+808F74 load_text_tiles_hang  # jumps to itself: numbers 6 and 7 do not exist
+808F76 load_text_tiles_none_unused  # RTS after that; no caller found
+808F77 tiles_hud  # text 0: digits and words of the panel in play, and part of them again by class
+808FA1-808FA9 dma_hud  # DMA list of tiles_hud
+808FAA tiles_hole_intro  # text 10: letters for hole_intro_screen
+808FB5-808FBD dma_hole_intro  # DMA list of it
+808FBE tiles_class_finished  # text 5: the same letters to another place, for the winner's scene and the end of a class
+808FC9-808FD1 dma_class_finished  # DMA list of it
+808FD2 decompress_and_send_tail  # ends the three routines around it
+808FD6 tiles_landscape  # text 4: the backdrop by $611F, from landscape_tiles; if negative it is the next
+808FF2-808FFA dma_landscape  # DMA list of it
+808FFB tiles_bonus  # the bonus stage's backdrop words, when $611F is negative
+809010-809018 dma_bonus  # DMA list of it
+809019 tiles_bonus_card  # text 2: digits and frame of the card with BONUS
+80902E-809036 dma_bonus_card  # DMA list of it
+809037 tiles_title_menu  # text 9: digits and words of the title's menus
+809042-80904A dma_title_menu  # DMA list of it
+80904B tiles_class_screen  # text 8: for the class screen
+809059-809061 dma_class_screen  # DMA list of it
+809062 load_map_background  # A 0 only, through the jump table at $80906E
+809070 tiles_name_editor  # the name editor's mode 7 map and tiles
+80907C-809084 dma_name_editor  # DMA list of it, low and high bytes of VRAM from $0000
+809085 load_sprites  # long entry of the next
+809089 load_sprites_near  # A 0-23 through the jump table at $809095
+8090C5 load_sprites_hang  # jumps to itself: number 7 does not exist
+8090C7 load_sprites_none_unused  # RTS after that; no caller found
+8090C8 sprites_faces  # sprites 17: small faces, for balls_award and the results of two players
+8090DA sprites_shot_word  # sprites 19: the word Shot and a gauge
+8090EC sprites_shot_number  # sprites 20: the list in RAM at $7E4114 ($83A980 puts it there), with the picture of the stroke's number ($83A959)
+8090F4 sprites_common  # sprites 0: ball, cup, flags, switches, clubs' marks, with a set by the landscape
+809158 sprites_landscape_0  # ? flap pieces of landscape 0
+80915D sprites_landscape_2  # ? the same of landscape 2
+80916A sprites_landscape_none  # landscapes 1 and 3 have none
+80916B-809172 landscape_sprites  # words by $9E25, the first sprite set of sprites_common
+809173 sprites_name_editor  # sprites 1: digits and the Write, OK, Erase and SIGN HERE pictures
+809186-809197 dma_sprites_name_editor  # DMA lists of it
+809198 sprites_streaks  # sprites 2: slanted streaks at tiles $6150
+8091A0-8091A8 dma_streaks  # DMA list of it
+8091A9 sprites_hole_out_words  # sprites 5: letters shown when the ball is in the cup
+8091BE sprites_golfer  # sprites 3: for golfer_make
+8091C3 sprites_golfer_step  # sprites 4: 256 bytes golfer_tiles has made at $411D
+8091C8 sprites_player_marker  # ? sprites 6: for the marker over the ball and after the hole-out signs
+8091D0 sprites_shot_dust  # sprites 16: one of four by the spin of the shot, $C5D1
+8091EE sprites_special_taken  # sprites 9: for the scene when a special ball is picked up
+8091F6 sprites_out_of_bounds  # sprites 10: OB
+8091FE sprites_balls_left  # ? sprites 13: digits made by $83A91D, for the sign before a stroke
+809213 sprites_hole_intro  # sprites 11: CUP, 1P and 2P marks of the overview
+809218 sprites_class_screen  # sprites 12: ball, cup and pointing hands
+809224 sprites_hole_out  # sprites 14: letters of HOLE OUT
+809230 sprites_game_over  # sprites 15: letters of GAME OVER
+80923C sprites_sign_96_unused  # ? sprites 21: letters for a sign nothing shows
+809251 sprites_hole_in_one  # sprites 22: large slanted letters
+809266 sprites_pillars  # sprites 8: round pillars
+80927B sprites_class_names  # sprites 18: trophies, animals, BEGINNER to EXTRA4
+809290 sprites_hole_in_one_ball  # ? sprites 23: small shapes for the same scene
+809298-8093ED dma_sprites  # DMA lists of the sprite loaders; $80931B holds the four addresses of sprites_shot_dust
+
+# colours by number
+8093EE load_colours  # long entry of the next
+8093F2 load_colours_near  # A 0-22 through the jump table at $8093FE
+80942C load_colours_hang  # loops: number 18 does not exist
+809431 colours_ground_day  # colours 16: leaves the fades' marked entries alone; back to day or sunset
+809461 colours_ground_sunset  # for holes 6 and 7 of a round
+809485 colours_ground_night  # colours 15: also at the last hole of a round
+8094A3 colours_hole  # colours 0: day, sunset or night, then the landscape's
+8094C1 colours_landscape  # 48 bytes of colours by $611F, from three lists
+8094F0 colours_bonus  # colours 7: the bonus stage's, when $611F is negative
+809511 unpack_colours_day  # the class's day colours, from ground_colours_day to Y
+809523 unpack_colours_sunset  # the same from ground_colours_sunset
+809538 unpack_colours_night  # the same from ground_colours_night
+80954D colours_score_card  # colours 5: from colour 24 on, then the landscape's
+80955D colours_class_finished  # colours 20
+809571 colours_winner_scene  # colours 22
+809585 colours_player_dry_wet  # colours 8: the player's balls by $C825, both places
+8095CD colours_player_again  # colours 17: the first of them for the current player
+8095E5 colours_dance_step  # ? colours 9: six bytes by Y, called while the winner's scene runs
+809607 colours_player_other  # colours 19: those of the next by $C8AD
+809614 colours_player  # colours 11: the current player's panel
+809634 colours_aiming  # colours 13: the aiming pointer by player
+809647 colours_round_end  # colours 14: 64 bytes to colour 0
+809652 colours_guide  # ? colours 10: three rows for the guide
+809677 colours_golfer_hit  # colours 21: one row
+809682 colours_name_editor  # colours 3
+8096B1 colours_members  # colours 6: members' and class screens
+8096B6 colours_title  # colours 1 and 12
+8096BB colours_screen_2_unused  # colours 2: $99:912D; no caller asks for it
+8096D1 colours_hole_intro  # colours 4, with ten bytes by class and hole
+8096FC objects_reset  # long entry of the next
+809700 objects_reset_near  # actors and draw lists cleared
+80970F screen_reload  # the play screen again after the menu or another screen
+809770 player_tiles_other  # the next for the player in $C8AD
+809782 player_tiles  # the current player's name picture to the panel
+809790 player_tiles_send  # 128 bytes from X, one byte a word
+8097A9-8097B1 dma_player_tiles  # DMA list of it
+8097B2 screen_setup_play  # long entry of the next
+8097B6 screen_setup_play_near  # mode, tile and map places of the four backgrounds
+
+# helpers of the ball
+8097F6 ball_on_ground  # long entry of the next
+8097FA ball_on_ground_near  # height of the ball = height of what it rests on
+80980A guide_ground  # the ground for the guide's ball: slab top or water surface where there is one
+8098EC guide_slab_inside  # the guide's ball inside the slab
+8098F3 guide_slab_above  # above it
+8098FA guide_slab_below  # below it
+809959 wall_factors_stub_unused  # calls wall_factors; no caller found
+80995D ball_place_back  # the ball's place of the update before
+809982 wall_factors  # speed * $9FA9 sideways and * $9FAB upwards
+8099A7 raise_ground  # A added to the ground's height
+8099B8 wave_push  # adds the wave's push to a slow ball until it moves fast enough
+809A09 wave_landing  # bounce with fixed factors
+809A36 small_bounce_stop  # a small bounce ends on the ground
+809A7F roll_wave_slope_x_plain  # ? gravity along x by the wave's slope $9D1D, factor $80; no caller found
+809ABF roll_wave_slope_y_plain  # ? the same along y, $9D1F; no caller found
+809AFF roll_wave_slope_x  # with factor $C0
+809B10 roll_wave_slope_y  # the same along y
+809B21 bounce_flat  # bounce as on level ground
+809B28 speed_rotate_unused  # turns the speed by the ball's direction from the cell's middle; no caller found
+809B8F conveyor_advance  # belt phase $6D0D += $401, modulo $4000, each pass
+809BA2 ball_back_on_belt  # place of the pass before, height from the belt
+809BC5 conveyor_phase_minus  # place on the belt for the two that run up x and y
+809BD3 conveyor_phase_plus  # for the other two
+809BDB conveyor_rib_height  # height of the belt's ribs there, and is the ball below it
+809C0A conveyor_bounce_x  # bounce off a rib along x
+809CAA conveyor_ride_x  # a slow ball is carried along x
+809D09 conveyor_bounce_y  # the same along y
+809DA9 conveyor_ride_y  # the same along y
+809E08 ground_from_belt  # ground height = the belt's for a ball in the air
+809E19 ball_to_ground_unused  # ball height = ground height; no caller found
+809E26 wave_height  # half a cosine: height of the wave by the distance from its middle
+809E3D ball_back_off_wave  # place of the pass before, wave state cleared
+809E4D ball_in_circle  # is the ball within half a cell of the cell's middle
+809EA3 turning_push  # US 82A111: A as a push across the line from the cell's middle, X -sine and Y cosine of its direction, by the distance
+809F0D turning_push_minus  # US 82A0D9: speed minus it, towards smaller angles
+809F2C turning_push_plus  # US 82A0F9: speed plus it, towards larger angles
+809F43 flap_height  # height of the plate under the ball by its angle A
+809F56 flap_rise  # distance Y * the plate's slope
+809F69-809F72 flap_slopes  # rise over a whole cell by the plate's stage: 0, 1/8, 1/4, 3/8 and 1/2 step, read by flap_rise
+809F73 flap_drop  # long entry of the next
+809F77 flap_drop_near  # lowers the ground by the plate's slope, by the side it hangs on
+809F9B flap_drop_x_high  # the four sides: place in the cell along x, turned round
+809FA0 flap_drop_x_low  # along x
+809FA5 flap_drop_y_low  # along y
+809FAA flap_drop_y_high  # along y, turned round
+809FCB flap_ball_below  # is the ball below the top of the flap's cell
+809FF6 flap_push_x_unused  # gravity * a word of flap_push_words off the speed along x; no caller found
+80A00F flap_push_y_unused  # the same added along y; no caller found
+80A024-80A02B flap_push_words  # 0 and three times sin(tilt)*cos(tilt) of a step, read by the two before
+80A02C clamp_unused  # ? gives 0 unless A is at least X; no caller found
+80A047 flap_base_height  # the ground as the flat top of the flap's cell
+80A06B flap_store  # long entry of the next
+80A06F flap_store_near  # the plate's picture by side, then the next
+80A078 flap_store_pass  # height and picture of the plate for this pass, in the rings at $6D67
+80A090-80A097 flap_pictures  # words by side, read by flap_store_near
+80A098 lift_side_bounce  # the ball hits the side of a lift
+
+# conveyor cells ($80-$96)
+80A0FC land_conveyor_xp  # codes $94-$96: belt that runs up x
+80A166 roll_conveyor_xp  # the belt sets the speed along x to $0401
+80A1F9 land_conveyor_yp  # codes $80-$82: up y; the strip on WELCOME
+80A266 roll_conveyor_yp  # the same along y
+80A2FB land_conveyor_xm  # codes $90-$92: down x
+80A336 roll_conveyor_xm  # speed -$0400
+80A378 land_conveyor_ym  # codes $84-$86: down y
+80A3B3 roll_conveyor_ym  # speed -$0400
+
+# bouncy floor ($20-$2C), corner slopes ($38-$43)
+80A3F5 land_bouncy  # ? codes $20-$24: floor with its own friction and bounce, by the ball picked
+80A42C roll_bouncy  # ? the same rolling
+80A437 bouncy_factors  # ? $9FA3, $9FA5 and $9FA7 for it
+80A456 land_bouncy_middle  # ? codes $28-$2C: only the middle half of the cell
+80A468 roll_bouncy_middle  # ? the same rolling
+80A477 in_middle_half  # carry clear if the ball is in the middle half of the cell both ways
+80A495 land_corner_a  # codes $38-$3B
+80A498 roll_corner_a  # the same rolling
+80A49B land_corner_b  # codes $3C-$3F
+80A49E roll_corner_b  # the same rolling
+80A4A1 land_corner_c  # codes $40-$43
+80A4A4 roll_corner_c  # the same rolling
+80A4A7 corner_ground_height  # ground on a piece that slopes across the cell's diagonal
+80A4FA corner_x_minus_y  # distance along the diagonal by which way it slopes
+80A50A corner_x_plus_y  # the same
+80A516 corner_y_minus_x  # the same
+80A526 corner_minus_x_y  # the same
+80A588 corner_ground_flat  # the level part of the cell
+80A5A8 roll_corner  # gravity and friction down the diagonal
+80A6C4 land_corner  # landing on it
+80A764 bounce_corner  # turns the speed with one of nine matrices
+80A7D4 compare_ball_ground  # compares the two heights
+80A7E3 cell_changed_side_unused  # which way the ball left the cell, 0 to 3; no caller found
+
+# water ($5D-$6E, $C0-$C7)
+80A807 roll_water  # shore and pond cells
+80A866 water_fall_effect  # drip or ripple and sound while it rises or falls in water
+80A895 water_drip_effect  # the drip every other pass while it moves
+80A8D3 land_water  # skips on the surface or goes in
+80A942 ball_under_water  # long entry of the next
+80A946 ball_under_water_near  # 1 if the ball is below the water's surface
+80A96E-80A975 water_skip_limits  # speeds and slope between which the ball skips, read by water_skip
+80A976 water_skip  # bounces off the surface if fast and flat enough
+80AA0A splash_sound  # by how fast the ball falls
+80AA2D sink_unused  # sets $9E33 and $C7ED: a ball lost in water; no caller found
+80AA3D water_surface  # $57AD above the bottom of the cell
+80AA7A water_depth  # 0 land, 1 shore, 2 deep to $9D15, by the cell's shape of shore
+80AAB8 shore_x_high  # code $5D: land at the high end of x
+80AAC7 shore_x_low  # code $5E: at the low end
+80AAD6 shore_y_low  # code $5F
+80AAE5 shore_y_high  # code $60
+80AAF4 water_deep  # code $61
+80AB0F shore_corner_1  # code $62: corners where two shores meet
+80AB2B shore_corner_2  # code $63
+80AB47 shore_corner_3  # code $64
+80AB63 shore_corner_4  # code $65
+80AB98 shore_inner_1  # codes $C0-$C3: the corner of land in the water
+80ABBB shore_inner_2  # the same
+80ABDE shore_inner_3  # the same
+80AC01 shore_inner_4  # the same
+80AC24 water_check  # each pass: is the ball in water still
+
+# sand, bumpers, slabs, strips
+80AC61 land_sand  # codes $02-$04
+80ACBA roll_sand  # the same rolling
+80ACE5 land_bumper  # code $01: the round bumper, its dome by bumper_heights
+80AD7D bounce_radial  # turns the speed with the matrix for the ball's direction from the cell's middle; also plants and pegs
+80ADD3 bumper_speed  # brings the speed between two limits
+80AE5D speed_squared  # sum of the squares of the three speeds, high word
+80AE6A add_square  # adds one of them
+80AE85 roll_bumper  # the same bumper from the side
+80AEBB note_bumper_hit  # place in the ring at $9D2F for the picture, and the sound
+80AF65 slab_was_inside  # slab_hit by where the ball was a pass ago
+80AF6C slab_was_above  # the same
+80AF75 slab_was_below  # the same: bounces off the underside
+80B02D slab_side  # 0 inside the slab, 1 above, 2 below
+80B043 land_slab_1  # code $50: slab floating one step up
+80B049 land_slab_4  # code $51: slab floating four steps up
+80B04F jump_strip_y  # code $7C: kicks the ball up on a strip along y
+80B08C jump_strip_x  # code $7D: the same along x
+
+# lifts ($70-$79; none of the holes that can be played has them)
+80B0C9 roll_lift_b  # code $75: platform that rises and sinks
+80B0E0 roll_lift_a  # code $70
+80B139 land_lift_b  # code $75
+80B150 land_lift_a  # code $70
+80B1F4 roll_big_lift_b  # codes $76-$79: four cells together
+80B21F roll_big_lift_a  # codes $71-$74
+80B254 land_big_lift_b  # codes $76-$79
+80B277 land_big_lift_a  # codes $71-$74
+
+# moving waves ($D0-$EC)
+80B2B0 roll_wave_xp  # codes $D0-$D4: wave that travels up x
+80B4D6 land_wave_xp  # the same
+80B64A roll_wave_xm  # codes $D8-$DC: down x
+80B880 land_wave_xm  # the same
+80B8FB roll_wave_yp  # codes $E0-$E4: up y
+80BB21 land_wave_yp  # the same
+80BC92 roll_wave_ym  # codes $E8-$EC: down y
+80BEC8 land_wave_ym  # the same
+80BF43 wave_leave_test  # the ball flies on if the next cell is no wave
+
+# turning tiles ($10-$13), the forerunners of US $70-$7B
+80BF8A roll_turning_minus_strong  # code $11: turns the ball round the cell's middle, only inside the circle
+80BF90 roll_turning_minus_weak  # code $10
+80BFB7 roll_turning_plus_strong  # code $13: the other way round
+80BFBD roll_turning_plus_weak  # code $12
+80BFE4 land_turning_minus_strong  # code $11
+80BFED land_turning_minus_weak  # code $10
+80BFF6 land_turning_plus_strong  # code $13
+80BFFF land_turning_plus_weak  # code $12
+
+# tables elsewhere that these routines read
+848269-848278 ground_colours_day  # packed colours by class, read by unpack_colours_day
+848279-848288 ground_colours_sunset  # read by unpack_colours_sunset
+848289-848298 ground_colours_night  # read by unpack_colours_night
+848299 hole_intro_colours  # words by class and hole, read by colours_hole_intro
+849B6B-849B8A landscape_tiles  # by $611F, read by tiles_landscape
+849B8B-849BAA landscape_colours_day  # read by colours_landscape
+849BAB-849BBA landscape_colours_sunset  # by class, the same
+849BBB landscape_colours_night  # by $611F, the same
+82860E corner_pull  # gravity's part down a corner slope, read by roll_corner
+828610 corner_friction  # read by roll_corner
+82861A wave_speed_least  # where wave_push stops
+828634 slow_speed_start  # copied to $9FAD
+828636 rest_speed_start  # copied to $9FAF
+828668-82866D sand_friction  # by the ball picked, read by land_sand and roll_sand
+82866E-828673 sand_bounce_along  # the same
+828674-828679 sand_bounce_up  # the same
+82867A turning_roll_strong  # read by the two strong roll routines
+82867C turning_land_strong  # read by the two strong land routines
+82867E turning_roll_weak  # the weak ones
+828680 turning_land_weak  # the same
+828682-828687 bouncy_friction  # ? by the ball picked, read by bouncy_factors
+828688-82868D bouncy_bounce_along  # ? the same
+82868E-828693 bouncy_bounce_up  # ? the same
+8286A4-8286A9 slab_bounce_up  # the same
+8286AA-8286AF slab_speed_least  # least speed up or down after a slab
+8286B0-8286B5 slab_speed_most  # the most
+8580E9-858CE8 bumper_heights  # 32 by 32 heights of the dome, 3 bytes each, read by the two bumper routines
+858CE9-859DC8 radial_matrices  # six words a degree, read by bounce_radial
+859DC9-85A638 rotate_sines  # three words a degree, read by speed_rotate_unused
+85A639-85A6DA corner_matrices  # nine of nine words, read by bounce_corner
+85A6DB-85A75A conveyor_ribs  # height of the belt by place, read by conveyor_rib_height
+85A953-85A974 lift_heights  # words from -1/2 to 1/2 step in sixteenths, read by $84935B and $8493F9
+85A975-85A9BD lift_curve_a  # height of the one-cell lift by frame, a byte each to $FF, by $6D05
+85A9BE-85A9F6 lift_curve_b  # the same by $6D07
+85A9F7-85AA2F lift_curve_c  # by $6D09, second height for the big lifts
+85AA30-85AA58 lift_curve_d  # by $6D0B, the same
+85C65F-85C670 corner_rise_x  # by slope class: speed along x that turns upwards when the ball leaves a corner piece, read by roll_corner
+85C671-85C682 corner_rise_y  # the same along y
+85C683-85C6E2 corner_slope_classes  # slope class by code $38-$43 and quarter of the cell, read by roll_corner and land_corner
+85C6E3-85C6F4 corner_pull_x  # by slope class, read by roll_corner
+85C6F5-85C706 corner_pull_y  # the same along y
+85C707-85C726 corner_flat_quarters  # quarters of codes $38-$3F that are level, read by corner_ground_height
+85C757-85C76E corner_matrix_by_code  # addresses in corner_matrices by code $38-$43, read by bounce_corner
+85C76F-85C780 corner_matrix_by_class  # the same by slope class; only the first is ever asked for
+85C781-85C78F slab_heights  # bottom of the slab, 3 bytes each: half a step, 1, 2, 4 and 6 steps
+85C983-85C9D2 hole_landscapes  # by hole, a byte each to $9E23, read by load_hole
+85C9D3-85CA22 floor_switch_starts  # by hole, a byte each, read by hole_screen
+85CA23-85CA72 water_switch_starts  # the same
+85DA29-85DAC8 hole_origin_x  # ? words by hole, to $9E2B: where the map's corner is on the screen
+85DAC9-85DB68 hole_origin_y  # ? to $9E2D
+85DB69-85DC08 hole_widths  # cells in a row, words by hole
+85DCA9-85DD48 hole_map_width  # pixels, 1024 or 1536, to $9E29
+85DD49-85DDE8 hole_map_height  # pixels, 512 or 1024, to $9E27

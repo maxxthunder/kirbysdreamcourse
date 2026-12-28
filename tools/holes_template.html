@@ -24,16 +24,23 @@
 <!--HEAD-->
 <style>
 main { padding-top: 10px; gap: 12px; }
-header { padding: 10px 66px 10px 16px; }
+header { padding: 10px 66px 10px 16px; min-height: 62px; display: flex; align-items: center; }
 #theme { top: 10px; right: 12px; }
 h1 { font-size: clamp(21px, 4.5vw, 30px); }
-header a { font-weight: 800; font-size: 15px; text-decoration: none; }
+/* hv>  (tools/build_page.py copies what is between these marks into make.html too) */
 #hv button:not(.btn), #h_link, #h_forget { background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; font-weight: 700; }
 #hv button:not(.btn):hover, #h_link:hover, #h_forget:hover { border-color: var(--pink); }
 #hv button[aria-pressed=true] { border-color: var(--pink); background: var(--pink-soft); }
 #hv input, #h_file { accent-color: var(--pink); }
 #hv [data-k=part], #hv [data-k=course], #hv [data-k=hole] { flex: 1 1 0; min-width: 0; max-width: 14em; padding: 8px 6px; }
 #hv [data-k=wrap] { scroll-margin-top: 8px; }
+#hv [data-k=list] { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 0; padding: 0; list-style: none; counter-reset: n; font-size: 15px; }
+#hv [data-k=list] li:not(:only-child)::before { counter-increment: n; content: counter(n) ". "; color: var(--muted); }
+#hv [data-k=list] button { padding: 3px 8px; font-weight: 500; }
+#hv [aria-current] button { border-color: var(--pink); background: var(--pink-soft); }
+#hv [data-nudge] { flex: none; padding: 4px 11px; }
+#hv .tick { white-space: nowrap; }
+#hv [data-k=rule] { font-weight: 700; }
 #hv .segs { display: flex; flex-wrap: wrap; gap: 12px 20px; }
 #hv .seg { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 #hv .seg legend { padding: 0 0 4px; font-weight: 800; }
@@ -55,16 +62,26 @@ header a { font-weight: 800; font-size: 15px; text-decoration: none; }
 #hv .tiles > div { display: grid; gap: 4px; justify-items: center; text-align: center; }
 #hv .tile.tile { display: grid; place-items: center; width: 100%; aspect-ratio: 15 / 11; padding: 0; background: var(--panel-2) no-repeat 0 0 / 400% 200%; border: 2px solid var(--line); border-radius: 8px; }
 #hv button.tile[aria-pressed=true] { background-color: var(--panel-2); box-shadow: 0 0 0 2px var(--pink); }
+@media (max-width: 360px) { #hv [data-k=part] { flex-basis: 100%; max-width: none; } }
+@media (max-width: 860px) and (min-height: 480px) {   /* the print stays in sight while you choose */
+  #hv.printing [data-k=wrap] { position: sticky !important; top: 0; z-index: 2; background: var(--panel); }
+  #hv.printing [data-k=gl] { height: 30vh !important; }
+  #hv.printing :is(input, select, button, a) { scroll-margin-top: 34vh; }
+}
+/* <hv */
 #prints { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 14px; }
 .print { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
 .print .look { border: 0; padding: 0; background: var(--panel-2); cursor: pointer; line-height: 0; }
 .print img { width: 100%; height: auto; }
 .print > div { padding: 10px 12px 12px; display: grid; gap: 8px; flex: 1; align-content: space-between; }
 .print h3 { margin: 0; font-size: 17px; }
+#prints.short .print:nth-child(n+9) { display: none; }
+#moreprints { justify-self: center; background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; padding: 9px 20px; font-weight: 800; min-height: 44px; }
+@media (max-width: 600px) { #prints { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } #prints.short .print:nth-child(n+7) { display: none; } }
 summary { cursor: pointer; font-weight: 800; }
 @media (max-width: 600px), (pointer: coarse) {
   .tool { padding: 10px; }
-  #hv button, #hv select, #hv .seg label span, #h_link, #h_forget, .print .btn { min-height: 44px; }
+  #hv button, #hv [data-nudge], #hv select, #hv .seg label span, #h_link, #h_forget, .print .btn { min-height: 44px; }
   #hv input[type=range] { height: 32px; }
   #hv summary, .tool > details > summary { padding: 9px 0; }
 }
@@ -72,11 +89,12 @@ summary { cursor: pointer; font-weight: 800; }
 </head>
 <body>
 <main>
+  <!--MENU-->
   <header>
     <button type="button" id="theme"></button>
-    <a href="./"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Codes and secrets</a>
     <h1>Play the holes</h1>
   </header>
+<!--GALLERY-->
   <div class="tool">
     <div id="hv"><p class="hint">Loading the holes&hellip;</p></div>
     <div class="row"><button type="button" id="h_link" hidden>Copy link</button></div>
@@ -86,11 +104,9 @@ summary { cursor: pointer; font-weight: 800; }
       <div class="row"><label class="field"><span>ROM</span><input type="file" id="h_file" accept=".sfc,.smc,application/octet-stream"></label>
         <button type="button" id="h_forget" hidden>Forget ROM</button></div></details>
   </div>
-<!--GALLERY-->
   <p class="hint">Every hole and whole course of Kirby's Dream Course in 3D. Shoot with the game's own physics, play a round
     of your own, watch the best shots we found, ride behind the ball, save the shot as a video, or make a hole for a 3D printer, in one colour or many.</p>
   <p class="hint">Fan research. Kirby is a trademark of Nintendo and HAL Laboratory; this site is not affiliated with them.</p>
-  <footer><a href="./"><i class="fa-solid fa-star" aria-hidden="true"></i>Codes and secrets</a><!--OTHER--><a href="stories/"><i class="fa-solid fa-newspaper" aria-hidden="true"></i>Stories</a></footer>
 </main>
 <script>
 "use strict";
@@ -109,26 +125,35 @@ $("h_forget").onclick = () => romDB("readwrite", s => s.delete("rom")).then(() =
 // the viewer (docs/js/holeview.js): on the US layouts and physics tables in docs/js/holes.bin
 // (tools/hole_data.mjs), or on the ROM opened here
 let hvRom = null, hvVer = null, hvBase = null, hvLoad = null;
-// links to a hole and a shot, or the whole course: #hole=<table index>[&all][&objects=<layer>][&shot=aim,power,side,top,fly,cup][&v=us]
+// links to a hole and a shot, or the whole course: #hole=<table index>[&all][&objects=<layer>][&shot=aim,power,side,top,fly,cup or aim,power,side,top,fly/... for more strokes][&watch=easy|fast|route|gold][&v=us]
 let hv = null, hvLink = null;
 try { const q = new URLSearchParams(location.hash.slice(1)), i = +q.get("hole");
   if (q.has("hole") && Number.isInteger(i) && i >= 0 && i < 256) {
     const s = (q.get("shot") || "").split(","), n = k => Number.isFinite(+s[k]) && s[k] !== "" ? +s[k] : null;
     hvLink = { i, oi: q.has("objects") ? +q.get("objects") : i, v: q.get("v"), all: q.has("all"),
       mix: q.has("mix") ? q.get("mix").split(",").map(Number).filter((n, k, a) => Number.isInteger(n) && n >= 0 && (n < 160 || n >= 192 && n < 224) && a.indexOf(n) === k).slice(0, 18) : null,
-      shot: q.has("shot") ? { aim: n(0) ?? 0, power: n(1) ?? 30, side: n(2) ?? 6, top: n(3) ?? 6, fly: s[4] === "1", cup: n(5) } : null };
+      watch: /^(easy|fast|route|gold)$/.test(q.get("watch")) ? q.get("watch") : null,
+      strokes: /\//.test(q.get("shot")) ? q.get("shot").split("/").slice(0, 99).map(t => { const v = t.split(",").map(Number), in_ = (k, lo, hi, or) => Number.isInteger(v[k]) ? Math.min(hi, Math.max(lo, v[k])) : or; return [in_(0, 0, 359, 0), in_(1, 1, 63, 30), in_(2, 0, 12, 6), in_(3, 0, 12, 6), v[4] === 1 ? 1 : 0]; }) : null,
+      shot: q.has("shot") && !/\//.test(q.get("shot")) ? { aim: n(0) ?? 0, power: n(1) ?? 30, side: n(2) ?? 6, top: n(3) ?? 6, fly: s[4] === "1", cup: n(5) } : null };
   } } catch (e) {}
+if (PRINT && hvLink) $("ready").parentNode.insertBefore($("ready"), $("make").nextElementSibling.nextElementSibling);   // a link to one hole or course: that first, the ready-made ones after
 $("h_link").onclick = () => { const g = hv.get(), s = g.shot;
+  const own = !s && !g.all && g.strokes && g.strokes.length ? g.strokes.map(q => q.slice(0, 5).join(",")).join("/") : "", watch = g.watch;
   const url = location.href.split("#")[0] + `#hole=${g.i}` + (g.mix ? `&mix=${g.mix.join(",")}` : g.all ? "&all" : "") + (g.oi !== g.i ? `&objects=${g.oi}` : "")
-    + (s ? `&shot=${[s.aim, s.power, s.side, s.top, s.fly ? 1 : 0, s.cup ?? ""].join(",")}` : "") + `&v=${hvVer}`;
-  const done = () => msg("h_msg", (s ? "Link to this hole and its last shot copied: " : g.all ? `Link to ${g.mix ? "your" : "this"} course copied: ` : "Link to this hole copied: ") + url, true);
+    + (s ? `&shot=${[s.aim, s.power, s.side, s.top, s.fly ? 1 : 0, s.cup ?? ""].join(",")}` : watch ? `&watch=${watch}` : own ? `&shot=${own}` : "") + `&v=${hvVer}`;
+  const done = () => msg("h_msg", (s ? "Link to this hole and its last shot copied: " : watch ? "Link to this hole and the route you watched copied: " : own ? "Link to this hole and your strokes copied: " : g.all ? `Link to ${g.mix ? "your" : "this"} course copied: ` : "Link to this hole copied: ") + url, true);
   (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(done, () => msg("h_msg", "Copy this link: " + url, true)); };
-const hvFiles = () => hvLoad ||= (async () => {
-  const add = f => new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = `docs/js/${f}.js`; sc.onload = ok; sc.onerror = () => no(new Error(f + ".js did not load")); document.head.appendChild(sc); });
-  const bin = fetch("docs/js/holes.bin").then(q => { if (!q.ok) throw new Error("holes.bin: " + q.status); return q.arrayBuffer(); });
-  await Promise.all([bin, ...["ballsim", "hole3d", "aces", "routes", "routekinds", "goldroutes"].map(add)]); await add("holeview");   // the simulator and the 3D view first, so the viewer finds them
-  const b = new Uint8Array(await bin), v = new DataView(b.buffer), out = new Uint8Array(0x100000);
+// data>  (into make.html too)
+const script = f => new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = `docs/js/${f}.js`; sc.onload = ok; sc.onerror = () => no(new Error(f + ".js did not load")); document.head.appendChild(sc); });
+async function holesBin() {        // docs/js/holes.bin laid out as a ROM
+  const q = await fetch("docs/js/holes.bin"); if (!q.ok) throw new Error("holes.bin: " + q.status);
+  const b = new Uint8Array(await q.arrayBuffer()), v = new DataView(b.buffer), out = new Uint8Array(0x100000);
   for (let i = 0; i < b.length;) { const n = v.getUint16(i + 4, true); out.set(b.subarray(i + 6, i + 6 + n), v.getUint32(i, true)); i += 6 + n; }
+  return out;
+}
+// <data
+const hvFiles = () => hvLoad ||= (async () => {
+  const [out] = await Promise.all([holesBin(), ...["ballsim", "hole3d", "aces", "routes", "routekinds", "goldroutes"].map(script)]); await script("holeview");   // the simulator and the 3D view first, so the viewer finds them
   hvBase = out;
 })();
 async function hvShow() {
@@ -141,13 +166,17 @@ async function hvShow() {
   try { hv = HoleView.mount($("hv"), src, hvVer, { print: PRINT }); $("h_link").hidden = false; if (was) hv.set(was); if (PRINT) gallery(); } catch (err) { msg("h_msg", "Could not read the holes: " + err.message, false); return; }
   if (was && was.v && was.v !== hvVer) msg("h_msg", `This link was made on the ${{ us: "US", eu: "European", jp: "Japanese" }[was.v] || was.v} cart, so ${was.v === "eu" ? "the shot plays here at the US cart's speed" : "it can look different here"}. Open that ROM below to see it as it was.`, true);
 }
-function gallery() {               // the ready-made prints: each opens in the viewer above, cut for the printer picked there
+function gallery() {               // the ready-made prints: each opens in the viewer below, cut for the printer picked there
   if ($("prints").firstChild) return;
   HoleView.PRINTS.forEach(p => { const c = document.createElement("article"); c.className = "print";
-    c.innerHTML = `<button type="button" class="look" aria-label="Look at ${p.name}"><img src="docs/img/prints/${p.pic}.webp" width="640" height="440" loading="lazy" alt=""></button><div><h3>${p.name}</h3><p class="hint">${p.about}</p><button type="button" class="btn">Download</button></div>`;
-    const open = async () => { if (hvVer !== "us") { rom = romKind = null; await hvShow(); msg("h_msg", "Back to the US game, which the ready-made prints are of.", true); } hv.print(p); $("hv").scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });  };
-    c.querySelector(".look").onclick = open; c.querySelector(".btn").onclick = async () => { await open(); hv.save(); };
+    c.innerHTML = `<button type="button" class="look" aria-label="Look at ${p.name}"><img src="docs/img/prints/${p.pic}.webp" width="640" height="440" loading="lazy" alt=""></button><div><h3>${p.name}</h3><p class="hint">${p.about}</p><button type="button" class="btn" aria-label="Download ${p.name}">Download</button></div>`;
+    const open = async () => { if (hvVer !== "us") { rom = romKind = null; await hvShow(); msg("h_msg", "Back to the US game, which the ready-made prints are of.", true); } hv.print(p); };
+    const smooth = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    c.querySelector(".look").onclick = async () => { await open(); $("make").tabIndex = -1; $("make").focus({ preventScroll: true }); $("make").scrollIntoView({ block: "start", behavior: smooth }); };
+    c.querySelector(".btn").onclick = async () => { await open(); hv.save(); $("hv").querySelector("[data-k=psaved]").scrollIntoView({ block: "center", behavior: smooth }); };   // to what was saved, and how to print it
     $("prints").append(c); });
+  $("moreprints").textContent = `Show all ${HoleView.PRINTS.length}`; $("moreprints").hidden = false;
+  $("moreprints").onclick = () => { $("prints").classList.remove("short"); $("moreprints").hidden = true; };
 }
 $("theme").addEventListener("click", () => { if (hv) hv.draw(); });
 addEventListener("hashchange", () => { if (/[#&]hole=/.test(location.hash)) location.reload(); });   // another hole's link opened in this tab

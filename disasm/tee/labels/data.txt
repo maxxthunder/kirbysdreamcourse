@@ -1,0 +1,75 @@
+818D35-818F0E actor_frame_tables  # long pointers to the tables of layouts of the same animations, read by actor_set_script at $838126
+81CB87-81CB96 guide_picture_layouts  # two tables of four addresses of layouts, read at $83CAE5 and $83CAF0
+81CB97-81CBCD guide_dot_layouts  # eleven layouts of one sprite, picked by code at $83CC49, $83CC50 and $83CC5A
+81CBCE-81CBD1 guide_dot_layouts_next  # two addresses, read at $83CC29
+81CBDC-81CBEF guide_dot_layouts_b  # four layouts of one sprite; the last by code at $83CD99
+81CBF0-81CBF9 guide_mark_layouts  # five addresses, read at $83CE37
+81CBFA-81CC12 guide_mark_pictures  # the five layouts of one sprite
+81EEBA-81EF67 hole_result_letters_lists  # places and letters of the words for how a hole went, 3 bytes each to $0F, 0, 0: addresses from hole_result_letters and $83D694
+81EF68-81EF9F hole_result_letter_paths  # four bytes a letter, read at $83D7CF and $83D7DC
+81FDC0-81FFFF blank_81_unused  # never written: rows of 32 bytes of $00 and of $FF in turn with some bits wrong; nothing reads it (docs/tee.md)
+85A75B-85A7EA wave_matrices_a  # ? factors by the slope of a wave, read through the pointer made at $80B3D8
+85A7EB-85A892 wave_matrices_b  # ? the same, $80B3FB
+85A893-85A952 wave_matrices_c  # ? the same, $80B3B5
+85C583-85C622 lift_parts  # ten sets of eight words by lift code and place in the cell, read at $8493F3 and $849556
+85C623-85C636 lift_part_offsets  # words by lift code from $70, read at $84954E
+85C637-85C64A lift_shifts_x  # words by lift code, read at $84944B
+85C64B-85C65E lift_shifts_y  # words by lift code, read at $849442
+85CA73-85CB62 hole_shapes_pointers  # long pointers by hole to a packed layer that goes to $C9E3; read by load_hole_layers
+85CB63-85CC52 hole_layer_b_pointers  # long pointers by hole to a packed layer that goes to $D1E3; read by load_hole_layers
+85CC53-85CD42 hole_layer_c_pointers  # long pointers by hole to a packed layer that goes to $D9E3; read by load_hole_layers
+85CD43-85CE32 hole_features_pointers  # long pointers by hole to a packed layer that goes to $E1E3, 8 x 16 cells; read by load_hole_layers
+85CE33-85CF22 hole_blocks_a_pointers  # long pointers by hole to a packed layer that goes to $7F0000; read by the unpacker at $828803
+85CF23-85D012 hole_blocks_b_pointers  # long pointers by hole to a packed layer that goes to $7F0400; read by the unpacker at $828803
+85D013-85D102 hole_blocks_c_pointers  # long pointers by hole to a packed layer that goes to $7F0800; read by the unpacker at $828803
+85D103-85D1F2 hole_tile_map_pointers  # long pointers by hole to a packed layer that goes to $7F0C00; read by the unpacker at $828803
+85D1F3-85D2E2 hole_tile_map_2_pointers  # long pointers by hole to a packed layer that goes to $7F8600; read by the unpacker at $828803
+85D2E3-85D3D2 hole_ball_hiders_pointers  # long pointers by hole to a packed layer that goes to $EB10; read by ball_hiders_unpack
+85D3D3-85D474 hole_name_offsets  # 81 words, place of each name in hole_names; the next one ends it ($84B86D)
+85D475-85D690 hole_names  # letters without gaps, read at $84B8D1; ends with ENDOFDATA
+85D691-85D6E0 hole_pars_by_hole  # a byte a hole, read by the intro ($84B850) and for the card ($84AEF1)
+85D6E1-85D781 special_place_lists  # words by hole, read at $829517: a count and as many cells
+85D782-85D8E8 overview_pictures  # long pointers and a 0 by hole, read by overview_picture: 90 of them, the ten of class 4 stand there twice, so classes 5-7 get the ten before theirs and the last ten are never read
+85D8E9-85D988 overview_tee_places  # signed x and y by hole, read by overview_scroll_start
+85D989-85DA28 overview_cup_places  # signed x and y by hole, read at $82BF67
+85DDE9-85DF14 special_places  # a count and as many cells of two bytes for each list of special_place_lists
+85E2E0-85FFFF blank_85_unused  # never written: rows of 32 bytes of $00 and of $FF in turn with some bits wrong; nothing reads it (docs/tee.md)
+86F460-86FFFF blank_86_unused  # never written: rows of 32 bytes of $00 and of $FF in turn with some bits wrong; nothing reads it (docs/tee.md)
+88EDE0-88FFFF blank_88_unused  # never written: rows of 32 bytes of $00 and of $FF in turn with some bits wrong; nothing reads it (docs/tee.md)
+89F50C-89FFFF blank_89_unused  # never written: rows of 32 bytes of $00 and of $FF in turn with some bits wrong; nothing reads it (docs/tee.md)
+8AE7A0-8AFFFF blank_8a_unused  # never written: rows of 32 bytes of $00 and of $FF in turn with some bits wrong; nothing reads it (docs/tee.md)
+8BBCA1-8BFFFF blank_8b_unused  # never written: rows of 32 bytes of $00 and of $FF in turn with some bits wrong; nothing reads it (docs/tee.md)
+8CC16B-8CFFFF blank_8c_unused  # never written: rows of 32 bytes of $00 and of $FF in turn with some bits wrong; nothing reads it (docs/tee.md)
+8DCAAD-8DFFFF blank_8d_unused  # never written: rows of 32 bytes of $00 and of $FF in turn with some bits wrong; nothing reads it (docs/tee.md)
+8EC1E0-8EFFFF blank_8e_unused  # never written: rows of 32 bytes of $00 and of $FF in turn with some bits wrong; nothing reads it (docs/tee.md)
+8FCD80-8FFFFF blank_8f_unused  # never written: rows of 32 bytes of $00 and of $FF in turn with some bits wrong; nothing reads it (docs/tee.md)
+908000-90FFFF blank_90_unused  # never written: rows of 32 bytes of $00 and of $FF in turn with some bits wrong; nothing reads it (docs/tee.md)
+91DB40-91FFFF blank_91_unused  # never written: rows of 32 bytes of $00 and of $FF in turn with some bits wrong; nothing reads it (docs/tee.md)
+92E100-92FFFF blank_92_unused  # never written: rows of 32 bytes of $00 and of $FF in turn with some bits wrong; nothing reads it (docs/tee.md)
+938740-938ADF wave_tiles_1_top_unused  # upper half of the second wave picture: wave_tiles_offsets has $8E80 there, the third picture's, while its lower half ($8AE0) follows this one
+93F120-93FFFF blank_93_unused  # never written: rows of 32 bytes of $00 and of $FF in turn with some bits wrong; nothing reads it (docs/tee.md)
+948FC3-949124 tiles_30_sec_unused  # packed, 16 tiles that read +30 sec; nothing names it
+94CB40-94FFFF blank_94_unused  # never written: rows of 32 bytes of $00 and of $FF in turn with some bits wrong; nothing reads it (docs/tee.md)
+959EA0-95FFFF blank_95_unused  # never written: rows of 32 bytes of $00 and of $FF in turn with some bits wrong; nothing reads it (docs/tee.md)
+96F4C0-96FFFF blank_96_unused  # never written: rows of 32 bytes of $00 and of $FF in turn with some bits wrong; nothing reads it (docs/tee.md)
+97CE80-97FFFF blank_97_unused  # never written: rows of 32 bytes of $00 and of $FF in turn with some bits wrong; nothing reads it (docs/tee.md)
+98DB40-98FFFF blank_98_unused  # never written: rows of 32 bytes of $00 and of $FF in turn with some bits wrong; nothing reads it (docs/tee.md)
+99C960-99FFFF blank_99_unused  # never written: rows of 32 bytes of $00 and of $FF in turn with some bits wrong; nothing reads it (docs/tee.md)
+9A8000-9AFFFF song_data_0  # named by the two operands at $8480E7, song_block_0: blocks of length, address, bytes up to a length of 0 and a start address, read by sound_upload
+9B8000-9BD8F2 song_data_0_rest  # song_data_0 goes on from the bank before
+9BD8F3-9BDD78 song_data_1  # named by the two operands at $8480FC, song_block_1: blocks of length, address, bytes up to a length of 0 and a start address, read by sound_upload
+9BDD79-9BE04C song_data_2  # named by the two operands at $848104, song_block_2: blocks of length, address, bytes up to a length of 0 and a start address, read by sound_upload
+9BE04D-9BE24D song_data_3  # named by the two operands at $84810C, song_block_3: blocks of length, address, bytes up to a length of 0 and a start address, read by sound_upload
+9BE24E-9BE716 song_data_4  # named by the two operands at $848114, song_block_4: blocks of length, address, bytes up to a length of 0 and a start address, read by sound_upload
+9BE717-9BEA3F song_data_5  # named by the two operands at $84811C, song_block_5: blocks of length, address, bytes up to a length of 0 and a start address, read by sound_upload
+9BEA40-9BF228 song_data_6  # named by the two operands at $848124, song_block_6: blocks of length, address, bytes up to a length of 0 and a start address, read by sound_upload
+9BF229-9BF9BD song_data_7  # named by the two operands at $84812C, song_block_7: blocks of length, address, bytes up to a length of 0 and a start address, read by sound_upload
+9BF9BE-9BFFFF song_data_8  # named by the two operands at $848134, song_block_8: blocks of length, address, bytes up to a length of 0 and a start address, read by sound_upload
+9C8000-9C8009 song_data_8_rest  # song_data_8 goes on from the bank before
+9C800A-9C87A2 song_data_9  # named by the two operands at $84813C, song_block_9: blocks of length, address, bytes up to a length of 0 and a start address, read by sound_upload
+9C87A3-9C8DE5 song_data_10  # named by the two operands at $848144, song_block_10: blocks of length, address, bytes up to a length of 0 and a start address, read by sound_upload
+9C8DE6-9C9431 song_data_11  # named by the two operands at $84814C, song_block_11: blocks of length, address, bytes up to a length of 0 and a start address, read by sound_upload
+9C9432-9C9AF0 song_data_12  # named by the two operands at $848154, song_block_12: blocks of length, address, bytes up to a length of 0 and a start address, read by sound_upload
+9C9AF1-9CA289 song_data_13  # named by the two operands at $84815C, song_block_13: blocks of length, address, bytes up to a length of 0 and a start address, read by sound_upload
+9CA28A-9CA9E3 song_data_14  # named by the two operands at $848164, song_block_14: blocks of length, address, bytes up to a length of 0 and a start address, read by sound_upload
+9CAA00-9CFFFF blank_9c_unused  # never written: rows of 32 bytes of $00 and of $FF in turn with some bits wrong; nothing reads it (docs/tee.md)

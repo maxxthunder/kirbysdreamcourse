@@ -119,7 +119,10 @@ for (const [name, ver] of CARTS) {
 { // the estimate against Bambu Studio 2.8, X1 Carbon, 0.2 mm, 15% inside: [hole, size, grams, minutes]
   const f = "roms/" + CARTS[0]?.[0]; if (CARTS[0]?.[1] === "us" && PART === 1 && existsSync(f)) { const rom = new Uint8Array(readFileSync(f));
     for (const [i, o, g, min] of [[0, { mm: 100 }, 37.5, 70], [0, { mm: 150 }, 91.9, 143], [0, { mm: 220 }, 220, 292], [5, { mm: 150 }, 152, 192], [32, { mm: 150 }, 146, 187], [38, { mm: 220 }, 186, 201], [22, { mm: 150 }, 76.1, 108], [0, { cell: 22, ...page("marble"), checks: false }, 299, 311], [22, { cell: 14, ...page("marble"), rim: { t: 6, h: 9 }, checks: false }, 174, 202], [32, { mm: 96, ...page("coaster"), checks: false }, 24.2, 35.4], [32, { mm: 190, ...page("tray"), checks: false }, 254, 257], [32, { mm: 46, ...page("key"), checks: false }, 9.45, 22.5], [5, { mm: 50, ...page("magnet"), checks: false }, 12.5, 25.8], [0, { mm: 170, press: 0.2, checks: false }, 139, 228]]) {
-      const e = D3.estimate(HV.loadHole(rom, HV.BASE.us, i), { checks: true, ...o }, o.press ? 3 : 1); if (Math.abs(e.g / g - 1) > 0.07 || Math.abs(e.min / min - 1) > 0.12) fail("estimate", i, o.mm, e, g, min); } } }
+      const e = D3.estimate(HV.loadHole(rom, HV.BASE.us, i), { checks: true, ...o }, o.press ? 3 : 1); if (Math.abs(e.g / g - 1) > 0.07 || Math.abs(e.min / min - 1) > 0.12) fail("estimate", i, o.mm, e, g, min); }
+    // and in four colours, one plate: changes of filament with it
+    for (const [i, o, g, min, n] of [[32, { mm: 150 }, 278, 810, 352], [32, { mm: 46, ...page("key") }, 40, 210, 99], [27, { mm: 150 }, 253, 1074, 519], [0, { cell: 22, ...page("marble") }, 392, 768, 225]]) {
+      const q = { ...o, colours: 4 }, h = HV.loadHole(rom, HV.BASE.us, i), e = D3.estimate(h, q, 1, [D3.print(h, q).pieces]); if (Math.abs(e.g / g - 1) > 0.14 || Math.abs(e.min / min - 1) > 0.12 || Math.abs(e.changes / n - 1) > 0.1) fail("estimate in colours", i, o.mm, e, g, min, n); } } }
 if (rolled) { console.log(`${rolled} rolling passes: ${(100 - off / rolled * 100).toFixed(2)}% on the surface (within 0.15 of a step; those are at most ${worst.toFixed(3)} off)`); if (off / rolled > 0.02) fail("the ball leaves the drawn surface"); }
 // whole courses: every cell of the eight holes is on the grid once, and the grid is a closed solid too; the print set's ZIP is read back
 let courses = 0, snapped = 0;
@@ -154,5 +157,9 @@ const files = [["a.stl", Uint8Array.of(1, 2, 3)], ["b.stl", new Uint8Array(1000)
 if (z.readUInt32LE(end) !== 0x06054B50 || z.readUInt16LE(end + 10) !== 2) fail("ZIP end record");
 for (let at = z.readUInt32LE(end + 16), k = 0; k < 2; k++) { const len = z.readUInt32LE(at + 20), o = z.readUInt32LE(at + 42), nl = z.readUInt16LE(at + 28), d = z.subarray(o + 30 + nl, o + 30 + nl + len);
   if (z.toString("latin1", at + 46, at + 46 + nl) !== files[k][0] || Buffer.compare(d, Buffer.from(files[k][1])) || z.readUInt32LE(at + 16) !== crc32(d)) fail("ZIP entry", k); at += 46 + nl; }
+// names on the picture: none on top of another, tee and cup stay put, only a plain "Enemy" is ever left out
+const wide = l => l.label.length * 7, some = [["Enemy", 100, 50], ["Tee", 104, 52], ["Fire", 98, 51], ["Enemy", 103, 49], ["Enemy", 300, 50], ["Cup", 110, 200], ["UFO", 108, 205]].map(([label, x, y]) => ({ label, x, y }));
+const put = D3.spread(some, 13, wide); for (const a of put) for (const b of put) if (a !== b && Math.abs(a.x - b.x) < (wide(a) + wide(b)) / 2 && Math.abs(a.y - b.y) < 13) fail("names overlap", a.label, b.label);
+if (["Tee", "Cup"].some(n => put.find(l => l.label === n).y !== some.find(l => l.label === n).y) || ["Fire", "UFO"].some(n => !put.some(l => l.label === n)) || put.filter(l => l.label === "Enemy").length !== 1) fail("names kept", JSON.stringify(put));
 console.log(bad ? bad + " bad" : `ok: ${holes} cart holes, ${courses} whole courses, ${snapped} snap-together prints, ${made} other kinds (${laid} with sheets), the print set`);
 process.exit(bad ? 1 : 0);

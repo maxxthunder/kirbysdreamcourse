@@ -17,10 +17,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+1+Code:wght@600&display=swap">
-<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "IMG" || !/\.gif$/.test(i.src) || !matchMedia("(prefers-reduced-motion: reduce)").matches) return; const c = document.createElement("canvas"); c.width = i.naturalWidth; c.height = i.naturalHeight; c.getContext("2d").drawImage(i, 0, 0); try { i.src = c.toDataURL(); } catch (x) {} }, true);</script>
 <link rel="stylesheet" href="story.css">
+<style>
+/* the site's menu, the same on every page (tools/menu.py) */
+#site { display: flex; gap: 8px; }
+#site a { flex: 1; text-align: center; padding: 9px 4px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  font: 800 16px/1.4 var(--body); text-decoration: none; white-space: nowrap; }
+#site a:hover { border-color: var(--pink); }
+#site a[aria-current] { border-color: var(--pink); background: var(--pink-soft); }
+@media (max-width: 600px) { #site { gap: 5px; } #site a { font-size: 14px; padding: 12px 2px; } }
+</style>
 </head>
 <body>
+<nav id="site" aria-label="Site"><a href="../">Codes</a><a href="../holes.html">Play</a><a href="../make.html">Make</a><a href="../print.html">3D print</a><a href="../stories/" aria-current=page>Stories</a><a href="../#tools">Tools</a></nav>
 <nav><a href="../index.html#us">← Codes: Kirby&#x27;s Dream Course (USA)</a> · <a href="./">All stories</a></nav>
 <main>
   <p class="kicker">Story · Kirby&#x27;s Dream Course (USA)</p>
@@ -44,20 +55,25 @@
   <p>Without abilities the search reached gold on four courses. With them, on twelve. The trick is in something easy to miss: <b>the ability in your hand goes along to the next hole</b>. A Fireball you had no use for on one hole can save a shot on the next. The best rounds are planned as a whole for that reason.</p>
   <p>Each of the 16 rounds was then played on the US cart in one go, first tee to last cup. The game's own total and medal matched every time.</p>
   <h2>The ride</h2>
-  <p>Some shots never came back. On the very last hole, extra course 8 hole 8, seven shots from the tee leave Kirby rolling along a row with Spark on, into a warp, out of its other end, and into it again. He loses a little speed on the way round and gets it back just before the warp.</p>
+  <p>Some shots never came back. On the very last hole, extra course 8 hole 8, seven shots from the tee leave Kirby rolling along a row with Freeze on, into a warp, out of its other end, and into it again. He loses a little speed on the way round and gets it back just before the warp.</p>
   <figure>
-    <img src="../docs/img/gif/endless_ride.gif" class="x2" width="256" height="224" alt="Animation: Kirby with Spark rolling into the same warp again and again on extra course 8 hole 8" loading="lazy">
-    <figcaption>No code needed: Spark comes from one of the hole's own enemies.</figcaption>
+    <img src="../docs/img/gif/endless_ride.gif" class="x2" width="256" height="224" alt="Animation: Kirby with Freeze rolling into the same warp again and again on extra course 8 hole 8" loading="lazy">
+    <figcaption>No code needed: Freeze comes from one of the hole's own enemies.</figcaption>
   </figure>
   <p>On the real game he was still at it after 20,000 frames, five and a half minutes. In the rebuilt physics everything in memory is the same again every 576 frames, so it can't end.</p>
   <h2>Your turn</h2>
-  <p>The <a href="../holes.html#hole=40">hole viewer</a> plays every one of these shots, no ROM needed. <b>Play this course</b> gives you all eight holes to try yourself, with the best round's ball rolling beside yours. And if you just want to get round, the <b>Easy</b> routes use shots that still work when your aim or power is a little off.</p>
+  <p>The <a href="../holes.html#hole=40">hole viewer</a> plays every one of these shots, no ROM needed. Open it on hole 1 of a course and you are in a round of all eight holes, with the best round's ball rolling beside yours. And if you just want to get round, the <b>Easy</b> routes use shots that still work when your aim or power is a little off.</p>
   <details>
     <summary>Where it is</summary>
     <p>The ability in hand is <code>$D9C4</code>, kept for the next hole in <code>$DA90</code>. The rounds were found with <code>tools/fewest_shots.mjs</code> and <code>tools/gold_routes.mjs</code>, and played with <code>tools/tests/route.lua</code>.</p>
   </details>
 
-  <p class="meta" style="border:0"><a href="./">More stories →</a></p>
+  <h2>Next story</h2>
+  <ul class="list" style="margin-top:12px">
+    <li><a href="tee-bonus-stage.html"><img src="../docs/img/stories/tee-bonus-stage.webp" alt="" loading="lazy"><div><small>Special Tee Shot (prototype)</small><b>The bonus stage Kirby never got</b>
+      <span>Collect four golden figures in Special Tee Shot and a bowl opens in the floor. Drop in, and you are on a small course in the dark with 60 seconds on the clock. The later games dropped it.</span></div></a></li>
+  </ul>
+  <p class="meta" style="border:0;margin-top:18px"><a href="./">All 17 stories →</a></p>
 </main>
 </body>
 </html>

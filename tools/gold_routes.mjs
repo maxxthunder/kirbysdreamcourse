@@ -26,7 +26,7 @@ function hole(h, strokes, held) {
     let s, ab = 0; const t = path.length; at.push(t);
     for (let i = 0; i < 5000; i++) { const was = H.used; s = sim.step(); path.push(s); if (H.used && !was) ab = w(0xD9C4); if (s.end) break; }
     end = s.end; used.push(ab);
-    for (const e of sim.events) { if ("moving" in e && h !== 52) throw new Error(`hole ${h} crosses something moving`);   // course 7 hole 5: every hole in one found passes a Gordo; the listed one went in on the real game
+    for (const e of sim.events) { if ("moving" in e && h !== 52) throw new Error(`hole ${h} crosses something moving`);   // course 7 hole 5: every hole in one found passes a moving Kracko; the listed one went in on the real game
       if ("enemy" in e) hits.push([e.enemy, t + e.pass]); if ("opens" in e) opens = [e.opens, t + e.pass]; }
   }
   const r = { held, s: strokes.map((s, i) => [...s.slice(0, 5), used[i] ? s[5] : 0, used[i]]) };

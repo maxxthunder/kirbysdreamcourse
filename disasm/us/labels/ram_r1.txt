@@ -1,0 +1,111 @@
+# RAM that the code in bank $80 owns: the frame, the DMA list, sound, camera and the two object systems. See ram.txt.
+# The names of an object's fields ($4E1C-$689B) say what most types use them for. Some types keep something else there:
+# minion_move ($879705) and rail_gordo_draw_order ($82E608) have 32-bit positions in object_parent/object_part and
+# object_drift_x/object_drift_y.
+7E0016 hdma_channels  # to $420C each frame
+7E0020 nmi_hook  # called once by the NMI, then cleared
+7E0022 dma_queue_sent  # nmi_send_dma_queue
+7E0024 dma_queue_end  # dma_queue_add
+7E0026 dma_queue_bytes  # due this frame, limit $1400
+7E0028 transfer_buffer_next  # ring at $2000
+7E004B frame_ready  # 0 lets the NMI do its work
+7E004D nmi_count  # NMIs since the last wait
+7E0075 pad_repeat_first  # frames before a held button repeats
+7E0077 pad_repeat_next  # frames between repeats
+7E007E screen_brightness  # copy of $2100
+7E007F fade_interval  # frames between steps
+7E0080 fade_step  # added to the brightness
+7E0081 fade_timer  # frames to the next step
+7E0082 sprite_setup  # copy of $2101
+7E0083 bg_mode  # copy of $2105
+7E0084 bg12_tiles  # copy of $210B
+7E0085 bg34_tiles  # copy of $210C
+7E0086 bg1_x  # scroll
+7E0088 bg1_y  # scroll
+7E008A bg2_x  # scroll
+7E008C bg2_y  # scroll
+7E008E bg3_x  # scroll
+7E0090 bg3_y  # scroll
+7E009E layout_bank  # bank of the sprite layouts, $89
+7E00A0 palette_changed  # 1 background half, 2 sprite half
+7E0200 dma_queue  # 64 records of 8 bytes
+7E0400 palette_copy  # all 256 colours
+7E0600 sprite_buffer  # copy of OAM
+7E0864 actor_arg_z  # actor_make
+7E0866 actor_arg_draw_list  # actor_make
+7E087A after_actors_hook  # actors_run
+7E087E actor_animation  # negative if the slot is free
+7E089E actor_next  # list in use or free
+7E08BE actor_thread  # its first thread
+7E08DE actor_screen_x  # actor_place
+7E08FE actor_screen_y  # actor_place
+7E091E actor_x  # position
+7E093E actor_y  # position
+7E095E actor_z  # position
+7E0B1E actor_draw_list  # 0 in front
+7E0B7E actor_frame  # negative hides it
+7E0C3E thread_next  # next thread of the actor
+7E0C7E thread_stack  # bytes on its stack
+7E0CBE thread_wait  # frames
+7E0CFE thread_place  # address in its script
+7E0D3E thread_bank  # bank of its script
+7E0D7E thread_variable  # script ops $1D-$27
+7E1002 sound_toggle  # bit 7 flips so that the same effect can be asked for twice
+7E1003 music_volume  # port 2
+7E1004 music_track  # last one uploaded
+7E1006 sound_last  # effect asked for
+7E1008 sound_channel_priority  # three words
+7E100E sound_channel_time  # three words, frames left
+7E1014 sound_off  # effects are refused while it is not 0; only ever cleared
+7E1016 music_volume_goal  # music_volume_fade
+7E1017 music_volume_step  # music_volume_fade
+7E16CD soft_reset_on  # L+R+Start+Select counts only when it is not 0
+7E16CF demo_return_point  # save_return_point's nine bytes
+7E16D9 reset_return_point  # the same
+7E16E3 course_return_point  # the same, for leaving a course
+7E2880 draw_list  # for draw_list_add
+7E38B8 map_column  # being drawn
+7E38BA map_row  # being drawn
+7E38BC map_column_drawn  # last frame's
+7E38BE map_row_drawn  # last frame's
+7E38C2 look_ahead_goal_x  # camera_look_ahead
+7E38C4 look_ahead_goal_y  # camera_look_ahead
+7E38C6 look_ahead_x  # camera_look_ahead
+7E38C8 look_ahead_y  # camera_look_ahead
+7E39D6 camera_state  # per player: 0 start, 1 closing in, 2 on the ball
+7E4E1C object_type  # negative if the slot is free
+7E4E9C object_list  # 0, 2, 4, 6 or 8
+7E4F1C object_list_place  # its place there
+7E4F9C object_script  # where it goes on
+7E501C object_script_bank  # bank of it
+7E509C object_step_routine  # each frame if not 0
+7E511C object_step_bank  # bank of it
+7E519C object_draw_routine  # each frame if not 0
+7E521C object_draw_bank  # bank of it
+7E529C object_wait_left  # frames
+7E581C object_parent  # object_make_part_a
+7E589C object_part  # which part of its type it is
+7E591C object_drift_x  # object_path
+7E599C object_drift_y  # object_path
+7E5A1C object_angle  # high byte, 256 to the turn
+7E5A9C object_angle_step  # object_path
+7E5B1C object_radius  # speed along the angle
+7E5B9C object_radius_step  # object_path
+7E5C1C object_pull_angle  # object_path
+7E5C9C object_pull  # its strength so far
+7E5D1C object_pull_step  # added each frame
+7E5D9C object_frame  # negative hides it
+7E5E1C object_frames  # table of layouts in the layout bank
+7E5E9C object_draw_list  # 0 in front
+7E5F1C object_x  # whole part
+7E5F9C object_y  # whole part
+7E601C object_x_fraction  # object_move
+7E609C object_y_fraction  # object_move
+7E611C object_speed_x  # whole part
+7E619C object_speed_y  # whole part
+7E621C object_speed_x_fraction  # object_move
+7E629C object_speed_y_fraction  # object_move
+7E681C objects_suspended  # how many
+7E681E objects_running  # not negative while objects_run is at work
+7E6820 objects_in_use  # how many
+7E6824 object_next_slot  # for make_object

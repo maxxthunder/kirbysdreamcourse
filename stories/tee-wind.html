@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before Kirby, there was weather · Kirby's Dream Course Codes and Secrets</title>
+<meta name="description" content="Special Tee Shot has wind that blows the ball off the course, evenings, nights, and a cup that switches day and night. A hidden hole select lets you see it all.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://maxxthunder.github.io/kirbysdreamcourse/stories/tee-wind.html">
+<meta property="og:title" content="Before Kirby, there was weather">
+<meta property="og:description" content="Special Tee Shot has wind that blows the ball off the course, evenings, nights, and a cup that switches day and night. A hidden hole select lets you see it all.">
+<meta property="og:image" content="https://maxxthunder.github.io/kirbysdreamcourse/docs/img/stories/tee-wind_og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://maxxthunder.github.io/kirbysdreamcourse/stories/tee-wind.html">
+<meta name="theme-color" content="#17121c">
+<link rel="icon" type="image/png" href="../docs/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+1+Code:wght@600&display=swap">
+<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "IMG" || !/\.gif$/.test(i.src) || !matchMedia("(prefers-reduced-motion: reduce)").matches) return; const c = document.createElement("canvas"); c.width = i.naturalWidth; c.height = i.naturalHeight; c.getContext("2d").drawImage(i, 0, 0); try { i.src = c.toDataURL(); } catch (x) {} }, true);</script>
+<link rel="stylesheet" href="story.css">
+<style>
+/* the site's menu, the same on every page (tools/menu.py) */
+#site { display: flex; gap: 8px; }
+#site a { flex: 1; text-align: center; padding: 9px 4px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  font: 800 16px/1.4 var(--body); text-decoration: none; white-space: nowrap; }
+#site a:hover { border-color: var(--pink); }
+#site a[aria-current] { border-color: var(--pink); background: var(--pink-soft); }
+@media (max-width: 600px) { #site { gap: 5px; } #site a { font-size: 14px; padding: 12px 2px; } }
+</style>
+</head>
+<body>
+<nav id="site" aria-label="Site"><a href="../">Codes</a><a href="../holes.html">Play</a><a href="../make.html">Make</a><a href="../print.html">3D print</a><a href="../stories/" aria-current=page>Stories</a><a href="../#tools">Tools</a></nav>
+<nav><a href="../index.html#tee">← Codes: Special Tee Shot (prototype)</a> · <a href="./">All stories</a></nav>
+<main>
+  <p class="kicker">Story · Special Tee Shot (prototype)</p>
+  <h1>Before Kirby, there was weather</h1>
+  <p class="lede">Dream Course is always calm. The game it was built from is not: in Special Tee Shot the wind can carry your ball clean off the course, the sun goes down during a round, and one cup turns day into night.</p>
+  <p class="meta">2 min read · New finding · From the notes: <a href="../docs/tee.md">tee.md</a></p>
+
+  <h2>Wind 9</h2>
+  <p>After the class you pick your wind: none, I, II or III, up to strength 9. It pushes the ball while it is in the air. The same shot straight up that comes down beside the tee on a calm day can end out of bounds.</p>
+  <figure>
+    <img src="../docs/img/gif/show_wind_blown_off.gif" width="516" height="206" alt="The same shot straight up from the first tee, side by side. With no wind the red ball comes down beside the tee. With wind 9 it drifts off the edge of the course and a sign reads OB." loading="lazy">
+    <figcaption>The same shot with no wind and with wind 9, both set by a script.</figcaption>
+  </figure>
+  <p>Playing alone, you only get this menu for classes you have already finished, so it is easy to miss. Two players also get a "?", which changes the wind before each stroke of player 1 (from the code).</p>
+  <h2>The other cup</h2>
+  <p>Holes 6 and 7 of a round are played at sunset and hole 8 at night. But night can come early. Some holes have two cups, and the game draws one of them for you. Roll the ball across the other one and the whole course goes dark. Roll back, and it is day again.</p>
+  <figure>
+    <img src="../docs/img/gif/show_wind_day_night.gif" class="x2" width="256" height="224" alt="The red ball rolls over a striped cup with a blue middle and the whole course turns from day to night; the middle is now yellow. A second putt over it brings the day back." loading="lazy">
+    <figcaption>Beginner hole 4, GAP. The hole was picked with a code; the putts are played.</figcaption>
+  </figure>
+  <p>By the map data 15 holes have such a pair; GAP is the one we saw switch. On the two of them that are an eighth hole it does nothing: there it is night already.</p>
+  <h2>The hidden hole select</h2>
+  <p>To look at all this without playing a whole round, there is a hole select built in. The hole intro checks a switch that is off in this cart. One code turns it on: R and L then step through the holes of the class, and A plays the one you see.</p>
+  <figure>
+    <img src="../docs/img/gif/show_wind_hole_select.gif" class="x2" width="256" height="224" alt="The hole intro of the Beginner class stepping from hole 1, WELCOME, to hole 8, AIR CURTAIN, each with its overview" loading="lazy">
+    <figcaption>The Beginner class, hole by hole, with <code>DF8D-1D08</code>.</figcaption>
+  </figure>
+  <h2>What is left of it</h2>
+  <p>Kirby's Dream Course has no wind. But the number that set how hard the wind pushes is still in its list of constants, at the same spot in the list, and nothing we found uses it.</p>
+  <div class="try">
+    <h3>Try it</h3>
+    <p>For the prototype: <code>DF8D-1D08</code> hole select, <code>6D87-3D27</code> wind menu in every class, <code>DD6B-34D4</code> every hole at night. Tried in an emulator, not with a real Game Genie.</p>
+  </div>
+  <details>
+    <summary>Where it is</summary>
+    <p>Wind strength <code>$9F55</code> and direction <code>$9F53</code>, push <code>$80E7A0</code>, menu test <code>$84BF44</code>. Cups <code>$4C</code> and <code>$4D</code>, the draw <code>$82B87E</code>, the switch to night <code>$83BF13</code>. Hole select <code>$82BC70</code>, its switch <code>$82BD01</code>. The factor <code>1C00</code> stands at <code>$828642</code> in the prototype and <code>$80DD0B</code> in the US cart. Run with <code>tools/tests/show_wind_tee.lua</code>.</p>
+  </details>
+
+  <h2>Next story</h2>
+  <ul class="list" style="margin-top:12px">
+    <li><a href="tee-prizes.html"><img src="../docs/img/stories/tee-prizes.webp" alt="" loading="lazy"><div><small>Special Tee Shot (prototype)</small><b>Two prizes the game takes back</b>
+      <span>Play Special Tee Shot well enough and it hands you a SUPER ball, then four extra classes. It takes both away again before you see them. A few codes give them back.</span></div></a></li>
+  </ul>
+  <p class="meta" style="border:0;margin-top:18px"><a href="./">All 17 stories →</a></p>
+</main>
+</body>
+</html>

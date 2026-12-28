@@ -9,7 +9,8 @@
    patcher's file input already has the bytes (rom) and the dump (DUMPS[crc][0]: "(USA" -> us, "(Europe)" -> eu,
    "Japan" -> jp). Calling mount() again on the same container replaces the viewer (e.g. for another ROM); it
    returns { show(index, objectIndex) } for a raw table index (objectIndex, optional: take the object layer from another
-   index). With "jp" the pickers add Kirby Bowl's test courses and its five older 2P enemy layouts. Page colours come from its CSS variables (--panel, --panel-2,
+   index). { own: index } as the fourth argument is for one hole that changes (make.html, tools/make_template.html): no pickers, and Shoot plays on from where the ball lies until it is
+   in the cup; show() again after each change, play(route) runs a route from the tee. With "jp" the pickers add Kirby Bowl's test courses and its five older 2P enemy layouts. Page colours come from its CSS variables (--panel, --panel-2,
    --ink, --muted, --line, --mono), read at each draw and again when the colour scheme changes.
 
    Needs docs/js/ballsim.js loaded first (for its unpacker). With docs/js/hole3d.js loaded first too the holes come up in 3D (flat view one tick away); without it, or without
@@ -17,7 +18,7 @@
 
    Data (see tools/holes.py): eleven tables of 3-byte pointers, $300 apart, from $88A770 (US/EU) or $8AA670 (JP),
    indexed by hole: a 32-byte header (width at 2-3, depth at 4-5, "MAPnn" at 16) and ten HAL-packed layers;
-   layer 1 = shape, 2 = terrain/object codes, 3 = height. */
+   layer 1 = shape, 2 = terrain/object codes, 3 = height, 4 = rails. */
 (() => {
 const BASE = { us: 0x88A770, eu: 0x88A770, jp: 0x8AA670 };
 const off = a => (a >> 16 & 0x7F) * 0x8000 + (a & 0x7FFF);
@@ -27,7 +28,7 @@ const courseName = i => { const c = i >> 3; return c < 8 ? `Course ${c + 1}` : c
 function loadHole(r, base, i, oi = i) {   // oi: take the object layer from another index (Kirby Bowl's spare layers)
   const ptr = (t, j = i) => { const q = off(base + t * 0x300 + j * 3); return r[q] | r[q + 1] << 8 | r[q + 2] << 16; };
   const h = off(ptr(0)), w = r[h + 2] | r[h + 3] << 8, d = r[h + 4] | r[h + 5] << 8;
-  return { w, d, name: String.fromCharCode(...r.subarray(h + 16, h + 28)).trim(), S: decomp(r, ptr(1)), O: decomp(r, ptr(2, oi)), H: decomp(r, ptr(3)) };
+  return { w, d, name: String.fromCharCode(...r.subarray(h + 16, h + 28)).trim(), S: decomp(r, ptr(1)), O: decomp(r, ptr(2, oi)), H: decomp(r, ptr(3)), E: decomp(r, ptr(4)) };
 }
 
 // Eight holes on one grid, two cells apart, in the rows that make the most compact block, each cut to its ground and standing on its lowest cell: a
@@ -90,7 +91,7 @@ function zAt(c, h, u, v) {             // surface height at (u, v) in the cell, 
 
 // Layer 2 codes (docs/kdc_play.md, "Every terrain code" / "Every object code")
 const CONV = [0, 1, 2, 3, 2, 0, 3, 1, 0, 2, 1, 3];   // $30-$3B: which way each handler pushes ($829DB3 etc.), as DIRS
-const ABIL = ["Stone", "Parasol", "Fireball", "Needle", "Tornado", "Wheel", "Freeze", "Hi-Jump", "Spark"];
+const ABIL = ["Stone", "Parasol", "Fireball", "Needle", "Tornado", "Wheel", "Spark", "Hi-Jump", "Freeze"];
 const isObj = c => c >= 0x40 && !(c >= 0x58 && c < 0x70);
 function terrain(c) {               // [name, colour or null, decal]
   const d = dir(c & 3);
@@ -99,7 +100,7 @@ function terrain(c) {               // [name, colour or null, decal]
   if (c === 0x05) return ["spikes", "#a09aa8", "spikes"];
   if (c === 0x08) return ["cup", null, "cup"];
   if (c === 0x0C) return ["tee", null, "tee"];
-  if (c === 0x0D) return ["tee (Dedede room)", null, "tee"];
+  if (c === 0x0D) return ["King Dedede's place", null];
   if (c >= 0x10 && c < 0x14) return ["gentle push " + d, "#a8e0a0", "arrow"];
   if (c >= 0x14 && c < 0x18) return ["arrow " + d, "#ffd84a", "arrow"];
   if (c >= 0x18 && c < 0x1C) return ["dash tile " + d, "#ff9a4a", "dash"];
@@ -107,8 +108,8 @@ function terrain(c) {               // [name, colour or null, decal]
   if (c >= 0x20 && c < 0x25) return ["trampoline", "#ff9ccc"];
   if (c >= 0x28 && c < 0x2E) return ["guard rail", null, "rail"];
   if (c >= 0x30 && c < 0x3C) return ["conveyor " + dir(CONV[c - 0x30]), "#8c8c9c", "conv"];
-  if (c === 0x58 || c === 0x59) return ["landing counter (2P)", "#c8a0ff"];
-  if (c === 0x5A || c === 0x5B) return ["switch (flips the rotating tiles)", "#7fe0e0"];
+  if (c === 0x58 || c === 0x59) return ["day and night switch (2P)", "#c8a0ff"];
+  if (c === 0x5A || c === 0x5B) return ["switch (stops or starts the rotating tiles)", "#7fe0e0"];
   if (c === 0x5C || c === 0x5D) return ["water switch (drains or fills the hole)", "#b8b8d8"];
   if (c >= 0x60 && c < 0x70) return [c === 0x60 || c === 0x62 || c === 0x63 ? "water (this code freezes the game)" : "water", "#4a90e8"];
   return [c ? "plain ground (code unused)" : "ground", null];
@@ -124,14 +125,16 @@ function object(c) {                // [name, short label, colour]
   if (c >= 0x70 && c < 0x7C) return ["rotating tile" + (c < 0x72 ? " (always turning)" : ""), "Turn", "#60d0f0"];
   if (c >= 0x80 && c < 0x98) return ["Gordo", "Gordo", "#3a3048"];
   if (c >= 0x98 && c < 0xA3) return ["Gordo rail piece", "", "#c08040"];
-  if (c >= 0xAC && c < 0xAF) return ["big flyer", "Flyer", "#a070e0"];
+  if (c >= 0xAC && c < 0xAF) return ["Kracko", "Kracko", "#a070e0"];
   if (c >= 0xB0 && c < 0xBA) return ["warp " + (c - 0xB0), "Warp", "#ffd23f"];
-  if (c >= 0xC0 && c < 0xC4) return ["King Dedede fight object (only in his room)", "", "#b0b0c0"];
+  if (c === 0xC3) return ["tee (King Dedede's room)", "Tee", "#ffffff"];
+  if (c >= 0xC0 && c < 0xC3) return ["King Dedede fight object (only in his room)", "", "#b0b0c0"];
   return ["object", "?", "#999"];
 }
 // rails ($28-$2D) run between edge midpoints: N-S, W-E, N-W, W-S, E-S, N-E
 const RAIL = [[0.5, 0, 0.5, 1], [0, 0.5, 1, 0.5], [0.5, 0, 0, 0.5], [0, 0.5, 0.5, 1], [1, 0.5, 0.5, 1], [0.5, 0, 1, 0.5]];
 const VEC = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+const edgeRails = (h, i) => h.E ? [[0, 0, 1, 0], [1, 0, 1, 1], [1, 1, 0, 1], [0, 1, 0, 0]].filter((e, k) => h.E[i] >> k & 1) : [];   // the rails on a cell's edges (layer 4), as lines across it
 
 // a cell's top: 2x2 checks, each two triangles folded like the cell; corners are (u, v) in the cell
 function cellTris(c) {
@@ -173,9 +176,9 @@ const JP_PARTS = [["Test courses", 0, 1, 0, [180, 181, 182, 183, 185, 186, 187, 
 const CW = 32, CH = 16, U = 16;     // half a cell's width and height on screen, pixels per height step (the game's)
 const ZS = 0.75;                    // height step against a cell side, for shading only
 
-// printers' beds, mm: width, and depth where it differs (from Bambu Studio's printer profiles; the newer Prusas from their maker)
+// printers' beds, mm: width, and depth where it differs (from Bambu Studio's printer profiles; the newer Prusas from their maker). The P1 and X1 keep 18 mm at the left of their 256 free at the front
 const BEDS = [["Any printer", [["Not sure (18 cm, fits nearly all)", 180]]],
-  ["Bambu Lab", [["Bambu Lab A1 mini", 180], ["Bambu Lab A1", 256], ["Bambu Lab P1P, P1S, P2S", 256], ["Bambu Lab X1, X1C, X1E, X2D", 256], ["Bambu Lab A2L", 330, 320], ["Bambu Lab H2S", 340, 320], ["Bambu Lab H2D", 350, 320], ["Bambu Lab H2C", 330, 320]]],
+  ["Bambu Lab", [["Bambu Lab A1 mini", 180], ["Bambu Lab A1", 256], ["Bambu Lab P1P, P1S", 238, 256], ["Bambu Lab X1, X1C, X1E", 238, 256], ["Bambu Lab P2S, X2D", 256], ["Bambu Lab A2L", 330, 320], ["Bambu Lab H2S", 340, 320], ["Bambu Lab H2D", 350, 320], ["Bambu Lab H2C", 330, 320]]],
   ["Prusa", [["Prusa MINI", 180], ["Prusa MK3, MK4", 250, 210], ["Prusa CORE One", 250, 220], ["Prusa XL", 360]]],
   ["Creality", [["Creality Ender-3 (S1, V2, V3, KE)", 220], ["Creality Ender-3 V3 Plus", 300], ["Creality Ender-5", 220], ["Creality CR-10", 300], ["Creality K1, K1C", 220], ["Creality K1 Max", 300]]],
   ["Elegoo", [["Elegoo Neptune 2, 3", 220], ["Elegoo Neptune 3 Pro, 4", 225], ["Elegoo Neptune 4 Pro", 235, 230], ["Elegoo Neptune 3 Plus, 4 Plus", 320], ["Elegoo Neptune 3 Max, 4 Max", 420]]],
@@ -192,65 +195,71 @@ const KINDS = {
   tray: { name: "Desk tray", mm: [150, 190, 240], o: { marks: false, details: false, base: 2.4 } } };
 // the ready-made prints on print.html (pictures: tools/print_pics.py). i: index in the hole table
 const PRINTS = [
-  { pic: "bowl", name: "The bowl", about: "Course 5, hole 1. Four colours.", i: 32, col: "4" },
-  { pic: "course_1", name: "Course 1, all of it", about: "Tiles that clip together, in four colours.", i: 0, all: true, col: "4" },
+  { pic: "bowl", name: "The bowl", about: "Course 5, hole 1. Four colours.", i: 32, col: "4", mm: 130 },
+  { pic: "marble", name: "Marble hole", about: "Course 1, hole 1, with a cup and a rim for a 16 mm marble. Four colours.", i: 0, col: "4", kind: "marble" },
+  { pic: "course_1", name: "Course 1, all of it", about: "Tiles that clip together, in four colours.", i: 0, all: true, col: "4", size: "s" },
+  { pic: "key", name: "Keychain", about: "Course 5, hole 1, with an eye for the ring. Four colours.", i: 32, col: "4", kind: "key" },
+  { pic: "coaster", name: "Coaster", about: "Course 5, hole 1, as a level picture with a rim. Four colours.", i: 32, col: "4", kind: "coaster" },
+  { pic: "tray", name: "Desk tray", about: "Course 5, hole 1. Its water holds pens, clips and keys. Four colours.", i: 32, col: "4", kind: "tray" },
   { pic: "stairs", name: "The stairs", about: "Course 5, hole 7. Every colour, nine of them.", i: 38, col: "99" },
+  { pic: "magnet", name: "Fridge magnet", about: "Course 1, hole 6, with a slot for a 10 × 2 mm magnet. One colour.", i: 5, col: "0", kind: "magnet" },
   { pic: "walls", name: "The high walls", about: "Course 1, hole 6. One colour, with raised checks.", i: 5, col: "0" },
   { pic: "island", name: "The island", about: "Course 3, hole 7. Every colour, nine of them.", i: 22, col: "99" },
   { pic: "course_5", name: "Course 5, all of it", about: "Tiles that clip together, in four colours.", i: 32, all: true, col: "4" },
   { pic: "ramp", name: "The big ramp", about: "Course 8, hole 6. One colour, with raised checks.", i: 61, col: "0" },
   { pic: "harbour", name: "The harbour", about: "Course 4, hole 4. Four colours.", i: 27, col: "4" },
-  { pic: "marble", name: "Marble hole", about: "Course 1, hole 1, with a cup and a rim for a 16 mm marble. Four colours.", i: 0, col: "4", kind: "marble" },
-  { pic: "press", name: "Press-in colours", about: "Course 1, hole 1, in three colours without a colour printer: parts to press together.", i: 0, col: "0", kind: "press" },
-  { pic: "tray", name: "Desk tray", about: "Course 5, hole 1. Its water holds pens, clips and keys. Four colours.", i: 32, col: "4", kind: "tray" },
-  { pic: "coaster", name: "Coaster", about: "Course 5, hole 1, as a level picture with a rim. Four colours.", i: 32, col: "4", kind: "coaster" },
-  { pic: "key", name: "Keychain", about: "Course 5, hole 1, with an eye for the ring. Four colours.", i: 32, col: "4", kind: "key" },
-  { pic: "magnet", name: "Fridge magnet", about: "Course 1, hole 6, with a slot for a 10 × 2 mm magnet. One colour.", i: 5, col: "0", kind: "magnet" }];
+  { pic: "press", name: "Press-in colours", about: "Course 1, hole 1, in three colours without a colour printer: parts to press together.", i: 0, col: "0", kind: "press" }];
+const nudge = (k, by, say, sign) => `<button type="button" data-nudge="${k},${by}" aria-label="${say}">${sign}</button>`;
 function mount(box, rom, version, opts = {}) {
   const base = BASE[version] || BASE.us, parts = version === "jp" ? PARTS.concat(JP_PARTS) : PARTS, css = n => getComputedStyle(box).getPropertyValue(n).trim();
   cancelAnimationFrame(box._hvTimer); box.style.minWidth = "0"; box.style.maxWidth = "100%";
   box.innerHTML = `<div class="hv-bar" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px;max-width:100%">
-<select data-k="part">${parts.map((p, i) => `<option value="${i}">${p[0]}</option>`).join("")}</select>
-<select data-k="course"></select><select data-k="hole"></select>
+<select data-k="part" aria-label="Part of the game">${parts.map((p, i) => `<option value="${i}">${p[0]}</option>`).join("")}</select>
+<select data-k="course" aria-label="Course"></select><select data-k="hole" aria-label="Hole"></select>
 <label data-k="oldl" title="The older object layer Kirby Bowl keeps for this hole"><input data-k="old" type="checkbox" checked> Old enemies</label>
 </div>
 <div data-k="wrap" style="position:relative;overflow:auto;max-height:80vh;max-width:100%;border:1px solid var(--line);border-radius:6px">
 <canvas data-k="cv" style="display:block;max-width:100%;height:auto"></canvas>
-<canvas data-k="gl" tabindex="0" role="img" aria-label="The hole in 3D. Arrow keys turn it, plus and minus zoom, 0 resets the view." style="display:none;width:100%;height:min(56vh,75vw,560px);touch-action:none;cursor:grab;background:var(--panel-2)"></canvas>
+<canvas data-k="gl" tabindex="0" role="img" aria-label="The hole in 3D. Arrow keys turn it, plus and minus zoom, 0 resets the view." aria-describedby="hv-where" style="display:none;width:100%;height:min(56vh,75vw,560px);touch-action:none;cursor:grab;background:var(--panel-2)"></canvas>
 <canvas data-k="over" style="display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
 <div data-k="tip" style="position:absolute;display:none;pointer-events:none;padding:4px 7px;border-radius:5px;font:12px var(--mono, monospace);white-space:pre;background:var(--panel);color:var(--ink);border:1px solid var(--line)"></div></div>
 <div data-k="tour" style="display:none;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;max-width:100%"><b>Fly to</b> <button data-k="t0">All</button>${[1, 2, 3, 4, 5, 6, 7, 8].map(n => `<button data-k="t${n}" aria-label="Hole ${n}">${n}</button>`).join("")} <button data-k="open">Open this hole</button></div>
-<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px"><span data-k="acts" style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn" data-k="go" style="min-width:7em">Shoot</button><button type="button" data-k="start" style="display:none" title="All eight holes of this course, stroke by stroke, with your own shots">Play this course</button></span><button type="button" data-k="toprint" style="display:none"></button></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px"><span data-k="acts" style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="btn" data-k="start" style="display:none" title="All eight holes of this course, stroke by stroke, with your own shots">Play this course</button><button type="button" class="btn" data-k="go" style="min-width:7em">Shoot</button></span><button type="button" data-k="toprint" style="display:none"></button></div>
+<p data-k="rule" style="display:none;margin:8px 0 0"></p>
 <div data-k="plays">
 <div data-k="shot" style="display:none;flex-direction:column;gap:10px;margin-top:10px;max-width:100%">
-<div style="display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center"><label style="flex:1 1 15em;display:flex;gap:8px;align-items:center">Aim <input data-k="aim" type="range" min="0" max="359" value="0" style="flex:1;min-width:0"> <span data-k="aimv" style="min-width:2.6em"></span></label>
-<label style="flex:1 1 15em;display:flex;gap:8px;align-items:center">Power <input data-k="pow" type="range" min="1" max="63" value="30" style="flex:1;min-width:0"> <span data-k="powv" style="min-width:2.6em"></span></label>
-<label title="Hit it into the air instead of along the ground"><input data-k="fly" type="checkbox"> Fly</label></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center"><div style="min-width:0;flex:1 1 15em;display:flex;gap:8px;align-items:center">Aim ${nudge("aim", -1, "Aim one degree less", "&minus;")}<input data-k="aim" type="range" min="0" max="359" value="0" aria-label="Aim" style="flex:1;min-width:0">${nudge("aim", 1, "Aim one degree more", "+")} <span data-k="aimv" style="min-width:2.6em"></span></div>
+<div style="min-width:0;flex:1 1 15em;display:flex;gap:8px;align-items:center">Power ${nudge("pow", -1, "One step less power", "&minus;")}<input data-k="pow" type="range" min="1" max="63" value="30" aria-label="Power" style="flex:1;min-width:0">${nudge("pow", 1, "One step more power", "+")} <span data-k="powv" style="min-width:2.6em"></span></div>
+<label class="tick"><input data-k="fly" type="checkbox"> Fly (into the air)</label></div>
 <div data-k="res" aria-live="polite"></div>
 <div data-k="rnd" style="display:none;flex-wrap:wrap;gap:6px 12px;align-items:center;max-width:100%"><b data-k="rs" aria-live="polite" style="flex:1 1 16em;min-width:0"></b>
 <label data-k="rgl" title="The same stroke of the best round we found, abilities used, as a pale ball"><input data-k="rg" type="checkbox" checked> Best round's ball</label>
-<button type="button" class="btn" data-k="rn">Next hole</button><button type="button" data-k="rq">End the round</button></div>
+<button type="button" class="btn" data-k="rn">Next hole</button><button type="button" data-k="rq">End the round</button><button type="button" data-k="pr" title="Single shots from the tee, as often as you like, and the best shots to watch">Practice shots</button></div>
 <div data-k="play" style="display:none;flex-wrap:wrap;gap:6px 12px;align-items:center;max-width:100%">
 <button data-k="pp" style="min-width:5em">Pause</button><input data-k="bar" type="range" min="0" max="1" step="1" value="0" aria-label="Place in the shot" style="flex:1 1 10em;min-width:0">
 <label>Speed <select data-k="rate"><option value="0.1">1/10</option><option value="0.25">1/4</option><option value="0.5">1/2</option><option value="1" selected>1x</option><option value="2">2x</option><option value="4">4x</option></select></label>
-<label data-k="camlab"><input data-k="cam" type="checkbox"> Ball cam</label><button data-k="clip" title="Plays the shot once at the speed picked and saves it as a video">Save video</button><button data-k="clear">Clear</button><span data-k="time" style="font-variant-numeric:tabular-nums"></span></div>
+<label class="tick" data-k="camlab"><input data-k="cam" type="checkbox"> Ball cam</label><button data-k="clip" title="Plays the shot once at the speed picked and saves it as a video">Save video</button><button data-k="clear">Clear</button><span data-k="time" style="font-variant-numeric:tabular-nums"></span></div>
+<ol data-k="list" aria-live="polite" aria-label="The strokes"></ol>
 <div data-k="watch" style="display:none;flex-wrap:wrap;gap:8px;align-items:center"><b>Watch</b>
-<label data-k="acel" style="display:none" title="Shots that go in with one stroke, found with the simulator">Hole in one <select data-k="ace"></select></label>
+<label data-k="acel" style="display:none;min-width:0;max-width:100%" title="Shots that go in with one stroke, found with the simulator">Hole in one <select data-k="ace" style="max-width:100%"></select></label>
 <button type="button" data-k="route" style="display:none" title="The fewest strokes the simulator search found for this hole, with no ability used"></button>
 <button type="button" data-k="gold" style="display:none" title="This hole's part of a round that earns the course's gold medal, abilities used"></button>
 <button type="button" data-k="easy" style="display:none" title="The most forgiving strokes found: nearly always the same result with the aim and the power up to 4 off"></button>
-<button type="button" data-k="fast" style="display:none" title="The least time found from tee to cup, with no ability used"></button></div></div>
+<button type="button" data-k="fast" style="display:none" title="The least time found from tee to cup, with no ability used"></button>
+<small data-k="what" style="flex:1 1 100%;color:var(--muted)"></small></div></div>
 <details data-k="more" style="margin-top:8px"><summary data-k="mores">More</summary>
-<div data-k="spin" style="display:none;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:6px"><label>Side spin <input data-k="side" type="range" min="0" max="12" value="6" style="width:7em"></label>
-<label title="Top and back spin: fly shots only, as in the game">Top spin <input data-k="top" type="range" min="0" max="12" value="6" style="width:7em"></label>
-<label>Cup <select data-k="cup"></select></label></div>
+<div data-k="spin" style="display:none;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:6px"><label>Side spin <input data-k="side" type="range" min="0" max="12" value="6" style="width:7em"> <span data-k="sidev" style="display:inline-block;min-width:3.5em"></span></label>
+<label title="Top and back spin: fly shots only, as in the game">Top spin <input data-k="top" type="range" min="0" max="12" value="6" style="width:7em"> <span data-k="topv" style="display:inline-block;min-width:3.5em"></span></label>
+<label>Cup <select data-k="cup"></select></label>
+<small style="flex:1 1 100%;color:var(--muted)">Spin goes six steps either way, as on the game's panel. Top and back spin work on fly shots only. Aim 0° points to the lower right in the game's view, 90° to the upper right, 180° to the upper left.</small></div>
 <div style="display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:8px"><span><button data-k="l" title="Turn the view left" aria-label="Turn the view left">&#x27F2;</button> <button data-k="r" title="Turn the view right" aria-label="Turn the view right">&#x27F3;</button></span>
 <label>Zoom <input data-k="zoom" type="range" min="0.25" max="2" step="0.25" value="1"></label>
 <span data-k="d3" style="display:none"><label>Height <select data-k="hz" title="The game draws its hills flatter than its ball physics treats them"><option value="look">as the game draws it</option><option value="phys">as the ball feels it</option></select></label>
-<label><input data-k="names" type="checkbox" checked> Names</label> <button data-k="home">Reset view</button>
-<label title="Flat colours, no sun or sky: easier on a slow phone"><input data-k="simple" type="checkbox"> Simple graphics</label></span>
-<label data-k="flatl" style="display:none"><input data-k="flat" type="checkbox"> Flat view</label></div>
+<label class="tick"><input data-k="names" type="checkbox" checked> Names</label> <button data-k="home">Reset view</button>
+<label class="tick" title="Flat colours, no sun or sky: easier on a slow phone"><input data-k="simple" type="checkbox"> Simple graphics</label></span>
+<label class="tick" data-k="flatl" style="display:none"><input data-k="flat" type="checkbox"> Flat view</label></div>
 <div data-k="info" style="margin-top:8px;font-size:13px;color:var(--muted)"></div></details>
+<details style="margin-top:8px"><summary>Where everything is, in words</summary><p data-k="where" id="hv-where" style="margin:6px 0 0"></p></details>
 <details style="margin-top:8px"><summary>Colours and controls</summary>
 <div data-k="legend" style="max-width:100%;display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:13px;color:var(--muted)"></div></details>
 <details data-k="aces" style="display:none;margin-top:8px"><summary></summary><div data-k="acelist" style="display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-top:6px"></div></details>
@@ -265,7 +274,7 @@ function mount(box, rom, version, opts = {}) {
 <fieldset class="seg"><legend>Your printer</legend><select data-k="pbed" aria-label="Your printer">${BEDS.map(([brand, list]) => `<optgroup label="${brand}">${list.map(([n, w, d = w]) => `<option value="${n}" data-bed="${w},${d}">${n}</option>`).join("")}</optgroup>`).join("")}<option value="own">Not listed: type its size</option></select>
 <span data-k="pownl"><input data-k="pbw" type="number" min="80" max="1000" value="200" aria-label="Bed width in mm" style="width:4.5em"> × <input data-k="pbd" type="number" min="80" max="1000" value="200" aria-label="Bed depth in mm" style="width:4.5em"> mm</span></fieldset></div>
 <div data-k="pmine"><select data-k="pby" aria-label="What the size is"><option value="mm">Longest side</option><option value="cell">One square</option></select> <input data-k="mm" type="number" min="40" max="1200" step="any" value="150" aria-label="Size in millimetres" style="width:5em"> mm</div>
-<div><b data-k="stlres" aria-live="polite"></b><div data-k="pnote" style="font-size:13px;color:var(--muted)"></div><div data-k="pest" class="est"></div><div data-k="pwarn" style="color:var(--star)"></div></div>
+<div><b data-k="stlres" aria-live="polite"></b><div data-k="pnote" style="font-size:13px;color:var(--muted)"></div><div data-k="pest" class="est"></div><div data-k="pwarn" style="color:var(--star)"></div><p data-k="pclip" style="margin:8px 0 0"></p></div>
 <div style="display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center"><button class="btn big" data-k="stl" style="margin:0"><i class="fa-solid fa-download" aria-hidden="true"></i>Download</button>
 </div>
 <p data-k="psaved" aria-live="polite" style="margin:0"></p>
@@ -277,11 +286,11 @@ function mount(box, rom, version, opts = {}) {
 <label data-k="marksl"><input data-k="marks" type="checkbox" checked> Tee, trees, enemies</label>
 <label data-k="pdetl"><input data-k="pdet" type="checkbox" checked> Arrows, rails, spikes</label>
 <label data-k="pchkl" title="Every other square 0.4 mm higher, so the checks show in one colour"><input data-k="pchk" type="checkbox" checked> Raised checks</label>
-<label data-k="pfitl" title="The gap round the light sheets, the dark squares and the pits. The test piece shows which one suits your printer: one dot for 0.1 up to four dots for 0.4">Gap <input data-k="pfit" type="number" min="0.05" max="0.5" step="0.05" value="0.2" style="width:4em"> mm <a href="docs/print/press_test.stl" download>Test piece</a></label>
+<label data-k="pfitl" title="The gap round the light sheets, the dark squares and the pits. The test piece shows which one suits your printer: one dot for 0.1 up to four dots for 0.4">Gap <input data-k="pfit" type="number" min="0.05" max="0.5" step="0.05" value="0.2" style="width:4em"> mm <a href="docs/print/press_test.stl" download>Test piece</a> <small>one dot is 0.1, four dots 0.4</small></label>
 <a data-k="pcup" href="docs/print/cup_test.stl" download title="The cups for a 10, 16 and 25 mm ball: print it first to see how yours drops in">Cup test piece</a>
 <label data-k="pshotl" title="Dots on the ground wherever the ball rolled"><input data-k="pshot" type="checkbox"> Your last shot</label>
 <span data-k="psignl"><label><input data-k="psign" type="checkbox"> Nameplate</label> <input data-k="ptext" type="text" maxlength="24" aria-label="Text on the nameplate" style="width:15em;font:inherit;letter-spacing:0;padding:4px 8px"></span>
-<span><label title="A print too big for your printer is cut into pieces, a course between its holes. Clips pushed in from below hold them together, without glue. Off: plain cuts, to glue"><input data-k="psnap" type="checkbox" checked> Clips between pieces</label> <label data-k="pgripl" style="margin:0 6px 0 8px" title="How hard the clips' springy arms press. The test piece shows which grip suits your printer: its clips have one dot for 0.1 up to five dots for 0.5">grip <input data-k="pgrip" type="number" min="0" max="0.5" step="0.1" value="0.4" style="width:4em"> mm</label> <a data-k="ptest" href="docs/print/snap_test.stl" download>Test piece</a></span>
+<span><label title="A print too big for your printer is cut into pieces, a course between its holes. Clips pushed in from below hold them together, without glue. Off: plain cuts, to glue"><input data-k="psnap" type="checkbox" checked> Clips between pieces</label> <label data-k="pgripl" style="margin:0 6px 0 8px" title="How hard the clips' springy arms press. The test piece shows which grip suits your printer: its clips have one dot for 0.1 up to five dots for 0.5">grip <input data-k="pgrip" type="number" min="0" max="0.5" step="0.1" value="0.4" style="width:4em"> mm</label> <a data-k="ptest" href="docs/print/snap_test.stl" download>Test piece</a> <small data-k="pgrips">one dot is 0.1, five dots 0.5</small></span>
 <button data-k="set" style="display:none" title="All at the same scale, each a file of its own, without clips">Download the holes one by one</button><button data-k="preset">Reset options</button></div></details></div></div>`;
   const $ = k => box.querySelector(`[data-k="${k}"]`), cv = $("cv"), ctx = cv.getContext("2d");
   let rot = 0, hole = null, idx = 0, oidx = 0, hits = [], path = null, hitAt = new Map(), opens = null, shown = 0, last = null;
@@ -295,7 +304,11 @@ function mount(box, rom, version, opts = {}) {
   let flat = !v3, built = null, playing = false, lastT = 0, rec = null, near = 0, glide = 0;
   let printing = false, looked = false, was = 0, mix = null, picks = [], mine = null, hold = () => {};    // print mode: the options and the print itself instead of the shots; looked: how to show it was picked by hand; was: the last single hole, to come back to from a whole course; mix: the holes of the course being built, null when none is; picks: the last one built
   const leave = () => { if (printing && !opts.print) { if (mix) { mix = null; load(); } printing = false; mode(); } };
-  let GAME = null;                   // the round being played: { c: course, h: hole 0-7, n: strokes here, sim, gone, open, over, done: scores, ghost }
+  let play1 = () => {};              // a route from the tee
+  let tell = null;                   // says how the shot on show ended, once it has
+  const WAIT = 131;                  // frames, the soonest the next stroke can start (tools/route_kinds.mjs)
+  const rounds = opts.own == null && !opts.print; let practice = false;   // the Play page opens in a round; practice: single shots from the tee instead, until Play is pressed again
+  let GAME = null;                   // the round being played: { c: course, h: hole 0-7, n: strokes here, log: those strokes, sim, gone, open, over, done: scores, from: the hole it began on, ghost }
 
   function pickers() {
     mix = null;
@@ -315,12 +328,14 @@ function mount(box, rom, version, opts = {}) {
     oidx = item && item[2] && $("old").checked ? item[2] : idx;
     try { hole = all ? loadCourse(rom, base, mix || idx) : loadHole(rom, base, idx, oidx); if (all) hole.name = mix ? "Your course" : courseName(idx); } catch (e) { hole = null; $("more").open = true; $("info").textContent = "Can't read this hole: " + e.message; }
     if (hole) hole.pal = look(idx);
-    path = null; last = null; stop(); $("res").textContent = ""; cupList(); if (near) $("zoom").value = 1; mode(); draw();   // the zoom of a flight to one hole of a course ends with it
+    path = null; last = null; tell = null; stop(); $("res").textContent = ""; strokes([]); cupList(); if (near) $("zoom").value = 1; mode(); draw(); if (rounds && !practice && !GAME) begin();   // the zoom of a flight to one hole of a course ends with it
   }
+  const teed = () => !!hole && (opts.own != null || hole.O.includes(0x0C));   // the room of the last fight has none
   function mode() {                  // a whole course has the fly-to buttons and its own print, a single hole the shot row
     const all = !!(hole && hole.parts); near = 0; cancelAnimationFrame(glide);
-    $("tour").style.display = all && v3 && !flat && !printing ? "flex" : "none"; if (SIM) $("shot").style.display = $("spin").style.display = all ? "none" : "flex";
-    $("acts").style.display = all || !SIM || printing ? "none" : "flex"; $("plays").style.display = printing ? "none" : ""; $("print").style.display = printing ? "" : "none"; $("toprint").style.display = D3 && !(mix && opts.print) ? "" : "none";
+    $("tour").style.display = all && v3 && !flat && !printing ? "flex" : "none"; if (SIM) $("shot").style.display = $("spin").style.display = all || !teed() ? "none" : "flex"; box.classList.toggle("printing", printing); $("gl").setAttribute("aria-label", $("gl").getAttribute("aria-label").replace(/^.*? in 3D/, `${opts.own != null ? "Your hole" : titleOf(idx, all)} in 3D`));
+    $("acts").style.display = all || !SIM || printing || !teed() ? "none" : "flex"; $("rule").style.display = all || !SIM || printing ? "none" : ""; $("rule").textContent = teed() ? "Hit the enemies. The last one left turns into the cup: roll into it." : "The room of the last fight, to look at only. The fight can't be played here."; where();
+    $("plays").style.display = printing ? "none" : ""; $("print").style.display = printing ? "" : "none"; $("toprint").style.display = D3 && opts.own == null && !(mix && opts.print) ? "" : "none";
     $("toprint").innerHTML = printing ? `<i class="fa-solid fa-flag" aria-hidden="true"></i> ${mix ? "Back to playing" : `Play this ${all ? "course" : "hole"}`}` : `<i class="fa-solid fa-cube" aria-hidden="true"></i> 3D print this ${all ? "course" : "hole"}`;
     $("set").style.display = all ? "" : "none";
     for (let n = 0; n < 9; n++) $("t" + n).setAttribute("aria-pressed", n === 0); $("open").style.display = "none";
@@ -343,6 +358,9 @@ function mount(box, rom, version, opts = {}) {
   const val = k => { const q = box.querySelectorAll(`[name="hv-${k}"]`); return q.length ? [...q].find(e => e.checked).value : $(k).type === "checkbox" ? $(k).checked : $(k).value; };
   const setVal = (k, v) => { const q = [...box.querySelectorAll(`[name="hv-${k}"]`)]; if (q.length) (q.find(e => e.value === v) || q[0]).checked = true; else if ($(k).type === "checkbox") $(k).checked = v; else { const was = $(k).value; $(k).value = v; if (!$(k).value) $(k).value = was; } };
   const longest = h => Math.max(...cellsOf(h));
+  const bedIn = (w, d, [W, D]) => w <= W - 6 && d <= D - 6;
+  // the bed, turned a quarter if the print only fits that way
+  const bedFor = p => { const [W, D] = bedOf(), all = b => p.pieces.every(q => bedIn(q.size[0], q.size[1], b)); return !all([W, D]) && all([D, W]) ? [D, W] : [W, D]; };
   const bedOf = () => $("pbed").value === "own" ? ["pbw", "pbd"].map(k => Math.min(1000, Math.max(80, +$(k).value || 200))) : $("pbed").selectedOptions[0].dataset.bed.split(",").map(Number);
   // Small, medium and large: a hole by its longest side, but no square under 5 mm, where the markers get too fine; a course by its squares, 6 mm the least with room for clips
   const rimOf = () => (KINDS[kind()].o || {}).rim;
@@ -351,8 +369,9 @@ function mount(box, rom, version, opts = {}) {
   const plain = z => hole.parts ? { cell: { s: 6, m: 8, l: 11 }[z] } : { mm: Math.max({ s: 100, m: 150, l: 220 }[z], 5 * longest(hole)) };
   function options(fix) {          // fix: put a size out of range right in its box too, but never while it is being typed
     const by = $("pby").value, [lo, hi] = by === "cell" ? [2, 50] : [30, 1200]; $("mm").min = lo; $("mm").max = hi; const num = (k, lo, hi, or) => { const v = Math.min(hi, Math.max(lo, +$(k).value || or)); if (fix && +$(k).value !== v) $(k).value = v; return v; };
-    const what = kind(), q = KINDS[what], own = val("psize") === "own", size = own ? { [by]: num("mm", lo, hi, by === "cell" ? 8 : 150) } : sized(val("psize")), bed = Math.min(...bedOf()) - 6, colours = +val("pcol");   // 3 mm of the bed left free all round. ponytail: a long bed counts as its short side; cut by width and depth if that wastes too much
-    const over = rimOf() ? 2 * rimOf().t : 0, side = size.mm ? size.mm : size.cell * longest(hole) + over, whole = !["key", "magnet"].includes(what);
+    const what = kind(), q = KINDS[what], own = val("psize") === "own", size = own ? { [by]: num("mm", lo, hi, by === "cell" ? 8 : 150) } : sized(val("psize")), colours = +val("pcol");   // 3 mm of the bed left free all round
+    const over = rimOf() ? 2 * rimOf().t : 0, side = size.mm ? size.mm : size.cell * longest(hole) + over, short = q.o && q.o.flat ? side : (side - over) * Math.min(...cellsOf(hole)) / longest(hole) + over, pad = $("psign").checked ? 10 : 0, whole1 = bedIn(side + pad, short + pad, [Math.max(...bedOf()), Math.min(...bedOf())]), bed = (whole1 ? Math.max(...bedOf()) : Math.min(...bedOf())) - 6,   // ponytail: once it has to be cut, a long bed counts as its short side
+      whole = !["key", "magnet"].includes(what);
     return { ...size, base: num("pbase", 0.8, 20, 3), hz: { ...D3.HZ, low: D3.HZ.look / 2 }[$("phz").value], plate: $("pplate").checked, marks: $("marks").checked, details: $("pdet").checked, checks: !colours && $("pchk").checked,
       path: $("pshot").checked && path || null, text: $("psign").checked ? $("ptext").value.trim() || $("ptext").placeholder : "", bed, snap: $("psnap").checked && whole && side > bed, grip: num("pgrip", 0, 0.5, 0), colours, ...(q.o ? { plate: true, path: null, text: "", ...q.o } : {}), ...(what === "marble" ? { checks: false, rim: { t: 6, h: Math.max(6, 0.64 * (size.cell || (size.mm - over) / longest(hole))) } } : what === "press" ? { press: num("pfit", 0.05, 0.5, 0.2), colours: 0, checks: false } : {}) };
   }
@@ -368,19 +387,21 @@ function mount(box, rom, version, opts = {}) {
   function printed() {
     if (!hole) return null;
     const all = !!hole.parts, col = +val("pcol"), show = (k, on) => { $(k).style.display = on ? "" : "none"; }, cm = v => (v / 10).toFixed(1), inch = v => (v / 25.4).toFixed(1);
-    $("ptext").placeholder = titleOf(idx, all); show("pfilel", col); show("pchkl", !col); show("pshotl", path); show("pgripl", $("psnap").checked); show("ptest", $("psnap").checked); show("pownl", $("pbed").value === "own"); show("pmine", val("psize") === "own");
-    const what = kind(), q = KINDS[what], bare = !!(q.o && q.o.marks === false), press = what === "press"; show("pwhatf", all || parts[$("part").value][3] === 8); setVal("pwhat", mix ? "mix" : all ? "all" : "one"); show("pmix", mix); show("pkindf", !all); show("pcolf", !press); show("pfitl", press); show("pcup", what === "marble");
+    $("ptext").placeholder = titleOf(idx, all); show("pfilel", col); show("pchkl", !col); show("pshotl", path); show("pgripl", $("psnap").checked); show("ptest", $("psnap").checked); show("pgrips", $("psnap").checked); show("pownl", $("pbed").value === "own"); show("pmine", val("psize") === "own");
+    const what = kind(), q = KINDS[what], bare = !!(q.o && q.o.marks === false), press = what === "press"; show("pwhatf", opts.own == null && (all || parts[$("part").value][3] === 8)); setVal("pwhat", mix ? "mix" : all ? "all" : "one"); show("pmix", mix); show("pkindf", !all); show("pcolf", !press); show("pfitl", press); show("pcup", what === "marble");
     show("pbasel", !(q.o && q.o.base)); show("marksl", !bare); show("pdetl", !bare); show("psignl", what === "hole"); if (what === "marble" || press) show("pchkl", false); if (press) show("pfilel", false); if (what !== "hole") show("pshotl", false); $("pplate").parentElement.style.display = what === "hole" ? "" : "none"; tiles();
     for (const [z, name] of [["s", "Small"], ["m", "Medium"], ["l", "Large"]]) { const q = sized(z); $("sz" + z).textContent = KINDS[what].say ? KINDS[what].say["sml".indexOf(z)] : `${name}, ${(v => v < 10 ? +v.toFixed(1) : Math.round(v))((q.mm || q.cell * longest(hole)) / 10)} cm`; }
     const o = options(), key = JSON.stringify({ ...o, path: 0 }); if (print && print.hole === hole && print.path === o.path && print.key === key) return print.made;
-    print = { hole, path: o.path, key, made: null }; $("psaved").textContent = $("pwarn").textContent = $("pnote").textContent = $("pest").textContent = "";
-    try { const p = print.made = D3.print(hole, o), own = p.pieces.filter(q => !q.side), n = own.length, span = c => Math.max(...own.map(q => q.at[c] * p.k + q.size[c])) - Math.min(...own.map(q => q.at[c] * p.k)), size = [span(0), span(1), Math.max(...own.map(q => q.size[2]))], cols = new Set(p.pieces.flatMap(q => q.parts.map(r => r.col))).size, plates = D3.plates(p, bedOf()).beds.length;
+    print = { hole, path: o.path, key, made: null }; $("psaved").textContent = $("pwarn").textContent = $("pnote").textContent = $("pest").textContent = $("pclip").textContent = "";
+    try { const p = print.made = D3.print(hole, o), own = p.pieces.filter(q => !q.side), n = own.length, span = c => Math.max(...own.map(q => q.at[c] * p.k + q.size[c])) - Math.min(...own.map(q => q.at[c] * p.k)), size = [span(0), span(1), Math.max(...own.map(q => q.size[2]))], cols = new Set(p.pieces.flatMap(q => q.parts.map(r => r.col))).size, bed2 = bedFor(p), lay = D3.plates(p, bed2), plates = lay.beds.length, tall = Math.max(...own.map(q => q.size[2]));
       $("stlres").textContent = `${size.map(cm).join(" × ")} cm (${size.map(inch).join(" × ")} in), ` + (n > 1 ? `in ${n} pieces${p.keys ? ` with ${p.keys} clips` : " to glue together"}` : "in one piece");
       $("pnote").textContent = `${plates > 1 ? `About ${plates} plates on your printer` : "Fits on one plate"} · a square is ${p.k.toFixed(1)} mm · ${p.cm3.toFixed(0)} cm³ if solid` + (o.colours || press ? ` · ${cols} colours` : "");
-      const e = D3.estimate(hole, o, plates), hrs = e.min / 60, big = hrs < 1 ? `${Math.max(5, Math.round(e.min / 5) * 5)} minutes` : `${(Math.round(hrs * 2) / 2).toString().replace(".5", "½").replace(/^0½/, "½")} hour${hrs >= 1.25 ? "s" : ""}`, box3 = (a, b) => `<div><b>${a}</b><span>${b}</span></div>`;
-      $("pest").innerHTML = box3(`${Math.max(1, Math.round(e.g))} g`, `of filament, ${Math.max(1, Math.round(e.g / 3.03))} m`) + box3(big, o.colours ? "on a fast printer, plus the colour changes" : "on a fast printer, slower ones take longer") + box3(`about $${(e.g * 0.02).toFixed(2)}`, "at $20 a kilo");
-      $("pwarn").textContent = [what === "marble" && `Takes a ball up to ${Math.round(p.k * 0.73)} mm. Turn it over to get the ball back.`, press && (p.sheets ? "Print the base in the dark colour, the sheets in the light one, the trees and enemies in a third." : "This hole has no level ground for light sheets: pick a flatter one."), press && p.k < 10 && "At this size the parts are too fine to press together: make it larger.", !press && what !== "hole" && p.k < 2.4 && "This hole has too many squares for this size: they come out too fine to see. Pick a smaller hole or a larger size.", p.bare === "magnet" && `This hole is too narrow for the magnet's slot at this size${n > 1 ? "" : `: it needs a longest side of ${Math.ceil(14 * longest(hole) / Math.min(...cellsOf(hole)) / 10)} cm`}. Glue the magnet on its back instead, or pick a wider hole.`, p.bare === "eye" && "A print cut into pieces has no eye for the ring: make it smaller.", p.loose && "At this size some pieces have no room for clips and need glue: a larger size helps.", !press && p.k < 5 && (o.marks || o.details) && "At this size the markers are too fine for a 0.4 mm nozzle: make it larger, or leave them out under More options.",
+      const e = D3.estimate(hole, o, plates, lay.beds.map((_, b) => p.pieces.filter((_, i) => lay.on[i] === b))), hrs = e.min / 60, big = hrs < 1 ? `${Math.max(5, Math.round(e.min / 5) * 5)} minutes` : `${(Math.round(hrs * 2) / 2).toString().replace(".5", "½").replace(/^0½/, "½")} hour${hrs >= 1.25 ? "s" : ""}`, box3 = (a, b) => `<div><b>${a}</b><span>${b}</span></div>`;
+      $("pest").innerHTML = box3(`${Math.max(1, Math.round(e.g))} g`, `of filament, ${Math.max(1, Math.round(e.g / 3.03))} m${e.changes ? `, ${Math.round(e.waste)} g of it thrown away` : ""}`) + box3(big, e.changes ? `on a fast printer with one nozzle, ${e.changes} colour changes included` : "on a fast printer, slower ones take longer") + box3(`about $${(e.g * 0.02).toFixed(2)}`, "at $20 a kilo");
+      $("pwarn").textContent = [what === "marble" && `Takes a ball up to ${Math.round(p.k * 0.73)} mm. Turn it over to get the ball back.`, tall > Math.min(...bedOf()) && `It is ${cm(tall)} cm tall: check that your printer reaches that high.`, o.colours && p.pieces.some(q => !bedIn(q.size[0] + 39, q.size[1], bed2) && !bedIn(q.size[0], q.size[1] + 39, bed2)) && "In colours a slicer sets a waste tower of about 4 cm beside the print, and there is no room for it on this bed: pick a smaller size, or one colour.", press && (p.sheets ? "Print the base in the dark colour, the sheets in the light one, the trees and enemies in a third." : "This hole has no level ground for light sheets: pick a flatter one."), press && p.k < 10 && "At this size the parts are too fine to press together: make it larger.", !press && what !== "hole" && p.k < 2.4 && "This hole has too many squares for this size: they come out too fine to see. Pick a smaller hole or a larger size.", p.bare === "magnet" && `This hole is too narrow for the magnet's slot at this size${n > 1 ? "" : `: it needs a longest side of ${Math.ceil(14 * longest(hole) / Math.min(...cellsOf(hole)) / 10)} cm`}. Glue the magnet on its back instead, or pick a wider hole.`, p.bare === "eye" && "A print cut into pieces has no eye for the ring: make it smaller.", p.loose && "At this size some pieces have no room for clips and need glue: a larger size helps.", !press && p.k < 5 && (o.marks || o.details) && "At this size the markers are too fine for a 0.4 mm nozzle: make it larger, or leave them out under More options.",
         o.text && D3.lettersOf(o.text) !== o.text.trim().toUpperCase() && "The nameplate can only have A to Z, digits, spaces and - . ! '"].filter(Boolean).join(" ");
+      const dots = Math.round(o.grip * 10); $("pclip").innerHTML = press ? `Print the <a href="docs/print/press_test.stl" download>test piece</a> first: the gap with one dot is 0.1 mm, with four dots 0.4. It is ${o.press} here; change it under More options.`
+        : p.keys ? `Print the <a href="docs/print/snap_test.stl" download>clip test piece</a> first, it is small and quick. ${dots ? `The clip with ${dots} dot${dots > 1 ? "s" : ""} is the grip set here, ${o.grip} mm.` : "Its clips have one dot for a grip of 0.1 mm up to five for 0.5."} Too loose: take one with more dots. Won't go in: fewer. Set the one that fits under More options.` : "";
       if (!looked) setVal("pview", n > 1 ? "done" : "bed"); }
     catch (e) { $("stlres").textContent = "Can't make this one: " + e.message; }
     return print.made;
@@ -388,29 +409,30 @@ function mount(box, rom, version, opts = {}) {
 
   function draw() {
     if (!box.contains(cv)) return;   // the box was emptied or remounted
-    if (GAME && GAME.tell && !playing && shown >= path.length) GAME.tell();
-    $("go").textContent = GAME && GAME.tell ? "Skip" : "Shoot"; $("go").disabled = !!(GAME && GAME.over && !GAME.tell); $("rn").disabled = !(GAME && GAME.over && !GAME.tell);
+    if (GAME && GAME.tell && !playing && shown >= path.length) GAME.tell(); else if (tell && !playing && path && shown >= path.length) { const t = tell; tell = null; t(); }
+    const tries = !GAME && $("start").style.display !== "none"; $("go").textContent = GAME && GAME.tell ? "Skip" : GAME || !tries ? "Shoot" : "Try a shot"; $("go").classList.toggle("btn", !tries); $("go").disabled = !!(GAME && GAME.over && !GAME.tell); $("rn").disabled = !(GAME && GAME.over && !GAME.tell);   // the round is the real game, so its button stands out
     const own = $("spin").style.display !== "none" && (+$("side").value !== 6 || +$("top").value !== 6 ? "spin is on" : "") + ($("cup").value ? `${+$("side").value !== 6 || +$("top").value !== 6 ? ", " : ""}cup picked` : "");
     $("mores").textContent = $("spin").style.display === "none" ? "More: the view" : `More: spin, cup and the view${own ? ` (${own})` : ""}`;
     if (hole && hole.parts) $("info").textContent = `${hole.name}: ${mix ? `${mix.length} hole${mix.length > 1 ? "s" : ""}` : "all eight holes"}`;
-    else if (hole) $("info").textContent = `${hole.name} · index ${idx}${oidx !== idx ? ` · objects of index ${oidx}` : ""} · ${hole.w}×${hole.d}`;
+    else if (hole) $("info").textContent = `${hole.name}${opts.own != null ? "" : ` · index ${idx}`}${oidx !== idx ? ` · objects of index ${oidx}` : ""} · ${hole.w}×${hole.d}`;
     for (const [k, on] of [["cv", flat], ["gl", !flat], ["over", !flat]]) $(k).style.display = on ? "block" : "none";
     $("d3").style.display = flat ? "none" : ""; $("camlab").style.display = flat ? "none" : ""; $("clip").style.display = flat || !window.MediaRecorder || !$("gl").captureStream ? "none" : ""; $("clip").textContent = rec ? "Recording, press to cancel" : "Save video";
     $("play").style.display = path ? "flex" : "none"; $("clear").style.display = path && !GAME ? "" : "none";
     if (path) { $("bar").max = path.length; $("bar").value = shown; $("pp").textContent = playing ? "Pause" : shown >= path.length ? "Replay" : "Play"; $("time").textContent = `${(shown / FPS).toFixed(2)} s`; }
+    for (const b of $("list").querySelectorAll("button")) { const t = +b.dataset.at; b.parentNode[path && shown >= t && shown < +b.dataset.end ? "setAttribute" : "removeAttribute"]("aria-current", "step"); }
     const model = D3 && printing ? printed() : null;
     if (flat) drawFlat(); else draw3(model);
   }
   function draw3(model) {
-    if (model) { clearTimeout(box._hvWave); const bed = val("pview") === "bed" ? bedOf().join() : ""; if (!built || built[0] !== model || built[1] !== bed) v3.setPrint(hole, model, bed && bed.split(",").map(Number)); built = [model, bed, null, null];
+    if (model) { clearTimeout(box._hvWave); const bed = val("pview") === "bed" ? bedFor(model).join() : ""; if (!built || built[0] !== model || built[1] !== bed) v3.setPrint(hole, model, bed && bed.split(",").map(Number)); built = [model, bed, null, null];
       v3.cam.zoom = +$("zoom").value; return v3.render(null, false, false, null); }
     const hz = D3.HZ[$("hz").value], want = [hole, hz, path, hole];
     if (!built || built[0] !== hole || built[1] !== hz) { v3.setHole(hole || { w: 0, d: 0 }, hz, built && built[3] === hole); v3.setPath(path, ZK, last ? last.aim : 0, hitAt, opens); }
     else if (built[2] !== path) v3.setPath(path, ZK, last ? last.aim : 0, hitAt, opens);
-    built = want; v3.cam.zoom = +$("zoom").value; v3.render(path ? Math.max(0, shown - 1) : null, $("cam").checked, $("names").checked, rec && (css("--panel-2") || "#222222"), performance.now() / 1000);
-    const dpr = $("over").width / $("over").clientWidth || 1, on = p => { const q = v3.project(p); return q && [q[0] * dpr, q[1] * dpr]; }, c = $("over").getContext("2d"), line = !$("cam").checked && aimLine();
-    if (line) arrow(c, line.map(([x, y, z]) => on([x, y, z * hz + 0.05])), dpr);
-    const g = GAME && path && $("rg").checked && GAME.ghost[GAME.n - 1], s = g && g[Math.min(g.length - 1, Math.max(0, Math.floor(shown) - 1))];   // the best round's ball on the same stroke
+    const c = $("over").getContext("2d"), px = () => $("over").width / $("over").clientWidth || 1, on = p => { const q = v3.project(p); return q && q.map(v => v * px()); };
+    const line = !$("cam").checked && aimLine(), under = line ? () => arrow(c, line.map(([x, y, z]) => on([x, y, z * hz + 0.05])), px()) : null;   // the aim arrow, below the names
+    built = want; v3.cam.zoom = +$("zoom").value; v3.render(path ? Math.max(0, shown - 1) : null, $("cam").checked, $("names").checked, rec && (css("--panel-2") || "#222222"), performance.now() / 1000, under);
+    const dpr = px(), g = GAME && path && $("rg").checked && GAME.ghost[GAME.n - 1], s = g && g[Math.min(g.length - 1, Math.max(0, Math.floor(shown) - 1))];   // the best round's ball on the same stroke
     if (s) { const p = [s.x, s.y, (s.z * ZK - 1) * hz + D3.BALL], a = on(p), b = on([p[0], p[1], p[2] + D3.BALL]);
       if (a && b) { c.beginPath(); c.arc(a[0], a[1], Math.max(4 * dpr, Math.hypot(a[0] - b[0], a[1] - b[1])), 0, 7); c.fillStyle = "rgba(160,225,255,.6)"; c.fill(); c.lineWidth = 1.5 * dpr; c.strokeStyle = "#1a4a70"; c.stroke(); } }
     clearTimeout(box._hvWave);       // water keeps moving, about 20 times a second, while it is on screen
@@ -464,6 +486,7 @@ function mount(box, rom, version, opts = {}) {
         poly(t.map(([a, b]) => M(a, b)), fill, fill);
       }
       // decals on the top
+      ctx.lineWidth = 3; ctx.strokeStyle = "#2ec040"; for (const [u0, v0, u1, v1] of edgeRails(hole, i)) { ctx.beginPath(); ctx.moveTo(...M(u0, v0)); ctx.lineTo(...M(u1, v1)); ctx.stroke(); }
       ctx.lineWidth = 1;
       for (const [pts, fill, line] of decalPolys(decal, code)) poly(pts.map(([a, b]) => M(a, b)), fill, line);
       if (decal === "rail") { const r = RAIL[code - 0x28]; ctx.lineWidth = 3; ctx.strokeStyle = "#2ec040";
@@ -477,11 +500,13 @@ function mount(box, rom, version, opts = {}) {
     // object markers last, so labels stay readable
     const big = Math.max(1, 0.8 / zoom);   // markers and labels stay readable when zoomed out
     ctx.font = `bold ${11 * big}px sans-serif`; ctx.textAlign = "center";
-    for (const [[sx, sy], , label, col] of objs) {
+    for (const [[sx, sy], , , col] of objs) {
       ctx.beginPath(); ctx.arc(sx, sy - 6 * big, 8 * big, 0, 7); ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = "#1a1020"; ctx.stroke();
-      if (label) { ctx.lineWidth = 3; ctx.strokeStyle = "#1a1020"; ctx.strokeText(label, sx, sy - 18 * big); ctx.fillStyle = "#fff"; ctx.fillText(label, sx, sy - 18 * big); }
     }
     const line = aimLine(); if (line) arrow(ctx, line.map(([x, y, z]) => P(x, y, z)), big);
+    ctx.lineWidth = 3; ctx.strokeStyle = "#1a1020"; ctx.fillStyle = "#fff";
+    const names = objs.filter(o => o[2]).map(([[x, y], , label]) => ({ x, y: y - 18 * big, label }));
+    for (const l of D3 ? D3.spread(names, 12 * big, l => ctx.measureText(l.label).width) : names) { ctx.strokeText(l.label, l.x, l.y); ctx.fillText(l.label, l.x, l.y); }
     if (path) {   // the ball's path: yellow in the air, white rolling, a dot where it is
       const pts = path.slice(0, Math.floor(shown)).map(s => [P(s.x, s.y, s.z * ZK - 1), s.air]);
       ctx.lineWidth = 2.5 * big; ctx.lineCap = "round";
@@ -509,10 +534,23 @@ function mount(box, rom, version, opts = {}) {
     return hit && [hit[1], hit[2]];
   }
 
-  const ACES = SIM && window.HoleAces || {}, ROUTES = SIM && window.HoleRoutes || {}, ROUND = SIM && version === "us" && window.GoldRoutes || {}, EASY = SIM && window.EasyRoutes || {}, FAST = SIM && window.FastRoutes || {};      // docs/js/aces.js, found by tools/find_aces.mjs and tools/fewest_shots.mjs; goldroutes.js by tools/gold_routes.mjs
+  const ACES = SIM && opts.own == null && window.HoleAces || {}, ROUTES = SIM && window.HoleRoutes || {}, ROUND = SIM && version === "us" && window.GoldRoutes || {}, EASY = SIM && window.EasyRoutes || {}, FAST = SIM && window.FastRoutes || {};      // docs/js/aces.js, found by tools/find_aces.mjs and tools/fewest_shots.mjs; goldroutes.js by tools/gold_routes.mjs
+  const LISTS = { route: ROUTES, gold: ROUND, easy: EASY, fast: FAST };   // the Watch buttons, and what &watch= in a link can be
   const GOLD = [14, 14, 17, 17, 18, 16, 14, 18, 13, 15, 17, 17, 15, 16, 16, 15];   // $81C735: a course total that earns gold
   const round = c => { let n = 0; for (let i = c * 8; i < c * 8 + 8; i++) n += ROUND[i] ? ROUND[i].s.length : 0; return n; };
-  const ABILITY = ["", "Stone", "Parasol", "Fireball", "Needle", "Tornado", "Wheel", "Freeze", "Hi-Jump", "Spark", "UFO"];
+  const ABILITY = ["", "Stone", "Parasol", "Fireball", "Needle", "Tornado", "Wheel", "Spark", "Hi-Jump", "Freeze", "UFO"];
+  // spin as the game's panel has it: steps from the middle. Left on the pad takes from the side spin ($81C14A), which bends the ball to its left; little top spin is the kind that rolls on
+  const steps = (v, less, more) => v === 6 ? "none" : `${Math.abs(v - 6)} ${v < 6 ? less : more}`, sideOf = v => steps(v, "left", "right"), topOf = v => steps(v, "top", "back");
+  const said = ([a, p, s, t, f, b, ab]) => `${f ? "fly, " : ""}aim ${a}°, power ${p}${s !== 6 ? `, side spin ${sideOf(s)}` : ""}${f && t !== 6 ? `, ${topOf(t)} spin` : ""}${ab ? `, B for ${ABILITY[ab]} after ${b} frames` : ""}`;
+  const took = n => `${(n / FPS).toFixed(2)} s (${n} frames)`;
+  // the strokes of what is on show: [text, first frame, last]; with more than one, each a button to its place in the playback. more: add to the ones there
+  function strokes(l, more) { const html = l.map(([t, from, to]) => `<li>${l.length > 1 ? `<button type="button" data-at="${from}" data-end="${to}">${t}</button>` : t}</li>`).join(""); if (more) $("list").insertAdjacentHTML("beforeend", html); else $("list").innerHTML = html; }
+  // where things are, in words: squares as the pointer names them, directions in the Aim slider's degrees
+  const ballAt = () => { const m = GAME && GAME.n && GAME.sim && GAME.sim.ram, w = a => m[a] | m[a + 1] << 8, t = hole.O.indexOf(0x0C); return m ? [w(0xD9F2) + w(0xD9F0) / 65536, w(0xD9F6) + w(0xD9F4) / 65536] : t < 0 ? null : [t % hole.w + 0.5, Math.floor(t / hole.w) + 0.5]; };
+  const squareOf = (x, y) => `${Math.floor(x)},${Math.floor(y)}`, foes = () => GAME && GAME.sim ? [...GAME.sim.foes] : [...hole.O].flatMap((c, i) => isObj(c) && /enemy|Cappy/.test(object(c)[0]) && !/empty/.test(object(c)[0]) ? [i] : []);
+  const goals = () => { const b = ballAt(), cup = GAME && GAME.open; return !b ? [] : (cup ? [cup[0]] : foes()).map(i => { const dx = i % hole.w + 0.5 - b[0], dy = Math.floor(i / hole.w) + 0.5 - b[1]; return { i, far: Math.hypot(dx, dy), what: cup ? "cup" : "enemy", say: `aim ${(Math.round(Math.atan2(dy, dx) * 180 / Math.PI) + 360) % 360}°, ${Math.hypot(dx, dy).toFixed(1)} squares away` }; }).sort((a, b) => a.far - b.far); };
+  const near1 = () => { const [g] = goals(); return `The ball is at ${squareOf(...ballAt())}${g ? `; the ${g.what === "cup" ? "cup" : "nearest enemy"}: ${g.say}` : ""}.`; };
+  function where() { const b = hole && !hole.parts && hole.O && ballAt(); $("where").parentNode.style.display = b ? "" : "none"; $("where").textContent = !b ? "" : `Squares are counted from 0,0 at the left corner: first towards the lower right, then towards the upper right. Aim 0° points to the lower right, 90° to the upper right. ${GAME && GAME.n ? "Ball" : "Tee"} at ${squareOf(...b)}. ` + goals().map(g => `${g.what === "cup" ? "Cup" : "Enemy"} at ${squareOf(g.i % hole.w, g.i / hole.w)}: ${g.say}.`).join(" "); }
   function unpack(g) {   // a gold round's ball path (see tools/gold_routes.mjs): every second pass, the ones between halfway
     const b = atob(g.p), at = [0, 0, 0], out = [], byte = i => b.charCodeAt(i) << 24 >> 24;
     for (let i = 0; i < b.length;) {
@@ -526,52 +564,70 @@ function mount(box, rom, version, opts = {}) {
     if (!SIM || !hole || hole.parts) return;
     const aces = oidx === idx && ACES[idx] || []; $("acel").style.display = aces.length ? "" : "none";
     const route = oidx === idx && ROUTES[idx]; $("route").style.display = route ? "" : "none"; if (route) $("route").textContent = `Fewest: ${route.length} shots`;
-    const g = oidx === idx && ROUND[idx]; $("gold").style.display = g ? "" : "none"; if (g) $("gold").textContent = `${round(idx >> 3) > GOLD[idx >> 3] ? "Best" : "Gold"} round: ${g.s.length} shot${g.s.length > 1 ? "s" : ""}`;
+    const g = oidx === idx && ROUND[idx]; $("gold").style.display = g ? "" : "none"; if (g) { const all = round(idx >> 3), c = idx >> 3, gold = all <= GOLD[c]; $("gold").textContent = `${gold ? "Gold" : "Best"} round: ${g.s.length} shot${g.s.length > 1 ? "s" : ""}`; $("gold").title = `This hole's part of ${gold ? "a round that earns the course's gold medal" : `the best round found for the course, a ${medal(c, all)} medal: ${all}, gold is at ${GOLD[c]}`}, abilities used`; }
     const easy = oidx === idx && EASY[idx], fast = oidx === idx && FAST[idx], shots = r => `${r.length} shot${r.length > 1 ? "s" : ""}`; $("easy").style.display = easy ? "" : "none"; $("fast").style.display = fast ? "" : "none";
     if (easy) $("easy").textContent = `Easy: ${shots(easy)}`; if (fast) $("fast").textContent = `Fastest: ${shots(fast)}`;
-    $("start").style.display = idx < 128 && !GAME ? "" : "none"; if (GAME) for (const k of ["acel", "route", "gold", "easy", "fast"]) $(k).style.display = "none";
-    $("watch").style.display = [...$("watch").children].some((e, i) => i && e.style.display !== "none") ? "flex" : "none";
+    $("start").style.display = !GAME && (idx < 128 || rounds && oidx === idx) ? "" : "none"; $("start").textContent = idx < 128 ? "Play this course" : "Play this hole"; if (GAME && (!rounds || GAME.n || GAME.done.length)) for (const k of ["acel", "route", "gold", "easy", "fast"]) $(k).style.display = "none";
+    $("watch").style.display = [...$("watch").children].some((e, i) => i && e !== $("what") && e.style.display !== "none") ? "flex" : "none";
+    $("what").textContent = [route && "Fewest: the fewest shots found.", g && `${$("gold").textContent.split(":")[0]}: ${$("gold").title[0].toLowerCase()}${$("gold").title.slice(1)}.`, easy && "Easy: still works when you are a little off.", fast && "Fastest: the least time from tee to cup, no ability."].filter(Boolean).join(" ");
     $("cup").parentElement.style.display = GAME ? "none" : "";
-    $("ace").innerHTML = `<option value="">${aces.length} found</option>` + aces.map((a, k) => `<option value="${k}">${a[4] ? "fly, " : ""}aim ${a[0]}°, power ${a[1]}${a[2] !== 6 || a[3] !== 6 ? ", spin" : ""}${a[7] ? "" : " (if nothing moving is in the way)"}</option>`).join("");
-    const cells = []; for (let i = 0; i < hole.w * hole.d; i++) if (isObj(hole.O[i]) && /enemy|Cappy/.test(object(hole.O[i])[0]) && !/empty/.test(object(hole.O[i])[0])) cells.push(i);
-    $("cup").innerHTML = `<option value="">on the last enemy left</option>` + cells.map(i => `<option value="${i}">there already: ${object(hole.O[i])[1] || "enemy"} at ${i % hole.w},${Math.floor(i / hole.w)}</option>`).join("");
+    $("ace").innerHTML = `<option value="">${aces.length} found</option>` + aces.map((a, k) => `<option value="${k}">${a[4] ? "fly, " : ""}aim ${a[0]}°, power ${a[1]}${a[2] !== 6 ? `, side spin ${sideOf(a[2])}` : ""}${a[4] && a[3] !== 6 ? `, ${topOf(a[3])} spin` : ""}${a[7] ? "" : " (if nothing moving is in the way)"}</option>`).join("");
+    $("cup").innerHTML = `<option value="">on the last enemy left</option>` + foes().map(i => `<option value="${i}">there already: ${object(hole.O[i])[1] || "enemy"} at ${i % hole.w},${Math.floor(i / hole.w)}</option>`).join("");
   }
   // ---------- a round of your own: all eight holes, each stroke from where the last one stopped ----------
   const COURSE = c => courseName(c * 8), sum = a => a.reduce((x, y) => x + y, 0), medal = (c, n) => ["gold", "silver", "bronze"][[0, 5, 12].findIndex(d => n <= GOLD[c] + d)];   // $81C735: silver 5, bronze 12 over gold
   const kept = () => { try { return JSON.parse(localStorage.getItem("kdc-hv-rounds")) || {}; } catch (e) { return {}; } };
-  function tee(h) {                  // on to hole h of the course
-    GAME = { ...GAME, h, n: 0, over: false, gone: [], open: null, ghost: ghosts(GAME.c * 8 + h), moving: true }; select(GAME.c * 8 + h); GAME.moving = false;
+  function begin() {                 // a round from the hole that is open; a hole outside the one-player courses is played by itself
+    if (!SIM || !hole || hole.parts || !teed() || oidx !== idx) return;
+    if (idx < 128) { GAME = { c: idx >> 3, from: idx & 7, done: [] }; tee(idx & 7, true); } else { fresh(); draw(); }
+    cupList(); if (GAME.sim) $("res").textContent = "Set aim and power, then Shoot. Only strokes count here: no abilities, tomatoes or lives.";
+  }
+  function single() { if (GAME && rounds) { practice = true; GAME = null; roundBar(); cupList(); } }   // out of the round, to watch a shot or practise
+  function tee(h, here) {            // on to hole h of the course; here: it is open already
+    strokes([]); GAME = { ...GAME, h, n: 0, log: [], over: false, gone: [], open: null, ghost: ghosts(GAME.c * 8 + h), moving: true }; if (!here) select(GAME.c * 8 + h); GAME.moving = false;
     try { GAME.sim = SIM.create(rom, version, idx, {}); } catch (e) { $("res").textContent = "Can't simulate this hole: " + e.message; }
-    roundBar(); draw();
+    roundBar(); where(); draw();
   }
   function ghosts(i) {               // the best round's strokes on hole i, a path each
     const g = ROUND[i]; if (!g) return []; if (g.p) { const p = unpack(g); return g.at.map((t, k) => p.slice(t, g.at[k + 1])); }
     const s = SIM.create(rom, version, i, {}); return g.s.map(([aim, power, side, top, fly]) => { s.launch({ aim, power, spin: [side, top], fly: !!fly }); return s.run(5000); });
   }
   function roundBar() {
-    $("rnd").style.display = GAME ? "flex" : "none"; if (!GAME) return;
-    const { c, h, n, over, done, ghost } = GAME, all = sum(done) + (over ? 0 : n), end = over && h === 7; $("rgl").style.display = ghost.length ? "" : "none"; $("rn").style.display = end ? "none" : ""; $("rq").textContent = end ? "Done" : "End the round";
-    if (!end) { $("rs").textContent = `${COURSE(c)}, hole ${h + 1}: ${over ? `in with ${n}${ghost.length ? `, the best round took ${ghost.length}` : ""}` : `stroke ${n + 1}`} · ${all} so far, gold at ${GOLD[c]}`; return; }
+    $("rnd").style.display = GAME ? "flex" : "none"; if (!GAME) return; $("pr").style.display = rounds ? "" : "none";
+    const { c, h, n, over, done, ghost, from } = GAME; if (GAME.own) { const left = GAME.sim ? GAME.sim.foes.size : 0; $("rgl").style.display = $("rn").style.display = "none"; $("rq").textContent = "Start over"; $("rq").style.display = n ? "" : "none";
+      $("rs").textContent = !GAME.sim ? "" : over ? `In the cup with ${n} stroke${n > 1 ? "s" : ""}!` : `Stroke ${n + 1}` + (GAME.open ? ", now for the cup" : `, ${left} ${left === 1 ? "enemy" : "enemies"} left`); return; }
+    const all = sum(done) + (over ? 0 : n), end = over && h === 7; $("rgl").style.display = ghost.length ? "" : "none"; $("rn").style.display = end ? "none" : ""; $("rq").textContent = rounds ? "Play it again" : end ? "Done" : "End the round"; $("rq").style.display = rounds && !end ? "none" : "";
+    if (!end) { $("rs").textContent = `${COURSE(c)}, hole ${h + 1}: ${over ? `in with ${n}${ghost.length ? `, the best round took ${ghost.length}` : ""}` : `stroke ${n + 1}`} · ${all} so far${from ? "" : `, gold at ${GOLD[c]}`}`; return; }
+    if (from) { $("rs").textContent = `${COURSE(c)}, ${from < 7 ? `holes ${from + 1} to 8` : "hole 8"} done in ${all} (${done.join(" ")}). A medal takes all eight holes, from hole 1.`; return; }
     const m = medal(c, all), was = kept()[c]; $("rs").textContent = `${COURSE(c)} done in ${all} (${done.join(" ")}): ${m ? `a ${m} medal!` : `no medal, bronze is at ${GOLD[c] + 12}`} Gold is at ${GOLD[c]}${round(c) ? `, our best round took ${round(c)}` : ""}.${was && was < all ? ` Your best is ${was}.` : ""}`;
     if (!was || all < was) try { localStorage.setItem("kdc-hv-rounds", JSON.stringify({ ...kept(), [c]: all })); } catch (e) {}
   }
+  function fresh() {                 // opts.own: back to the tee
+    strokes([]); GAME = { own: true, c: 0, h: 0, n: 0, log: [], over: false, done: [], gone: [], open: null, ghost: [] }; stop(); path = null; last = null; $("res").textContent = "";
+    try { GAME.sim = SIM.create(rom, version, idx, {}); } catch (e) { $("res").textContent = "Can't simulate this hole: " + e.message; }
+    if (GAME.sim && GAME.sim.tee < 0) { GAME.sim = null; $("res").textContent = "Put a tee on it to play."; }
+    roundBar(); where();
+  }
+  // out of bounds: the ball is back where it lay, but enemies hit stay hit and an opened cup stays open
+  function putBack(sim, from) { const [ram, foes, cup] = sim.keep(); if (cup >= 0) { from[0][0x8390 + cup] = 8; from[0].set(ram.subarray(0x6A68, 0x6A6C), 0x6A68); } sim.back([from[0], foes, cup]); }
   function strike() {
     if (GAME.tell) { stop(); shown = path.length; return draw(); }     // Skip
-    const G = GAME; if (G.over || !G.sim) return; const from = G.sim.keep(); let p;
-    last = { aim: +$("aim").value, power: +$("pow").value, side: +$("side").value, top: +$("top").value, fly: $("fly").checked, cup: null, many: true };
+    const G = GAME; if (G.over || !G.sim) return; stop(); if (!G.n) strokes([]);   // a video being saved ends here, and a route shown before the first stroke goes
+    const from = G.sim.keep(); let p;
+    last = { aim: +$("aim").value, power: +$("pow").value, side: +$("side").value, top: +$("top").value, fly: $("fly").checked, cup: null };
     try { G.sim.launch({ aim: last.aim, power: last.power, spin: [last.side, last.top], fly: last.fly }); p = G.sim.run(3000); }
     catch (e) { G.sim.back(from); $("res").textContent = "Can't simulate this stroke: " + e.message.replace(/^BallSim: /, ""); return; }
     const end = p[p.length - 1].end, counts = end === "stopped" || end === "cup" || end === "out" || end === "fell"; path = p; hitAt = new Map(G.gone.map(c => [c, 0])); opens = G.open;
     for (const e of G.sim.events) { if ("enemy" in e && !hitAt.has(e.enemy)) hitAt.set(e.enemy, e.pass); if ("opens" in e) { opens = [e.opens, e.pass]; hitAt.set(e.opens, e.pass); } }
-    if (counts) G.n++;
+    if (counts) G.n++; if (G.n === 1 && !G.own) cupList();   // from now on leaving would cost the round: no Watch row
     if (counts) { G.gone = [...hitAt.keys()]; G.open = opens && [opens[0], 0]; }
     if (!counts) G.sim.back(from);
-    else if (end !== "stopped" && end !== "cup") {     // out of bounds: the ball is back where it lay, but enemies hit stay hit and an opened cup stays open
-      const [ram, foes, cup] = G.sim.keep(); if (cup >= 0) { from[0][0x8390 + cup] = 8; from[0].set(ram.subarray(0x6A68, 0x6A6C), 0x6A68); }
-      G.sim.back([from[0], foes, cup]); }
+    else if (end !== "stopped" && end !== "cup") putBack(G.sim, from);
+    if (counts) G.log.push([last.aim, last.power, last.side, last.top, last.fly ? 1 : 0]);
     if (end === "cup") { G.over = true; G.done = [...G.done, G.n]; }
-    const left = G.sim.foes.size, say = `${(p.length / FPS).toFixed(2)} s: ` + (end === "cup" ? G.n === 1 ? "a hole in one!" : "in the cup!" : end === "stopped" ? (left > 1 ? `stopped, ${left} enemies left` : "stopped, now for the cup") : counts ? `out of bounds: the stroke counts, and you play again from the same place${left > 1 ? "" : ", now for the cup"}` : `${end ? "the simulator stops here, " + end : "still moving after 3000 frames"}: this one doesn't count, try another`);
-    $("res").textContent = ""; G.tell = () => { G.tell = null; $("res").textContent = say; roundBar(); }; shown = 0;     // told when the ball is there
+    const left = G.sim.foes.size, say = `${took(p.length)}: ` + (end === "cup" ? G.n === 1 ? "a hole in one!" : "in the cup!" : end === "stopped" ? (left > 1 ? `stopped, ${left} enemies left` : "stopped, now for the cup") : counts ? `out of bounds: the stroke counts, and you play again from the same place${left > 1 ? "" : ", now for the cup"}` : `${end ? "the simulator stops here, " + end : "still moving after 3000 frames"}: this one doesn't count, try another`);
+    $("res").textContent = ""; const line = said([last.aim, last.power, last.side, last.top, last.fly]);
+    G.tell = () => { G.tell = null; $("res").textContent = say + (counts && end !== "cup" ? ". " + near1() : ""); if (counts) strokes([[`${line}: ${p.length} frames${end === "stopped" || end === "cup" ? "" : ", out of bounds"}`]], true); where(); roundBar(); }; shown = 0;     // told when the ball is there
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) { shown = path.length; draw(); } else play();
   }
   function aimLine() {               // where the next stroke starts and points, [[x, y, height step], ...]: longer with more power
@@ -586,24 +642,26 @@ function mount(box, rom, version, opts = {}) {
     pts = pts.filter(Boolean); if (pts.length < 2) return; const e = pts[pts.length - 1], b = pts[pts.length - 3] || pts[0], a = Math.atan2(e[1] - b[1], e[0] - b[0]), tip = d => [e[0] - Math.cos(a + d) * 13 * k, e[1] - Math.sin(a + d) * 13 * k];
     c.lineJoin = c.lineCap = "round"; for (const [w, s] of [[7, "#1a1020"], [3.5, $("fly").checked ? "#ffd23f" : "#ffffff"]]) { c.lineWidth = w * k; c.strokeStyle = s; c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.moveTo(...tip(0.5)); c.lineTo(...e); c.lineTo(...tip(-0.5)); c.stroke(); }
   }
-  function shoot(route, round) {      // route: a list of strokes [aim, power, side, top, fly, B, ability], each from where the last one stopped; round: with abilities, its path comes along
-    if (GAME) return strike();
+  function shoot(route, round, watch) {      // route: a list of strokes [aim, power, side, top, fly, B, ability], each from where the last one stopped; round: with abilities, its path comes along
+    if (GAME && !Array.isArray(route)) return strike();
     stop(); leave();
-    last = { aim: +$("aim").value, power: +$("pow").value, side: +$("side").value, top: +$("top").value, fly: $("fly").checked, cup: $("cup").value === "" ? null : +$("cup").value, many: Array.isArray(route) };   // many: more than a link can hold
+    last = { aim: +$("aim").value, power: +$("pow").value, side: +$("side").value, top: +$("top").value, fly: $("fly").checked, cup: $("cup").value === "" ? null : +$("cup").value, route: Array.isArray(route) ? route : null, watch };   // route: more than one stroke; watch: the button it came from
     let sim; if (!(round && round.p)) try { sim = SIM.create(rom, version, idx, $("cup").value ? { cup: +$("cup").value } : {}); }
     catch (e) { $("res").textContent = "Can't simulate this hole: " + e.message; return; }
-    path = []; hitAt = new Map(); opens = null; const all = [];   // when each enemy goes, and the cup the last one leaves
-    if (!sim) { path = unpack(round); all.push(...round.hits.map(h => ({ enemy: h[0] }))); hitAt = new Map(round.hits); opens = round.opens; if (opens) hitAt.set(...opens); }
+    path = []; hitAt = new Map(); opens = null; tell = null; const all = [], at = [0];   // when each enemy goes, and the cup the last one leaves
+    if (!sim) { path = unpack(round); at.push(...round.at.slice(1), path.length); all.push(...round.hits.map(h => ({ enemy: h[0] }))); hitAt = new Map(round.hits); opens = round.opens; if (opens) hitAt.set(...opens); }
     else for (const [aim, power, side, top, fly] of Array.isArray(route) ? route : [[last.aim, last.power, last.side, last.top, last.fly]]) {
-      try { sim.launch({ aim, power, spin: [side, top], fly: !!fly }); }
-      catch (e) { path = null; $("res").textContent = "Can't simulate this hole: " + e.message.replace(/^BallSim: /, ""); draw(); return; }
-      const t = path.length; path = path.concat(sim.run(3000)); all.push(...sim.events);
+      const from = sim.keep(); try { sim.launch({ aim, power, spin: [side, top], fly: !!fly }); }
+      catch (e) { path = null; strokes([]); $("res").textContent = "Can't simulate this hole: " + e.message.replace(/^BallSim: /, ""); draw(); return; }
+      const t = path.length; path = path.concat(sim.run(3000)); at.push(path.length); all.push(...sim.events); if (/^(out|fell)$/.test(path[path.length - 1].end)) putBack(sim, from);
       for (const e of sim.events) { if ("enemy" in e && !hitAt.has(e.enemy)) hitAt.set(e.enemy, t + e.pass); if ("opens" in e) { opens = [e.opens, t + e.pass]; hitAt.set(e.opens, t + e.pass); } }
     }
     const end = path[path.length - 1], count = k => all.filter(e => k in e).length, hit = count("enemy"), hurt = count("spikes") + count("gordo") + count("kracko"), risk = count("moving");
-    const why = { stopped: "stopped", cup: last.cup == null && !Array.isArray(route) ? "a hole in one!" : "in the cup!", out: "out of bounds", fell: "fell off" }[end.end] || (end.end ? "the simulator stops here, " + end.end : "still moving after 3000 frames");
-    $("res").textContent = (Array.isArray(route) ? route.map(([a, p, s, t, f, b, ab], i) => `${i + 1}. ${f ? "fly, " : ""}aim ${a}°, power ${p}${s !== 6 ? `, side spin ${s}` : ""}${f && t !== 6 ? `, top spin ${t}` : ""}${ab ? `, B for ${ABILITY[ab]} after ${b} frames` : ""}`).join(" · ") + " · " : "") + `${path.length} frames (${(path.length / FPS).toFixed(2)} s): ${why}` + (hit ? ` · ${hit} enem${hit > 1 ? "ies" : "y"} hit` : "") + (count("warp") ? " · warped" : "") + (hurt ? ` · hurt ${hurt > 1 ? hurt + " times" : "once"}` : "")
-      + (risk ? " · it crosses the path of a Gordo or lightning, which move on their own clock: this is the shot when they are out of the way" : "");
+    const left = sim && !opens && last.cup == null ? sim.foes.size : 0, list = last.route || [[last.aim, last.power, last.side, last.top, last.fly]], n = path.length;
+    const why = { stopped: "stopped" + (left > 1 ? `, ${left} enemies left` : sim ? ", now for the cup" : ""), cup: last.cup == null && list.length === 1 ? "a hole in one!" : "in the cup!", out: "out of bounds", fell: "fell off" }[end.end] || (end.end ? "the simulator stops here, " + end.end : "still moving after 3000 frames");
+    const say = (list.length > 1 ? `${took(n)} of rolling, ${((n + WAIT * (list.length - 1)) / FPS).toFixed(1)} s with the shortest waits between shots` : took(n)) + `: ${why}` + (hit && end.end !== "stopped" ? ` · ${hit} enem${hit > 1 ? "ies" : "y"} hit` : "") + (count("warp") ? " · warped" : "") + (hurt ? ` · hurt ${hurt > 1 ? hurt + " times" : "once"}` : "")
+      + (end.end === "stopped" ? ` · the ball is at ${squareOf(end.x, end.y)}` : "") + (risk ? " · it crosses the path of a Gordo or lightning, which move on their own clock: this is the shot when they are out of the way" : "");
+    $("res").textContent = ""; tell = () => { $("res").textContent = say; }; strokes(list.map((q, k) => [said(q), at[k], at[k + 1]]));     // told when the ball is there
     shown = 0; if (matchMedia("(prefers-reduced-motion: reduce)").matches) { shown = path.length; stop(); draw(); } else play();
   }
   // playback, at the cart's own speed (60 or 50 passes a second) times the Speed picked
@@ -629,12 +687,16 @@ function mount(box, rom, version, opts = {}) {
     box._hvTimer = requestAnimationFrame(tick); draw();
   }
   if (SIM) { $("shot").style.display = $("spin").style.display = "flex";
-    const lab = () => { $("top").disabled = !$("fly").checked; if ($("top").disabled) $("top").value = 6; $("aimv").textContent = $("aim").value + "°"; $("powv").textContent = $("pow").value; }; lab();
+    const lab = () => { $("top").disabled = !$("fly").checked; if ($("top").disabled) $("top").value = 6; $("aimv").textContent = $("aim").value + "°"; $("powv").textContent = $("pow").value; $("sidev").textContent = sideOf(+$("side").value); $("topv").textContent = topOf(+$("top").value); }; lab();
+    const see = () => $("wrap").scrollIntoView({ block: "nearest" }), ready = () => $("go").focus({ preventScroll: true });   // see: the shot plays up there; ready: the button pressed is gone or off now
+    $("shot").onclick = e => { const b = e.target.closest("[data-nudge], [data-at]"); if (!b) return; if (b.dataset.at) { stop(); shown = +b.dataset.at + 1; see(); return play(); }
+      const [k, by] = b.dataset.nudge.split(","), v = +$(k).value + +by; $(k).value = k === "aim" ? (v + 360) % 360 : v; $(k).oninput(); };
     $("aim").oninput = $("pow").oninput = $("fly").onchange = $("side").oninput = $("top").oninput = $("cup").onchange = () => { lab(); if (!playing) draw(); };
-    $("start").onclick = () => { GAME = { c: idx >> 3, done: [] }; tee(0); if (GAME.sim) $("res").textContent = "Set aim and power, then Shoot. Only strokes count here: no abilities, tomatoes or lives."; $("wrap").scrollIntoView({ block: "start" }); }; $("rn").onclick = () => tee(GAME.h + 1); $("rq").onclick = () => { GAME = null; roundBar(); load(); }; $("rg").onchange = draw; $("go").onclick = shoot; $("clear").onclick = () => { stop(); path = null; last = null; $("res").textContent = ""; draw(); };
-    $("ace").onchange = () => { const a = ACES[idx][$("ace").value]; if (!a) return; aimAt({ aim: a[0], power: a[1], side: a[2], top: a[3], fly: !!a[4], cup: null }); }; $("clip").onclick = clip;
-    const play1 = (r, g) => { const [a, p, s, t, f] = r[0]; $("aim").value = a; $("pow").value = p; $("side").value = s; $("top").value = t; $("fly").checked = !!f; $("cup").value = ""; lab(); shoot(r, g); };
-    $("route").onclick = () => play1(ROUTES[idx]); $("gold").onclick = () => play1(ROUND[idx].s, ROUND[idx]); $("easy").onclick = () => play1(EASY[idx]); $("fast").onclick = () => play1(FAST[idx]); }
+    $("pr").onclick = () => { single(); load(); $("go").focus({ preventScroll: true }); };
+    $("start").onclick = () => { practice = false; if (idx > 127) { begin(); return ready(); } GAME = { c: idx >> 3, from: 0, done: [] }; tee(0); if (GAME.sim) $("res").textContent = "Set aim and power, then Shoot. Only strokes count here: no abilities, tomatoes or lives."; $("wrap").scrollIntoView({ block: "start" }); ready(); }; $("rn").onclick = () => { tee(GAME.h + 1); ready(); }; $("rq").onclick = () => { if (GAME.own) { fresh(); cupList(); draw(); return ready(); } if (rounds) return $("start").onclick(); GAME = null; roundBar(); load(); $("start").focus({ preventScroll: true }); }; $("rg").onchange = draw; $("go").onclick = shoot; $("clear").onclick = () => { stop(); path = null; last = null; tell = null; $("res").textContent = ""; strokes([]); draw(); };
+    $("ace").onchange = () => { const a = ACES[idx][$("ace").value]; if (!a) return; single(); aimAt({ aim: a[0], power: a[1], side: a[2], top: a[3], fly: !!a[4], cup: null }); see(); }; $("clip").onclick = clip;
+    play1 = (r, g, w) => { const [a, p, s, t, f] = r[0]; $("aim").value = a; $("pow").value = p; $("side").value = s; $("top").value = t; $("fly").checked = !!f; $("cup").value = ""; lab(); shoot(r, g, w); };
+    for (const [k, l] of Object.entries(LISTS)) $(k).onclick = () => { const r = l[idx]; single(); play1(r.s || r, r.s && r, k); see(); }; }
   function aimAt(s) {
     $("aim").value = s.aim; $("pow").value = s.power; $("side").value = s.side; $("top").value = s.top; $("fly").checked = s.fly;
     $("cup").value = s.cup == null ? "" : s.cup; $("aim").oninput(); shoot();
@@ -648,8 +710,8 @@ function mount(box, rom, version, opts = {}) {
   $("open").onclick = () => { $("hole").value = near - 1; load(); };
   $("legend").innerHTML = [["#e6e2c4", "ground"], ["#e6c87a", "sand"], ["#4a90e8", "water"], ["#ffd84a", "arrow"], ["#ff9a4a", "dash tile"],
     ["#a8e0a0", "gentle push"], ["#8c8c9c", "conveyor"], ["#ff9ccc", "trampoline"], ["#a09aa8", "spikes"], ["#2ec040", "guard rail"],
-    ["#e04ad0", "jump strip"], ["#7fe0e0", "switch"], ["#c8a0ff", "counter (2P)"], ["#ff8a2a", "enemy (label: ability)"], ["#3a3048", "Gordo"],
-    ["#ffd23f", "warp"], ["#60d0f0", "rotating tile"], ["#a070e0", "flyer"], ["#c08040", "Gordo rail"], ["#d0d0d8", "bumper post (a tree in 3D)"], ["#b8b8d8", "water switch"], ["#ffffff", "tee"]]
+    ["#e04ad0", "jump strip"], ["#7fe0e0", "switch"], ["#c8a0ff", "day and night switch (2P)"], ["#ff8a2a", "enemy (label: ability)"], ["#3a3048", "Gordo"],
+    ["#ffd23f", "warp"], ["#60d0f0", "rotating tile"], ["#a070e0", "Kracko"], ["#c08040", "Gordo rail"], ["#d0d0d8", "bumper post (a tree in 3D)"], ["#b8b8d8", "water switch"], ["#ffffff", "tee"]]
     .map(([c, n]) => `<span><i style="display:inline-block;width:.9em;height:.9em;border-radius:2px;vertical-align:-1px;background:${c};border:1px solid var(--line)"></i> ${n}</span>`).join("")
     + `<span>The game's view is the first one; hover or tap a cell for its codes. In 3D: drag to turn, right-drag or two fingers to move and pinch, click it once for the wheel to zoom.</span>`;
   $("part").onchange = () => { mine = null; pickers(); load(); };
@@ -693,10 +755,11 @@ function mount(box, rom, version, opts = {}) {
   if (D3) {
     const keys = ["psize", "pcol", "pbed", "pbw", "pbd", "pfile", "pby", "mm", "phz", "pbase", "pplate", "marks", "pdet", "pchk", "psign", "psnap", "pgrip", "pkind", "pfit"], start = keys.map(val);
     const put = vals => keys.forEach((k, i) => { if (typeof vals[i] === typeof start[i]) setVal(k, vals[i]); });
+    const known = v => { const b = $("pbed"), old = b.value === v[2] ? -1 : [...b.options].findIndex(o => o.value.slice(0, 12) === String(v[2]).slice(0, 12)); if (old >= 0) b.selectedIndex = old; };   // a printer saved under an older name of its row
     const keep = () => { const v = keys.map(val); if (mine) keys.forEach((k, i) => { if (["pbed", "pbw", "pbd", "pfile", "pgrip", "pfit"].includes(k)) mine[i] = v[i]; });   // trying a ready-made print keeps only what is about the printer
       try { localStorage.setItem("kdc-print", JSON.stringify(mine || v)); } catch (e) {} };
     hold = () => { mine = mine || keys.map(val); };
-    try { put(JSON.parse(localStorage.getItem("kdc-print")) || []); } catch (e) {}
+    try { const v = JSON.parse(localStorage.getItem("kdc-print")) || []; put(v); known(v); } catch (e) {}
     $("toprint").onclick = () => { if (opts.print) { location.href = `holes.html#hole=${idx}${hole && hole.parts ? "&all" : oidx !== idx ? `&objects=${oidx}` : ""}&v=${version}`; return; }
       stop(); printing = !printing; $("zoom").value = 1; if (mix) { mix = null; load(); } if (printing && flat && v3) setFlat(false); else { mode(); draw(); } $("wrap").scrollIntoView({ block: "nearest" }); };
     $("popt").onchange = e => { const t = e.target;
@@ -715,8 +778,8 @@ function mount(box, rom, version, opts = {}) {
     const col = () => kind() === "press" ? 0 : +val("pcol"), file = (p, base) => col() && $("pfile").value === "stls" ? p.pieces.flatMap(q => q.parts.map(r => [`${base}${p.pieces.length > 1 ? "_" + q.name : ""}_${r.name}`.replace(/\W+/g, "_") + ".stl", D3.stl(r.tris, r.name)]))
       : p.pieces.map(q => { const n = `${base}${p.pieces.length > 1 ? "_" + q.name.replace(/\W+/g, "_") : ""}`; return col() ? [n + ".3mf", join(zip(D3.threemf(q, base)))] : [n + ".stl", D3.stl(D3.joined(q), n)]; });
     const join = a => { const out = new Uint8Array(a.reduce((s, b) => s + b.length, 0)); let at = 0; for (const b of a) { out.set(b, at); at += b.length; } return out; };
-    const send = (files, name) => { if (files.length === 1) save([files[0][1]], /3mf$/.test(files[0][0]) ? "model/3mf" : "model/stl", name = files[0][0]); else save(zip(files), "application/zip", name += ".zip"); $("psaved").textContent = `Saved ${name}` + (files.length > 1 ? ` with ${files.length} files.` : ".") + (kind() === "press" ? " Print every file as it lies, without supports. Then press the light sheets over the dark squares, and the trees and enemies into their pits." : "") + (kind() === "press" && !files.some(f => /_clips/.test(f[0])) ? "" : files.some(f => /_clips/.test(f[0])) ? " Print every file as it lies, without supports. Then lay the pieces face down and push the clips in, the side that was on the bed first." : ` Print ${files.length > 1 ? "them as they lie" : "it as it lies"}, without supports.${kind() === "magnet" ? ` Then glue the magnet ${print && print.made && print.made.bare ? "on the back" : "into the slot underneath"}.` : ""}`); };
-    const slug = () => `kdc_${(titleOf(idx, !!hole.parts) || "hole_" + idx).replace(/\W+/g, "_").toLowerCase()}${kind() === "hole" ? "" : "_" + kind()}`;
+    const send = (files, name) => { if (files.length === 1) save([files[0][1]], /3mf$/.test(files[0][0]) ? "model/3mf" : "model/stl", name = files[0][0]); else save(zip(files), "application/zip", name += ".zip"); $("psaved").textContent = `Saved ${name}` + (files.length > 1 ? ` with ${files.length} files.` : ".") + (kind() === "press" ? " Print every file as it lies, without supports. Then press the light sheets over the dark squares, and the trees and enemies into their pits." : "") + (kind() === "press" && !files.some(f => /_clips/.test(f[0])) ? "" : col() && $("pfile").value === "stls" ? ` Load the files of one piece together, as one object with several parts, and give each part its filament.${files.some(f => /_clips/.test(f[0])) ? " Then lay the pieces face down and push the clips in, the side that was on the bed first." : ""}` : files.some(f => /_clips/.test(f[0])) ? " Print every file as it lies, without supports. Then lay the pieces face down and push the clips in, the side that was on the bed first." : ` Print ${files.length > 1 ? "them as they lie" : "it as it lies"}, without supports.${kind() === "magnet" ? ` Then glue the magnet ${print && print.made && print.made.bare ? "on the back" : "into the slot underneath"}.` : ""}`); };
+    const slug = () => { const o = options(); return `kdc_${(titleOf(idx, !!hole.parts) || "hole_" + idx).replace(/\W+/g, "_").toLowerCase()}${kind() === "hole" ? "" : "_" + kind()}_${Math.round((o.mm || o.cell * longest(hole)) / 10)}cm`; };   // its size, so that two tries can be told apart
     $("stl").onclick = () => { const p = printed(); if (p) send(file(p, slug()), slug() + "_print"); };
     $("set").onclick = () => { try { const o = options(), big = Math.max(...hole.parts.flatMap(p => [p.w, p.d])), k = o.cell || o.mm / big;
       const all = hole.parts.map(q => D3.print(loadCell(q.i), { ...o, cell: k, snap: false, path: null, text: $("psign").checked ? titleOf(q.i) : "" })); D3.slots(all.flatMap(p => p.pieces));
@@ -724,7 +787,7 @@ function mount(box, rom, version, opts = {}) {
     catch (e) { $("psaved").textContent = "Can't make this set: " + e.message; } }; }
   if (box._hvTheme) matchMedia("(prefers-color-scheme: light)").removeEventListener("change", box._hvTheme);
   matchMedia("(prefers-color-scheme: light)").addEventListener("change", box._hvTheme = draw);   // one per container
-  printing = !!(opts.print && D3); if (v3) setFlat(false); pickers(); load();
+  printing = !!(opts.print && D3); if (v3) setFlat(false); pickers(); if (opts.own != null) box.querySelector(".hv-bar").style.display = "none"; else load();
   // set the pickers to table index i (oi: an object layer listed for it), so a link can open a hole
   function select(i, oi = i, all) {
     const old = parts.some(p => p[4] && p[4].some(it => it[1] === i && it[2] === oi));   // an older layer is only on its own list
@@ -736,18 +799,22 @@ function mount(box, rom, version, opts = {}) {
       load(); return true; }
     return false;
   }
-  return { print(p) {               // one of PRINTS, on the printer picked here
-      hold(); select(p.i, p.i, p.all); setVal("pkind", p.kind || "hole"); setVal("psize", "m"); setVal("pcol", p.col); $("psign").checked = false; $("ptext").value = ""; looked = false; draw(); },
+  const api = { print(p) {               // one of PRINTS, on the printer picked here
+      hold(); select(p.i, p.i, p.all); setVal("pkind", p.kind || "hole"); setVal("psize", p.mm ? "own" : p.size || "m"); if (p.mm) { setVal("pby", "mm"); setVal("mm", p.mm); } setVal("pcol", p.col); $("psign").checked = false; $("ptext").value = ""; looked = false; draw(); },
     save() { $("stl").onclick(); },
     draw,   // again, after the page's colours change
-    show(i, oi = i) { hole = loadHole(rom, base, i, oi); idx = i; oidx = oi; hole.pal = look(i); path = null; last = null; stop(); $("res").textContent = ""; cupList(); mode(); draw(); },   // any table index, pickers left as they are
-    get: () => ({ i: idx, oi: oidx, shot: last && last.many ? null : last, all: !!(hole && hole.parts), mix }),
-    set({ i, oi = i, shot, all, mix: list }) {   // a hole and, on the US and European carts, a shot to replay
+    show(i, oi = i) { if (GAME && opts.own == null) { GAME = null; roundBar(); } hole = loadHole(rom, base, i, oi); idx = i; oidx = oi; hole.pal = look(opts.own != null ? 0 : i); path = null; last = null; tell = null; stop(); $("res").textContent = ""; strokes([]); if (opts.own != null) fresh(); cupList(); mode(); draw(); },   // any table index, pickers left as they are
+    get: () => ({ i: idx, oi: oidx, shot: GAME || last && last.route ? null : last, watch: last && last.watch, strokes: GAME && opts.own == null ? GAME.log : last && last.route, all: !!(hole && hole.parts), mix }),
+    set({ i, oi = i, shot, watch, strokes: own, all, mix: list }) {   // a hole and, on the US and European carts, a shot to replay
+      practice = !!(shot || watch || own && own.length);   // a link to a shot plays that shot, a link to a hole opens a round on it
       if (!select(i, oi, all)) this.show(i, oi);
       if (list && list.length && D3) { if (!opts.print) printing = true; mix = picks = list; load(); }
-      if (shot && SIM && !all) aimAt(shot);
+      if (!SIM || all) return; if (shot) aimAt(shot); else if (LISTS[watch] && LISTS[watch][idx] && oidx === idx) $(watch).onclick(); else if (own && own.length) play1(own);
     },
+    play(route) { if (GAME && GAME.own) fresh(); play1(route); },     // a route from the tee
   };
+  if (opts.own != null) api.show(opts.own);
+  return api;
 }
-window.HoleView = { mount, PRINTS, KINDS, loadHole, loadCourse, zip, SH, BASE, zAt, terrain, object, isObj, cellTris, decalPolys, RAIL };
+window.HoleView = { mount, PRINTS, KINDS, loadHole, loadCourse, zip, SH, BASE, zAt, terrain, object, isObj, cellTris, decalPolys, RAIL, edgeRails };
 })();

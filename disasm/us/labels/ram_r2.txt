@@ -1,0 +1,61 @@
+# RAM that bank $81 sets: the aim and its guide, the shot panel, the members screens. Format and rules as in ram.txt.
+7E6A6C ball_sound_due  # number for ball_sound, negative for none
+7E6A78 ball_move_kind  # walls_and_edges: 0-3 straight, 4-7 past a corner, $FFFF inside the cell; read by slope_leave_test
+7E6A82 ball_world_screen_x  # ball_world_to_screen's answer, $6A80 its fraction
+7E6A86 ball_world_screen_y  # and up the screen, $6A84 its fraction
+7E6A88 ball_out_wait  # frames left after going out of bounds, a word per player; $F0 when none
+7E6AAA guide_first_x  # the guide's first marker, where the camera goes
+7E6AAC guide_first_y  # the same, up
+7E6AAE look_around  # 1 while Y and the cross move the camera
+7E6AB0 camera_there  # 1 when camera_glide has arrived
+7E6AB2 look_y_max  # look_set_limits
+7E6AB4 look_y_min  # look_set_limits
+7E6AB6 look_x_min  # look_set_limits
+7E6AB8 look_x_max  # look_set_limits
+7E6ABE facing_degrees  # aim_facing
+7E6AC0 shot_phase  # 0 aiming, 1 the shot panel ($81BE94), 2 the ball moves ($82C024)
+7E6AC4 pause_choice  # pause_menu_input: 0-2
+7E6AC6 guide_event  # what the guide's ball met: 1 landing, 2 step, 3 wall, 4 left the ground
+7E6AC8 guide_bounce_count  # picks the dots' colour, 3 at most
+7E6ACA guide_marker_count  # markers in the lists at $6AF4-$6B2A
+7E6ACC guide_bounces_shown  # ? $83DFD3: 3 less the word at $ECFF,X
+7E6ACE guide_marker_limit  # guide_refresh: 1 at first, then $6ACC
+7E6AD0 guide_off_course  # not 0 once the guide's ball is over the void
+7E6AD6 aim_kind  # 0 ground, 1 ground with the long guide, 2 fly
+7E6AD8 aim_ground  # 1 for a ground shot; launch_velocity then uses angle 0
+7E6ADA guide_wait  # frames until a fly guide shows all its bounces
+7E6ADE aim_held  # frames the cross has been held
+7E6AE0 aim_changed  # not 0: the guide has to be worked out again
+7E6AEE guide_dot_count  # dots in the lists at $B746 and $39DA
+7E6AF2 guide_dot_shift  # 0-3, makes the line run
+7E6B3A gauge_step  # the gauge's place, 0-63; launch_power_gauge
+7E6B3C gauge_top  # where the gauge turns back; $83DFCD from $80DD60
+7E6B3E gauge_way  # 1 or -1
+7E6B48 shot_panel_handle  # slot of object $0D
+7E6B50 panel_side_spin  # 0-12, neutral 6
+7E6BF0 stamp_work  # stamp_put's second buffer
+7ED9B4 aim_degrees  # aim_input: 0-359
+7ED9BE ball_shot_done  # shot_end_test and the end of the out of bounds wait set it
+7ED9C0 rest_passes  # passes at rest, 30 end the shot
+7ED9D2 ball_out  # bit 0: out of bounds
+7ED9DA ball_degrees  # ball_direction
+7ED9E2 ball_degrees_last  # kept for a ball at rest
+7ED9E8 ball_wall_spark_place  # wall_on_side to ball_wall_spark
+7EEAB5 members_choice  # 0 play, 1 new, 2 erase, 3 ranking
+7EEAB7 members_current  # the file in use, 0-4
+7EEA7E pause_open  # not 0 while the pause menu is up
+7EEA80 guide_spin_open  # B held while aiming: the spin for the guide
+7EEC4B result_flags  # save_course_result: 1 better medal, 2 progress, 4 last course of eight, 8 a ranking place
+7EEC4D new_record_place  # rank_course: line of the record just made, 0-29
+7EEC6F members_box_map  # tile map in bank $7F that members_map_address works on
+7EEC71 members_box_left  # column; the name editor keeps its cursor's x here
+7EEC73 members_box_top  # row; the name editor its cursor's y
+7EEC75 members_box_right  # members_box_lit
+7EEC77 members_box_bottom  # members_box_lit
+7EEC81 rank_page  # 0-7
+7EEC83 stamp_picked  # 0 the pencil, 1-7 a stamp
+7EEC87 namepic_saved_back  # Y and B on OK: saved, but back to the menu
+7EEC89 rank_course_shown  # rank_page, 8 more in the extra game
+7EEC8B rank_arrows  # not 0 while the ranking's arrows blink
+7EECAD members_erasing  # 1 while the file is picked to be erased
+7EECAF medal_editor_on  # the medal editor has had its buttons

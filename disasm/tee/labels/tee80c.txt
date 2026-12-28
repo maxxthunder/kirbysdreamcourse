@@ -1,0 +1,415 @@
+# Special Tee Shot, bank $80 from $80C000 up and banks $81 and $85: the ball on every cell code, the shot, the frame
+# and the screens. Read from the code; "?" where the meaning is inferred. The codes are the bytes of cell_codes ($7EE1E3).
+# far/near pairs: the plain name is the JSL entry, _near the JSR one.
+80C060 roll_bonus_hole  # ground handler of code $BA, the hole four bonus items open ($829DF5)
+80C09C land_bonus_hole  # air handler of code $BA
+80C114 bowl_depth  # JSL entry of bowl_depth_near
+80C118 bowl_depth_near  # lowers the ground by the bowl's depth at the ball, answer in A
+80C170 bowl_bounce  # builds a mirror matrix for the bowl's slope and bounces the ball
+80C261 bowl_pull  # rolling: speed towards the middle of the bowl
+80C292 bonus_hole_drop_in  # near the middle and slow enough: speeds 0, bonus_stage_due 1, sound $0335
+80C2E5 roll_guard_rail  # codes $A0-$A5
+80C2EB land_guard_rail  # codes $A0-$A5, only less than $2D41 above the ground
+80C306 guard_rail_hit  # which rail, which way to bounce
+80C385 guard_rail_none  # no hit
+80C421 guard_rail_this_cell  # rail of the cell the ball is in
+80C430 guard_rail_last_cell  # rail of the cell it comes from
+80C480 guard_rail_bounce_diag  # the other diagonal beside guard_rail_bounce_anti
+80C4BB pick_up_item  # code $BB, in the air and on the ground: item taken by $829DF5
+80C4DF roll_turn_lane  # codes $C8-$CB: all speed turned one way, sound $0337; ? forerunner of the US arrows, whose box in the cell is the same
+80C53A roll_turn_xp  # to +x
+80C542 roll_turn_xm  # to -x
+80C54F roll_turn_yp  # to +y
+80C557 roll_turn_ym  # to -y
+80C569 turn_lane_middle  # carry: x and y both $2800-$DFFE in the cell
+80C587 land_turn_lane  # codes $C8-$CB
+80C608 land_turn_xp  # to +x
+80C613 land_turn_xm  # to -x
+80C623 land_turn_yp  # to +y
+80C62E land_turn_ym  # to -y
+80C645 roll_push_by_cup  # codes $B4-$B7: a push tile that asks cup_distance first
+80C66C roll_push  # codes $B0-$B3
+80C6EA roll_push_ym  # fourth way, after the three ported ones
+80C708 push_strength  # speed gained from a push tile; forerunner of US push_strength_plain
+80C749 land_push_by_cup  # codes $B4-$B7
+80C770 land_push_tile  # codes $B0-$B3
+80C7D6 land_push_xp  # +x
+80C7DE land_push_xm  # -x
+80C7F1 land_push_yp  # +y
+80C7F9 land_push_ym  # -y
+80C819 land_push_strength  # push left over on landing
+80C85E roll_puddle  # ? code $B8: other friction and bounce ($8286CA-$8286D6) and track_effect $031A, off while water_off is set
+80C8C0 land_puddle  # ? code $B8
+80C90C special_panel  # ? codes $A8-$AC: in the middle of the cell starts the special roll, speed $14B4
+80C9B9 land_bumper_post  # code $05, $5A82 high; forerunner of the US one
+80CA40 roll_bumper_post  # code $05
+80CA76 bumper_post_box  # carry: inside the post's square; US has the middle half of the cell
+80CA97 ball_step_back  # ball to where it was an update ago
+80CABC bumper_post_slow_down  # speed lost against the side
+80CB1F bumper_post_top_push  # pushed on over the top: both speeds to $0120, and half the bounce
+80CB3F land_corner_kicker  # codes $9D-$9F, under $16A0 above the ground
+80CB5A roll_corner_kicker  # codes $9D-$9F
+80CB60 corner_kicker_hit  # $9D all four corners, $9E mask 6, $9F mask 9
+80CC25 corner_kicker_ym  # kicked to -y
+80CC2F corner_kicker_xp  # to +x
+80CC39 corner_kicker_xm  # to -x
+80CC4F corner_kicker_yp  # to +y
+80CC8C corner_kicker_random  # A plus or minus up to $7F at random
+80CC9B switch_floor  # code $98 flips floor_switched
+80CCB7 switch_water  # code $99 flips water_off
+80CCD3 switch_pressed  # carry; X 0 or 2 picks the latch at switch_latches
+80CD2A switched_floor  # codes $9A, $9B: no floor there while floor_switched is 0
+80CD52 land_low_post  # code $06, $2D41 high
+80CDDE roll_low_post  # code $06
+80CE11 low_post_box  # carry: inside the middle of the cell, x and y $6000-$9FFF
+80CE32 roll_timed_flap  # codes $14, $16: slope from the angle timed_flap_angles holds
+80CEAB flap_hits_ball  # the flap swings up through the ball
+80CED9 land_timed_flap  # codes $14, $16
+80CF7A roll_trap_flap  # codes $15, $17: a touch starts it
+80D039 flap_ball_caught_leave  # stub: flap_ball_caught, frame dropped
+80D045 flap_axis  # flap_way: 0 along y, 1 along x
+80D056 flap_touched  # starts a trap flap
+80D069 flap_side_object  # the side seen as a wall
+80D084 land_trap_flap  # codes $15, $17
+80D14C flap_would_cross_unused  # twin of flap_hits_ball that answers in carry; no caller
+80D175 roll_timed_flap_4  # codes $1C-$1F, one of four ways
+80D1C4 flap_4_blocked  # wall sides of such a flap
+80D1DD flap_ball_caught  # through $84907A
+80D1E8 flap_4_ground  # ground height under the ball, by way
+80D202 flap_4_side_0  # place across the flap for way 0
+80D209 flap_4_side_1  # way 1
+80D213 flap_4_side_2  # way 2
+80D21A flap_4_side_3  # way 3
+80D241 flap_4_hits_ball  # as flap_hits_ball
+80D25D flap_4_hit_xm  # ? thrown to -x
+80D26E flap_4_hit_xp  # ? to +x
+80D27F flap_4_hit_yp  # ? to +y
+80D290 flap_4_hit_ym  # ? to -y
+80D2A5 timed_flap_4_way  # code minus $1C
+80D2B0-80D2B3 flap_4_slopes  # by way: read by the four way flaps
+80D2B4-80D2B7 flap_4_shapes  # by way: read by the four way flaps
+80D2B8-80D2BB flap_4_walls  # by way: flap_4_blocked
+80D2BC land_timed_flap_4  # codes $1C-$1F
+80D328 roll_trap_flap_4  # codes $18-$1B
+80D37C trap_flap_4_way  # code minus $18
+80D38C land_trap_flap_4  # codes $18-$1B
+80D410 land_launcher  # codes $F0-$FB: three strengths, four ways (table $82ADF4)
+80D4F3 roll_launcher  # codes $F0-$FB
+80D6EA land_launcher_pipe_49  # code $49; $45-$4A are pipes that carry the ball into the launcher
+80D714 land_launcher_pipe_4a  # code $4A
+80D73E land_launcher_pipe_45  # code $45
+80D77B land_launcher_pipe_47  # code $47
+80D7B8 land_launcher_pipe_46  # code $46
+80D7EF pipe_46_missed_unused  # ? JMP launcher_pipe_missed nothing reaches: the branches above go there straight
+80D7F2 pipe_46_plain_unused  # ? JMP land_plain nothing reaches
+80D7F5 land_launcher_pipe_48  # code $48
+80D82E launcher_pipe_missed  # lands as on plain ground
+80D84B launcher_pipe_under  # carry clear: the ball is at the ground
+80D85D ball_above_ground  # ball_z less ground_z
+80D86F roll_launcher_pipe_49  # code $49, goes on by launcher_state
+80D88E pipe_49_carry  # stage 2: carried ($83AC76)
+80D893 pipe_49_arrive  # stage 3: into the launcher ($83ADD7)
+80D898 pipe_49_enter  # stage 1: launcher_enter
+80D89C pipe_49_free  # stage 0: rolls, looks for the mouth
+80D8B2 roll_launcher_pipe_4a  # code $4A
+80D8D1 pipe_4a_carry  # stage 2
+80D8D6 pipe_4a_arrive  # stage 3
+80D8DB pipe_4a_enter  # stage 1
+80D8DF pipe_4a_free  # stage 0
+80D8F5 roll_launcher_pipe_45  # code $45
+80D914 pipe_45_carry  # stage 2
+80D919 pipe_45_arrive  # stage 3
+80D91E pipe_45_enter  # stage 1
+80D922 pipe_45_free  # stage 0
+80D943 roll_launcher_pipe_46  # code $46
+80D962 pipe_46_carry  # stage 2
+80D967 pipe_46_arrive  # stage 3
+80D96C pipe_46_enter  # stage 1
+80D970 pipe_46_free  # stage 0
+80D991 roll_launcher_pipe_47  # code $47
+80D9B0 pipe_47_carry  # stage 2
+80D9B5 pipe_47_arrive  # stage 3
+80D9BA pipe_47_enter  # stage 1
+80D9BE pipe_47_free  # stage 0
+80DA17 roll_launcher_pipe_48  # code $48
+80DA36 pipe_48_carry  # stage 2
+80DA3B pipe_48_arrive  # stage 3
+80DA40 pipe_48_enter  # stage 1
+80DA44 pipe_48_free  # stage 0
+80DB4C launcher_gate_note  # queues the cell of a gate that has to turn, read by $82A952
+80DB7F launcher_enter  # stage 2, ball stopped, $22 updates to wait
+80DBA4 game_main  # boot, title, members, class select, round, and round again
+80DBB2 members_start  # back here when the members are to be picked again
+80DBD3 class_select_start  # back here after a round
+80DBE3 round_start  # soft reset allowed from here
+80DBE6 hole_start  # the next hole of the round comes back here
+80DC04 turn_start  # the next shot comes back here
+80DC25 shot_loop  # called by the attract demo ($84B376); the round runs it too: aim, panel, ball, result
+80DDD4 bonus_game  # after the ball drops into code $BA: another hole ($85C7F3) against the clock, then the old hole again
+80DF07 ball_update  # one update of the ball: cell, handler, sounds
+80DFE2 ball_landing  # in the air: landing_handlers by terrain_code
+80DFEE landing_handlers  # 256 words, by cell code; ball_landing
+80E1EE ball_rolling  # on the ground: rolling_handlers by terrain_code
+80E1FA rolling_handlers  # 256 words, by cell code; ball_rolling
+80E3FA copy_ball_block  # the 26 bytes from cell_x ($9F63-$9F7C) to the copy at $9F7D
+80E409 ball_cell_back  # the cell block back from the copy when the ball is put back
+80E418 ball_track_store  # this update into the ring of 256 that ball_run plays back
+80E52F ball_move_air  # speeds added to the place, then air drag
+80E5AA-80E5AF ball_air_drags  # three routines, by ball set: ball_move_air
+80E5B0 ball_air_drag  # 1/256 off each speed
+80E5CF less_a_256th  # A less 1/256 of itself
+80E5E9 ball_air_drag_none  # other ball set
+80E5EA ball_air_drag_water  # ? drag from $8286C6 while ball_in_water is set for the player
+80E62A land_plain  # air handler of every code without its own: walls, landing, bounce, wind, gravity
+80E7EF landing_adds_spin  # spin into speed on landing, high shots only (launch_angle not 0)
+80E814 ground_side_spin  # spin bends the ball on the ground
+80E834 spin_decay  # one less an update, ground shots only
+80E863 edge_spark_mark  # ? edge met: track_flags bit 0, track_effect $0158
+80E890 slope_wait  # ? edge_wait counts down while falling, then track_flags $0C
+80E8A9 bounce  # bounce_quiet with its sound
+80E8B1 bounce_quiet  # speed turned by a mirror matrix ($80AD7D and others make it)
+80E8FC bounce_sound  # louder from $1800, by ball set
+80E944 matrix_speed  # 3 x 3 matrix times the speed
+80E9F8 ball_direction_keep  # ball_direction with A kept
+80E9FD ball_direction  # ball_degrees from speed_x and speed_y
+80EA0A walls_and_edges  # A: height step at the edge crossed; wall_hit side, edge_crossed side
+80EC0E edge_height_difference  # height of the two cells at that edge
+80EC36 corner_side_test  # which side a corner crossing counts for
+80EC5A wall_on_side  # is there a wall on that side in cell_edges
+80EC7E ball_move_ground  # friction, spin, step along the ground
+80ED7F roll_animation  # ? turns the ball picture by the way rolled
+80EDC0 roll_plain  # ground handler of every code without its own
+80EE7B roll_slope_x_ways  # two routines by slope_kind; roll_plain
+80EE83 roll_slope_x  # slope along x: gravity part, bounce at its foot
+80EED9 roll_slope_y_ways  # two routines by slope_kind; roll_plain
+80EEE1 roll_slope_y  # slope along y
+80EF9D friction_part  # friction shared over x and y by direction
+80EFC1 special_bounce  # speed / 32 and a hop of $0F10: the special roll ends on a wall
+80EFE7-80EFEC special_bounce_words  # special_bounce
+80EFED half_x_times  # product of X / 2 and A
+80EFF5 bounce_off_edge  # A 0 a step, 1 a wall
+80F079 step_edge_x_low  # fourth side beside the three ported step_edge ones
+80F0C4 special_end_far  # JSL entry of special_end
+80F0C8 special_end  # back to the usual ball picture $0200
+80F0D8 ball_cell_far  # JSL entry of ball_cell
+80F0DC ball_cell  # cell, shape, height, code and ground height under the ball
+80F246 mul_high_s_abs  # ? as mul_high_s, sign taken off and put back
+80F25B mul_high_s  # high word of twice the product; US 819793
+80F266 special_ball_look  # picture $0205 or $0206: over water and codes $C0-$C7
+80F293 water_cell_test  # code $5D-$6E or $C0-$C7
+80F2AE guide_step_far  # JSL entry of guide_step
+80F2B2 guide_step  # aiming guide: one step through the air
+80F330 guide_step_ground  # the same on the ground
+80F36B guide_ground_edge_y  # shared end of the two y ones
+80F370 guide_ground_edge_x_up  # guide up a step along x
+80F373 guide_ground_edge_x  # shared end
+80F37E guide_switched_floor  # guide over codes $9A, $9B
+80F3A0 slopes_join  # ? does this slope go on in the next cell ($83B7EF, $83B7E7, $83B801)
+80F3C5 ball_world_to_screen  # world place at the direct page to picture_x, _y
+80F3C9 ball_world_to_screen_near  # JSR entry
+80F488 shot_end_test  # 30 updates at rest, or out, or in: shot_over
+80F501 launch_velocity  # from a power and aim_degrees, launch_angle
+80F510 launch_velocity_power  # from shot_power
+80F513 launch_velocity_of  # power in X
+80F56E launch_axis  # one axis: power by cosine
+80F594 launch_spin  # spin from the spin meter and the side held
+80F6B1 shot_prepare  # camera to the aim, power panel ($83CF77), launch; A 0 when shot
+80F6EA camera_goal_ahead  # aim_point_x, _y: a point $04B0 along the aim from the ball
+80F764 ball_run  # runs the shot ahead unseen until $78 updates or rest, then plays the ring back
+80F850 aim_keep_ball  # JSL entry
+80F854 aim_keep_ball_near  # keeps the ball's place while the guide uses its words
+80F879 aim_return_ball  # JSL entry
+80F87D aim_return_ball_near  # and puts it back
+80F8A2 track_next_slot  # JSL entry
+80F8A6 track_next_slot_near  # ring_write + 1
+80F8B3 track_next_shown_unused  # JSL entry nobody calls
+80F8B7 track_next_shown  # ring_shown + 1
+80F8C4 cup_rim_sound  # ? sound $0339 once if cup_rim is set
+80F8D0 cup_distance  # 0 far, 1 inside the hole, 2 on the rim
+80F97F land_pin  # ? block above the cup ($2D41 up, $7122 high): bounces, sound $0338
+80FAB0 on_cup_cell  # JSL entry
+80FAB4 on_cup_cell_near  # Z: the ball is on the cell of the cup in use (cup_cell_x, cup_cell_y)
+80FAC6 roll_cup  # codes $4C-$4F
+80FBA7 land_cup  # codes $4C-$4F
+80FD16-80FD17 cup_drop_depth  # ? roll_cup, land_cup
+80FD18 cup_bounce  # off the inside of the rim
+80FD6C cup_pull  # towards the middle, by cup_factors
+80FDA1-80FDA6 cup_factors  # three words by ball set; cup_pull
+80FDA7 hole_slot_find  # number of the hole's data from the class list $85C793
+80FDD4 hole_begin  # places the ball, shows the hole from above or not, fades in
+80FE89 colour_math_restore  # ? NMI hook
+80FE98 players_actors_remove  # JSL entry
+80FE9C hole_fade_out  # fades out, then players_actors_remove_near
+80FEA0 players_actors_remove_near  # both players' actors, once
+80FEC0 camera_glide_wait  # to X, Y and waits for it
+80FEE2 set_tee_position  # both players' ball to the middle of the tee cell, $0A,$0A if the hole has none
+80FF46 hole_slot_find_far  # JSL entry
+80FF4A hole_load_far  # JSL entry of $808AE1
+818000 wait_vblank  # JSL entry
+818004 wait_vblank_near  # waits for the NMI; a button in the attract demo leaves for the title from here
+81804B wait_frames  # JSL entry
+81804F wait_frames_near  # A frames
+81805B call_times  # JSL entry
+81805F call_times_near  # routine A, X times
+818073 screen_off_wait  # JSL entry
+818077 screen_off_wait_near  # forced blank, HDMA off, one frame
+81808C screen_on_wait  # JSL entry
+818090 screen_on_wait_near  # blank off
+8180BB set_sprite_setup  # $2101: A sizes, X tile address
+8180E7 set_sprite_gap  # bits 3-4 of sprite_setup
+81810D bg1_setup  # map and tile address of BG1
+81815D bg2_setup  # BG2
+8181AB bg3_setup  # BG3
+8181FB bg4_setup_unused  # BG4, no caller
+818249 bg_scroll_set  # JSL entry
+81824D bg_scroll_set_near  # layer A to X, Y
+81825E bg_scroll_x_unused  # reads a layer's x
+818267 bg_scroll_y_unused  # reads a layer's y
+818270 set_brightness  # JSL entry
+818274 set_brightness_near  # low four bits of screen_brightness
+81827C fade_in  # JSL entry
+818280 fade_in_near  # routine A once a step
+81829F fade_out  # JSL entry
+8182A3 fade_out_near  # routine A once a step
+8182C6 fade_out_slow  # JSL entry
+8182CA fade_out_slow_near  # X calls a step
+818342 dma_queue_add  # JSL entry
+818346 dma_queue_add_near  # one transfer into the list at $0200
+8183F0 sprites_begin  # JSL entry
+8183F4 sprites_begin_near  # empties the sprite buffer that is not shown
+81843D sprites_clear_both  # JSL entry
+818441 sprites_clear_both_near  # both buffers
+818457 sprites_finish  # JSL entry
+81845B sprites_finish_near  # hides what is left, size bits
+818489 layout_draw  # JSL entry
+81848D layout_draw_near  # sprite layout A at X, Y; $80 leads to another layout
+818524 sprite_buffer_flip  # JSL entry
+818528 sprite_buffer_flip_near  # the other buffer, when two are used
+818532 sprite_buffers_two  # two buffers from here on
+818542 sprite_buffers_one  # one buffer
+818552 battery_ram_stub  # ? a bare RTL called before and after battery RAM is used ($83AAFB, $83FF24, $84CAB8 ...)
+818574 draw_list_add  # JSL entry
+818578 draw_list_add_near  # layout A at X, Y into list draw_list
+818599 draw_list_0_add  # ten lists, drawn first to last
+8185AD draw_list_1_add  # as list 0
+8185C1 draw_list_2_add  # as list 0
+8185D5 draw_list_3_add  # as list 0
+8185E9 draw_list_4_add  # as list 0
+8185FD draw_list_5_add  # as list 0
+818611 draw_list_6_add  # as list 0
+818625 draw_list_7_add  # as list 0
+818639 draw_list_8_add  # as list 0
+81864D draw_list_9_add  # as list 0
+818661 draw_lists_draw  # all ten, the players' actors in front of list actors_draw_place
+8187FE sprites_draw_players  # through $83BC89
+818803 hdma_queue  # JSL entry of hdma_queue_near
+81883F-818846 hdma_channel_offsets  # hdma_queue_near
+818847 random  # JSL entry
+81884B random_near  # US has the same generator, step $6D
+818883-81888A quarter_bits  # hdma_queue_near, wall_on_side, name_picture_pack
+81888B frame_backdrop_only  # JSL entry
+81888F frame_backdrop_only_near  # one frame, only the backdrop moves
+81889B frame_sprites_only  # JSL entry
+81889F frame_sprites_only_near  # one frame with sprites
+8188E0 frame_screen  # JSL entry
+8188E4 frame_screen_near  # one frame of a screen without a map
+8188F0 frame_play  # JSL entry
+8188F4 frame_play_near  # one frame of a hole: camera, map, objects, backdrop, hook $1A26
+81890E frame_play_wipe_unused  # ? the same with $82C3AC
+81892C frames_play  # A frames of play; JSL entry of the next
+81893B fade_in_wait_unused  # fade_in with wait_vblank_near
+818942 fade_out_wait_unused  # fade_out with it
+818949 fade_in_sprites_unused  # fade_in with frame_sprites_only_near
+818950 fade_out_sprites_unused  # fade_out with it
+818957 fade_in_play  # fade_in with frame_play_near
+81895E fade_out_play  # fade_out with it
+818965 fade_in_backdrop  # fade_in with frame_backdrop_only_near
+81896C fade_out_backdrop  # fade_out with it
+818973 hdma_window_1  # JSL entry
+818977 hdma_window_1_near  # channel 4 to $2126-$2127, table A, bank $0954
+81898E hdma_windows_both  # JSL entry
+818992 hdma_windows_both_near  # channel 4 to $2126-$2129
+8189A9 hdma_4_stop  # JSL entry
+8189AD hdma_4_stop_near  # channel 4 off
+8189B7 reveal_from_middle  # dark bars open from the middle, routine A a step, B cuts it short
+818A43-818A47 reveal_hdma  # reveal_from_middle
+818A48 window_open  # window 2 opens
+818ACA-818ACE window_hdma  # window_open
+818ACF window_close_unused  # closes it again; no caller
+818B27 music_fade_wait  # ? $80 to the sound port, 17 calls of routine A
+818B41 music_fade_call  # JMP ($C3)
+818B44 music_fade_end  # ? music stopped
+818B5B actor_scripts  # three bytes an actor, its first script; $8380DE
+81ED54 panel_frame  # a frame of play with the shot panel
+81EFA0 aim_frame  # JSL entry
+81EFA4 aim_frame_near  # a frame of play with the aiming guide
+81EFB2 title_start  # saves the return point the attract demo leaves by
+81EFCE title_again  # with the logo
+81EFD3 title_again_no_logo  # without
+81EFDD logo_and_title  # 600 idle frames lead to the attract demo ($84B2ED)
+81F24D title_fade_in  # logo_and_title
+81F26C title_wait  # A frames, a button ends it
+81F27D title_frame  # one frame of the title
+81F292 random_below  # 0 to A - 1
+81F2A2 title_sparkle_area  # the area grows and moves left with the logo
+81F2C9 title_sparkle_place  # actor script routine: a random place in the area
+81F2EB title_sparkle_blink  # ? actor script routine: every other time another picture
+81F2FB title_letter_sound  # ? actor script routine: sound $033F and music command $10
+81F309 title_menu_text  # logo_and_title through $82804E
+81F36F-81F372 title_menu_cursor_lists  # one of the two lists below by row; logo_and_title
+81F373-81F393 title_menu_cursor_list_0  # colours of the rows
+81F394-81F3B4 title_menu_cursor_list_1  # the same, second row picked
+81F3B6 title_text  # logo_and_title through $82804E
+81F6A8 members_frame  # JSL entry
+81F6AC members_frame_near  # one frame, the pattern behind drifts
+81F6D6 name_editor  # draws the player's name on a 32 x 32 canvas in Mode 7
+81F802 name_picture_pack  # the canvas to one bit a dot, at $FB10 or $FB50
+81F843 name_editor_input  # carry: left without a name
+81F9C3 name_editor_on_canvas  # is the pencil on the canvas
+81F9E0 name_picture_left  # the picture one dot left, round the edge
+81FA27 name_picture_right  # right
+81FA70 name_picture_column_get  # one column aside
+81FA78-81FAB7 name_picture_columns  # name_picture_left, name_picture_right
+81FAB8-81FAD7 name_picture_row_starts  # the same two
+81FAD8 name_picture_up  # up
+81FB16 name_picture_down  # down
+81FB57 name_picture_row_get  # one row aside
+81FB62 name_picture_row_put  # and back
+81FB69 name_picture_put  # one dot
+81FB70-81FB8F name_picture_rows  # name_picture_up, name_picture_down
+81FB90-81FBCF name_picture_column_starts  # the same two
+81FBD0 name_picture_pixel  # dot under the pencil
+81FC05 name_editor_frame  # one frame of the editor
+81FCAD name_editor_cursor_blink  # cursor on and off
+81FCFF-81FD00 name_editor_blink_times  # name_editor_cursor_blink
+81FD01-81FD04 name_editor_cursors  # name_editor_cursor_blink
+81FD05 name_editor_send  # dma_send_list with name_editor_dma
+81FD0D-81FD15 name_editor_dma  # the canvas to VRAM, a list of one; name_editor_send
+81FD16-81FD3E name_editor_start_dma  # colours and four frame tiles; name_editor
+81FD61 hole_intro_frame  # JSL entry
+81FD65 hole_intro_frame_near  # one frame of the hole intro
+81FD7F class_menu_frame  # JSL entry
+81FD83 class_menu_frame_near  # one frame of the class menu
+81FD9A ending_frame  # ? JSL entry
+81FD9E ending_frame_near  # ? one frame of a late screen
+81FDAA leftover_frame  # ? tail of an older build's frame routine, first byte overwritten; no caller
+858000 graphics_viewer_unused  # steps through the graphics banks on screen; no caller
+858099 graphics_viewer_map  # its tile map
+8580E0-8580E8 graphics_viewer_dma  # graphics_viewer_unused
+85AA59-85B258 bowl_depths  # 32 x 32 words by place in the cell, to $1FFF; bowl_depth on every code but the cup's
+85B259-85BA58 cup_depths  # the same for codes $4C-$4F: 0 or $5000
+85C793-85C7A2 class_hole_lists  # a pointer a class to the ten bytes below; hole_slot_find
+85C7A3-85C7F2 class_holes  # ten bytes a class, the hole's slot; hole_slot_find
+85C7F3-85C842 bonus_holes  # by class * 10 + hole: hole number (8 or 9) in the class for the bonus game; bonus_game
+85C843-85C892 bonus_tees_x  # the same: where the tee is put; $849842
+85C893-85C8E2 bonus_tees_y  # $849842
+85C8E3-85C932 bonus_cups_x  # and the bonus hole; $849842
+85C933-85C982 bonus_cups_y  # $849842
+85DC09-85DCA8 hole_heights  # words by hole slot; ball_cell
+85E055 overview_points  # looks through cell_codes for $03 (the tee) and $CC-$CF: the points the camera flies over
+85E0E0 overview_point_add  # one point into overview_points_x, _y
+85E139 overview_camera_run  # camera along the points, 3 dots a frame, B ends it
+85E26B-85E26C overview_no_snap  # 1, so $85E222-$85E258 never runs; overview_camera_run
+85E26D overview_move_x  # step along x
+85E287 overview_move_y  # step along y
+85E2A1 overview_slope_ratio  # y step for an x step, 16.16

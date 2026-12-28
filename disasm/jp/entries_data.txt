@@ -1,0 +1,1490 @@
+80828A t 8082A9 808260  # as US $808288: what palettes to send: 4 rows of size, address, CGRAM and channel words by palette_changed (0-3); row 0 is skipped, the last word of a row is never read; read at $80825D in nmi_send_palette
+8087D7 t 8087DE 8087C2  # as US $8087D5: first register of each DMA channel, $00-$70 by channel (0-7); read at $8087BF in hdma_queue_near
+8091F9 t 809201 809180  # as US $8091F7: the nine bytes that start a dissolve's DMA entry in RAM, copied with MVN (A = 8); read at $80917D in dissolve_start
+809202 t 809205 80916F  # as US $809200: 0 or 9, where the entry of dissolve 0 or 1 lies; X is 0 or 2; read at $80916C in dissolve_start
+809206 t 809209 8091A7  # as US $809204: 0 or $1000, its half of the buffer at $7EB746; X is 0 or 2; read at $8091A4 in dissolve_start
+80931E t 80932D 80930F  # as US $80931C: bit of a pixel in both planes, by column (0-7); read at $80930C in dissolve_mix
+80932E t 80933D 809318  # as US $80932C: the same bits turned round; read at $809315 in dissolve_mix
+80ABF3 t 80ABFB 80EBE2  # DMA list named by data: 8-byte records, ended by $FF ($808698)
+80C533 t 80C56A 80C522  # as US $80C99D: lists of banks by course (28; lists are shared), picked by course_x2; then 8 bytes by hole; read at $80C98B in play_hole_music
+80C56B t 80C572 80C533  # as US $80C9D5: entry 0, 8 of $80C99D
+80C573 t 80C57A 80C535  # as US $80C9DD: entry 1, 9 of $80C99D
+80C57B t 80C582 80C537  # as US $80C9E5: entry 2, 10 of $80C99D
+80C583 t 80C58A 80C539  # as US $80C9ED: entry 3, 11 of $80C99D
+80C58B t 80C592 80C53B  # as US $80C9F5: entry 4, 12 of $80C99D
+80C593 t 80C59A 80C53D  # as US $80C9FD: entry 5, 13 of $80C99D
+80C5A3 t 80C5AA 80C541  # as US $80CA0D: entry 7, 15 of $80C99D
+80C5B3 t 80C5BA 80C555  # as US $80CA1D: entry 17, 25 of $80C99D
+80C5BB t 80C5C2 80C557  # as US $80CA25: entry 18, 26 of $80C99D
+80C5C3 t 80C5CA 80C559  # as US $80CA2D: entry 19, 27 of $80C99D
+80C5CB t 80C5D2 80C55B  # as US $80CA35: entry 20, 21, 22, 23 of $80C99D
+80C65D t 80C684 80C655  # as US $80CAC7: screen layouts by number: 20 words; the numbers in use are $00-$06, $08, $09, $0B-$0D and $0F-$13, so $07, $0A and $0E are set up by nobody; read at $80CABE in screen_setup
+80C6CD t 80C6DE 80C66B  # as US $80CB37: entry 7 of $80CAC7
+80C739 t 80C74A 80C671  # as US $80CBA3: entry 10 of $80CAC7
+80C885 t 80C896 80C876  # 2 DMA lists end to end, each with its own pointer in code: 8-byte records, ended by $FF ($808698)
+80C897 t 80C898 80C891  # as US $80CD01: word the DMA list at $80CCF8 fills with
+80C9AD t 80C9AE 80C99F  # as US $80CE17: word a DMA list fills with: its source stands still
+80CA67 t 80CA78 80CA58  # 2 DMA lists end to end, each with its own pointer in code: 8-byte records, ended by $FF ($808698)
+80CA9C t 80CAA1 80CA94  # as US $80CF06: DMA lists by handicap (0-2): 3 words; read at $80CEFD in sprites_gauge
+80CAA2 t 80CADC 80CAA0  # 3 DMA lists end to end, each with its own pointer in data: 8-byte records, ended by $FF ($808698)
+80CB06 t 80CB37 80CAF7  # 2 DMA lists end to end, each with its own pointer in code: 8-byte records, ended by $FF ($808698)
+80CBC6 t 80CBCD 80CBBE  # as US $80D030: DMA lists by who holed? (0 nobody, 1 player 2, 2 player 1, 3 both): 4 words; read at $80D027 in sprites_who_holed
+80CBCE t 80CBCF 80CBC6  # as US $80D038: entry 0 of that table is no list but BRA to itself, the hang the game uses for "cannot happen"
+80CC23 t 80CC2B 80CC1C  # DMA list named by code: 8-byte records, ended by $FF ($808698)
+80CC3C t 80CC55 80CC2D  # 2 DMA lists end to end, each with its own pointer in code: 8-byte records, ended by $FF ($808698)
+80CDE8 t 80CDEB 80CDE0  # as US $80D252: two DMA lists by player for a routine nobody calls; read at $80D249 in sprites_7c90_unused
+80CDEC t 80CE0D 80CDE8  # 2 DMA lists end to end, each with its own pointer in data: 8-byte records, ended by $FF ($808698)
+80CF85 t 80CF88 80CF77  # as US $80D3ED: first colour by player: 2 words; read at $80D3DE in colours_fireball
+80D0BF t 80D0CE 80D0A1  # as US $80D527: the same in the second scene; read at $80D508 in colours_backdrop
+80D21F t 80D226 80D20F  # as US $80D663: packed tiles, address by number (0-3); read at $80D652 in map_score_card
+80D227 t 80D22E 80D214  # as US $80D66B: the same, bank word; read at $80D657 in map_score_card
+80D344 t 80D370 80D2B3  # 5 DMA lists end to end, each with its own pointer in code: 8-byte records, ended by $FF ($808698)
+80D391 t 80D3A2 80D382  # 2 DMA lists end to end, each with its own pointer in code: 8-byte records, ended by $FF ($808698)
+80D3B3 t 80D3C4 80D3A4  # 2 DMA lists end to end, each with its own pointer in code: 8-byte records, ended by $FF ($808698)
+80D3D5 t 80D3E6 80D3CE  # 2 DMA lists end to end, each with its own pointer in code: 8-byte records, ended by $FF ($808698)
+80D425 t 80D466 80D405  # as US $80D869: palette lists by course, first scene: 33 words; a list is five times (count, address, first colour) and $FF; read at $80D848 in colours_ground_day
+80D467 t 80D4A8 80D41D  # as US $80D8AB: palette lists by course, second scene: 33 words; read at $80D860 in colours_ground_night
+80D5E9 t 80D608 80D467  # as US $80DA2D: entry 0, 8, 16, 24 of $80D8AB
+80D629 t 80D648 80D46B  # as US $80DA6D: entry 2, 10, 18, 26 of $80D8AB
+80D649 t 80D668 80D46D  # as US $80DA8D: entry 3, 11, 19, 27 of $80D8AB
+80D669 t 80D688 80D46F  # as US $80DAAD: entry 4, 12, 20, 28 of $80D8AB
+80D689 t 80D6A8 80D471  # as US $80DACD: entry 5, 13, 21, 29 of $80D8AB
+80D6A9 t 80D6C8 80D473  # as US $80DAED: entry 6, 22 of $80D8AB
+80D6C9 t 80D6E8 80D475  # as US $80DB0D: entry 7, 23 of $80D8AB
+80D6E9 t 80D708 80D483  # as US $80DB2D: entry 14, 15, 30, 31 of $80D8AB
+80D709 t 80D728 80D4A7  # as US $80DB4D: entry 32 of $80D8AB
+80D729 t 80D7D8 8193B1  # as US $80DB6D: slope_pull_table: 4 words for each of 22 abilities; read at $818AF2 in roll_plain
+80D7D9 t 80D804 82A485  # as US $80DC1D: gravity by ability, 22 words; most readers take one entry by its long address and nobody gets past ability 10; read at $82A484 in flip_water
+80D805 t 80D8B4 8189A8  # as US $80DC49: rolling_friction_table: 4 words (0, 2, 4, 6 of friction_kinds) for each of 22 abilities; read at $8180E9 in ball_update
+80D8D3 t 80D8DF 81CBF0  # as US $80DD17: by spin (0-12, 6 is none): 13 bytes; read at $81C207 in launch_spin
+80D8E0 t 80D8EC 81CBD8  # as US $80DD24: by spin (0-12): 13 bytes; read at $81C1EF in launch_spin
+80D8EF t 80D908 81CC23  # as US $80DD33: by spin (0-12): 13 words; read at $81C23A in launch_spin
+80D909 t 80D915 81CC61  # as US $80DD4D: by spin (0-12): 13 bytes; read at $81C278 in launch_spin
+80D91C t 80D921 83E02E  # as US $80DD60: gauge_lengths by handicap (0-2): 3 words; read at $83DFCB in handicap_load
+80D922 t 80D924 83E043  # as US $80DD66: by handicap (0-2): 3 bytes; read at $83DFE0 in handicap_load
+80D93F t 80D940 828FC9  # as US $80DD83: a constant with one reader; read at $828FC8 in trampoline_constants
+80D941 t 80D942 828FD0  # as US $80DD85: a constant with one reader; read at $828FCF in trampoline_constants
+80D943 t 80D944 828FDC  # as US $80DD87: a constant with one reader; read at $828FDB in trampoline_constants
+80D947 t 80D972 82935C  # as US $80DD8B: by ability: 22 words; read at $82935B in roll_jump_strip_y
+80D973 t 80D99E 829348  # as US $80DDB7: by ability: 22 words; read at $829347 in land_jump_strip_y
+80D99F t 80D9A6 82A813  # as US $80DDE3: factor and limit of land_push: a pair for most abilities and a pair for Wheel, whose index is 2 where 4 is meant, so the last word is never read; read at $82A812 in land_push
+80D9A7 t 80D9A8 82A87E  # as US $80DDEB: a constant with one reader; read at $82A87D in land_push_ym
+80D9AD t 80D9AE 829F25  # as US $80DDF1: a constant with two readers; read at $829F24 in roll_turning_72
+80D9AF t 80D9B0 82A000  # as US $80DDF3: a constant with two readers; read at $829FFF in land_turning_72
+80D9B1 t 80D9DC 828F11  # as US $80DDF5: by ability: 22 words; read at $828F10 in land_sand
+80D9DD t 80DA08 828F36  # as US $80DE21: by ability: 22 words; read at $828F35 in roll_sand
+80DA09 t 80DA34 82A6F7  # as US $80DE4D: by ability: 22 words; read at $82A6F6 in land_arrow_y
+80DA35 t 80DA60 82A76F  # as US $80DE79: by ability: 22 words; read at $82A76E in roll_arrow_y
+80DA61 t 80DA8C 82A7F6  # as US $80DEA5: by ability: 22 words, 0 where land_push does nothing; read at $82A7F5 in land_push
+80DA8D t 80DAB8 82A892  # as US $80DED1: by ability: 22 words; read at $82A891 in roll_push
+80DAB9 t 80DAE4 80C2D1  # as US $80DEFD: by ability: 22 words; read at $80C73A in change_turn
+80DAE5 t 80DB10 82D937  # as US $80DF29: by ability: 22 words; read at $82DB86 in hurt_by_ability
+80DB11 t 80DB3C 82D93E  # as US $80DF55: by ability: 22 words; read at $82DB8D in hurt_by_ability
+80E8F6 t 80EC9D 80DB83  # as US $80ED3A: object_types: 4 bytes (list, start routine) for each of 234 types; the unread ones are types never made; read at $80DFC6 in make_object
+80FF08 t 80FF3D 808396  # as US $80FF0A: dma_modes: 3 bytes for each of 18 modes ($00-$33 by threes); lists of the game use a few; read at $808393 in nmi_send_dma_queue
+81801A t 81801B 818013  # as US $81801A: what the checksum loop takes away from its sum; read at $818012 in protection_check
+819EE7 t 819F1E 819E9C  # as US $819629: height of the corner to take off, 28 words by the word index in $BA; code follows; read at $8195DD in ground_corner_far
+81A11B t 81A13A 81A115  # as US $81985D: wall handlers by corner ($DA22 x 4 + quarter): 16 words, 0 where there is no wall; read at $819856 in slope_leave_y_down
+81A14D t 81A16C 81A147  # as US $81988F: the same for the second corner; read at $819888 in slope_leave_x_up
+81A17F t 81A19E 81A179  # as US $8198C1: the same for the third; read at $8198BA in slope_leave_y_up
+81A1B1 t 81A1D0 81A1AB  # as US $8198F3: the same for the fourth; read at $8198EC in slope_leave_x_down
+81A4FB t 81A63E 81A2B0  # as US $819C3D: what a step between two walls gives: 9 rows of 4 x 9 bytes; read at $8199F1 in slope_leave_scan
+81A767 t 81A76E 819CD7  # as US $819EA9: by edge (0-3): 4 words; read at $819418 in step_edge_x_low
+81A76F t 81A776 819CEF  # as US $819EB1: by edge (0-3): 4 words; read at $819430 in step_edge_x_low
+81A777 t 81A796 819D05  # as US $819EB9: bounce_matrix_list: 16 words; the matrices end at 13 ($819FC2), so the last three point into code, and bounce never asks above 12; read at $819446 in bounce
+81A797 t 81A880 819D0A  # as US $819ED9: bounce_matrices: 13 of nine words; read at $81944B in bounce
+81AC6B t 81AC6F 81AC51  # as US $81A3AD: one byte by the spark's place (0-4); read at $81A392 in ball_wall_spark
+81AC74 t 81ACC3 81AC09  # as US $81A3B6: where the wall spark goes: 4 bytes for each of 4 sides and 5 places; read at $81A34A in ball_wall_spark
+81C732 t 81C737 81C729  # as US $81BE74: three words; read at $81BE6A in pause_menu_mark
+828D4E t 828D59 828BD0  # as US $828D4E: what goes to $6B86, by the shape of the cup's cell (0-5): 0 for flat (1), 1 and 2 for the straight slopes 5 and 4, $FFFF where no cup stands; 6 words; read at $828BCF in place_cup
+829202 t 829219 829068  # as US $829202: first rail by terrain code and cell: 24 bytes; read at $829067 in guard_rail_hit
+82921A t 829229 829079  # as US $82921A: guard rails: 4 bytes for each of 4 kinds, compared at three addresses; read at $829078 in guard_rail_hit
+82922A t 8292B9 8292BA  # as US $82922A: four tables of 6 x 6 bytes, which rail was crossed, by the sides of both (words at $8292BA) and by the two rails
+829BED t 829BF4 829B6B  # as US $829BED: step along x by way (0-3): 4 words; read at $829B6A in rail_gordo_speed
+829BF5 t 829BFC 829B71  # as US $829BF5: step along y by way (0-3): 4 words; read at $829B70 in rail_gordo_speed
+829BFD t 829C7C 829BA4  # as US $829BFD: 1 where the ball goes the gordo's way?: 32 bytes of $D9E0 for each of 4 ways; read at $829BA3 in rail_gordo_speed
+829C7D t 829C8C 829B90  # as US $829C7D: 1 where a gordo turns?: 4 x 4 bytes; read at $829B8F in rail_gordo_speed
+82B4BC t 82B4C6 82B329  # as US $82B703: enemy_height_steps: one byte for terrain codes $4D-$57; read at $82B56F in make_intro_enemies
+82B58B t 82B5A2 82B523  # as US $82B7D2: by enemy kind (0-23): 24 bytes; read at $82B769 in copy_enemy_layouts
+82B5A3 t 82B5BA 82B52C  # as US $82B7EA: by enemy kind: 24 bytes; read at $82B772 in copy_enemy_layouts
+82B5BB t 82B5EA 82B546  # as US $82B802: by enemy kind: 24 words; read at $82B78C in copy_enemy_layouts
+82B5EB t 82B61A 82B53C  # as US $82B832: by enemy kind: 24 words; read at $82B782 in copy_enemy_layouts
+82B6C8 t 82B6F7 82B672  # as US $82B90F: by enemy kind: 24 words; read at $82B8B8 in send_enemy_graphics
+82B93B t 82B943 82B886  # as US $82BB82: tile by the joins two cells share (0-8): 9 bytes; read at $82BACC in join_rail_cell
+82B944 t 82B966 82B930  # as US $82BB8B: joins of the rail tiles $80-$A2: 35 bytes; read at $82BB76 in rail_joins
+82C1D7 t 82C202 82C179  # as US $82C41E: collision_tomato_table: 22 words by this ball's ability; a row is 11 bytes by the other's (0-10); read at $82C3BF in collision_tomatoes
+82C203 t 82C20D 82C1D7  # as US $82C44A: entry 0, 12, 13, 15, 17, 19, 20 of $82C41E
+82C20E t 82C218 82C1D9  # as US $82C455: entry 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 14, 18 of $82C41E
+82C219 t 82C223 82C1DF  # as US $82C460: entry 4 of $82C41E
+82C224 t 82C22E 82C1F7  # as US $82C46B: entry 16 of $82C41E
+82C22F t 82C239 82C201  # as US $82C476: entry 21 of $82C41E
+82DA51 t 82DA60 82DA2C  # as US $82DCA1: frame when hurt by direction (0-15): 16 bytes; read at $82DC7B in hurt_start_flat
+838077 t 838078 838075  # as US $838077: entry 0 of the jump table by picked_course (1-8): no routine
+838220 t 838231 838185  # as US $838220: by course (0-8): 9 words; read at $838184 in map_camera_previous
+838232 t 838243 83817E  # as US $838232: by course (0-8): 9 words; read at $83817D in map_camera_previous
+839380 t 83938F 839344  # as US $839380: x offset, picked at random (0-7): 8 words; read at $839343 in map_screen_effect
+839390 t 83939F 83934F  # as US $839390: speed along x, by the same random number: 8 words; read at $83934E in map_screen_effect
+8398A4 t 8398B5 838F64  # as US $839A24: x on the map by course (0-8): 9 words; read at $838F63 in map_medal_award
+8398B6 t 8398C7 838F6F  # as US $839A36: y on the map by course (0-8): 9 words; read at $838F6E in map_medal_award
+839AC2 t 839AD3 839A7A  # as US $839C42: lists by picked_course (0-7): 8 words and a $FFFF nobody reads; read at $839BF9 in map_reveal_course
+839B08 t 839B21 839AC6  # as US $839C88: entry 2 of $839C42
+839B22 t 839B3B 839AC8  # as US $839CA2: entry 3 of $839C42
+839B3C t 839B55 839ACA  # as US $839CBC: entry 4 of $839C42
+839B56 t 839B6F 839ACC  # as US $839CD6: entry 5 of $839C42
+839B70 t 839B89 839ACE  # as US $839CF0: entry 6 of $839C42
+839B8A t 839BA3 839AD0  # as US $839D0A: entry 7 of $839C42
+839BA4 t 839BB3 839AB4  # as US $839D24: lists by picked_course (0-7): 8 words; a list is four words, then word pairs up to $0FFF; read at $839C33 in map_reveal_course
+839BF2 t 839C0F 839BA8  # as US $839D72: entry 2 of $839D24
+839C10 t 839C2F 839BAA  # as US $839D90: entry 3 of $839D24
+839C30 t 839C4D 839BAC  # as US $839DB0: entry 4 of $839D24
+839C4E t 839C6F 839BAE  # as US $839DCE: entry 5 of $839D24
+839C70 t 839C91 839BB0  # as US $839DF0: entry 6 of $839D24
+839C92 t 839CAF 839BB2  # as US $839E12: entry 7 of $839D24
+83A5CA t 83A5D6 83A5C7  # as US $83A74A: HDMA table of the map's sky: 4 times a line count and a scroll word, then 0
+83ACA9 t 83ACD0 83AC61  # as US $83AE29: tiles of one HUD star, 4 bytes for each of 10 places; read at $83ADE0 in hud_draw_star
+83BD93 t 83BD95 83BD71  # as US $83BF51: by who won ($D7FA: 0 player 1, 1 player 2, 2 a draw): 3 bytes to $D7E0; read at $83BF2E in dance_from_menu
+83BFF9 t 83BFFA 83BFEB  # as US $83C1B7: word a DMA list fills with: its source stands still
+83C473 t 83C475 83C404  # as US $83C631: by who won ($D7FA: 0 player 1, 1 player 2, 2 a draw): 3 bytes; read at $83C5C1 in dance_draw_results
+83C976 t 83C977 83C970  # as US $83CB34: word a DMA list fills with: its source stands still
+83CA1B t 83CA3A 83C9D6  # as US $83CBD9: first list by course (0-31): 32 bytes; read at $83CB93 in scorecard_course_name
+83CA3B t 83CA3E 83C9DE  # as US $83CBF9: DMA lists: 2 words; read at $83CB9B in scorecard_course_name
+83CA3F t 83CA50 83CA3B  # 2 DMA lists end to end, each with its own pointer in data: 8-byte records, ended by $FF ($808698)
+83CA51 t 83CA60 83C9EE  # as US $83CC0F: DMA lists: 8 words; read at $83CBAB in scorecard_course_name
+83CA61 t 83CAA8 83CA51  # 8 DMA lists end to end, each with its own pointer in data: 8-byte records, ended by $FF ($808698)
+83CAA9 t 83CAC8 83C9FA  # as US $83CC67: second list by course (0-31): 32 bytes; read at $83CBB7 in scorecard_course_name
+83CAC9 t 83CAD0 83CA02  # as US $83CC87: DMA lists: 4 words; read at $83CBBF in scorecard_course_name
+83CAD1 t 83CAF4 83CAC9  # 4 DMA lists end to end, each with its own pointer in data: 8-byte records, ended by $FF ($808698)
+83CB49 t 83CB6B 83CB23  # 3 DMA lists end to end, each with its own pointer in code: 8-byte records, ended by $FF ($808698)
+83CB6C t 83CB7B 83CB41  # as US $83CD2A: DMA lists: 8 words; read at $83CCFE in ranking_card_load
+83CB7C t 83CBC3 83CB6C  # 8 DMA lists end to end, each with its own pointer in data: 8-byte records, ended by $FF ($808698)
+83CBD5 t 83CBE5 83CC67  # as US $83CD93: y of the holes on the score card: 8 words read one byte early, so the last byte is left over; read at $83CE24 in result_card
+83CBF9 t 83CC09 83C805  # as US $83CDB7: the same for the record card; read at $83C9C2 in scorecard_draw_record
+83CC0C t 83CC1B 83CCB6  # as US $83CDCA: by hole (0-7): 8 words; read at $83CE73 in result_card
+83CC1E t 83CC2D 83CCD9  # as US $83CDDC: by hole (0-7): 8 words; read at $83CE96 in result_card
+83CC30 t 83CC3F 83CCB1  # as US $83CDEE: by hole (0-7): 8 words; read at $83CE6E in result_card
+83CC42 t 83CC51 83CCD4  # as US $83CE00: by hole (0-7): 8 words; read at $83CE91 in result_card
+83D054 t 83D07B 83D040  # as US $83D212: 20 words; read at $83D1FD in scorecard_digit_draw
+83D07C t 83D08F 83CFFE  # as US $83D23A: pictures of an animation: 10 words, 0 ends it; read at $83D1BB in scorecard_number_draw
+83D090 t 83D0A3 83D00C  # as US $83D24E: and how long each stays: 10 words; read at $83D1C9 in scorecard_number_draw
+83D1D3 t 83D1E4 83D15C  # as US $83D391: x of the letters of HOLE IN ONE (0-8): 9 words; read at $83D319 in hole_in_one_show
+83D1E5 t 83D1F6 83D157  # as US $83D3A3: y of the letters (0-8), a row a word: 9 words; read at $83D314 in hole_in_one_show
+83D1F7 t 83D208 83D169  # as US $83D3B5: what each letter (0-8) gets in $539C, 1 and then 8 to 64 by eights: 9 words; read at $83D326 in hole_in_one_show
+83D209 t 83D20E 83D189  # as US $83D3C7: 3 words; read at $83D346 in hole_in_one_show
+83D20F t 83D214 83D190  # as US $83D3CD: 3 words; read at $83D34D in hole_in_one_show
+83D215 t 83D21A 83D197  # as US $83D3D3: 3 words; read at $83D354 in hole_in_one_show
+83D21B t 83D22E 83D1A9  # as US $83D3D9: 9 words and a 0; read at $83D366 in hole_in_one_show
+83D881 t 83D882 83D87B  # as US $83DA3F: word a DMA list fills with: its source stands still
+83D9D5 t 83D9D6 83D9CF  # as US $86FDE7: word a DMA list fills with: its source stands still
+83D9D7 t 83D9E8 83D931  # 2 DMA lists end to end, each with its own pointer in code: 8-byte records, ended by $FF ($808698)
+83DAAD t 83DABE 83DA89  # as US $86FEBF: entry 19, 27 of $86FE75
+83DABF t 83DAC8 83DA6B  # as US $86FED1: entry 4, 12 of $86FE75
+83DAC9 t 83DADA 83DA87  # as US $86FEDB: entry 18, 26 of $86FE75
+83DAFD t 83DB0E 83DA67  # as US $86FF0F: entry 2, 10, 23, 31 of $86FE75
+83DB0F t 83DB20 83DA6F  # as US $86FF21: entry 6, 14 of $86FE75
+83DB21 t 83DB42 83DA69  # as US $86FF33: entry 3, 11, 20, 28 of $86FE75
+83DB6F t 83DB88 83DA8F  # as US $86FF81: entry 22, 30 of $86FE75
+83DB89 t 83DBA2 83DA6D  # as US $86FF9B: entry 5, 13 of $86FE75
+83DF03 t 83DF18 83DEC1  # as US $83DEA1: how a handicap is drawn (0-2): rows of 8 bytes, of which 6 are read; read at $83DE5E in handicap_draw_value
+83DF68 t 83DF6F 83DF57  # as US $83DF06: 4 words; read at $83DEF4 in handicap_colour_label
+84804F t 84805F 84801C  # DMA list named by code: 8-byte records, ended by $FF ($808698)
+8484AF t 8484F0 8482B6  # as US $8484AF: by course (0-32): 33 words; read at $8482B5 in water_palette
+8484F1 t 848532 8482BD  # as US $8484F1: by course (0-32): 33 words; read at $8482BC in water_palette
+84890C t 848912 8488D9  # as US $84890C: by spin away from the middle (0-6): 7 bytes; read at $8488D8 in ball_spin_sound
+8489A6 t 8489AC 84894A  # as US $8489A6: by spin away from the middle (0-6): 7 bytes; read at $848949 in ball_spin_sound_check
+8489AD t 8489B3 848954  # as US $8489AD: by spin away from the middle (0-6): 7 bytes; read at $848953 in ball_spin_sound_check
+848AF0 t 848AF3 8489FC  # as US $848AF0: by player: 2 words; read at $8489FB in ufo_palette
+848AF4 t 848AF7 848A98  # as US $848AF4: by player: 2 words; read at $848A97 in ufo_palette_blink
+848AF8 t 848AFA 848A4F  # as US $848AF8: 3 bytes; read at $848A4E in ufo_palette_wait_low_fuel
+848B47 t 848B49 848B0A  # as US $848B47: 3 bytes; read at $848B09 in ufo_palette_frame
+848B4A t 848B4C 848B14  # as US $848B4A: 3 bytes; read at $848B13 in ufo_palette_frame
+848B4D t 848B58 848B37  # as US $848B4D: palettes of the UFO by state (0-2) and player: 6 words; read at $848B36 in ufo_palette_frame
+848BEA t 848BEB 848B84  # as US $848BEA: 2 bytes; read at $848B83 in ufo_palette_turn
+848BEC t 848BF3 848BC0  # as US $848BEC: waits: 7 bytes and a 0; read at $848BBF in ufo_palette_turn
+848DA6 t 848DAB 848D94  # as US $848DC5: by $D7FC, who won x 2: 3 words; read at $848DB2 in course_select_winner_blink
+848DAC t 848DB7 848C97  # as US $848DCB: by who won ($D7FA: 0 player 1, 1 player 2, 2 a draw): 3 pairs of words; read at $848CB5 in course_select_effects
+849272 t 84928B 8490A5  # as US $849291: where the spin mark goes, x by panel_side_spin (0-12): 13 words; read at $8490C3 in shot_panel_draw
+8492A6 t 849323 849082  # as US $8492C5: pictures of the gauge by gauge_step (63 words; step 0 is never drawn); read at $8490A0 in shot_panel_draw
+849324 t 849329 84907A  # as US $849343: and the full gauge by handicap (0-2): 3 words; read at $849098 in shot_panel_draw
+84932A t 84932F 848F6A  # as US $849349: by handicap (0-2): 3 words; read at $848F88 in shot_panel_object
+849D9A t 849DBB 849AB3  # as US $849DB9: colours of a card that flashes: 32 steps and $FFFF; read at $849AD1 in hud_cards_draw
+849DBC t 849DE7 849A0D  # as US $849DDB: the same: 42 steps and $FFFF; read at $849A2B in hud_cards_draw
+849DE8 t 849E47 849B66  # as US $849E07: ability_card_pictures: 48 words, two for each of 24 cards; 0 where there is no second one; read at $849B84 in hud_cards_draw
+849E9D t 849F68 849DE8  # 12 DMA lists end to end, each with its own pointer in data: 8-byte records, ended by $FF ($808698)
+849F7A t 849F9B 849E1C  # 2 DMA lists end to end, each with its own pointer in data: 8-byte records, ended by $FF ($808698)
+849F93 t 84A023 8492D1  # 9 DMA lists end to end, each with its own pointer in data: 8-byte records, ended by $FF ($808698)
+84A024 t 84A083 849C9F  # as US $84A043: the other player's card pictures: 48 words in the same order; read at $849CBD in hud_cards_draw
+84A0D9 t 84A1A4 84A024  # 12 DMA lists end to end, each with its own pointer in data: 8-byte records, ended by $FF ($808698)
+84A1B6 t 84A25F 84A058  # 10 DMA lists end to end, each with its own pointer in data: 8-byte records, ended by $FF ($808698)
+84A3CF t 84A400 84A3A4  # as US $84A3EE: an animation: 12 pairs of DMA list and wait, then 0; read at $84A3C2 in ability_swap_show
+84A535 t 84A564 84A50B  # as US $84A554: the ability card while the UFO's fuel runs out: DMA lists by ability (0-11) and player, 24 words; read at $84A529 in ufo_fuel_count
+84A565 t 84A58C 84A526  # as US $84A584: the count of what is left, shown in its place: DMA lists by $D776 / 60 (0-9) and player, 20 words; read at $84A544 in ufo_fuel_count
+84A58D t 84A5B1 84A4D9  # as US $84A5AC: frames of each step while the fuel runs out: 36 bytes and a 0; read at $84A4F7 in ufo_fuel_count
+84A5B2 t 84A705 84A589  # 20 DMA lists end to end, each with its own pointer in data: 8-byte records, ended by $FF ($808698)
+84ADBE t 84ADCD 84ADB4  # as US $84ADDD: DMA lists by that player and the pose (0-3): 8 words; read at $84ADD2 in leave_rider_send_pose
+84ADCE t 84AE15 84ADBE  # 8 DMA lists end to end, each with its own pointer in data: 8-byte records, ended by $FF ($808698)
+84BC41 t 84BC52 84BC2C  # as US $84BC60: steps of the letters' bob: 8 words and $63; read at $84BC4A in hole_in_one_letter_bob
+84CAC4 t 84CACE 84CA25  # as US $84CAE3: one byte by slope class, up to the code after it; read at $84CA43 in stand_up_or_curl
+84D36E t 84D373 84D2AA  # as US $84D38D: by the ground under the cup ($6B86: 0 flat, 1 and 2 the straight slopes): 3 words; read at $84D2C8 in cup_open
+84D43B t 84D440 84D412  # as US $84D45A: by the ground under the cup ($6B86: 0 flat, 1 and 2 the straight slopes): 3 words; read at $84D430 in cup_marker
+84D657 t 84D65C 84D44B  # as US $84D676: x offset by the ground under the cup ($6B86: 0 flat, 1 and 2 the straight slopes): 3 words; read at $84D469 in cup_flash
+84D65D t 84D662 84D456  # as US $84D67C: y offset by the ground under the cup ($6B86: 0 flat, 1 and 2 the straight slopes): 3 words; read at $84D474 in cup_flash
+84D8F0 t 84D8F5 84D74B  # as US $84D90F: y offset by the ground under the cup ($6B86: 0 flat, 1 and 2 the straight slopes): 3 words; read at $84D769 in cup_star_2p
+84D8F6 t 84D8FB 84D7B1  # as US $84D915: by the ground under the cup ($6B86: 0 flat, 1 and 2 the straight slopes): 3 words; read at $84D7CF in cup_star_rises
+84DAC0 t 84DACB 84DA9D  # as US $84DADF: by the ground under the cup ($6B86: 0 flat, 1 and 2 the straight slopes) and $539C: 6 words; read at $84DABB in cup_star_hit
+84DC2E t 84DC38 84DBF2  # as US $84DC4D: waits of the turning tiles: 10 bytes and $FF; read at $84DC10 in turning_tile_second
+84DC39 t 84DC60 84DBCF  # as US $84DC58: their DMA lists: 2 x 10 words; read at $84DBED in turning_tile_forward
+84DC61 t 84DD14 84DC39  # 20 DMA lists end to end, each with its own pointer in data: 8-byte records, ended by $FF ($808698)
+84DD36 t 84DD65 84DD22  # as US $84DD55: gordo pictures of the tiles $80-$97: 24 words; read at $84DD40 in gordo_setup
+84DD66 t 84DD7D 84DD2C  # as US $84DD85: by the same tiles: 24 bytes; read at $84DD4A in gordo_setup
+84E032 t 84E0B9 84E024  # as US $84E051: where a rail tile ($80-$A1) leads?: 4 bytes for each of the 34; read at $84E042 in gordo_move_x_minus
+84E1D6 t 84E1F7 84E1C1  # as US $84E1F5: frames of an animation: 33 bytes and $FF; read at $84E1DF in kracko_frame
+84F03B t 84F05D 84EF97  # 3 DMA lists end to end, each with its own pointer in code: 8-byte records, ended by $FF ($808698)
+84F05E t 84F069 84EFCA  # as US $83FADA: the medal messages: 6 words (congratulations, great job, way to go; then the same for the EXTRA courses), each text up to its $FF; read at $83FA45 in medal_message_screen
+84F06A t 84F06E 84F009  # as US $83FAE6: HDMA record of that screen: mode, register and table ($83FAEB); read at $83FA84 in medal_message_screen
+84F06F t 84F085 84F06C  # as US $83FAEB: its table: line counts and widths, up to a 0
+84F086 t 84F101 84F05E  # medal message 1: text to $FF
+84F102 t 84F182 84F060  # medal message 2: text to $FF
+84F183 t 84F1FF 84F062  # medal message 3: text to $FF
+84F200 t 84F27E 84F064  # medal message 4: text to $FF
+84F27F t 84F302 84F066  # medal message 5: text to $FF
+84F303 t 84F382 84F068  # medal message 6: text to $FF
+8583CA t 8583D3 8583C0  # as US $84F2F2: DMA lists: 5 words; read at $84F2E7 in scene_switch_visitor_pose
+8583D4 t 858400 8583CA  # 5 DMA lists end to end, each with its own pointer in data: 8-byte records, ended by $FF ($808698)
+858990 t 85899F 858959  # as US $84F8B8: y offset, picked at random (0-7): 8 words; read at $84F880 in scene_switch_trail_chance
+8589A0 t 8589AF 858965  # as US $84F8C8: x offset, by the same random number: 8 words; read at $84F88C in scene_switch_trail_chance
+858A7A t 858A7D 858A67  # as US $84F9A2: by player: 2 words; read at $84F98E in stars_swap_owners
+858C3C t 858C53 858C02  # as US $858183: 6 pairs of words; read at $858148 in burnt_colours_step
+858DC0 t 858DDF 858D96  # as US $858307: x offset, by the same random number: 16 words; read at $8582DC in smoke_puff_place
+8590F1 t 859110 8590DD  # as US $858651: y offset, picked at random (0-15): 16 words; read at $85863C in hi_jump_puff_place
+859111 t 859130 8590E7  # as US $858671: x offset, by the same random number: 16 words; read at $858646 in hi_jump_puff_place
+859131 t 859150 8590AB  # as US $858691: speed along x by direction ($D75E, 0-15): 16 words; read at $85860A in hi_jump_puff_place
+8592AA t 8592AD 859246  # as US $85880A: by player: 2 words; read at $8587A5 in obj_spark_bolts
+8593DD t 8593E0 8593AE  # as US $858946: by player: 2 words; read at $858916 in obj_spark_sparkle
+859625 t 859644 85960F  # as US $858B8E: x offset, picked at random (0-15): 16 words; read at $858B77 in sand_landing_burst_place
+859645 t 859664 85961A  # as US $858BAE: y offset, by the same random number: 16 words; read at $858B82 in sand_landing_burst_place
+859762 t 859765 859690  # as US $858CCB: DMA lists by player: 2 words; read at $858BF8 in obj_recover_hop
+859766 t 859769 8596AA  # as US $858CCF: DMA lists by player: 2 words; read at $858C12 in obj_recover_hop
+85976A t 85979D 859762  # 4 DMA lists end to end, each with its own pointer in data: 8-byte records, ended by $FF ($808698)
+8598B1 t 8598D0 85989B  # as US $858E1A: x offset, picked at random (0-15): 16 words; read at $858E03 in hit_star_place
+8598D1 t 8598F0 8598A6  # as US $858E3A: y offset, by the same random number: 16 words; read at $858E0E in hit_star_place
+859CB7 t 859CCE 859BFA  # as US $859220: by enemy kind (0-23): 24 bytes; read at $859162 in obj_enemy
+859CCF t 859CFE 859C13  # as US $859238: by enemy kind: 24 words; read at $85917B in obj_enemy
+859CFF t 859D04 859C90  # as US $859268: by the ground under the cup ($6B86: 0 flat, 1 and 2 the straight slopes): 3 words; read at $8591F8 in enemy_main
+859D05 t 859D10 859BE6  # as US $85926E: y offset by object_drift_y, the shape of the cell? (0-5; 1 is flat, 4 and 5 the straight slopes): 6 words; read at $85914E in obj_enemy
+859EB5 t 859EBC 859E95  # as US $85941E: 4 words; read at $8593FD in enemy_animate_48
+85A18A t 85A1B9 859FFB  # as US $8596F3: by enemy kind: 24 words; read at $859563 in enemy_animate_common
+85A1BA t 85A1E9 85A031  # as US $859723: by enemy kind: 24 words; read at $859599 in enemy_animate_common
+85A215 t 85A244 85A201  # as US $85977E: by enemy kind: 24 words; read at $859769 in enemy_draw
+85A245 t 85A250 85A1F2  # as US $8597AE: by object_drift_y, the shape of the cell? (0-5; 1 is flat, 4 and 5 the straight slopes): 6 words; read at $85975A in enemy_draw
+85A3DC t 85A3E7 85A3A1  # as US $859945: by object_drift_y, the shape of the cell? (0-5; 1 is flat, 4 and 5 the straight slopes): 6 words; read at $859909 in enemy_fly_step
+85A61E t 85A62D 85A610  # as US $859B87: 8 words; read at $859B78 in game_over_objects
+85A62E t 85A63D 85A60B  # as US $859B97: 8 words; read at $859B73 in game_over_objects
+85AAFA t 85AB0A 85AADD  # DMA list named by code: 8-byte records, ended by $FF ($808698)
+85BA40 t 85BA43 85B83B  # as US $85AFA9: by player: 2 words; read at $85ADA3 in obj_ufo
+85BA44 t 85BA46 85B9A9  # as US $85AFAD: frames a step stays, by ufo_dropping (0-2): 3 bytes; read at $85AF11 in ufo_animate
+85BA47 t 85BA50 85B9BD  # as US $85AFB0: how many steps the animation has, by $D75E (0 in the air, on the ground the slope class, 0-8?, 9 when it ends): 10 bytes; read at $85AF25 in ufo_animate
+85BA51 t 85BA64 85B9E0  # as US $85AFBA: lists of a frame number a step, by $D75E (0-9): 10 words to bytes; three lists ($85AFD1, $85AFD5, $85AFDB) have a fourth byte that no step reaches; read at $85AF48 in ufo_animate
+85BA65 t 85BA65 85BA51  # as US $85AFCE: entry 0 of $85AFBA
+85BA66 t 85BA66 85BA53  # as US $85AFCF: entry 1 of $85AFBA
+85BA67 t 85BA67 85BA55  # as US $85AFD0: entry 2 of $85AFBA
+85BA68 t 85BA6B 85BA57  # as US $85AFD1: entry 3 of $85AFBA
+85BA6C t 85BA6F 85BA59  # as US $85AFD5: entry 4 of $85AFBA
+85BA70 t 85BA70 85BA5B  # as US $85AFD9: entry 5 of $85AFBA
+85BA72 t 85BA75 85BA5F  # as US $85AFDB: entry 7 of $85AFBA
+85BA76 t 85BA76 85BA61  # as US $85AFDF: entry 8 of $85AFBA
+85BA77 t 85BA7C 85BA63  # as US $85AFE0: entry 9 of $85AFBA
+85BA7D t 85BA90 85B9F9  # as US $85AFE6: player 1's lists of a DMA list a step, by $D75E (0-9): 10 words to lists of words; read at $85AF61 in ufo_animate
+85BA91 t 85BAA4 85B9FF  # as US $85AFFA: player 2's, the same way: 10 words; read at $85AF67 in ufo_animate
+85BAB1 t 85BAB8 85BA83  # as US $85B01A: player 1, entry 3 of $85AFE6: 3 steps, so the fourth word is never read
+85BAB9 t 85BAC0 85BA97  # as US $85B022: player 2, entry 3 of $85AFFA: 3 steps, so the fourth word is never read
+85BAC1 t 85BAC8 85BA85  # as US $85B02A: player 1, entry 4 of $85AFE6: 3 steps, so the fourth word is never read
+85BAD9 t 85BADE 85BA8B  # as US $85B042: player 1, entry 7 of $85AFE6: 3 steps
+85BADF t 85BAE4 85BA9F  # as US $85B048: player 2, entry 7 of $85AFFA: 3 steps
+85BAE9 t 85BAF4 85BA8F  # as US $85B052: player 1, entry 9 of $85AFE6: 6 steps
+85BB01 t 85BB11 85BAE9  # DMA list named by data: 8-byte records, ended by $FF ($808698)
+85BB23 t 85BB66 85BAB1  # 4 DMA lists end to end, each with its own pointer in data: 8-byte records, ended by $FF ($808698)
+85BB78 t 85BBBB 85BAEB  # 4 DMA lists end to end, each with its own pointer in data: 8-byte records, ended by $FF ($808698)
+85BBC4 t 85BBCC 85C14D  # DMA list named by data: 8-byte records, ended by $FF ($808698)
+85BBDE t 85BC21 85BAB9  # 4 DMA lists end to end, each with its own pointer in data: 8-byte records, ended by $FF ($808698)
+85BC44 t 85BC76 85BADF  # 3 DMA lists end to end, each with its own pointer in data: 8-byte records, ended by $FF ($808698)
+85BC77 t 85BC98 85B978  # 2 DMA lists end to end, each with its own pointer in code: 8-byte records, ended by $FF ($808698)
+85BE4F t 85BE72 85BE41  # as US $85B3B8: 2 words by player, then 8 words for each by direction ($D75E / 2); read at $85B3A9 in parasol_float_frame
+85BE96 t 85BEB5 85BE7E  # as US $85B3FF: by direction ($D75A / 2, 0-7): 8 pairs of words; read at $85B3E6 in parasol_float_draw
+85BFE0 t 85C023 85BFC0  # as US $85B549: 2 words by player, then 16 words for each by direction ($D75E); read at $85B528 in parasol_roll_step
+85C070 t 85C0AF 85C030  # as US $85B5D9: by direction ($D75A, 0-15): 16 pairs of words; read at $85B598 in parasol_roll_draw
+85C134 t 85C157 85C126  # as US $85B69D: 2 words by player, then 8 words for each by direction ($D75E / 2); read at $85B68E in parasol_landed_pose
+85C173 t 85C192 85BCE0  # as US $85B6DC: x and y offset by direction ($D75A / 2, 0-7): 8 pairs of words; read at $85B248 in parasol_fold_wait_draw
+85C2A4 t 85C649 85C146  # 38 DMA lists end to end, each with its own pointer in data: 8-byte records, ended by $FF ($808698)
+868035 t 868045 86801C  # DMA list named by code: 8-byte records, ended by $FF ($808698)
+8681C8 t 8681D3 8680DE  # as US $8681C8: what goes to $6B86, by the shape of the cell? (0-5), the same as $828D4E: 6 words; read at $8680DD in obj_intro_enemy
+868410 t 868420 868395  # DMA list named by code: 8-byte records, ended by $FF ($808698)
+8688B2 t 8688D5 868888  # as US $8688B2: 6 rows of 3 words; read at $868887 in intro_tree_draw
+868E1A t 868EA9 868E05  # as US $868E1A: a path: 36 pairs of words by $531C; read at $868E04 in intro_trio_part_step
+86BED8 t 86C022 86BC42  # 27 DMA lists end to end, each with its own pointer in code: 8-byte records, ended by $FF ($808698)
+86C034 t 86C187 86AE0E  # 20 DMA lists end to end, each with its own pointer in code: 8-byte records, ended by $FF ($808698)
+86C188 t 86C189 86C17A  # as US $86C18F: word the DMA list at $86C17E fills with
+86C18A t 86C236 86A995  # 13 DMA lists end to end, each with its own pointer in code: 8-byte records, ended by $FF ($808698)
+86C252 t 86C2B1 86A335  # 8 DMA lists end to end, each with its own pointer in code: 8-byte records, ended by $FF ($808698)
+86C2A1 t 86C43C 86A2AF  # 28 DMA lists end to end, each with its own pointer in code: 8-byte records, ended by $FF ($808698)
+86DA0E t 86DA19 86D9E6  # as US $86DA15: 6 words; read at $86D9EC in intro_p2_colours
+86DA4E t 86DAD9 86D46D  # 12 DMA lists end to end, each with its own pointer in code: 8-byte records, ended by $FF ($808698)
+86DAEB t 86DB2E 86D998  # 4 DMA lists end to end, each with its own pointer in code: 8-byte records, ended by $FF ($808698)
+86DB40 t 86DB50 86C9BB  # DMA list named by code: 8-byte records, ended by $FF ($808698)
+86DC0C t 86DC82 86CD0E  # 7 DMA lists end to end, each with its own pointer in code: 8-byte records, ended by $FF ($808698)
+86DC8C t 86DC94 86C9D5  # DMA list named by code: 8-byte records, ended by $FF ($808698)
+86DCDD t 86DD2D 86CD8B  # 9 DMA lists end to end, each with its own pointer in code: 8-byte records, ended by $FF ($808698)
+86DDD8 t 86DF02 86D859  # 19 DMA lists end to end, each with its own pointer in code: 8-byte records, ended by $FF ($808698)
+86E8AF t 86E8BA 86E887  # as US $86E8B6: 6 words; read at $86E88D in intro_p1_colours
+86F8F7 t 86F936 86F197  # as US $86F8FE: by course (0-31): 32 words; read at $86F19D in obj_intro_shadow
+878E5C t 878EC1 878E5A  # 51 pointers to animation scripts, picked by $D7D6 at $8780DA; ends at the first script
+878F71 t 878F80 878E72  # player 1, animation $0B: script ($8780E9), up to its list of 3 places
+878FFB t 879026 878E74  # player 1, animation $0C: script ($8780E9), up to the hold
+879027 t 879039 878EAC  # player 1, animation $28: script ($8780E9), up to the jump
+87903A t 87905A 879035  # player 1, animation $28, a branch of it: script ($8780E9), up to the return
+87905B t 87908E 878EAE  # player 1, animation $29: script ($8780E9), up to the jump
+87908F t 8790E6 878EB0  # player 1, animation $2A: script ($8780E9), up to the jump
+8790E7 t 8790EA 878EB2  # player 1, animation $2B: script ($8780E9), up to the hold
+8790EB t 879121 878EB4  # player 1, animation $2C: script ($8780E9), up to the jump
+879122 t 879151 87911B  # player 1, animation $2C, a branch of it: script ($8780E9), up to the return
+879152 t 87918A 878EB6  # player 1, animation $2D: script ($8780E9), up to the hold
+87918B t 879194 878EB8  # player 1, animation $2E: script ($8780E9), up to the hold
+879195 t 8791A7 878EBA  # player 1, animation $2F: script ($8780E9), up to the hold
+8791A8 t 8791DF 878EBC  # player 1, animation $30: script ($8780E9), up to the hold
+879223 t 879232 8791F9  # as US $87BD46: frame number by direction ($D792, 0-7: eight words), read at $87BD1B, player 2 thrown off by a stone
+879286 t 87928A 878EC0  # player 1, animation $32: script ($8780E9), up to the hold
+87928B t 879346 878E68  # player 1, animation $06: script ($8780E9), up to the hold
+879347 t 879425 878E6A  # player 1, animation $07: script ($8780E9), up to the hold
+879426 t 87945E 878E6C  # player 1, animation $08: script ($8780E9), up to its list of 11 places
+87945F t 879486 879670  # player 1, animation $08, a branch of it: script ($8780E9), up to the hold
+879487 t 8794B4 87944B  # player 1, animation $08, a branch of it: script ($8780E9), up to the jump
+8794B5 t 879502 87944D  # player 1, animation $08, a branch of it: script ($8780E9), up to the hold
+879503 t 87953E 8794DA  # player 1, animation $08, a branch of it: script ($8780E9), up to the return
+87953F t 879554 87944F  # player 1, animation $08, a branch of it: script ($8780E9), up to the jump
+879555 t 879590 879550  # player 1, animation $08, a branch of it: script ($8780E9), up to the return
+879591 t 8795BE 879451  # player 1, animation $08, a branch of it: script ($8780E9), up to the jump
+8795F9 t 87965B 8795F1  # player 1, animation $08, a branch of it: script ($8780E9), up to the return
+879672 t 8796AD 87966D  # player 1, animation $08, a branch of it: script ($8780E9), up to the return
+8796C9 t 8796F9 87945B  # player 1, animation $08, a branch of it: script ($8780E9), up to the hold
+8796FA t 879722 87945D  # player 1, animation $08, a branch of it: script ($8780E9), up to the hold
+879761 t 879774 878E7E  # player 1, animation $11: script ($8780E9), up to the jump
+879775 t 879788 878E80  # player 1, animation $12: script ($8780E9), up to the jump
+879789 t 87979F 878E82  # player 1, animation $13: script ($8780E9), up to the hold
+879822 t 87982A 878E84  # player 1, animation $14: script ($8780E9), up to its list of 2 places
+87982B t 879847 879827  # player 1, animation $14, a branch of it: script ($8780E9), up to the hold
+879848 t 879864 879829  # player 1, animation $14, a branch of it: script ($8780E9), up to the hold
+879888 t 87988B 878E9A  # player 1, animation $1F: script ($8780E9), up to the hold
+8798AB t 87999E 878E86  # player 1, animation $15: script ($8780E9), up to the jump
+87999F t 8799A7 878E88  # player 1, animation $16: script ($8780E9), up to its list of 2 places
+8799A8 t 8799BF 8799A4  # player 1, animation $16, a branch of it: script ($8780E9), up to the hold
+8799C0 t 8799D7 8799A6  # player 1, animation $16, a branch of it: script ($8780E9), up to the hold
+879A9C t 879AAB 879A92  # as US $87A71E: the picture animation $22 starts from: read at $87A713 with the direction $D75A (0-15) as a byte offset, so odd directions read the high bytes and get 0; the next script follows
+879AAC t 879AC1 878EA2  # player 1, animation $23: script ($8780E9), up to the hold
+879AC2 t 879B13 878E90  # player 1, animation $1A: script ($8780E9), up to the jump
+879B1A t 879BDE 879AC3  # player 1, animation $1A, a branch of it: script ($8780E9), up to the return
+879BDF t 879C39 878E94  # player 1, animation $1C: script ($8780E9), up to the jump
+879C3A t 879C6A 878E8C  # player 1, animation $18: script ($8780E9), up to the hold
+879C6B t 879D54 878E8E  # player 1, animation $19: script ($8780E9), up to the hold
+879D55 t 879DC1 878EA4  # player 1, animation $24: script ($8780E9), up to the jump
+879DC2 t 879DE0 878EA6  # player 1, animation $25: script ($8780E9), up to the jump
+879DE1 t 879DE1 878EA8  # player 1, animation $26: script ($8780E9), up to the hold
+879DE2 t 879DF2 878EAA  # player 1, animation $27: script ($8780E9), up to the jump
+879E17 t 879EA5 878E66  # player 1, animation $05: script ($8780E9), up to the jump
+879ECC t 879EDB 879EB5  # as US $87AB4E: frame number by direction ($D75A,X, 0-15: sixteen bytes), read at $87AB36 with Kirby's plain picture
+879EDC t 879EFB 879EC4  # as US $87AB5E: graphics list by direction ($D75E,X, 0-15: sixteen words), read at $87AB45
+879F32 t 87A17E 87973B  # 53 DMA lists end to end, each with its own pointer in a script: 8-byte records, ended by $FF ($808698)
+87A1A1 t 87A1B1 87ED1D  # DMA list named by data: 8-byte records, ended by $FF ($808698)
+87A1D4 t 87A387 879264  # 28 DMA lists end to end, each with its own pointer in a script: 8-byte records, ended by $FF ($808698)
+87A3AA t 87A486 87929F  # 13 DMA lists end to end, each with its own pointer in a script: 8-byte records, ended by $FF ($808698)
+87A487 t 87A497 87940D  # DMA list named by a script: 8-byte records, ended by $FF ($808698)
+87A4A9 t 87A585 8792E3  # 13 DMA lists end to end, each with its own pointer in a script: 8-byte records, ended by $FF ($808698)
+87A586 t 87A6B7 879305  # 18 DMA lists end to end, each with its own pointer in a script: 8-byte records, ended by $FF ($808698)
+87A6C9 t 87A8D7 8793C7  # 31 DMA lists end to end, each with its own pointer in a script: 8-byte records, ended by $FF ($808698)
+87A8D8 t 87A981 879B0B  # 10 DMA lists end to end, each with its own pointer in a script: 8-byte records, ended by $FF ($808698)
+87A982 t 87A9C5 879574  # 4 DMA lists end to end, each with its own pointer in a script: 8-byte records, ended by $FF ($808698)
+87A9C6 t 87AA1A 879578  # 5 DMA lists end to end, each with its own pointer in a script: 8-byte records, ended by $FF ($808698)
+87AA1B t 87AAD5 87990D  # 11 DMA lists end to end, each with its own pointer in a script: 8-byte records, ended by $FF ($808698)
+87AB09 t 87ACD2 8799D9  # 26 DMA lists end to end, each with its own pointer in a script: 8-byte records, ended by $FF ($808698)
+87ACD3 t 87AD05 879889  # 3 DMA lists end to end, each with its own pointer in a script: 8-byte records, ended by $FF ($808698)
+87AD0E t 87AD21 87AD0C  # 10 pointers to animation scripts, picked by $D7D6 at $8780DA; ends at the first script
+87AD23 t 87AD28 87AD12  # the record at $87AD08, animation $02: script ($8780E9), up to the jump
+87AD29 t 87AD45 87AD24  # the record at $87AD08, animation $02, a branch of it: script ($8780E9), up to the return
+87B00F t 87B074 87B00D  # 51 pointers to animation scripts, picked by $D7D8 at $8780DA; ends at the first script
+87B124 t 87B12E 87B025  # player 2, animation $0B: script ($8780E9), up to its list of 3 places
+87B19D t 87B1C8 87B027  # player 2, animation $0C: script ($8780E9), up to the hold
+87B1C9 t 87B1DB 87B05F  # player 2, animation $28: script ($8780E9), up to the jump
+87B1DC t 87B1FC 87B1D7  # player 2, animation $28, a branch of it: script ($8780E9), up to the return
+87B1FD t 87B230 87B061  # player 2, animation $29: script ($8780E9), up to the jump
+87B231 t 87B288 87B063  # player 2, animation $2A: script ($8780E9), up to the jump
+87B289 t 87B28C 87B065  # player 2, animation $2B: script ($8780E9), up to the hold
+87B28D t 87B2C3 87B067  # player 2, animation $2C: script ($8780E9), up to the jump
+87B2C4 t 87B2F3 87B2BD  # player 2, animation $2C, a branch of it: script ($8780E9), up to the return
+87B2F4 t 87B32C 87B069  # player 2, animation $2D: script ($8780E9), up to the hold
+87B32D t 87B336 87B06B  # player 2, animation $2E: script ($8780E9), up to the hold
+87B337 t 87B349 87B06D  # player 2, animation $2F: script ($8780E9), up to the hold
+87B34A t 87B381 87B06F  # player 2, animation $30: script ($8780E9), up to the hold
+87B42C t 87B430 87B073  # player 2, animation $32: script ($8780E9), up to the hold
+87B431 t 87B4EC 87B01B  # player 2, animation $06: script ($8780E9), up to the hold
+87B4ED t 87B5CB 87B01D  # player 2, animation $07: script ($8780E9), up to the hold
+87B5CC t 87B604 87B01F  # player 2, animation $08: script ($8780E9), up to its list of 11 places
+87B605 t 87B62C 87B816  # player 2, animation $08, a branch of it: script ($8780E9), up to the hold
+87B62D t 87B65A 87B5F1  # player 2, animation $08, a branch of it: script ($8780E9), up to the jump
+87B65B t 87B6A8 87B5F3  # player 2, animation $08, a branch of it: script ($8780E9), up to the hold
+87B6A9 t 87B6E4 87B680  # player 2, animation $08, a branch of it: script ($8780E9), up to the return
+87B6E5 t 87B6FA 87B5F5  # player 2, animation $08, a branch of it: script ($8780E9), up to the jump
+87B6FB t 87B736 87B6F6  # player 2, animation $08, a branch of it: script ($8780E9), up to the return
+87B737 t 87B764 87B5F7  # player 2, animation $08, a branch of it: script ($8780E9), up to the jump
+87B765 t 87B785 87B5F9  # player 2, animation $08, a branch of it: script ($8780E9), up to the jump
+87B786 t 87B79E 87B5FB  # player 2, animation $08, a branch of it: script ($8780E9), up to the jump
+87B79F t 87B801 87B797  # player 2, animation $08, a branch of it: script ($8780E9), up to the return
+87B802 t 87B817 87B5FF  # player 2, animation $08, a branch of it: script ($8780E9), up to the jump
+87B818 t 87B853 87B813  # player 2, animation $08, a branch of it: script ($8780E9), up to the return
+87B854 t 87B86E 87B5FD  # player 2, animation $08, a branch of it: script ($8780E9), up to the hold
+87B86F t 87B89F 87B601  # player 2, animation $08, a branch of it: script ($8780E9), up to the hold
+87B8A0 t 87B8C8 87B603  # player 2, animation $08, a branch of it: script ($8780E9), up to the hold
+87B8F3 t 87B906 87B02F  # player 2, animation $10: script ($8780E9), up to the jump
+87B907 t 87B91A 87B031  # player 2, animation $11: script ($8780E9), up to the jump
+87B91B t 87B92E 87B033  # player 2, animation $12: script ($8780E9), up to the jump
+87B92F t 87B945 87B035  # player 2, animation $13: script ($8780E9), up to the hold
+87B9C8 t 87B9D0 87B037  # player 2, animation $14: script ($8780E9), up to its list of 2 places
+87B9D1 t 87B9ED 87B9CD  # player 2, animation $14, a branch of it: script ($8780E9), up to the hold
+87B9EE t 87BA0A 87B9CF  # player 2, animation $14, a branch of it: script ($8780E9), up to the hold
+87BA0B t 87BA1A 87B049  # player 2, animation $1D: script ($8780E9), up to the hold
+87BA1B t 87BA2D 87B04B  # player 2, animation $1E: script ($8780E9), up to the jump
+87BA2E t 87BA31 87B04D  # player 2, animation $1F: script ($8780E9), up to the hold
+87BA32 t 87BB25 87B039  # player 2, animation $15: script ($8780E9), up to the jump
+87BB26 t 87BB2E 87B03B  # player 2, animation $16: script ($8780E9), up to its list of 2 places
+87BB2F t 87BB46 87BB2B  # player 2, animation $16, a branch of it: script ($8780E9), up to the hold
+87BB47 t 87BB5E 87BB2D  # player 2, animation $16, a branch of it: script ($8780E9), up to the hold
+87BB5F t 87BB7E 87B04F  # player 2, animation $20: script ($8780E9), up to the jump
+87BB7F t 87BBD7 87B051  # player 2, animation $21: script ($8780E9), up to the jump
+87BBD8 t 87BC14 87B053  # player 2, animation $22: script ($8780E9), up to the jump
+87BC23 t 87BC38 87B055  # player 2, animation $23: script ($8780E9), up to the hold
+87BC39 t 87BC8A 87B043  # player 2, animation $1A: script ($8780E9), up to the jump
+87BC8B t 87BC90 87B045  # player 2, animation $1B: script ($8780E9), up to the jump
+87BC91 t 87BD55 87BC3A  # player 2, animation $1A, a branch of it: script ($8780E9), up to the return
+87BD56 t 87BDB0 87B047  # player 2, animation $1C: script ($8780E9), up to the jump
+87BDB1 t 87BDE1 87B03F  # player 2, animation $18: script ($8780E9), up to the hold
+87BDE2 t 87BECB 87B041  # player 2, animation $19: script ($8780E9), up to the hold
+87BECC t 87BF38 87B057  # player 2, animation $24: script ($8780E9), up to the jump
+87BF39 t 87BF57 87B059  # player 2, animation $25: script ($8780E9), up to the jump
+87BF58 t 87BF58 87B05B  # player 2, animation $26: script ($8780E9), up to the hold
+87BF59 t 87BF69 87B05D  # player 2, animation $27: script ($8780E9), up to the jump
+87BF8E t 87C01C 87B019  # player 2, animation $05: script ($8780E9), up to the jump
+87C03A t 87C049 87C023  # as US $87C9BB: frame number by direction ($D75A,X, 0-15: sixteen bytes), read at $87C9A3 with Kirby's plain picture
+87C04A t 87C069 87C032  # as US $87C9CB: graphics list by direction ($D75E,X, 0-15: sixteen words), read at $87C9B2
+87C097 t 87C09F 87A932  # DMA list named by data: 8-byte records, ended by $FF ($808698)
+87C0A0 t 87C2EC 87B8E1  # 53 DMA lists end to end, each with its own pointer in a script: 8-byte records, ended by $FF ($808698)
+87C342 t 87C59F 87B406  # 38 DMA lists end to end, each with its own pointer in a script: 8-byte records, ended by $FF ($808698)
+87C5A0 t 87C748 87B465  # 25 DMA lists end to end, each with its own pointer in a script: 8-byte records, ended by $FF ($808698)
+87C749 t 87CA12 87B483  # 42 DMA lists end to end, each with its own pointer in a script: 8-byte records, ended by $FF ($808698)
+87CA13 t 87CE73 87BC68  # 65 DMA lists end to end, each with its own pointer in a script: 8-byte records, ended by $FF ($808698)
+87CE7E t 87CED9 87CE7C  # Dedede's entrance?, animation $00: script ($8780E9), up to its list of 4 places
+87D1C5 t 87D1CF 87D1B1  # as US $87DB46: pose group 0: a count (2), the layouts' bank, a shift, a pointer to its rows, then the rows (1), each a layout and as many graphics lists ($87DACA); the next group follows
+87D461 t 87D484 87D1CC  # 4 DMA lists end to end, each with its own pointer in data: 8-byte records, ended by $FF ($808698)
+87D461 t 87DBD2 87D1CC  # as US $87DDE2: 130 graphics lists end to end, each asked for by a pose row above (all walked); fight_load follows
+87D4C4 t 87D4D5 87B43A  # 2 DMA lists end to end, each with its own pointer in data: 8-byte records, ended by $FF ($808698)
+87DA08 t 87DA18 87CFF1  # DMA list named by data: 8-byte records, ended by $FF ($808698)
+87DAC3 t 87DBB0 878817  # 14 DMA lists end to end, each with its own pointer in data: 8-byte records, ended by $FF ($808698)
+87DF6C t 87DF7B 87DF1C  # caption of lesson 1: a wait, 6 pages, 0
+87DF7C t 87DF8B 87DF20  # caption of lesson 2: a wait, 6 pages, 0
+87DF8C t 87DF97 87DF24  # caption of lesson 3: a wait, 4 pages, 0
+87DF98 t 87DFA1 87DF28  # caption of lesson 4: a wait, 3 pages, 0
+87DFA2 t 87DFB1 87DF2C  # caption of lesson 5: a wait, 6 pages, 0
+87DFB2 t 87DFC3 87DF30  # caption of lesson 6: a wait, 7 pages, 0
+87DFC4 t 87DFCB 87DF34  # caption of lesson 7: a wait, 2 pages, 0
+87DFCC t 87DFD3 87DF38  # caption of lesson 8: a wait, 2 pages, 0
+87DFD4 t 87DFDB 87DF3C  # caption of lesson 9: a wait, 2 pages, 0
+87DFDC t 87DFE3 87DF40  # caption of lesson 10: a wait, 2 pages, 0
+87DFE4 t 87DFED 87DF44  # caption of lesson 11: a wait, 3 pages, 0
+87DFEE t 87DFF7 87DF48  # caption of lesson 12: a wait, 3 pages, 0
+87DFF8 t 87DFFF 87DF4C  # caption of lesson 13: a wait, 2 pages, 0
+87E000 t 87E009 87DF50  # caption of lesson 14: a wait, 3 pages, 0
+87E00A t 87E011 87DF54  # caption of lesson 15: a wait, 2 pages, 0
+87E012 t 87E01B 87DF58  # caption of lesson 16: a wait, 3 pages, 0
+87E01C t 87E023 87DF5C  # caption of lesson 17: a wait, 2 pages, 0
+87E024 t 87E02D 87DF60  # caption of lesson 18: a wait, 3 pages, 0
+87E02E t 87E037 87DF64  # caption of lesson 19: a wait, 3 pages, 0
+87E038 t 87E041 87DF68  # caption of lesson 20: a wait, 3 pages, 0
+87E042 t 87E058 87DF6E  # caption of lesson 1, page 1: text to $FF
+87E059 t 87E094 87DF70  # caption of lesson 1, page 2: text to $FF
+87E095 t 87E0CF 87DF72  # caption of lesson 1, page 3: text to $FF
+87E0D0 t 87E107 87DF74  # caption of lesson 1, page 4: text to $FF
+87E108 t 87E13F 87DF76  # caption of lesson 1, page 5: text to $FF
+87E140 t 87E172 87DF78  # caption of lesson 1, page 6: text to $FF
+87E173 t 87E18D 87DF7E  # caption of lesson 2, page 1: text to $FF
+87E18E t 87E1CA 87DF80  # caption of lesson 2, page 2: text to $FF
+87E1CB t 87E203 87DF82  # caption of lesson 2, page 3: text to $FF
+87E204 t 87E23B 87DF84  # caption of lesson 2, page 4: text to $FF
+87E23C t 87E271 87DF86  # caption of lesson 2, page 5: text to $FF
+87E272 t 87E2AA 87DF88  # caption of lesson 2, page 6: text to $FF
+87E2AB t 87E2C3 87DF8E  # caption of lesson 3, page 1: text to $FF
+87E2C4 t 87E2FB 87DF90  # caption of lesson 3, page 2: text to $FF
+87E2FC t 87E340 87DF92  # caption of lesson 3, page 3: text to $FF
+87E341 t 87E372 87DF94  # caption of lesson 3, page 4: text to $FF
+87E373 t 87E387 87DF9A  # caption of lesson 4, page 1: text to $FF
+87E388 t 87E3B9 87DF9C  # caption of lesson 4, page 2: text to $FF
+87E3BA t 87E3F3 87DF9E  # caption of lesson 4, page 3: text to $FF
+87E3F4 t 87E40A 87DFA4  # caption of lesson 5, page 1: text to $FF
+87E40B t 87E440 87DFA6  # caption of lesson 5, page 2: text to $FF
+87E441 t 87E47B 87DFA8  # caption of lesson 5, page 3: text to $FF
+87E47C t 87E4B6 87DFAA  # caption of lesson 5, page 4: text to $FF
+87E4B7 t 87E4ED 87DFAC  # caption of lesson 5, page 5: text to $FF
+87E4EE t 87E524 87DFAE  # caption of lesson 5, page 6: text to $FF
+87E525 t 87E543 87DFB4  # caption of lesson 6, page 1: text to $FF
+87E544 t 87E57C 87DFB6  # caption of lesson 6, page 2: text to $FF
+87E57D t 87E5C1 87DFB8  # caption of lesson 6, page 3: text to $FF
+87E5C2 t 87E60A 87DFBA  # caption of lesson 6, page 4: text to $FF
+87E60B t 87E642 87DFBC  # caption of lesson 6, page 5: text to $FF
+87E643 t 87E68D 87DFBE  # caption of lesson 6, page 6: text to $FF
+87E68E t 87E6C7 87DFC0  # caption of lesson 6, page 7: text to $FF
+87E6C8 t 87E6E0 87DFC6  # caption of lesson 7, page 1: text to $FF
+87E6E1 t 87E713 87DFC8  # caption of lesson 7, page 2: text to $FF
+87E714 t 87E72D 87DFCE  # caption of lesson 8, page 1: text to $FF
+87E72E t 87E783 87DFD0  # caption of lesson 8, page 2: text to $FF
+87E784 t 87E799 87DFD6  # caption of lesson 9, page 1: text to $FF
+87E79A t 87E7CC 87DFD8  # caption of lesson 9, page 2: text to $FF
+87E7CD t 87E7E1 87DFDE  # caption of lesson 10, page 1: text to $FF
+87E7E2 t 87E81D 87DFE0  # caption of lesson 10, page 2: text to $FF
+87E81E t 87E836 87DFE6  # caption of lesson 11, page 1: text to $FF
+87E837 t 87E884 87DFE8  # caption of lesson 11, page 2: text to $FF
+87E885 t 87E8C0 87DFEA  # caption of lesson 11, page 3: text to $FF
+87E8C1 t 87E8DA 87DFF0  # caption of lesson 12, page 1: text to $FF
+87E8DB t 87E92E 87DFF2  # caption of lesson 12, page 2: text to $FF
+87E92F t 87E985 87DFF4  # caption of lesson 12, page 3: text to $FF
+87E986 t 87E9A0 87DFFA  # caption of lesson 13, page 1: text to $FF
+87E9A1 t 87E9F3 87DFFC  # caption of lesson 13, page 2: text to $FF
+87E9F4 t 87EA0D 87E002  # caption of lesson 14, page 1: text to $FF
+87EA0E t 87EA43 87E004  # caption of lesson 14, page 2: text to $FF
+87EA44 t 87EA95 87E006  # caption of lesson 14, page 3: text to $FF
+87EA96 t 87EAB0 87E00C  # caption of lesson 15, page 1: text to $FF
+87EAB1 t 87EAE7 87E00E  # caption of lesson 15, page 2: text to $FF
+87EAE8 t 87EB00 87E014  # caption of lesson 16, page 1: text to $FF
+87EB01 t 87EB54 87E016  # caption of lesson 16, page 2: text to $FF
+87EB55 t 87EB72 87E018  # caption of lesson 16, page 3: text to $FF
+87EB73 t 87EB8C 87E01E  # caption of lesson 17, page 1: text to $FF
+87EB8D t 87EBC4 87E020  # caption of lesson 17, page 2: text to $FF
+87EBC5 t 87EBE0 87E026  # caption of lesson 18, page 1: text to $FF
+87EBE1 t 87EC1F 87E028  # caption of lesson 18, page 2: text to $FF
+87EC20 t 87EC5B 87E02A  # caption of lesson 18, page 3: text to $FF
+87EC5C t 87EC75 87E030  # caption of lesson 19, page 1: text to $FF
+87EC76 t 87EC95 87E032  # caption of lesson 19, page 2: text to $FF
+87EC96 t 87ECC7 87E034  # caption of lesson 19, page 3: text to $FF
+87ECC8 t 87ECE0 87E03A  # caption of lesson 20, page 1: text to $FF
+87ECE1 t 87ED39 87E03C  # caption of lesson 20, page 2: text to $FF
+87ED3A t 87ED77 87E03E  # caption of lesson 20, page 3: text to $FF
+87EEC5 t 87EEC6 87EEA6  # as US $84FC73: word a DMA list fills with: its source stands still
+889454 t 889493 889416  # as US $85E26B: how the four pieces fly off: 4 rows of 8 words; read at $85E22C in lost_life_flight
+88B6A7 t 88B766 88B46A  # as US $81D2EF: by row: 96 words; read at $81D0B1 in stamp_add_background
+88B767 t 88B7C6 88B455  # as US $81D3AF: by row: 48 words; read at $81D09C in stamp_add_background
+88D080 t 88D08F 88D061  # as US $81ECC8: the medal's picture by medal (0-3) and flash (0 or 4): 8 words; read at $81ECA8 in members_medal_draw
+88D090 t 88D0FF 88D031  # as US $81ECD8: where the eight medals of a member go: 7 rows of 8 byte pairs by $531C; read at $81EC78 in members_medals_draw
+88D341 t 88D342 88D33B  # as US $81EF89: word a DMA list fills with: its source stands still
+88D5A1 t 88D5C0 88D4E4  # as US $81F1E9: map pieces of a member's progress by course (0-15): 16 words; read at $81F12B in members_draw_progress
+88D88F t 88D892 88D87B  # as US $81F4D7: two words; read at $81F4C2 in members_erase_ask
+88DDEF t 88DE00 88DD6D  # 2 DMA lists end to end, each with its own pointer in code: 8-byte records, ended by $FF ($808698)
+88F472 t 88F47A 88F46B  # DMA list named by code: 8-byte records, ended by $FF ($808698)
+89B4F9 t 89B558 81D527  # as US $88C870: 24 long pointers to recorded demos: 4 of the title (read at $83DB1F-$83DB24), 20 of DEMO PLAY ($83DB33-$83DB38)
+89B559 t 89B5B8 89B4F9  # as US $88C8D0: title demo 1: 20 words for the variables listed at $83DA7C, one not read, then buttons and how long, over and over ($83DAD9); a time of 0 ends it, with a zero word after
+89B5B9 t 89B708 89B4FD  # as US $88C930: title demo 2: as the first; a time of 0 ends it, with a zero word after
+89B709 t 89B7C0 89B501  # as US $88CA80: title demo 3: as the first; a time of 0 ends it, with a zero word after
+89B7C1 t 89B890 89B505  # as US $88CB38: title demo 4: as the first; a time of 0 ends it, with a zero word after
+89B891 t 89B918 89B509  # as US $88CC08: DEMO PLAY lesson 1: as the first; a time of 0 ends it, with a zero word after
+89B919 t 89B9C4 89B50D  # as US $88CC90: DEMO PLAY lesson 2: as the first; a time of 0 ends it, with a zero word after
+89B9C5 t 89BA44 89B511  # as US $88CD3C: DEMO PLAY lesson 3: as the first; a time of 0 ends it, with a zero word after
+89BA45 t 89BAF4 89B515  # as US $88CDBC: DEMO PLAY lesson 4: as the first; a time of 0 ends it, with a zero word after
+89BAF5 t 89BBEC 89B519  # as US $88CE6C: DEMO PLAY lesson 5: as the first; a time of 0 ends it, with a zero word after
+89BBED t 89BD2C 89B51D  # as US $88CF64: DEMO PLAY lesson 6: as the first; a time of 0 ends it, with a zero word after
+89BD2D t 89BD94 89B521  # as US $88D0A4: DEMO PLAY lesson 7: as the first; a time of 0 ends it, with a zero word after
+89BD95 t 89BE14 89B525  # as US $88D10C: DEMO PLAY lesson 8: as the first; a time of 0 ends it, with a zero word after
+89BE15 t 89BE7C 89B529  # as US $88D18C: DEMO PLAY lesson 9: as the first; a time of 0 ends it, with a zero word after
+89BE7D t 89BF94 89B52D  # as US $88D1F4: DEMO PLAY lesson 10: as the first; a time of 0 ends it, with a zero word after
+89BF95 t 89C02C 89B531  # as US $88D30C: DEMO PLAY lesson 11: as the first; a time of 0 ends it, with a zero word after
+89C02D t 89C0AC 89B535  # as US $88D3A4: DEMO PLAY lesson 12: as the first; a time of 0 ends it, with a zero word after
+89C0AD t 89C102 89B539  # as US $88D424: DEMO PLAY lesson 13: as the first; a time of 0 ends it; what follows has no pointer
+89C1C5 t 89C254 89B53D  # as US $88D53C: DEMO PLAY lesson 14: as the first; a time of 0 ends it, with a zero word after
+89C255 t 89C2DC 89B541  # as US $88D5CC: DEMO PLAY lesson 15: as the first; a time of 0 ends it, with a zero word after
+89C2DD t 89C34C 89B545  # as US $88D654: DEMO PLAY lesson 16: as the first; a time of 0 ends it, with a zero word after
+89C34D t 89C39A 89B549  # as US $88D6C4: DEMO PLAY lesson 17: as the first; a time of 0 ends it; what follows has no pointer
+89C3BD t 89C434 89B54D  # as US $88D734: DEMO PLAY lesson 18: as the first; a time of 0 ends it, with a zero word after
+89C435 t 89C4A4 89B551  # as US $88D7AC: DEMO PLAY lesson 19: as the first; a time of 0 ends it, with a zero word after
+89C4A5 t 89C574 89B555  # as US $88D81C: DEMO PLAY lesson 20: as the first; a time of 0 ends it, with a zero word after
+89CC05 t 89CC94 89CBBE  # as US $87EBE4: King Dedede's frames: read at $87EB9C by frame (under $24, tested at $87EB8A) and half (0 or 1), 72 words
+89CC95 t 89CE00 89CC05  # as US $87EC74: 48 frames of his end to end, each with its pointer in the table above: a count, so many graphics lists, four part numbers ($87EB86)
+89CE01 t 89CEF2 89A9C5  # 26 DMA lists end to end, each with its own pointer in data: 8-byte records, ended by $FF ($808698)
+8A8000 t 8A80C7 80BFA8  # as US $888000: low word of the ground's height by height step, 100 words; the high words follow
+8A80C8 t 8A818F 80BFB4  # as US $8880C8: high word of the same, 100 words; slope_heights follows
+8A8190 t 8A898F 819E1A  # as US $888190: height inside a sloping cell, 1,024 words: $8195D2 keeps the index within $07FE; cup_bowl follows
+8A8990 t 8A918F 82B00C  # as US $888990: depth of the cup, 32 rows of 32 words: $82AFF5 keeps the row within $07C0, $82B003 the column within 62
+8A9190 t 8A938F 82A0C1  # as US $889190: which points of a turning tile turn, a bit each: 64 rows (distance from the middle / 512) of 8 bytes, index from $82A090
+8A9390 t 8AA46F 82E47F  # as US $889390: what a Gordo does to the ball's speed: 360 entries, one a degree (direction_deg), of six words of a matrix, read at $82E6CE-$82E6F2; rail_turn_bitmap follows
+8AA470 t 8AA66F 829A80  # as US $88A470: which side of a rail's quarter turn a point is on, a bit each: 64 rows of 8 bytes, index from $829A49; gauge_ground follows
+8B8000 t 8B8007 838F33  # as US $898000: 4 layouts for map_medal, map_new_medal; $FFFF in 1 is no frame; ends at the next table
+8B8012 t 8B8033 838013  # as US $898012: 17 layouts for map_camera_move, map_kirby; $FFFF in 5 is no frame; ends at the next table
+8B8034 t 8B804D 83916C  # as US $898034: 13 layouts for map_burst_setup, map_star, map_trail_piece; ends at the next table
+8B805E t 8B806F 8385AB  # as US $89805E: 9 layouts for map_castle, map_castle_appear; ends at the next table
+8B808E t 8B80A1 85B28E  # as US $89808E: 10 layouts for game_end_scene_kirby, game_end_scene_star; ? nothing found asks for entries 0, 7 and 9; ends at the next table
+8B80BE t 8B80C1 85AC0C  # as US $8980BE: 2 layouts for obj_continue_kirby; ? nothing found asks for entry 1 (player 2's tiles); ends at the next table
+8B82DA t 8B82DE 88D08C  # as US $8982DA: layout, 1 sprite: in the word table at $81ECC8, read by $81ECA8 in members_medal_draw
+8B82DF t 8B82E3 88D08A  # as US $8982DF: layout, 1 sprite: in the word table at $81ECC8, read by $81ECA8 in members_medal_draw
+8B82E4 t 8B82E8 88D086  # as US $8982E4: layout, 1 sprite: in the word table at $81ECC8, read by $81ECA8 in members_medal_draw
+8B82E9 t 8B82ED 88D084  # as US $8982E9: layout, 1 sprite: in the word table at $81ECC8, read by $81ECA8 in members_medal_draw
+8B82EE t 8B82F2 88D082  # as US $8982EE: layout, 1 sprite: in the word table at $81ECC8, read by $81ECA8 in members_medal_draw
+8B82F3 t 8B831A 88CF7D  # as US $8982F3: layout, 8 sprites, drawn by course_select_effects_frame and members_draw
+8B83A2 t 8B83B5 8B8036  # as US $8983A2: layout, 4 sprites: entry 1 of the table at $898034
+8B83B6 t 8B83C9 8B8038  # as US $8983B6: layout, 4 sprites: entry 2 of the table at $898034
+8B85D7 t 8B85E5 8B8004  # as US $8985D7: layout, 3 sprites: entry 2 of the table at $898000
+8B85E6 t 8B85F4 8B8002  # as US $8985E6: layout, 3 sprites: entry 1 of the table at $898000
+8B861D t 8B8621 8B8060  # as US $89861D: layout, 1 sprite: entry 1 of the table at $89805E
+8B8622 t 8B8626 8B8062  # as US $898622: layout, 1 sprite: entry 2 of the table at $89805E
+8B8627 t 8B862B 8B8064  # as US $898627: layout, 1 sprite: entry 3 of the table at $89805E
+8B862C t 8B8630 8B8066  # as US $89862C: layout, 1 sprite: entry 4 of the table at $89805E
+8B8631 t 8B8635 8B8068  # as US $898631: layout, 1 sprite: entry 5 of the table at $89805E
+8B8636 t 8B863A 8B806A  # as US $898636: layout, 1 sprite: entry 6 of the table at $89805E
+8B863B t 8B863F 8B806C  # as US $89863B: layout, 1 sprite: entry 7 of the table at $89805E
+8B8640 t 8B8644 8B806E  # as US $898640: layout, 1 sprite: entry 8 of the table at $89805E
+8B8762 t 8B8766 8B808E  # as US $898762: layout, 1 sprite: entry 0 of the table at $89808E
+8B8785 t 8B8789 8B809C  # as US $898785: layout, 1 sprite: entry 7 of the table at $89808E
+8B87AD t 8B87CA 8B80A0  # as US $8987AD: layout, 6 sprites: entry 9 of the table at $89808E
+8B88F0 t 8B891F 8B80C0  # as US $8988F0: layout, 9 sprites: entry 1 of the table at $8980BE
+8B8966 t 8B896F 83D076  # as US $898966: layout, 2 sprites: in the word table at $83D212, read by $83D1FD in scorecard_digit_draw and $84983B in shot_number_popup_digit
+8B8970 t 8B8979 83D078  # as US $898970: layout, 2 sprites: in the word table at $83D212, read by $83D1FD in scorecard_digit_draw and $84983B in shot_number_popup_digit
+8B8989 t 8B898D 83D088  # as US $898989: layout, 1 sprite: in the word table at $83D23A, read by $83D1BB in scorecard_number_draw
+8B8A33 t 8B8A46 849B82  # as US $8989E3: layout, 4 sprites, drawn by hud_cards_draw
+8B8A47 t 8B8A5A 849CF5  # as US $8989F7: layout, 4 sprites, drawn by hud_cards_draw
+8B8B5A t 8B8B6D 88A0AD  # as US $898AAB: layout, 4 sprites, drawn by demo_menu_cursor_draw
+8B9341 t 8B9348 86B2C7  # as US $898D05: 4 layouts for course_2_intro_5; ? nothing found asks for entries 2 and 3 (0 and 1 on player 2's tiles); ends at the next table
+8B9349 t 8B9352 86B118  # as US $898D0D: 5 layouts for course_2_intro, course_2_intro_2; ? nothing found asks for entries 2 and 3; ends at the next table
+8B94E9 t 8B94FC 849328  # as US $898EAD: layout, 4 sprites: in the word table at $849343, read by $849098 in shot_panel_draw
+8B94FD t 8B9510 849326  # data, the same bytes as US $898EC1 and named from the same place?
+8B964C t 8B9669 84932C  # data, the same bytes as US $899010 and named from the same place?
+8B966A t 8B9687 84932E  # as US $89902E: layout, 6 sprites: in the word table at $849349, read by $848F88 in shot_panel_object
+8B9760 t 8B9780 8B9345  # as US $899124: layout, 6 sprites: entry 2 of the table at $898D05
+8B9781 t 8B97A1 8B9347  # as US $899145: layout, 6 sprites: entry 3 of the table at $898D05
+8B97BC t 8B97C3 8B934D  # as US $899180: layout, 1 sprite: entry 2 of the table at $898D0D
+8B989F t 8B98A8 849474  # as US $899263: layout, 2 sprites, drawn by demo_controller
+8B98BD t 8B98C1 8494BA  # as US $899281: layout, 1 sprite, drawn by demo_controller
+8B98C2 t 8B98C6 8494C8  # as US $899286: layout, 1 sprite, drawn by demo_controller
+8B98D1 t 8B992E 84B74E  # as US $899295: 47 layouts for course_1_intro, course_2_intro_5, course_2p3_intro, course_intro and others; ends at the next table
+8B992F t 8B998C 84B756  # as US $8992F3: 47 layouts for hole_start_kirby, obj_intro_kirby_2, obj_warp_in, stand_up_or_curl; ends at the next table
+8B998D t 8B99A0 86F16D  # as US $899351: 10 layouts for obj_intro_shadow, obj_intro_shadow_follow; ends at the next table
+8B99A1 t 8B99BC 86F178  # as US $899365: 14 layouts for obj_intro_shadow, obj_intro_shadow_follow; ends at the next table
+8B99BD t 8B99C6 85BD34  # as US $899381: 5 layouts for obj_intro_parasol_fold, parasol_fold_wait_draw; ends at the next table
+8B99E7 t 8B99FA 858FBE  # as US $8993AB: 10 layouts for obj_freeze_mist; ends at the next table
+8B9A07 t 8B9A18 84C412  # as US $8993CB: 9 layouts for star_ring_make; ends at the next table
+8B9ADB t 8B9AEA 8592AC  # as US $89949F: 8 layouts; named in the table at $85880A, read by $8587A5 in obj_spark_bolts; ends at the next table
+8B9AEF t 8B9AF2 8593DF  # as US $8994B3: 2 layouts; named in the table at $858946, read by $858916 in obj_spark_sparkle; ends at the next table
+8B9B03 t 8B9B0C 85BA40  # as US $8994C7: 5 layouts; named in the table at $85AFA9, read by $85ADA3 in obj_ufo; ends at the next table
+8B9B0D t 8B9B16 86A0D9  # as US $8994D1: 5 layouts for course_7_intro; also in the table at $85AFA9; ends at the next table
+8B9B5B t 8B9B60 859A94  # as US $89951F: 3 layouts for obj_wheel_water_spray, obj_wheel_water_start; ends at the next table
+8B9B61 t 8B9B66 859A9C  # as US $899525: 3 layouts for obj_wheel_water_spray, obj_wheel_water_start; ends at the next table
+8B9BCF t 8B9BEF 8B98D5  # as US $899593: layout, 6 sprites: entry 2 of the table at $899295
+8B9BF0 t 8B9C10 8B98D7  # as US $8995B4: layout, 6 sprites: entry 3 of the table at $899295
+8B9C11 t 8B9C27 8B98D9  # as US $8995D5: layout, 4 sprites: entry 4 of the table at $899295
+8B9C28 t 8B9C3E 8B98DB  # as US $8995EC: layout, 4 sprites: entry 5 of the table at $899295
+8B9C81 t 8B9CBF 8B98E1  # as US $899645: layout, 12 sprites: entry 8 of the table at $899295
+8B9E49 t 8B9E50 8B9917  # as US $89980D: layout, 1 sprite: entry 35 of the table at $899295
+8B9E51 t 8B9E58 8B9919  # as US $899815: layout, 1 sprite: entry 36 of the table at $899295
+8B9E59 t 8B9E60 8B991B  # as US $89981D: layout, 1 sprite: entry 37 of the table at $899295
+8B9E61 t 8B9E68 8B991D  # as US $899825: layout, 1 sprite: entry 38 of the table at $899295
+8B9E69 t 8B9E70 8B991F  # as US $89982D: layout, 1 sprite: entry 39 of the table at $899295
+8B9E71 t 8B9E78 8B9921  # as US $899835: layout, 1 sprite: entry 40 of the table at $899295
+8B9E79 t 8B9E80 8B9923  # as US $89983D: layout, 1 sprite: entry 41 of the table at $899295
+8B9E81 t 8B9E88 8B9925  # as US $899845: layout, 1 sprite: entry 42 of the table at $899295
+8B9E89 t 8B9EAE 8B9915  # as US $89984D: layout, 7 sprites: entry 34 of the table at $899295
+8B9FCF t 8B9FEF 8B9933  # as US $899993: layout, 6 sprites: entry 2 of the table at $8992F3
+8B9FF0 t 8BA010 8B9935  # as US $8999B4: layout, 6 sprites: entry 3 of the table at $8992F3
+8BA011 t 8BA027 8B9937  # as US $8999D5: layout, 4 sprites: entry 4 of the table at $8992F3
+8BA028 t 8BA03E 8B9939  # as US $8999EC: layout, 4 sprites: entry 5 of the table at $8992F3
+8BA081 t 8BA0BF 8B993F  # as US $899A45: layout, 12 sprites: entry 8 of the table at $8992F3
+8BA0C0 t 8BA0E0 8B9941  # as US $899A84: layout, 6 sprites: entry 9 of the table at $8992F3
+8BA0E1 t 8BA101 8B9943  # as US $899AA5: layout, 6 sprites: entry 10 of the table at $8992F3
+8BA102 t 8BA122 8B9945  # as US $899AC6: layout, 6 sprites: entry 11 of the table at $8992F3
+8BA123 t 8BA143 8B9947  # as US $899AE7: layout, 6 sprites: entry 12 of the table at $8992F3
+8BA186 t 8BA1A6 8B994D  # as US $899B4A: layout, 6 sprites: entry 15 of the table at $8992F3
+8BA1A7 t 8BA1C7 8B994F  # as US $899B6B: layout, 6 sprites: entry 16 of the table at $8992F3
+8BA1C8 t 8BA1E8 8B9951  # as US $899B8C: layout, 6 sprites: entry 17 of the table at $8992F3
+8BA1E9 t 8BA209 8B9953  # as US $899BAD: layout, 6 sprites: entry 18 of the table at $8992F3
+8BA20A t 8BA211 8B9975  # as US $899BCE: layout, 1 sprite: entry 35 of the table at $8992F3
+8BA212 t 8BA219 8B9977  # as US $899BD6: layout, 1 sprite: entry 36 of the table at $8992F3
+8BA21A t 8BA221 8B9979  # as US $899BDE: layout, 1 sprite: entry 37 of the table at $8992F3
+8BA222 t 8BA229 8B997B  # as US $899BE6: layout, 1 sprite: entry 38 of the table at $8992F3
+8BA22A t 8BA231 8B997D  # as US $899BEE: layout, 1 sprite: entry 39 of the table at $8992F3
+8BA232 t 8BA239 8B997F  # as US $899BF6: layout, 1 sprite: entry 40 of the table at $8992F3
+8BA23A t 8BA241 8B9981  # as US $899BFE: layout, 1 sprite: entry 41 of the table at $8992F3
+8BA242 t 8BA249 8B9983  # as US $899C06: layout, 1 sprite: entry 42 of the table at $8992F3
+8BA24A t 8BA26F 8B9973  # as US $899C0E: layout, 7 sprites: entry 34 of the table at $8992F3
+8BA3CB t 8BA3D2 8B99AB  # as US $899D8F: layout, 1 sprite: entry 5 of the table at $899365
+8BA3D3 t 8BA3DA 8B99AD  # as US $899D97: layout, 1 sprite: entry 6 of the table at $899365
+8BA3F2 t 8BA3F9 8B99B1  # as US $899DB6: layout, 1 sprite: entry 8 of the table at $899365
+8BA3FA t 8BA401 8B99B3  # as US $899DBE: layout, 1 sprite: entry 9 of the table at $899365
+8BA9DF t 8BA9FF 8B99F1  # as US $89A3A3: layout, 6 sprites: entry 5 of the table at $8993AB
+8BAA00 t 8BAA20 8B99F3  # as US $89A3C4: layout, 6 sprites: entry 6 of the table at $8993AB
+8BAA21 t 8BAA3C 8B99F5  # as US $89A3E5: layout, 5 sprites: entry 7 of the table at $8993AB
+8BAA3D t 8BAA5D 8B99F7  # as US $89A401: layout, 6 sprites: entry 8 of the table at $8993AB
+8BAA5E t 8BAA79 8B99F9  # as US $89A422: layout, 5 sprites: entry 9 of the table at $8993AB
+8BAAFA t 8BAB01 8B9ADB  # as US $89A4BE: layout, 1 sprite: entry 0 of the table at $89949F
+8BAB02 t 8BAB09 8B9ADD  # as US $89A4C6: layout, 1 sprite: entry 1 of the table at $89949F
+8BAB0A t 8BAB11 8B9ADF  # as US $89A4CE: layout, 1 sprite: entry 2 of the table at $89949F
+8BAB12 t 8BAB19 8B9AE1  # as US $89A4D6: layout, 1 sprite: entry 3 of the table at $89949F
+8BAB1A t 8BAB21 8B9AE3  # as US $89A4DE: layout, 1 sprite: entry 4 of the table at $89949F
+8BAB22 t 8BAB29 8B9AE5  # as US $89A4E6: layout, 1 sprite: entry 5 of the table at $89949F
+8BAB2A t 8BAB31 8B9AE7  # as US $89A4EE: layout, 1 sprite: entry 6 of the table at $89949F
+8BAB32 t 8BAB39 8B9AE9  # as US $89A4F6: layout, 1 sprite: entry 7 of the table at $89949F
+8BAB4A t 8BAB51 8B9AEF  # as US $89A50E: layout, 1 sprite: entry 0 of the table at $8994B3
+8BAB52 t 8BAB59 8B9AF1  # as US $89A516: layout, 1 sprite: entry 1 of the table at $8994B3
+8BAB78 t 8BAB98 8B9B03  # as US $89A53C: layout, 6 sprites: entry 0 of the table at $8994C7
+8BAB99 t 8BABB9 8B9B05  # as US $89A55D: layout, 6 sprites: entry 1 of the table at $8994C7
+8BABBA t 8BABDA 8B9B07  # as US $89A57E: layout, 6 sprites: entry 2 of the table at $8994C7
+8BABDB t 8BABFB 8B9B09  # as US $89A59F: layout, 6 sprites: entry 3 of the table at $8994C7
+8BABFC t 8BAC1C 8B9B0B  # as US $89A5C0: layout, 6 sprites: entry 4 of the table at $8994C7
+8BAC1D t 8BAC3D 8B9B0D  # as US $89A5E1: layout, 6 sprites: entry 0 of the table at $8994D1
+8BAC3E t 8BAC5E 8B9B0F  # as US $89A602: layout, 6 sprites: entry 1 of the table at $8994D1
+8BAC5F t 8BAC7F 8B9B11  # as US $89A623: layout, 6 sprites: entry 2 of the table at $8994D1
+8BAC80 t 8BACA0 8B9B13  # as US $89A644: layout, 6 sprites: entry 3 of the table at $8994D1
+8BACA1 t 8BACC1 8B9B15  # as US $89A665: layout, 6 sprites: entry 4 of the table at $8994D1
+8BACEA t 8BACF8 8B98F7  # as US $89A6AE: layout, 3 sprites: entry 19 of the table at $899295
+8BACF9 t 8BAD07 8B98F9  # as US $89A6BD: layout, 3 sprites: entry 20 of the table at $899295
+8BAD08 t 8BAD16 8B98FB  # as US $89A6CC: layout, 3 sprites: entry 21 of the table at $899295
+8BAD17 t 8BAD25 8B98FD  # as US $89A6DB: layout, 3 sprites: entry 22 of the table at $899295
+8BAD26 t 8BAD34 8B9955  # as US $89A6EA: layout, 3 sprites: entry 19 of the table at $8992F3
+8BAD35 t 8BAD43 8B9957  # as US $89A6F9: layout, 3 sprites: entry 20 of the table at $8992F3
+8BAD44 t 8BAD52 8B9959  # as US $89A708: layout, 3 sprites: entry 21 of the table at $8992F3
+8BAD53 t 8BAD61 8B995B  # as US $89A717: layout, 3 sprites: entry 22 of the table at $8992F3
+8BAD62 t 8BAD82 8B98FF  # as US $89A726: layout, 6 sprites: entry 23 of the table at $899295
+8BAD83 t 8BADA3 8B9901  # as US $89A747: layout, 6 sprites: entry 24 of the table at $899295
+8BADA4 t 8BADC9 8B9903  # as US $89A768: layout, 7 sprites: entry 25 of the table at $899295
+8BADCA t 8BADF9 8B9905  # as US $89A78E: layout, 9 sprites: entry 26 of the table at $899295
+8BADFA t 8BAE2E 8B9907  # as US $89A7BE: layout, 10 sprites: entry 27 of the table at $899295
+8BAE2F t 8BAE5E 8B9909  # as US $89A7F3: layout, 9 sprites: entry 28 of the table at $899295
+8BAE5F t 8BAE84 8B990B  # as US $89A823: layout, 7 sprites: entry 29 of the table at $899295
+8BAE85 t 8BAED2 8B990D  # as US $89A849: layout, 15 sprites: entry 30 of the table at $899295
+8BAED3 t 8BAF07 8B990F  # as US $89A897: layout, 10 sprites: entry 31 of the table at $899295
+8BAF08 t 8BAF3C 8B9911  # as US $89A8CC: layout, 10 sprites: entry 32 of the table at $899295
+8BAF3D t 8BAF71 8B9913  # as US $89A901: layout, 10 sprites: entry 33 of the table at $899295
+8BAF72 t 8BAF92 8B995D  # as US $89A936: layout, 6 sprites: entry 23 of the table at $8992F3
+8BAF93 t 8BAFB3 8B995F  # as US $89A957: layout, 6 sprites: entry 24 of the table at $8992F3
+8BAFB4 t 8BAFD9 8B9961  # as US $89A978: layout, 7 sprites: entry 25 of the table at $8992F3
+8BAFDA t 8BB009 8B9963  # as US $89A99E: layout, 9 sprites: entry 26 of the table at $8992F3
+8BB00A t 8BB03E 8B9965  # as US $89A9CE: layout, 10 sprites: entry 27 of the table at $8992F3
+8BB03F t 8BB06E 8B9967  # as US $89AA03: layout, 9 sprites: entry 28 of the table at $8992F3
+8BB06F t 8BB094 8B9969  # as US $89AA33: layout, 7 sprites: entry 29 of the table at $8992F3
+8BB095 t 8BB0E2 8B996B  # as US $89AA59: layout, 15 sprites: entry 30 of the table at $8992F3
+8BB0E3 t 8BB117 8B996D  # as US $89AAA7: layout, 10 sprites: entry 31 of the table at $8992F3
+8BB118 t 8BB14C 8B996F  # as US $89AADC: layout, 10 sprites: entry 32 of the table at $8992F3
+8BB14D t 8BB181 8B9971  # as US $89AB11: layout, 10 sprites: entry 33 of the table at $8992F3
+8BB5D8 t 8BB5DF 8B9B5B  # as US $89AF9C: layout, 1 sprite: entry 0 of the table at $89951F
+8BB5E0 t 8BB5EC 8B9B5D  # as US $89AFA4: layout, 2 sprites: entry 1 of the table at $89951F
+8BB5ED t 8BB5FE 8B9B5F  # as US $89AFB1: layout, 3 sprites: entry 2 of the table at $89951F
+8BB5FF t 8BB606 8B9B61  # as US $89AFC3: layout, 1 sprite: entry 0 of the table at $899525
+8BB607 t 8BB613 8B9B63  # as US $89AFCB: layout, 2 sprites: entry 1 of the table at $899525
+8BB614 t 8BB625 8B9B65  # as US $89AFD8: layout, 3 sprites: entry 2 of the table at $899525
+8BB63A t 8BB64D 8B9A07  # as US $89AFFE: layout, 4 sprites: entry 0 of the table at $8993CB
+8BB85B t 8BB882 8B99C5  # as US $89B21F: layout, 8 sprites: entry 4 of the table at $899381
+8BB8A5 t 8BB8BA 84BB1A  # as US $89B269: 11 layouts for hole_in_one_letter; ends at the next table
+8BB8BB t 8BB8E6 84BC54  # as US $89B27F: 22 layouts for firework_piece_init, firework_rocket; ends at the next table
+8BB8E7 t 8BB8EE 84AC21  # as US $89B2AB: 4 layouts for hole_start_kirby, intro_kirby_leaves_1, intro_kirby_leaves_2, leave_rider; ends at the next table
+8BB8EF t 8BB8F6 84AC29  # as US $89B2B3: 4 layouts for hole_start_kirby, leave_rider, obj_intro_kirby_2_leaves; ends at the next table
+8BB8F7 t 8BB8FE 84A869  # as US $89B2BB: 4 layouts for hole_result_rider; ends at the next table
+8BB95F t 8BB962 84ACF4  # as US $89B323: 2 layouts for leave_rider; ends at the next table
+8BB973 t 8BB97C 84B320  # as US $89B337: 5 layouts for fight_star_1, fight_star_2, fight_star_3, fight_star_4 and others; ends at the next table
+8BB97D t 8BB986 86A047  # as US $89B341: 5 layouts for course_7_intro; ends at the next table
+8BB987 t 8BB9B6 89CB03  # as US $89B34B: 24 layouts of King Dedede, read at $87EAF0 and by intro_dedede_draw_part; entry 0 is $FFFF, no layout; ends at the next table
+8BBA6F t 8BBA73 83D07C  # as US $89B433: layout, 1 sprite: in the word table at $83D23A, read by $83D1BB in scorecard_number_draw
+8BBA74 t 8BBA78 83D07E  # as US $89B438: layout, 1 sprite: in the word table at $83D23A, read by $83D1BB in scorecard_number_draw
+8BBA79 t 8BBA7D 83D080  # as US $89B43D: layout, 1 sprite: in the word table at $83D23A, read by $83D1BB in scorecard_number_draw
+8BBA7E t 8BBA82 8BB8B7  # as US $89B442: layout, 1 sprite: entry 9 of the table at $89B269
+8BBA83 t 8BBA96 8BB8B9  # as US $89B447: layout, 4 sprites: entry 10 of the table at $89B269
+8BBA97 t 8BBAAA 8BB8A5  # as US $89B45B: layout, 4 sprites: entry 0 of the table at $89B269
+8BBAAB t 8BBABE 8BB8A7  # as US $89B46F: layout, 4 sprites: entry 1 of the table at $89B269
+8BBABF t 8BBAC3 8BB8A9  # as US $89B483: layout, 1 sprite: entry 2 of the table at $89B269
+8BBAC4 t 8BBAC8 8BB8AB  # as US $89B488: layout, 1 sprite: entry 3 of the table at $89B269
+8BBAC9 t 8BBADC 8BB8AD  # as US $89B48D: layout, 4 sprites: entry 4 of the table at $89B269
+8BBADD t 8BBAE1 8BB8AF  # as US $89B4A1: layout, 1 sprite: entry 5 of the table at $89B269
+8BBAE2 t 8BBAF5 8BB8B1  # as US $89B4A6: layout, 4 sprites: entry 6 of the table at $89B269
+8BBAF6 t 8BBAFA 8BB8B3  # as US $89B4BA: layout, 1 sprite: entry 7 of the table at $89B269
+8BBAFB t 8BBAFF 8BB8B5  # as US $89B4BF: layout, 1 sprite: entry 8 of the table at $89B269
+8BBB00 t 8BBB04 8BB8BB  # as US $89B4C4: layout, 1 sprite: entry 0 of the table at $89B27F
+8BBB05 t 8BBB09 8BB8BD  # as US $89B4C9: layout, 1 sprite: entry 1 of the table at $89B27F
+8BBB0A t 8BBB1D 8BB8BF  # as US $89B4CE: layout, 4 sprites: entry 2 of the table at $89B27F
+8BBB1E t 8BBB31 8BB8C1  # as US $89B4E2: layout, 4 sprites: entry 3 of the table at $89B27F
+8BBB32 t 8BBB45 8BB8C3  # as US $89B4F6: layout, 4 sprites: entry 4 of the table at $89B27F
+8BBB46 t 8BBB59 8BB8C5  # as US $89B50A: layout, 4 sprites: entry 5 of the table at $89B27F
+8BBB5A t 8BBB5E 8BB8C7  # as US $89B51E: layout, 1 sprite: entry 6 of the table at $89B27F
+8BBB5F t 8BBB63 8BB8C9  # as US $89B523: layout, 1 sprite: entry 7 of the table at $89B27F
+8BBB64 t 8BBB68 8BB8CB  # as US $89B528: layout, 1 sprite: entry 8 of the table at $89B27F
+8BBB69 t 8BBB6D 8BB8CD  # as US $89B52D: layout, 1 sprite: entry 9 of the table at $89B27F
+8BBB6E t 8BBB72 8BB8CF  # as US $89B532: layout, 1 sprite: entry 10 of the table at $89B27F
+8BBB73 t 8BBB77 8BB8D1  # as US $89B537: layout, 1 sprite: entry 11 of the table at $89B27F
+8BBB78 t 8BBB7C 8BB8D3  # as US $89B53C: layout, 1 sprite: entry 12 of the table at $89B27F
+8BBB7D t 8BBB81 8BB8D5  # as US $89B541: layout, 1 sprite: entry 13 of the table at $89B27F
+8BBB82 t 8BBB8B 8BB8D7  # as US $89B546: layout, 2 sprites: entry 14 of the table at $89B27F
+8BBB8C t 8BBB90 8BB8D9  # as US $89B550: layout, 1 sprite: entry 15 of the table at $89B27F
+8BBB91 t 8BBB9A 8BB8DB  # as US $89B555: layout, 2 sprites: entry 16 of the table at $89B27F
+8BBB9B t 8BBB9F 8BB8DD  # as US $89B55F: layout, 1 sprite: entry 17 of the table at $89B27F
+8BBBA0 t 8BBBA9 8BB8DF  # as US $89B564: layout, 2 sprites: entry 18 of the table at $89B27F
+8BBBAA t 8BBBAE 8BB8E1  # as US $89B56E: layout, 1 sprite: entry 19 of the table at $89B27F
+8BBBAF t 8BBBB8 8BB8E3  # as US $89B573: layout, 2 sprites: entry 20 of the table at $89B27F
+8BBBB9 t 8BBBBD 8BB8E5  # as US $89B57D: layout, 1 sprite: entry 21 of the table at $89B27F
+8BBBBE t 8BBBE3 8BB8E7  # as US $89B582: layout, 7 sprites: entry 0 of the table at $89B2AB
+8BBC0A t 8BBC2A 8BB8EB  # as US $89B5CE: layout, 6 sprites: entry 2 of the table at $89B2AB
+8BBC2B t 8BBC50 8BB8EF  # as US $89B5EF: layout, 7 sprites: entry 0 of the table at $89B2B3
+8BBC77 t 8BBC97 8BB8F3  # as US $89B63B: layout, 6 sprites: entry 2 of the table at $89B2B3
+8BC1AD t 8BC1C3 8BB95F  # as US $89BB71: layout, 4 sprites: entry 0 of the table at $89B323
+8BC1C4 t 8BC1DA 8BB961  # as US $89BB88: layout, 4 sprites: entry 1 of the table at $89B323
+8BC4E3 t 8BC4EA 8BB97D  # as US $89BEA7: layout, 1 sprite: entry 0 of the table at $89B341
+8BC4EB t 8BC50B 8BB97F  # as US $89BEAF: layout, 6 sprites: entry 1 of the table at $89B341
+8BC50C t 8BC52C 8BB981  # as US $89BED0: layout, 6 sprites: entry 2 of the table at $89B341
+8BC52D t 8BC54D 8BB983  # as US $89BEF1: layout, 6 sprites: entry 3 of the table at $89B341
+8BC54E t 8BC56E 8BB985  # as US $89BF12: layout, 6 sprites: entry 4 of the table at $89B341
+8BC56F t 8BC576 8BB973  # as US $89BF33: layout, 1 sprite: entry 0 of the table at $89B337
+8BC577 t 8BC57E 8BB975  # as US $89BF3B: layout, 1 sprite: entry 1 of the table at $89B337
+8BC57F t 8BC586 8BB977  # as US $89BF43: layout, 1 sprite: entry 2 of the table at $89B337
+8BC587 t 8BC58E 8BB979  # as US $89BF4B: layout, 1 sprite: entry 3 of the table at $89B337
+8BC58F t 8BC596 8BB97B  # as US $89BF53: layout, 1 sprite: entry 4 of the table at $89B337
+8BC7A8 t 8BC7E8 8BB98B  # as US $89C16C: layout, 13 sprites: entry 2 of the table at $89B34B
+8BC8CF t 8BCA27 8BB999  # 5 pieces of data end to end, each with its own pointer, the same bytes as US $89C293 and named from the same place?
+8BCA28 t 8BCA2C 8BB9A3  # as US $89C3EC: layout, 1 sprite: entry 14 of the table at $89B34B
+8BCA32 t 8BCA36 8BB9A7  # as US $89C3F6: layout, 1 sprite: entry 16 of the table at $89B34B
+8BCE4C t 8BCE50 84C2E6  # as US $89C810: layout, 1 sprite: in the word table at $84C305, read by $84C2EC in extra_life_banner
+8BCE51 t 8BCE55 84C2E8  # as US $89C815: layout, 1 sprite: in the word table at $84C305, read by $84C2EC in extra_life_banner
+8BCE56 t 8BCE5A 84C2EA  # as US $89C81A: layout, 1 sprite: in the word table at $84C305, read by $84C2EC in extra_life_banner
+8BCE5B t 8BCE5F 84C2EC  # as US $89C81F: layout, 1 sprite: in the word table at $84C305, read by $84C2EC in extra_life_banner
+8BCE60 t 8BCE64 84C2EE  # as US $89C824: layout, 1 sprite: in the word table at $84C305, read by $84C2EC in extra_life_banner
+8BCE65 t 8BCE69 84C2F0  # as US $89C829: layout, 1 sprite: in the word table at $84C305, read by $84C2EC in extra_life_banner
+8BCE6A t 8BCE6E 84C2F2  # as US $89C82E: layout, 1 sprite: in the word table at $84C305, read by $84C2EC in extra_life_banner
+8BCEC1 t 8BCED0 84D718  # as US $89C885: 8 layouts for cup_star_2p; also in the table at $84DB64; ends at the next table
+8BCEE1 t 8BCEF0 84D8F8  # as US $89C8A5: 8 layouts; named in the table at $84D915, read by $84D7CF in cup_star_rises; ends at the next table
+8BCEF1 t 8BCF00 84D8FA  # as US $89C8B5: 8 layouts; named in the table at $84D915, read by $84D7CF in cup_star_rises; ends at the next table
+8BCF11 t 8BCF20 84DAC4  # as US $89C8D5: 8 layouts; named in the table at $84DADF, read by $84DABB in cup_star_hit; ends at the next table
+8BCF21 t 8BCF30 84DAC8  # as US $89C8E5: 8 layouts; named in the table at $84DADF, read by $84DABB in cup_star_hit; ends at the next table
+8BCF41 t 8BCF50 84DAC6  # as US $89C905: 8 layouts; named in the table at $84DADF, read by $84DABB in cup_star_hit; ends at the next table
+8BCF51 t 8BCF60 84DACA  # as US $89C915: 8 layouts; named in the table at $84DADF, read by $84DABB in cup_star_hit; ends at the next table
+8BCF61 t 8BCFB4 858192  # as US $89C925: 42 layouts for scene_switch_puff, scene_switch_trail_piece, scene_switch_visitor; ends at the next table
+8BCFC5 t 8BCFEC 848EAB  # as US $89C989: 20 layouts for rail_puff_kind_0, rail_puff_kind_1, rail_puff_kind_3_5, wall_puff; ends at the layout $89C9B1
+8BD0A1 t 8BD12C 8BCFD5  # 4 pieces of data end to end, each with its own pointer, the same bytes as US $89CA65 and named from the same place?
+8BD12D t 8BD140 8BCFDD  # as US $89CAF1: layout, 4 sprites: entry 12 of the table at $89C989
+8BD141 t 8BD154 8BCFDF  # as US $89CB05: layout, 4 sprites: entry 13 of the table at $89C989
+8BD155 t 8BD186 8BCFE1  # as US $89CB19: layout, 10 sprites: entry 14 of the table at $89C989
+8BD187 t 8BD1B8 8BCFE3  # as US $89CB4B: layout, 10 sprites: entry 15 of the table at $89C989
+8BD207 t 8BD210 84D36E  # as US $89CBCB: 5 layouts; named in the table at $84D38D, read by $84D2C8 in cup_open; ends at the next table
+8BD211 t 8BD21A 84D370  # as US $89CBD5: 5 layouts; named in the table at $84D38D, read by $84D2C8 in cup_open; ends at the next table
+8BD21B t 8BD224 84D372  # as US $89CBDF: 5 layouts; named in the table at $84D38D, read by $84D2C8 in cup_open; ends at the next table
+8BD225 t 8BD228 84D43B  # as US $89CBE9: 2 layouts; named in the table at $84D45A, read by $84D430 in cup_marker; ends at the next table
+8BD229 t 8BD22C 84D43D  # as US $89CBED: 2 layouts; named in the table at $84D45A, read by $84D430 in cup_marker; ends at the next table
+8BD22D t 8BD230 84D43F  # as US $89CBF1: 2 layouts; named in the table at $84D45A, read by $84D430 in cup_marker; ends at the next table
+8BD241 t 8BD252 84D6AB  # as US $89CC05: 9 layouts for cup_flash_tail; ends at the next table
+8BD253 t 8BD258 84D67D  # as US $89CC17: 3 layouts for cup_glow; ends at the next table
+8BD259 t 8BD262 869464  # as US $89CC1D: 5 layouts for course_1_intro, course_2p1_intro, course_2p4_intro, course_3_intro and others; ends at the next table
+8BD2B3 t 8BD2CA 84DD5A  # as US $89CC77: 12 layouts; named in the table at $84DD55, read by $84DD40 in gordo_setup; ends at the next table
+8BD2CB t 8BD2E2 84DD5C  # as US $89CC8F: 12 layouts; named in the table at $84DD55, read by $84DD40 in gordo_setup; ends at the next table
+8BD2EB t 8BD2EE 84DD46  # as US $89CCAF: 2 layouts; named in the table at $84DD55, read by $84DD40 in gordo_setup; ends at the next table
+8BD2EF t 8BD2F2 84DD4E  # as US $89CCB3: 2 layouts; named in the table at $84DD55, read by $84DD40 in gordo_setup; ends at the next table
+8BD2F9 t 8BD30E 84E0C1  # as US $89CCBD: 11 layouts for gordo_puff; ends at the next table
+8BD31D t 8BD338 84EEA3  # as US $89CCE1: 14 layouts for kracko_smashed; ends at the layout $89CCFD
+8BD35B t 8BD367 8BD25F  # as US $89CD1F: layout, 2 sprites: entry 3 of the table at $89CC1D
+8BD919 t 8BD925 85A3E4  # as US $89D2DD: layout, 2 sprites: in the word table at $859945, read by $859909 in enemy_fly_step
+8BD926 t 8BD932 85A3E6  # data, the same bytes as US $89D2EA and named from the same place?
+8BD9D8 t 8BDA04 8BD20B  # as US $89D39C: layout, 9 sprites: entry 2 of the table at $89CBCB
+8BDA19 t 8BDA40 8BD20D  # as US $89D3DD: layout, 8 sprites: entry 3 of the table at $89CBCB
+8BDA41 t 8BDA59 8BD20F  # as US $89D405: layout, 5 sprites: entry 4 of the table at $89CBCB
+8BDA5A t 8BDA81 8BD227  # as US $89D41E: layout, 8 sprites: entry 1 of the table at $89CBE9
+8BDB0E t 8BDB2B 8BD257  # as US $89D4D2: layout, 6 sprites: entry 2 of the table at $89CC17
+8BDB63 t 8BDB6C 8BD24D  # as US $89D527: layout, 2 sprites: entry 6 of the table at $89CC05
+8BDB6D t 8BDB76 8BD24F  # as US $89D531: layout, 2 sprites: entry 7 of the table at $89CC05
+8BDB77 t 8BDB7B 8BD251  # as US $89D53B: layout, 1 sprite: entry 8 of the table at $89CC05
+8BDB7C t 8BDBA3 8BD211  # 2 pieces of data end to end, each with its own pointer, the same bytes as US $89D540 and named from the same place?
+8BDBA4 t 8BDBC6 8BD229  # as US $89D568: layout, 7 sprites: entry 0 of the table at $89CBED
+8BDBC7 t 8BDBD5 8BD21B  # as US $89D58B: layout, 3 sprites: entry 0 of the table at $89CBDF
+8BDBD6 t 8BDBEE 8BD21D  # as US $89D59A: layout, 5 sprites: entry 1 of the table at $89CBDF
+8BDBEF t 8BDC11 8BD22D  # as US $89D5B3: layout, 7 sprites: entry 0 of the table at $89CBF1
+8BDC12 t 8BDC39 8BD215  # as US $89D5D6: layout, 8 sprites: entry 2 of the table at $89CBD5
+8BDC3A t 8BDC61 8BD21F  # as US $89D5FE: layout, 8 sprites: entry 2 of the table at $89CBDF
+8BDC62 t 8BDCA2 8BD217  # as US $89D626: layout, 13 sprites: entry 3 of the table at $89CBD5
+8BDCA3 t 8BDCE3 8BD219  # as US $89D667: layout, 13 sprites: entry 4 of the table at $89CBD5
+8BDCE4 t 8BDD47 8BD22B  # as US $89D6A8: layout, 20 sprites: entry 1 of the table at $89CBED
+8BDD48 t 8BDD88 8BD221  # as US $89D70C: layout, 13 sprites: entry 3 of the table at $89CBDF
+8BDD89 t 8BDDC9 8BD223  # as US $89D74D: layout, 13 sprites: entry 4 of the table at $89CBDF
+8BDDCA t 8BDE2D 8BD22F  # as US $89D78E: layout, 20 sprites: entry 1 of the table at $89CBF1
+8BE47D t 8BE4CC 8BCF97  # as US $89DE41: layout, 16 sprites: entry 27 of the table at $89C925
+8BE80D t 8BE828 8BD2EB  # as US $89E1D1: layout, 5 sprites: entry 0 of the table at $89CCAF
+8BE829 t 8BE844 8BD2ED  # as US $89E1ED: layout, 5 sprites: entry 1 of the table at $89CCAF
+8BE845 t 8BE860 8BD2EF  # as US $89E209: layout, 5 sprites: entry 0 of the table at $89CCB3
+8BE861 t 8BE87C 8BD2F1  # as US $89E225: layout, 5 sprites: entry 1 of the table at $89CCB3
+8BEBC1 t 8BEBDC 8BD2B3  # as US $89E585: layout, 5 sprites: entry 0 of the table at $89CC77
+8BEBDD t 8BEBF8 8BD2B5  # as US $89E5A1: layout, 5 sprites: entry 1 of the table at $89CC77
+8BEBF9 t 8BEC14 8BD2B7  # as US $89E5BD: layout, 5 sprites: entry 2 of the table at $89CC77
+8BEC15 t 8BEC30 8BD2B9  # as US $89E5D9: layout, 5 sprites: entry 3 of the table at $89CC77
+8BEC31 t 8BEC4C 8BD2BB  # as US $89E5F5: layout, 5 sprites: entry 4 of the table at $89CC77
+8BEC4D t 8BEC68 8BD2BD  # as US $89E611: layout, 5 sprites: entry 5 of the table at $89CC77
+8BEC69 t 8BEC84 8BD2BF  # as US $89E62D: layout, 5 sprites: entry 6 of the table at $89CC77
+8BEC85 t 8BECA0 8BD2C1  # as US $89E649: layout, 5 sprites: entry 7 of the table at $89CC77
+8BECA1 t 8BECBC 8BD2C3  # as US $89E665: layout, 5 sprites: entry 8 of the table at $89CC77
+8BECBD t 8BECD8 8BD2C5  # as US $89E681: layout, 5 sprites: entry 9 of the table at $89CC77
+8BECD9 t 8BECF4 8BD2C7  # as US $89E69D: layout, 5 sprites: entry 10 of the table at $89CC77
+8BECF5 t 8BED10 8BD2C9  # as US $89E6B9: layout, 5 sprites: entry 11 of the table at $89CC77
+8BED11 t 8BED2C 8BD2CB  # as US $89E6D5: layout, 5 sprites: entry 0 of the table at $89CC8F
+8BED2D t 8BED48 8BD2CD  # as US $89E6F1: layout, 5 sprites: entry 1 of the table at $89CC8F
+8BED49 t 8BED64 8BD2CF  # as US $89E70D: layout, 5 sprites: entry 2 of the table at $89CC8F
+8BED65 t 8BED80 8BD2D1  # as US $89E729: layout, 5 sprites: entry 3 of the table at $89CC8F
+8BED81 t 8BED9C 8BD2D3  # as US $89E745: layout, 5 sprites: entry 4 of the table at $89CC8F
+8BED9D t 8BEDB8 8BD2D5  # as US $89E761: layout, 5 sprites: entry 5 of the table at $89CC8F
+8BEDB9 t 8BEDD4 8BD2D7  # as US $89E77D: layout, 5 sprites: entry 6 of the table at $89CC8F
+8BEDD5 t 8BEDF0 8BD2D9  # as US $89E799: layout, 5 sprites: entry 7 of the table at $89CC8F
+8BEDF1 t 8BEE0C 8BD2DB  # as US $89E7B5: layout, 5 sprites: entry 8 of the table at $89CC8F
+8BEE0D t 8BEE28 8BD2DD  # as US $89E7D1: layout, 5 sprites: entry 9 of the table at $89CC8F
+8BEE29 t 8BEE44 8BD2DF  # as US $89E7ED: layout, 5 sprites: entry 10 of the table at $89CC8F
+8BEE45 t 8BEE60 8BD2E1  # as US $89E809: layout, 5 sprites: entry 11 of the table at $89CC8F
+8BF01E t 8BF052 8BD31D  # as US $89E9E2: layout, 10 sprites: entry 0 of the table at $89CCE1
+8BF053 t 8BF087 8BD31F  # as US $89EA17: layout, 10 sprites: entry 1 of the table at $89CCE1
+8BF088 t 8BF0BC 8BD321  # as US $89EA4C: layout, 10 sprites: entry 2 of the table at $89CCE1
+8BF0BD t 8BF0F1 8BD323  # as US $89EA81: layout, 10 sprites: entry 3 of the table at $89CCE1
+8BF0F2 t 8BF130 8BD325  # as US $89EAB6: layout, 12 sprites: entry 4 of the table at $89CCE1
+8BF131 t 8BF16F 8BD327  # as US $89EAF5: layout, 12 sprites: entry 5 of the table at $89CCE1
+8BF170 t 8BF1AE 8BD329  # as US $89EB34: layout, 12 sprites: entry 6 of the table at $89CCE1
+8BF1AF t 8BF1ED 8BD32B  # as US $89EB73: layout, 12 sprites: entry 7 of the table at $89CCE1
+8BF1EE t 8BF22C 8BD32D  # as US $89EBB2: layout, 12 sprites: entry 8 of the table at $89CCE1
+8BF22D t 8BF26B 8BD32F  # as US $89EBF1: layout, 12 sprites: entry 9 of the table at $89CCE1
+8BF26C t 8BF2AA 8BD331  # as US $89EC30: layout, 12 sprites: entry 10 of the table at $89CCE1
+8BF2AB t 8BF2E4 8BD333  # as US $89EC6F: layout, 11 sprites: entry 11 of the table at $89CCE1
+8BF2E5 t 8BF30F 8BD335  # as US $89ECA9: layout, 8 sprites: entry 12 of the table at $89CCE1
+8BF310 t 8BF321 8BD337  # as US $89ECD4: layout, 3 sprites: entry 13 of the table at $89CCE1
+8BF322 t 8BF329 85A24D  # data, the same bytes as US $89ECE6 and named from the same place?
+8BF33A t 8BF341 8BD2F9  # as US $89ECFE: layout, 1 sprite: entry 0 of the table at $89CCBD
+8BF342 t 8BF358 8BD2FB  # as US $89ED06: layout, 4 sprites: entry 1 of the table at $89CCBD
+8BF359 t 8BF360 8BD2FD  # as US $89ED1D: layout, 1 sprite: entry 2 of the table at $89CCBD
+8BF361 t 8BF377 8BD2FF  # as US $89ED25: layout, 4 sprites: entry 3 of the table at $89CCBD
+8BF378 t 8BF3A7 8BD301  # as US $89ED3C: layout, 9 sprites: entry 4 of the table at $89CCBD
+8BF3A8 t 8BF3D7 8BD303  # as US $89ED6C: layout, 9 sprites: entry 5 of the table at $89CCBD
+8BF3D8 t 8BF416 8BD305  # as US $89ED9C: layout, 12 sprites: entry 6 of the table at $89CCBD
+8BF417 t 8BF455 8BD307  # as US $89EDDB: layout, 12 sprites: entry 7 of the table at $89CCBD
+8BF456 t 8BF485 8BD309  # as US $89EE1A: layout, 9 sprites: entry 8 of the table at $89CCBD
+8BF486 t 8BF497 8BD30B  # as US $89EE4A: layout, 3 sprites: entry 9 of the table at $89CCBD
+8BF498 t 8BF4A9 8BD30D  # as US $89EE5C: layout, 3 sprites: entry 10 of the table at $89CCBD
+8BF603 t 8BF60C 8BCEC7  # as US $89EFC7: layout, 2 sprites: entry 3 of the table at $89C885
+8BF62B t 8BF63E 8BCF13  # as US $89EFEF: layout, 4 sprites: entry 1 of the table at $89C8D5
+8BF63F t 8BF652 8BCF1F  # as US $89F003: layout, 4 sprites: entry 7 of the table at $89C8D5
+8BF653 t 8BF666 8BCF43  # as US $89F017: layout, 4 sprites: entry 1 of the table at $89C905
+8BF667 t 8BF67A 8BCF4F  # as US $89F02B: layout, 4 sprites: entry 7 of the table at $89C905
+8BF67B t 8BF68E 8BCEE3  # as US $89F03F: layout, 4 sprites: entry 1 of the table at $89C8A5
+8BF68F t 8BF6A2 8BCEEF  # as US $89F053: layout, 4 sprites: entry 7 of the table at $89C8A5
+8BF6A3 t 8BF6AC 8BCF15  # as US $89F067: layout, 2 sprites: entry 2 of the table at $89C8D5, and 1 more
+8BF6AD t 8BF6B6 8BCF17  # as US $89F071: layout, 2 sprites: entry 3 of the table at $89C8D5, and 1 more
+8BF6B7 t 8BF6C0 8BCF19  # as US $89F07B: layout, 2 sprites: entry 4 of the table at $89C8D5, and 1 more
+8BF6C1 t 8BF6CA 8BCF1B  # as US $89F085: layout, 2 sprites: entry 5 of the table at $89C8D5, and 1 more
+8BF6CB t 8BF6D4 8BCF1D  # as US $89F08F: layout, 2 sprites: entry 6 of the table at $89C8D5, and 1 more
+8BF6D5 t 8BF6DE 8BCF45  # as US $89F099: layout, 2 sprites: entry 2 of the table at $89C905, and 1 more
+8BF6DF t 8BF6E8 8BCF47  # as US $89F0A3: layout, 2 sprites: entry 3 of the table at $89C905, and 1 more
+8BF6E9 t 8BF6F2 8BCF49  # as US $89F0AD: layout, 2 sprites: entry 4 of the table at $89C905, and 1 more
+8BF6F3 t 8BF6FC 8BCF4B  # as US $89F0B7: layout, 2 sprites: entry 5 of the table at $89C905, and 1 more
+8BF6FD t 8BF706 8BCF4D  # as US $89F0C1: layout, 2 sprites: entry 6 of the table at $89C905, and 1 more
+8BF707 t 8BF710 8BCEE5  # as US $89F0CB: layout, 2 sprites: entry 2 of the table at $89C8A5, and 1 more
+8BF711 t 8BF71A 8BCEE7  # as US $89F0D5: layout, 2 sprites: entry 3 of the table at $89C8A5, and 1 more
+8BF71B t 8BF724 8BCEE9  # as US $89F0DF: layout, 2 sprites: entry 4 of the table at $89C8A5, and 1 more
+8BF725 t 8BF72E 8BCEEB  # as US $89F0E9: layout, 2 sprites: entry 5 of the table at $89C8A5, and 1 more
+8BF72F t 8BF738 8BCEED  # as US $89F0F3: layout, 2 sprites: entry 6 of the table at $89C8A5, and 1 more
+8BF745 t 8BF78A 85D48E  # as US $89F109: 35 layouts for obj_dance_split; ends at the next table
+8BF8E7 t 8BF8EB 8BF745  # as US $89F2AB: layout, 1 sprite: entry 0 of the table at $89F109
+8BF8FB t 8BF8FF 8BF74D  # as US $89F2BF: layout, 1 sprite: entry 4 of the table at $89F109
+8BF91E t 8BF922 8BF75B  # as US $89F2E2: layout, 1 sprite: entry 11 of the table at $89F109
+8BF932 t 8BF936 8BF763  # as US $89F2F6: layout, 1 sprite: entry 15 of the table at $89F109
+8BF941 t 8BF945 8BF769  # as US $89F305: layout, 1 sprite: entry 18 of the table at $89F109
+8BF94B t 8BF94F 8BF76D  # as US $89F30F: layout, 1 sprite: entry 20 of the table at $89F109
+8BF950 t 8BF954 8BF76F  # as US $89F314: layout, 1 sprite: entry 21 of the table at $89F109
+8BF955 t 8BF959 8BF771  # as US $89F319: layout, 1 sprite: entry 22 of the table at $89F109
+8BF964 t 8BF968 8BF777  # as US $89F328: layout, 1 sprite: entry 25 of the table at $89F109
+8BF96E t 8BF972 8BF77B  # as US $89F332: layout, 1 sprite: entry 27 of the table at $89F109
+8BF978 t 8BF97C 8BF77F  # as US $89F33C: layout, 1 sprite: entry 29 of the table at $89F109
+8BF97D t 8BF981 8BF781  # as US $89F341: layout, 1 sprite: entry 30 of the table at $89F109
+8BF982 t 8BF986 8BF783  # as US $89F346: layout, 1 sprite: entry 31 of the table at $89F109
+8C8DC0 t 8C8E5F 87A600  # graphics, $A0 bytes by the DMA list at $87A5FD
+8C8E60 t 8C8EFF 87A608  # graphics, $A0 bytes by the DMA list at $87A5FD
+8C8F00 t 8C8F9F 87A611  # graphics, $A0 bytes by the DMA list at $87A60E
+8C8FA0 t 8C903F 87A619  # graphics, $A0 bytes by the DMA list at $87A60E
+8C9040 t 8C90DF 87A622  # graphics, $A0 bytes by the DMA list at $87A61F
+8C90E0 t 8C917F 87A62A  # graphics, $A0 bytes by the DMA list at $87A61F
+8C9F40 t 8C9FDF 87A534  # graphics, $A0 bytes by the DMA list at $87A531
+8C9FE0 t 8CA07F 87A53C  # graphics, $A0 bytes by the DMA list at $87A531
+8CA080 t 8CA11F 87A545  # graphics, $A0 bytes by the DMA list at $87A542
+8CA120 t 8CA1BF 87A54D  # graphics, $A0 bytes by the DMA list at $87A542
+8CA1C0 t 8CA25F 87A556  # graphics, $A0 bytes by the DMA list at $87A553
+8CA260 t 8CA2FF 87A55E  # graphics, $A0 bytes by the DMA list at $87A553
+8CABC0 t 8CAC5F 87A347  # graphics, $A0 bytes by the DMA list at $87A344
+8CAC60 t 8CACFF 87A34F  # graphics, $A0 bytes by the DMA list at $87A344
+8CAD00 t 8CAD9F 87A435  # graphics, $A0 bytes by the DMA list at $87A432
+8CADA0 t 8CAE3F 87A43D  # graphics, $A0 bytes by the DMA list at $87A432
+8CAE40 t 8CAEDF 87A446  # graphics, $A0 bytes by the DMA list at $87A443
+8CAEE0 t 8CAF7F 87A44E  # graphics, $A0 bytes by the DMA list at $87A443
+8CAF80 t 8CB01F 87A457  # graphics, $A0 bytes by the DMA list at $87A454
+8CB020 t 8CB0BF 87A45F  # graphics, $A0 bytes by the DMA list at $87A454
+8CB0C0 t 8CB15F 87A468  # graphics, $A0 bytes by the DMA list at $87A465
+8CB160 t 8CB1FF 87A470  # graphics, $A0 bytes by the DMA list at $87A465
+8CB200 t 8CB29F 87A479  # graphics, $A0 bytes by the DMA list at $87A476
+8CB2A0 t 8CB33F 87A481  # graphics, $A0 bytes by the DMA list at $87A476
+8CB340 t 8CB3DF 87A48A  # graphics, $A0 bytes by the DMA list at $87A487
+8CB3E0 t 8CB47F 87A492  # graphics, $A0 bytes by the DMA list at $87A487
+8CC380 t 8CC41F 87A743  # graphics, $A0 bytes by the DMA list at $87A740
+8CC420 t 8CC4BF 87A74B  # graphics, $A0 bytes by the DMA list at $87A740
+8CC4C0 t 8CC55F 87A754  # graphics, $A0 bytes by the DMA list at $87A751
+8CC560 t 8CC5FF 87A75C  # graphics, $A0 bytes by the DMA list at $87A751
+8DA439 t 8DA4F8 87AA0D  # graphics, $C0 bytes by the DMA list at $87AA0A
+8DA4F9 t 8DA5B8 87AA15  # graphics, $C0 bytes by the DMA list at $87AA0A
+8DA5B9 t 8DA678 87AA1E  # graphics, $C0 bytes by the DMA list at $87AA1B
+8DA679 t 8DA738 87AA26  # graphics, $C0 bytes by the DMA list at $87AA1B
+8DA739 t 8DA7F8 87A9EB  # graphics, $C0 bytes by the DMA list at $87A9E8
+8DA7F9 t 8DA8B8 87A9F3  # graphics, $C0 bytes by the DMA list at $87A9E8
+8DA8B9 t 8DA978 87A9FC  # graphics, $C0 bytes by the DMA list at $87A9F9
+8DA979 t 8DAA38 87AA04  # graphics, $C0 bytes by the DMA list at $87A9F9
+8DAA39 t 8DAAF8 87A9C9  # graphics, $C0 bytes by the DMA list at $87A9C6
+8DAAF9 t 8DABB8 87A9D1  # graphics, $C0 bytes by the DMA list at $87A9C6
+8DABB9 t 8DAC78 87A9DA  # graphics, $C0 bytes by the DMA list at $87A9D7
+8DAC79 t 8DAD38 87A9E2  # graphics, $C0 bytes by the DMA list at $87A9D7
+8DAD39 t 8DADF8 87A9A7  # graphics, $C0 bytes by the DMA list at $87A9A4
+8DADF9 t 8DAEB8 87A9AF  # graphics, $C0 bytes by the DMA list at $87A9A4
+8DAEB9 t 8DAF78 87A9B8  # graphics, $C0 bytes by the DMA list at $87A9B5
+8DAF79 t 8DB038 87A9C0  # graphics, $C0 bytes by the DMA list at $87A9B5
+8DB339 t 8DB3F8 87A963  # graphics, $C0 bytes by the DMA list at $87A960
+8DB3F9 t 8DB4B8 87A96B  # graphics, $C0 bytes by the DMA list at $87A960
+8DB4B9 t 8DB578 87A974  # graphics, $C0 bytes by the DMA list at $87A971
+8DB579 t 8DB638 87A97C  # graphics, $C0 bytes by the DMA list at $87A971
+8DB639 t 8DB6F8 87A941  # graphics, $C0 bytes by the DMA list at $87A93E
+8DB6F9 t 8DB7B8 87A949  # graphics, $C0 bytes by the DMA list at $87A93E
+8DB7B9 t 8DB878 87A952  # graphics, $C0 bytes by the DMA list at $87A94F
+8DB879 t 8DB938 87A95A  # graphics, $C0 bytes by the DMA list at $87A94F
+8DB939 t 8DB9F8 87AA51  # graphics, $C0 bytes by the DMA list at $87AA4E
+8DB9F9 t 8DBAB8 87AA59  # graphics, $C0 bytes by the DMA list at $87AA4E
+8DBAB9 t 8DBB78 87AA62  # graphics, $C0 bytes by the DMA list at $87AA5F
+8DBB79 t 8DBC38 87AA6A  # graphics, $C0 bytes by the DMA list at $87AA5F
+8DBC39 t 8DBCF8 87AA2F  # graphics, $C0 bytes by the DMA list at $87AA2C
+8DBCF9 t 8DBDB8 87AA37  # graphics, $C0 bytes by the DMA list at $87AA2C
+8DBDB9 t 8DBE78 87AA40  # graphics, $C0 bytes by the DMA list at $87AA3D
+8DBE79 t 8DBF38 87AA48  # graphics, $C0 bytes by the DMA list at $87AA3D
+8E9A98 t 8E9B37 87A765  # graphics, $A0 bytes by the DMA list at $87A762
+8E9B38 t 8E9BB7 87A76D  # graphics, $80 bytes by the DMA list at $87A762
+8E9BB8 t 8E9C57 87A776  # graphics, $A0 bytes by the DMA list at $87A773
+8E9C58 t 8E9CD7 87A77E  # graphics, $80 bytes by the DMA list at $87A773
+8E9CD8 t 8E9D77 87A787  # graphics, $A0 bytes by the DMA list at $87A784
+8E9D78 t 8E9DF7 87A78F  # graphics, $80 bytes by the DMA list at $87A784
+8E9DF8 t 8E9E97 87A798  # graphics, $A0 bytes by the DMA list at $87A795
+8E9E98 t 8E9F17 87A7A0  # graphics, $80 bytes by the DMA list at $87A795
+8E9F18 t 8E9FB7 87A7A9  # graphics, $A0 bytes by the DMA list at $87A7A6
+8E9FB8 t 8EA037 87A7B1  # graphics, $80 bytes by the DMA list at $87A7A6
+8EA038 t 8EA0D7 87A7BA  # graphics, $A0 bytes by the DMA list at $87A7B7
+8EA0D8 t 8EA157 87A7C2  # graphics, $80 bytes by the DMA list at $87A7B7
+8EA4B8 t 8EA557 87A864  # graphics, $A0 bytes by the DMA list at $87A861
+8EA558 t 8EA5D7 87A86C  # graphics, $80 bytes by the DMA list at $87A861
+8EA5D8 t 8EA677 87A80F  # graphics, $A0 bytes by the DMA list at $87A80C
+8EA678 t 8EA6F7 87A817  # graphics, $80 bytes by the DMA list at $87A80C
+8EA6F8 t 8EA797 87A820  # graphics, $A0 bytes by the DMA list at $87A81D
+8EA798 t 8EA817 87A828  # graphics, $80 bytes by the DMA list at $87A81D
+8EAB78 t 8EAC17 87A875  # graphics, $A0 bytes by the DMA list at $87A872
+8EAC18 t 8EAC97 87A87D  # graphics, $80 bytes by the DMA list at $87A872
+8EAC98 t 8EAD37 87A886  # graphics, $A0 bytes by the DMA list at $87A883
+8EAD38 t 8EADB7 87A88E  # graphics, $80 bytes by the DMA list at $87A883
+8EAFF8 t 8EB097 87A8DB  # graphics, $A0 bytes by the DMA list at $87A8D8
+8EB098 t 8EB117 87A8E3  # graphics, $80 bytes by the DMA list at $87A8D8
+8EB118 t 8EB1B7 87A8EC  # graphics, $A0 bytes by the DMA list at $87A8E9
+8EB1B8 t 8EB237 87A8F4  # graphics, $80 bytes by the DMA list at $87A8E9
+8EB238 t 8EB2D7 87A90E  # graphics, $A0 bytes by the DMA list at $87A90B
+8EB2D8 t 8EB357 87A916  # graphics, $80 bytes by the DMA list at $87A90B
+8EB358 t 8EB3F7 87A91F  # graphics, $A0 bytes by the DMA list at $87A91C
+8EB3F8 t 8EB477 87A927  # graphics, $80 bytes by the DMA list at $87A91C
+8EC478 t 8EC577 849F7D  # graphics, $100 bytes by the DMA list at $849F7A
+8EC578 t 8EC677 849F85  # graphics, $100 bytes by the DMA list at $849F7A
+8EC678 t 8EC777 849F8E  # graphics, $100 bytes by the DMA list at $849F8B
+8EC778 t 8EC877 849F96  # graphics, $100 bytes by the DMA list at $849F8B
+8EC878 t 8EC977 849FD2  # graphics, $100 bytes by the DMA list at $849FCF
+8EC978 t 8ECA77 849FDA  # graphics, $100 bytes by the DMA list at $849FCF
+8ECA78 t 8ECB77 849FE3  # graphics, $100 bytes by the DMA list at $849FE0
+8ECB78 t 8ECC77 849FEB  # graphics, $100 bytes by the DMA list at $849FE0
+8ECC78 t 8EE677 87DD85  # graphics, $1A00 bytes by the DMA list at $87DD6A
+8F96E5 t 8F97E4 84A5B5  # graphics, $100 bytes by the DMA list at $84A5B2
+8F97E5 t 8F98E4 84A5BD  # graphics, $100 bytes by the DMA list at $84A5B2
+8F98E5 t 8F99E4 84A5C6  # graphics, $100 bytes by the DMA list at $84A5C3
+8F99E5 t 8F9AE4 84A5CE  # graphics, $100 bytes by the DMA list at $84A5C3
+8F9AE5 t 8F9BE4 84A5D7  # graphics, $100 bytes by the DMA list at $84A5D4
+8F9BE5 t 8F9CE4 84A5DF  # graphics, $100 bytes by the DMA list at $84A5D4
+8F9CE5 t 8F9DE4 84A5E8  # graphics, $100 bytes by the DMA list at $84A5E5
+8F9DE5 t 8F9EE4 84A5F0  # graphics, $100 bytes by the DMA list at $84A5E5
+8F9EE5 t 8F9FE4 84A5F9  # graphics, $100 bytes by the DMA list at $84A5F6
+8F9FE5 t 8FA0E4 84A601  # graphics, $100 bytes by the DMA list at $84A5F6
+8FA0E5 t 8FA1E4 84A60A  # graphics, $100 bytes by the DMA list at $84A607
+8FA1E5 t 8FA2E4 84A612  # graphics, $100 bytes by the DMA list at $84A607
+8FA2E5 t 8FA3E4 84A61B  # graphics, $100 bytes by the DMA list at $84A618
+8FA3E5 t 8FA4E4 84A623  # graphics, $100 bytes by the DMA list at $84A618
+8FA4E5 t 8FA5E4 84A62C  # graphics, $100 bytes by the DMA list at $84A629
+8FA5E5 t 8FA6E4 84A634  # graphics, $100 bytes by the DMA list at $84A629
+8FA6E5 t 8FA7E4 84A63D  # graphics, $100 bytes by the DMA list at $84A63A
+8FA7E5 t 8FA8E4 84A645  # graphics, $100 bytes by the DMA list at $84A63A
+8FA8E5 t 8FA9E4 84A64E  # graphics, $100 bytes by the DMA list at $84A64B
+8FA9E5 t 8FAAE4 84A656  # graphics, $100 bytes by the DMA list at $84A64B
+8FBD0A t 8FBE09 87A29D  # graphics, $100 bytes by the DMA list at $87A29A
+8FBE0A t 8FBF09 87A2A5  # graphics, $100 bytes by the DMA list at $87A29A
+8FBF0A t 8FC009 87A2F2  # graphics, $100 bytes by the DMA list at $87A2EF
+8FC00A t 8FC109 87A2FA  # graphics, $100 bytes by the DMA list at $87A2EF
+8FC10A t 8FC209 87A2AE  # graphics, $100 bytes by the DMA list at $87A2AB
+8FC20A t 8FC309 87A2B6  # graphics, $100 bytes by the DMA list at $87A2AB
+8FC30A t 8FC409 87A325  # graphics, $100 bytes by the DMA list at $87A322
+8FC40A t 8FC509 87A32D  # graphics, $100 bytes by the DMA list at $87A322
+8FC50A t 8FC609 87A2E1  # graphics, $100 bytes by the DMA list at $87A2DE
+8FC60A t 8FC709 87A2E9  # graphics, $100 bytes by the DMA list at $87A2DE
+8FC70A t 8FC809 87A314  # graphics, $100 bytes by the DMA list at $87A311
+8FC80A t 8FC909 87A31C  # graphics, $100 bytes by the DMA list at $87A311
+8FC90A t 8FCA09 87A2D0  # graphics, $100 bytes by the DMA list at $87A2CD
+8FCA0A t 8FCB09 87A2D8  # graphics, $100 bytes by the DMA list at $87A2CD
+8FCB0A t 8FCC09 87A303  # graphics, $100 bytes by the DMA list at $87A300
+8FCC0A t 8FCD09 87A30B  # graphics, $100 bytes by the DMA list at $87A300
+8FCD0A t 8FCE09 87A2BF  # graphics, $100 bytes by the DMA list at $87A2BC
+8FCE0A t 8FCF09 87A2C7  # graphics, $100 bytes by the DMA list at $87A2BC
+90EFEA t 90F089 87AB1D  # graphics, $A0 bytes by the DMA list at $87AB1A
+90F08A t 90F129 87AB25  # graphics, $A0 bytes by the DMA list at $87AB1A
+90F12A t 90F1C9 87AB2E  # graphics, $A0 bytes by the DMA list at $87AB2B
+90F1CA t 90F269 87AB36  # graphics, $A0 bytes by the DMA list at $87AB2B
+90F26A t 90F309 87AB3F  # graphics, $A0 bytes by the DMA list at $87AB3C
+90F30A t 90F3A9 87AB47  # graphics, $A0 bytes by the DMA list at $87AB3C
+90F3AA t 90F449 87AB50  # graphics, $A0 bytes by the DMA list at $87AB4D
+90F44A t 90F4E9 87AB58  # graphics, $A0 bytes by the DMA list at $87AB4D
+90F4EA t 90F589 87AB61  # graphics, $A0 bytes by the DMA list at $87AB5E
+90F58A t 90F629 87AB69  # graphics, $A0 bytes by the DMA list at $87AB5E
+90F62A t 90F6C9 87AB72  # graphics, $A0 bytes by the DMA list at $87AB6F
+90F6CA t 90F769 87AB7A  # graphics, $A0 bytes by the DMA list at $87AB6F
+90F76A t 90F809 87AB83  # graphics, $A0 bytes by the DMA list at $87AB80
+90F80A t 90F8A9 87AB8B  # graphics, $A0 bytes by the DMA list at $87AB80
+90F8AA t 90F949 87AB94  # graphics, $A0 bytes by the DMA list at $87AB91
+90F94A t 90F9E9 87AB9C  # graphics, $A0 bytes by the DMA list at $87AB91
+90F9EA t 90FA89 87ABA5  # graphics, $A0 bytes by the DMA list at $87ABA2
+90FA8A t 90FB29 87ABAD  # graphics, $A0 bytes by the DMA list at $87ABA2
+90FB2A t 90FBC9 87ABB6  # graphics, $A0 bytes by the DMA list at $87ABB3
+90FBCA t 90FC69 87ABBE  # graphics, $A0 bytes by the DMA list at $87ABB3
+90FC6A t 90FD09 87ABC7  # graphics, $A0 bytes by the DMA list at $87ABC4
+90FD0A t 90FDA9 87ABCF  # graphics, $A0 bytes by the DMA list at $87ABC4
+90FDAA t 90FE49 87ABD8  # graphics, $A0 bytes by the DMA list at $87ABD5
+90FE4A t 90FEE9 87ABE0  # graphics, $A0 bytes by the DMA list at $87ABD5
+91AC87 t 91AD46 87A204  # graphics, $C0 bytes by the DMA list at $87A201
+91AD47 t 91AE06 87A20C  # graphics, $C0 bytes by the DMA list at $87A201
+91AE07 t 91AEC6 87A215  # graphics, $C0 bytes by the DMA list at $87A212
+91AEC7 t 91AF86 87A21D  # graphics, $C0 bytes by the DMA list at $87A212
+91AF87 t 91B046 87A226  # graphics, $C0 bytes by the DMA list at $87A223
+91B047 t 91B106 87A22E  # graphics, $C0 bytes by the DMA list at $87A223
+91B107 t 91B1C6 87A237  # graphics, $C0 bytes by the DMA list at $87A234
+91B1C7 t 91B286 87A23F  # graphics, $C0 bytes by the DMA list at $87A234
+91B287 t 91B346 87A248  # graphics, $C0 bytes by the DMA list at $87A245
+91B347 t 91B406 87A250  # graphics, $C0 bytes by the DMA list at $87A245
+91B407 t 91B4C6 87A259  # graphics, $C0 bytes by the DMA list at $87A256
+91B4C7 t 91B586 87A261  # graphics, $C0 bytes by the DMA list at $87A256
+91B587 t 91B646 87A26A  # graphics, $C0 bytes by the DMA list at $87A267
+91B647 t 91B706 87A272  # graphics, $C0 bytes by the DMA list at $87A267
+91B707 t 91B7C6 87A27B  # graphics, $C0 bytes by the DMA list at $87A278
+91B7C7 t 91B886 87A283  # graphics, $C0 bytes by the DMA list at $87A278
+91B887 t 91B946 87A28C  # graphics, $C0 bytes by the DMA list at $87A289
+91B947 t 91BA06 87A294  # graphics, $C0 bytes by the DMA list at $87A289
+91BA07 t 91BAC6 85C361  # graphics, $C0 bytes by the DMA list at $85C34E
+91BAC7 t 91BB86 85C369  # graphics, $C0 bytes by the DMA list at $85C34E
+91BB87 t 91BC46 85C382  # graphics, $C0 bytes by the DMA list at $85C36F
+91BC47 t 91BD06 85C38A  # graphics, $C0 bytes by the DMA list at $85C36F
+91BD07 t 91BDC6 85C3A3  # graphics, $C0 bytes by the DMA list at $85C390
+91BDC7 t 91BE86 85C3AB  # graphics, $C0 bytes by the DMA list at $85C390
+91BE87 t 91BF46 85C3C4  # graphics, $C0 bytes by the DMA list at $85C3B1
+91BF47 t 91C006 85C3CC  # graphics, $C0 bytes by the DMA list at $85C3B1
+91C007 t 91C0C6 85C3E5  # graphics, $C0 bytes by the DMA list at $85C3D2
+91C0C7 t 91C186 85C3ED  # graphics, $C0 bytes by the DMA list at $85C3D2
+91C187 t 91C246 85C406  # graphics, $C0 bytes by the DMA list at $85C3F3
+91C247 t 91C306 85C40E  # graphics, $C0 bytes by the DMA list at $85C3F3
+91C307 t 91C3C6 85C427  # graphics, $C0 bytes by the DMA list at $85C414
+91C3C7 t 91C486 85C42F  # graphics, $C0 bytes by the DMA list at $85C414
+91C487 t 91C546 85C448  # graphics, $C0 bytes by the DMA list at $85C435
+91C547 t 91C606 85C450  # graphics, $C0 bytes by the DMA list at $85C435
+91C607 t 91C6C6 85C469  # graphics, $C0 bytes by the DMA list at $85C456
+91C6C7 t 91C786 85C471  # graphics, $C0 bytes by the DMA list at $85C456
+91D459 t 91D4F8 87AC2C  # graphics, $A0 bytes by the DMA list at $87AC19
+91D4F9 t 91D598 87AC34  # graphics, $A0 bytes by the DMA list at $87AC19
+91D7B9 t 91D858 85BB7B  # graphics, $A0 bytes by the DMA list at $85BB78
+91D859 t 91D8D8 85BB83  # graphics, $80 bytes by the DMA list at $85BB78
+91D8D9 t 91D978 85BB26  # graphics, $A0 bytes by the DMA list at $85BB23
+91D979 t 91D9F8 85BB2E  # graphics, $80 bytes by the DMA list at $85BB23
+91D9F9 t 91DA98 85BB37  # graphics, $A0 bytes by the DMA list at $85BB34
+91DA99 t 91DB18 85BB3F  # graphics, $80 bytes by the DMA list at $85BB34
+91DB19 t 91DBB8 85BB48  # graphics, $A0 bytes by the DMA list at $85BB45
+91DBB9 t 91DC38 85BB50  # graphics, $80 bytes by the DMA list at $85BB45
+91DC39 t 91DCD8 85BB59  # graphics, $A0 bytes by the DMA list at $85BB56
+91DCD9 t 91DD58 85BB61  # graphics, $80 bytes by the DMA list at $85BB56
+91DD59 t 91DDF8 85BB8C  # graphics, $A0 bytes by the DMA list at $85BB89
+91DDF9 t 91DE78 85BB94  # graphics, $80 bytes by the DMA list at $85BB89
+91DE79 t 91DF18 85BB9D  # graphics, $A0 bytes by the DMA list at $85BB9A
+91DF19 t 91DF98 85BBA5  # graphics, $80 bytes by the DMA list at $85BB9A
+91DF99 t 91E038 85BBAE  # graphics, $A0 bytes by the DMA list at $85BBAB
+91E039 t 91E0B8 85BBB6  # graphics, $80 bytes by the DMA list at $85BBAB
+91E1F9 t 91E298 87A10B  # graphics, $A0 bytes by the DMA list at $87A108
+91E299 t 91E338 87A113  # graphics, $A0 bytes by the DMA list at $87A108
+91E339 t 91E3D8 87A11C  # graphics, $A0 bytes by the DMA list at $87A119
+91E3D9 t 91E478 87A124  # graphics, $A0 bytes by the DMA list at $87A119
+91E479 t 91E518 87A12D  # graphics, $A0 bytes by the DMA list at $87A12A
+91E519 t 91E5B8 87A135  # graphics, $A0 bytes by the DMA list at $87A12A
+91E5B9 t 91E698 87A13E  # graphics, $E0 bytes by the DMA list at $87A13B
+91E699 t 91E778 87A146  # graphics, $E0 bytes by the DMA list at $87A13B
+91E779 t 91E818 87A14F  # graphics, $A0 bytes by the DMA list at $87A14C
+91E819 t 91E8B8 87A157  # graphics, $A0 bytes by the DMA list at $87A14C
+91E8B9 t 91E9F8 87A160  # graphics, $140 bytes by the DMA list at $87A15D
+91E9F9 t 91EB38 87A168  # graphics, $140 bytes by the DMA list at $87A15D
+91EB39 t 91EC18 87A171  # graphics, $E0 bytes by the DMA list at $87A16E
+91EC19 t 91ECF8 87A179  # graphics, $E0 bytes by the DMA list at $87A16E
+91FA19 t 91FB38 879FAA  # graphics, $120 bytes by the DMA list at $879FA7
+91FB39 t 91FC58 879FB3  # graphics, $120 bytes by the DMA list at $879FB0
+91FC59 t 91FD78 879FBC  # graphics, $120 bytes by the DMA list at $879FB9
+928000 t 92809F 87AC3D  # graphics, $A0 bytes by the DMA list at $87AC3A
+9280A0 t 92811F 87AC45  # graphics, $80 bytes by the DMA list at $87AC3A
+928480 t 92851F 87AC5F  # graphics, $A0 bytes by the DMA list at $87AC5C
+928520 t 92859F 87AC67  # graphics, $80 bytes by the DMA list at $87AC5C
+9286C0 t 92875F 87AC70  # graphics, $A0 bytes by the DMA list at $87AC6D
+928760 t 9287DF 87AC78  # graphics, $80 bytes by the DMA list at $87AC6D
+928900 t 92899F 87AC81  # graphics, $A0 bytes by the DMA list at $87AC7E
+9289A0 t 928A1F 87AC89  # graphics, $80 bytes by the DMA list at $87AC7E
+928A20 t 928ABF 85C340  # graphics, $A0 bytes by the DMA list at $85C33D
+928AC0 t 928B3F 85C348  # graphics, $80 bytes by the DMA list at $85C33D
+928B40 z 92966E 89CB9C  # packed, the same bytes as US $8FE6A4 and named from the same place?
+92DF24 t 92E043 879F59  # graphics, $120 bytes by the DMA list at $879F56
+92E044 t 92E163 879F62  # graphics, $120 bytes by the DMA list at $879F5F
+92E164 t 92E283 879F6B  # graphics, $120 bytes by the DMA list at $879F68
+92E284 t 92E3A3 879F74  # graphics, $120 bytes by the DMA list at $879F71
+92E9A4 t 92EA63 87ACD6  # graphics, $C0 bytes by the DMA list at $87ACD3
+92EA64 t 92EB23 87ACDE  # graphics, $C0 bytes by the DMA list at $87ACD3
+93B114 t 93B233 89CED3  # graphics, $120 bytes by the DMA list at $89CED0
+93B234 t 93B3B3 89CEDC  # graphics, $180 bytes by the DMA list at $89CED9
+93B7D4 t 93B8F3 86C20D  # graphics, $120 bytes by the DMA list at $86C20A
+948000 z 9485AA 80C7E9  # packed, its place is the X value here, its bank the low byte of A just before
+94D2FC t 94D39B 87A0C7  # graphics, $A0 bytes by the DMA list at $87A0C4
+94D39C t 94D43B 87A0CF  # graphics, $A0 bytes by the DMA list at $87A0C4
+94D43C t 94D4DB 87A0D8  # graphics, $A0 bytes by the DMA list at $87A0D5
+94D4DC t 94D57B 87A0E0  # graphics, $A0 bytes by the DMA list at $87A0D5
+94DF75 z 94E45A 80C7AD  # packed, its place is the X value here, its bank the low byte of A just before
+9587E0 t 9588FF 87C09A  # graphics, $120 bytes by the DMA list at $87C097
+958D80 t 958E9F 879F7D  # graphics, $120 bytes by the DMA list at $879F7A
+958EA0 t 958FBF 879F86  # graphics, $120 bytes by the DMA list at $879F83
+958FC0 t 9590DF 879F8F  # graphics, $120 bytes by the DMA list at $879F8C
+9590E0 t 9591FF 879F98  # graphics, $120 bytes by the DMA list at $879F95
+95B0EB t 95B1EA 80CA73  # graphics, $100 bytes by the DMA list at $80CA70
+95B7EB t 95BBEA 86C2B5  # graphics, $400 bytes by the DMA list at $86C2B2
+95CF7A z 95D339 80C7F6  # packed, the same bytes as US $93AB37 and named from the same place?
+95D5BA t 95D6F9 84ADEC  # graphics, $140 bytes by the DMA list at $84ADE9
+95DAB3 z 95DE66 80C7CA  # packed, the same bytes as US $93B2B0 and named from the same place?
+95E59C z 95E913 8395F3  # packed, the same bytes as US $93BD99 and named from the same place?
+9689AC z 968CC9 80C7DC  # packed, its place is the X value here, its bank the low byte of A just before
+9698F5 z 969BDB 868015  # packed, the same bytes as US $93EACA and named from the same place?
+969BDC z 969E80 80C80E  # packed, the same bytes as US $93EDB1 and named from the same place?
+96A101 t 96A240 87AC1C  # graphics, $140 bytes by the DMA list at $87AC19
+96A241 t 96A380 87AC24  # graphics, $140 bytes by the DMA list at $87AC19
+96BEDD t 96BFFC 86C350  # graphics, $120 bytes by the DMA list at $86C34D
+96BFFD t 96C11C 86C359  # graphics, $120 bytes by the DMA list at $86C356
+96D23D t 96D33C 87ABE9  # graphics, $100 bytes by the DMA list at $87ABE6
+96D33D t 96D43C 87ABF1  # graphics, $100 bytes by the DMA list at $87ABE6
+96D43D t 96D4BC 80CAC6  # graphics, $80 bytes by the DMA list at $80CABB
+96D4BD t 96D53C 80CACE  # graphics, $80 bytes by the DMA list at $80CABB
+96D53D t 96D5BC 80CAAD  # graphics, $80 bytes by the DMA list at $80CAA2
+96D5BD t 96D63C 80CAB5  # graphics, $80 bytes by the DMA list at $80CAA2
+96D83D z 96DA2D 84EF8D  # packed, the same bytes as US $94B329 and named from the same place?
+97848E t 97854D 87A0E9  # graphics, $C0 bytes by the DMA list at $87A0E6
+97854E t 97860D 87A0F1  # graphics, $C0 bytes by the DMA list at $87A0E6
+978A88 t 978B87 80D3D8  # graphics, $100 bytes by the DMA list at $80D3D5
+978B88 t 978C87 80D3E1  # graphics, $100 bytes by the DMA list at $80D3DE
+978C88 t 978D87 80D3B6  # graphics, $100 bytes by the DMA list at $80D3B3
+978E88 t 978F87 80D39D  # graphics, $100 bytes by the DMA list at $80D39A
+97952C z 9795E3 84EFA1  # packed, the same bytes as US $94EE5F and named from the same place?
+9798EF z 979954 80D27A  # packed, the same bytes as US $94F222 and named from the same place?
+979A15 z 979A72 84EFB2  # packed, the same bytes as US $94F3A8 and named from the same place?
+979A9B t 979AAC 85AAFD  # graphics, $12 bytes by the DMA list at $85AAFA
+979AAD t 979ABE 85AB05  # graphics, $12 bytes by the DMA list at $85AAFA
+979ABF t 979AC6 83AC01  # as US $91FFE0: HUD, player 1: the 4 map words of a star worth five (hud_draw_star, $83ADE0 reads 8 bytes); $91FFE8 is the single star
+98822E t 98823B 848315  # as US $98C22E: water freezing over, step 1: 14 bytes to colour $41 (water_palette)
+98823C t 988249 848329  # as US $98C23C: water freezing over, step 2: 14 bytes to colour $41 (water_palette)
+98824A t 988257 848346  # as US $98C24A: water freezing over, step 3: 14 bytes to colour $41 (water_palette)
+988258 t 988265 848388  # as US $98C258: water freezing over, step 4: 14 bytes to colour $41 (water_palette)
+988266 t 988273 8483A5  # as US $98C266: water freezing over, step 5: 14 bytes to colour $41 (water_palette)
+988274 t 988281 8483E7  # as US $98C274: water freezing over, step 6: 14 bytes to colour $41 (water_palette)
+988282 t 98828F 848404  # as US $98C282: water freezing over, step 7: 14 bytes to colour $41 (water_palette)
+988308 t 98832F 80D0C5  # as US $98C308: night backdrop, course 4: 40 bytes, table $80D527 by course
+988358 t 98837F 80D0C3  # as US $98C358: night backdrop, course 3: 40 bytes, table $80D527 by course
+9883A8 t 9883CF 80D0C9  # as US $98C3A8: night backdrop, course 6: 40 bytes, table $80D527 by course
+988608 t 98862F 80D0CD  # as US $98C608: night backdrop, course 8: 40 bytes, table $80D527 by course
+988690 t 9886EF 84D03B  # as US $98C690: course_8_tiles at night (day: $98C630): 16 sets of 6 bytes to colour 9, $84D044 counts 16 up, then back
+9886F0 t 988717 80D07B  # as US $98C6F0: day backdrop used when $ED5B is set: laid out as the others (40 bytes), only the first 16 are sent
+988718 t 98873F 80D083  # as US $98C718: its night version: 40 bytes, only the first 16 are sent
+988836 t 988841 858C4E  # as US $98C836: burnt colours of player 2, step 5
+988842 t 98884D 858C52  # as US $98C842: burnt colours of player 2, step 6
+98884E t 988859 80CF92  # as US $98C84E: 12 bytes, only used by colours_player_other_unused, which nothing calls
+9888DE t 988915 8591AC  # as US $98C8DE: Spark, player 2: 4 steps of 14 bytes, step AND 3
+988B2E t 988B35 848AF0  # as US $98CB2E: UFO, player 1: first colours, 8 bytes, read at $8489FB
+988B36 t 988B3D 848AF2  # as US $98CB36: UFO, player 2: first colours
+988B3E t 988B43 848B9F  # as US $98CB3E: UFO: 3 words, steps 0 to 2
+988B44 t 988B49 848BA8  # as US $98CB44: UFO: 3 words, steps 0 to 2, player 2
+988B4A t 988B57 848BCF  # as US $98CB4A: UFO: 7 words, one for each time before the 0 in $848BEC
+988B58 t 988B65 848BD8  # as US $98CB58: UFO: the same 7 words for player 2
+988B66 t 988B7D 848B55  # as US $98CB66: UFO: 3 steps of 8 bytes, counts at $848B4A
+988B7E t 988B95 848B57  # as US $98CB7E: UFO: 3 steps of 8 bytes, player 2
+988B96 t 988BB5 848B51  # as US $98CB96: UFO: 4 steps of 8 bytes, counts at $848B4A
+988BB6 t 988BD5 848B53  # as US $98CBB6: UFO: 4 steps of 8 bytes, player 2
+988BD6 t 988BF5 848B4D  # as US $98CBD6: UFO: 4 steps of 8 bytes, counts at $848B4A
+988BF6 t 988C15 848B4F  # as US $98CBF6: UFO: 4 steps of 8 bytes, player 2
+988C16 t 988C1D 848AF4  # as US $98CC16: UFO, player 1: colours loaded when its time runs out, read at $848A97
+988C1E t 988C25 848AF6  # as US $98CC1E: UFO, player 2: colours loaded when its time runs out
+9892E0 t 98930F 80D046  # as US $98D0CC: first three of four 16-byte rows picked by the medal $EC3B (0 to 3, AND #$0003 at $81C7A8), sent at $85C048
+98961A t 98962B 83D21B  # as US $98D406: hole-in-one screen, colour step 1 of 9: 18 bytes; the list $83D3D9 ends with 0
+98962C t 98963D 83D21D  # as US $98D418: hole-in-one screen, step 2
+98963E t 98964F 83D21F  # as US $98D42A: hole-in-one screen, step 3
+989650 t 989661 83D221  # as US $98D43C: hole-in-one screen, step 4
+989662 t 989673 83D223  # as US $98D44E: hole-in-one screen, step 5
+989674 t 989685 83D225  # as US $98D460: hole-in-one screen, step 6
+989686 t 989697 83D227  # as US $98D472: hole-in-one screen, step 7
+989698 t 9896A9 83D229  # as US $98D484: hole-in-one screen, step 8
+9896AA t 9896BB 83D22B  # as US $98D496: hole-in-one screen, step 9
+989766 t 98976D 8485EC  # as US $98D552: switch colours: 8 bytes
+98977E t 98978D 848639  # as US $98D56A: switch colours: 2 steps of 8 bytes
+98978E t 98979D 84866E  # as US $98D57A: switch colours: 2 steps of 8 bytes
+98979E t 9897AD 84868A  # as US $98D58A: switch colours: 2 steps of 8 bytes
+989ACE t 989ACF 83D3D6  # as US $98D6BA: course select, extra game: 1 colour
+989AD0 t 989ADD 83D3E4  # as US $98D6BC: course select, extra game: 7 colours
+989ADE t 989ADF 83D3F1  # as US $98D6CA: course select, extra game: 1 colour
+989AE0 t 989AE1 83D3F8  # as US $98D6CC: course select, extra game: 1 colour
+989AE2 t 989AE3 83D3FF  # as US $98D6CE: course select, extra game: 1 colour
+989B0C t 989B1F 83D409  # as US $98D6F8: course select, extra game: 20 bytes
+989B20 t 989B33 83D416  # as US $98D70C: course select, extra game: 20 bytes
+989B34 t 989B5B 83D63C  # as US $98D720: course select, extra game: 4 courses of 10 bytes
+989B5C t 989B83 848D07  # as US $98D748: course select, extra game: 4 courses of 10 bytes
+989C84 t 989D83 80D114  # as US $98D870: the map's colours in the extra game: 256 bytes
+989F34 t 989FE3 838F07  # as US $98DB20: the map's cycling colours in the extra game: 8 steps of 22 bytes, offsets at $838F20
+989FE4 t 98A003 838B6A  # as US $98DBD0: castle flash, extra game, step 1: 32 bytes
+98A004 t 98A023 838B6F  # as US $98DBF0: castle flash, extra game, step 2
+98A024 t 98A043 838B74  # as US $98DC10: castle flash, extra game, step 3
+98A044 t 98A063 838B79  # as US $98DC30: castle flash, extra game, step 4
+98A064 t 98A083 838B7E  # as US $98DC50: castle flash, extra game, step 5
+98A084 t 98A0A3 838B83  # as US $98DC70: castle flash, extra game, step 6
+98A0A4 t 98A0C3 838B88  # as US $98DC90: castle flash, extra game, step 7
+98ADFE t 98AE0D 80D70B  # as US $98E9EA: tenth ground palette ($ED5B set), night: 16 bytes
+98AE0E t 98AE27 80D711  # as US $98E9FA: tenth ground palette, night: 26 bytes
+98AE28 t 98AE37 80D717  # as US $98EA14: tenth ground palette, night: 16 bytes
+98AE38 t 98AE49 80D71D  # as US $98EA24: tenth ground palette, night: 18 bytes
+98AE4A t 98AE63 80D723  # as US $98EA36: tenth ground palette, night: 26 bytes
+98AE64 t 98AE8D 8482A5  # as US $98EA50: water with the tenth ground palette, day: 3 steps of 14 bytes
+98AE8E t 98AEB7 8482AB  # as US $98EA7A: water with the tenth ground palette, night: 3 steps of 14 bytes
+98B364 t 98B463 80CFA4  # as US $98EF50: score screen in the extra game: 256 bytes
+98B564 t 98B56F 88D891  # as US $98F150: second of two sets of 12 bytes for colour $41, table $81F4D7 by $EC7F (0 or 2)
+98C788 t 98C799 84B56A  # as US $98F7C4: fight star, for player 1's ball in the cup: 18 bytes
+98C79A t 98C7AB 84B5DC  # as US $98F7D6: fight star, player 2: 18 bytes
+98C7AC t 98C7AF 84B579  # as US $98F7E8: fight star, step 1: 4 bytes
+98C7B0 t 98C7B3 84B58F  # as US $98F7EC: fight star, step 2
+98C7B4 t 98C7B7 84B5A5  # as US $98F7F0: fight star, step 3
+98C7B8 t 98C7BB 84B5BB  # as US $98F7F4: fight star, step 4
+98C7BC t 98C7BF 84B5EB  # as US $98F7F8: fight star, player 2, step 1
+98C7C0 t 98C7C3 84B601  # as US $98F7FC: fight star, player 2, step 2
+98C7C4 t 98C7C7 84B617  # as US $98F800: fight star, player 2, step 3
+98C7C8 t 98C7CB 84B62D  # as US $98F804: fight star, player 2, step 4
+98C7CC t 98C803 84EFDF  # as US $98F808: medal message screen: 56 bytes (the MVN at $83FA61 copies one byte more, the next table's)
+98C804 t 98C813 848DE3  # as US $98F840: medal message: 4 steps of 2 colours, offsets $848E1E up to $0C
+98C814 t 98C81D 848027  # as US $98F850: copier_warning: 5 colours, 10 bytes (X from 8 down to 0)
+98C81C t 98C825 868027  # as US $98F858: wrong_console_screen: 5 colours, 10 bytes; the first is the last of $98F850
+A4AAE3 t A4AAFE 8AA6A3  # hole header, index 17: 28 bytes; the loader copies 32
+A4AAFF t A4AB1A 8AA6A6  # hole header, index 18: 28 bytes; the loader copies 32
+A4AB37 t A4AB52 8AA67F  # hole header, index 5: 28 bytes; the loader copies 32
+A4AB53 t A4AB6E 8AA69A  # hole header, index 14: 28 bytes; the loader copies 32
+A4AB8B t A4ABA6 8AA6AC  # hole header, index 20: 28 bytes; the loader copies 32
+A4ABA7 t A4ABC2 8AA69D  # hole header, index 15: 28 bytes; the loader copies 32
+A4ABDF t A4ABFA 8AA67C  # hole header, index 4: 28 bytes; the loader copies 32
+A4ABFB t A4AC16 8AA682  # hole header, index 6: 28 bytes; the loader copies 32
+A4AC17 t A4AC32 8AA68B  # hole header, index 9: 28 bytes; the loader copies 32
+A4AC4F t A4AC6A 8AA6AF  # hole header, index 21: 28 bytes; the loader copies 32
+A4AC6B t A4AC86 8AA694  # hole header, index 12: 28 bytes; the loader copies 32
+A4AC87 t A4ACA2 8AA691  # hole header, index 11: 28 bytes; the loader copies 32
+A4ACA3 t A4ACBE 8AA84D  # hole header, index 159: 28 bytes; the loader copies 32
+A4ACBF t A4ACDA 8AA84A  # hole header, index 158: 28 bytes; the loader copies 32
+A4ACDB t A4ACF6 8AA685  # hole header, index 7: 28 bytes; the loader copies 32
+A4ACF7 t A4AD12 8AA847  # hole header, index 157: 28 bytes; the loader copies 32
+A4AD13 t A4AD2E 8AA844  # hole header, index 156: 28 bytes; the loader copies 32
+A4AD2F t A4AD4A 8AA841  # hole header, index 155: 28 bytes; the loader copies 32
+A4AD4B t A4AD66 8AA83E  # hole header, index 154: 28 bytes; the loader copies 32
+A4AD67 t A4AD82 8AA6B2  # hole header, index 22: 28 bytes; the loader copies 32
+A4AD83 t A4AD9E 8AA83B  # hole header, index 153: 28 bytes; the loader copies 32
+A4AD9F t A4ADBA 8AA6B5  # hole header, index 23: 28 bytes; the loader copies 32
+A4ADD7 t A4ADF2 8AA835  # hole header, index 151: 28 bytes; the loader copies 32
+A4ADF3 t A4AE0E 8AA832  # hole header, index 150: 28 bytes; the loader copies 32
+A4AE0F t A4AE2A 8AA68E  # hole header, index 10: 28 bytes; the loader copies 32
+A4AE2B t A4AE46 8AA82F  # hole header, index 149: 28 bytes; the loader copies 32
+A4AE47 t A4AE62 8AA82C  # hole header, index 148: 28 bytes; the loader copies 32
+A4AE63 t A4AE7E 8AA829  # hole header, index 147: 28 bytes; the loader copies 32
+A4AE9B t A4AEB6 8AA826  # hole header, index 146: 28 bytes; the loader copies 32
+A4AEB7 t A4AED2 8AA823  # hole header, index 145: 28 bytes; the loader copies 32
+A4AEEF t A4AF0A 8AA81D  # hole header, index 143: 28 bytes; the loader copies 32
+A4AF0B t A4AF26 8AA81A  # hole header, index 142: 28 bytes; the loader copies 32
+A4AF27 t A4AF42 8AA817  # hole header, index 141: 28 bytes; the loader copies 32
+A4AF43 t A4AF5E 8AA814  # hole header, index 140: 28 bytes; the loader copies 32
+A4AF5F t A4AF7A 8AA811  # hole header, index 139: 28 bytes; the loader copies 32
+A4AF7B t A4AF96 8AA80E  # hole header, index 138: 28 bytes; the loader copies 32
+A4AF97 t A4AFB2 8AA6A9  # hole header, index 19: 28 bytes; the loader copies 32
+A4AFB3 t A4AFCE 8AA80B  # hole header, index 137: 28 bytes; the loader copies 32
+A4AFCF t A4AFEA 8AA8AD  # hole header, index 191: 28 bytes; the loader copies 32
+A4B007 t A4B022 8AA805  # hole header, index 135: 28 bytes; the loader copies 32
+A4B023 t A4B03E 8AA6BB  # hole header, index 25: 28 bytes; the loader copies 32
+A4B03F t A4B05A 8AA727  # hole header, index 61: 28 bytes; the loader copies 32
+A4B05B t A4B076 8AA721  # hole header, index 59: 28 bytes; the loader copies 32
+A4B077 t A4B092 8AA802  # hole header, index 134: 28 bytes; the loader copies 32
+A4B093 t A4B0AE 8AA7FF  # hole header, index 133: 28 bytes; the loader copies 32
+A4B0AF t A4B0CA 8AA7FC  # hole header, index 132: 28 bytes; the loader copies 32
+A4B0CB t A4B0E6 8AA7F9  # hole header, index 131: 28 bytes; the loader copies 32
+A4B13B t A4B156 8AA6BE  # hole header, index 26: 28 bytes; the loader copies 32
+A4B173 t A4B18E 8AA6DC  # hole header, index 36: 28 bytes; the loader copies 32
+A4B1AB t A4B1C6 8AA6C1  # hole header, index 27: 28 bytes; the loader copies 32
+A4B1E3 t A4B1FE 8AA6C4  # hole header, index 28: 28 bytes; the loader copies 32
+A4B1FF t A4B21A 8AA6C7  # hole header, index 29: 28 bytes; the loader copies 32
+A4B21B t A4B236 8AA6CA  # hole header, index 30: 28 bytes; the loader copies 32
+A4B237 t A4B252 8AA6CD  # hole header, index 31: 28 bytes; the loader copies 32
+A4B253 t A4B26E 8AA6E2  # hole header, index 38: 28 bytes; the loader copies 32
+A4B26F t A4B28A 8AA87D  # hole header, index 175: 28 bytes; the loader copies 32
+A4B28B t A4B2A6 8AA6E5  # hole header, index 39: 28 bytes; the loader copies 32
+A4B2A7 t A4B2C2 8AA70F  # hole header, index 53: 28 bytes; the loader copies 32
+A4B2C3 t A4B2DE 8AA850  # hole header, index 160: 28 bytes; the loader copies 32
+A4B317 t A4B332 8AA679  # hole header, index 3: 28 bytes; the loader copies 32
+A4B333 t A4B34E 8AA8AA  # hole header, index 190: 28 bytes; the loader copies 32
+A4B387 t A4B3A2 8AA70C  # hole header, index 52: 28 bytes; the loader copies 32
+A4B3A3 t A4B3BE 8AA8A7  # hole header, index 189: 28 bytes; the loader copies 32
+A4B3BF t A4B3DA 8AA8A4  # hole header, index 188: 28 bytes; the loader copies 32
+A4B3DB t A4B3F6 8AA8A1  # hole header, index 187: 28 bytes; the loader copies 32
+A4B3F7 t A4B412 8AA89E  # hole header, index 186: 28 bytes; the loader copies 32
+A4B413 t A4B42E 8AA89B  # hole header, index 185: 28 bytes; the loader copies 32
+A4B483 t A4B49E 8AA895  # hole header, index 183: 28 bytes; the loader copies 32
+A4B49F t A4B4BA 8AA6D3  # hole header, index 33: 28 bytes; the loader copies 32
+A4B4BB t A4B4D6 8AA892  # hole header, index 182: 28 bytes; the loader copies 32
+A4B4F3 t A4B50E 8AA709  # hole header, index 51: 28 bytes; the loader copies 32
+A4B50F t A4B52A 8AA6EB  # hole header, index 41: 28 bytes; the loader copies 32
+A4B52B t A4B546 8AA6D6  # hole header, index 34: 28 bytes; the loader copies 32
+A4B547 t A4B562 8AA6FD  # hole header, index 47: 28 bytes; the loader copies 32
+A4B563 t A4B57E 8AA6D9  # hole header, index 35: 28 bytes; the loader copies 32
+A4B57F t A4B59A 8AA874  # hole header, index 172: 28 bytes; the loader copies 32
+A4B59B t A4B5B6 8AA88F  # hole header, index 181: 28 bytes; the loader copies 32
+A4B5B7 t A4B5D2 8AA88C  # hole header, index 180: 28 bytes; the loader copies 32
+A4B5D3 t A4B5EE 8AA889  # hole header, index 179: 28 bytes; the loader copies 32
+A4B5EF t A4B60A 8AA886  # hole header, index 178: 28 bytes; the loader copies 32
+A4B60B t A4B626 8AA6DF  # hole header, index 37: 28 bytes; the loader copies 32
+A4B627 t A4B642 8AA871  # hole header, index 171: 28 bytes; the loader copies 32
+A4B643 t A4B65E 8AA883  # hole header, index 177: 28 bytes; the loader copies 32
+A4B65F t A4B67A 8AA880  # hole header, index 176: 28 bytes; the loader copies 32
+A4B67B t A4B696 8AA86B  # hole header, index 169: 28 bytes; the loader copies 32
+A4B697 t A4B6B2 8AA865  # hole header, index 167: 28 bytes; the loader copies 32
+A4B6CF t A4B6EA 8AA87A  # hole header, index 174: 28 bytes; the loader copies 32
+A4B6EB t A4B706 8AA862  # hole header, index 166: 28 bytes; the loader copies 32
+A4B723 t A4B73E 8AA6F1  # hole header, index 43: 28 bytes; the loader copies 32
+A4B75B t A4B776 8AA6F7  # hole header, index 45: 28 bytes; the loader copies 32
+A4B777 t A4B792 8AA877  # hole header, index 173: 28 bytes; the loader copies 32
+A4B793 t A4B7AE 8AA6FA  # hole header, index 46: 28 bytes; the loader copies 32
+A4B7AF t A4B7CA 8AA85F  # hole header, index 165: 28 bytes; the loader copies 32
+A4B7CB t A4B7E6 8AA72D  # hole header, index 63: 28 bytes; the loader copies 32
+A4B7E7 t A4B802 8AA72A  # hole header, index 62: 28 bytes; the loader copies 32
+A4B81F t A4B83A 8AA86E  # hole header, index 170: 28 bytes; the loader copies 32
+A4B83B t A4B856 8AA703  # hole header, index 49: 28 bytes; the loader copies 32
+A4B857 t A4B872 8AA868  # hole header, index 168: 28 bytes; the loader copies 32
+A4B873 t A4B88E 8AA724  # hole header, index 60: 28 bytes; the loader copies 32
+A4B88F t A4B8AA 8AA706  # hole header, index 50: 28 bytes; the loader copies 32
+A4B8AB t A4B8C6 8AA853  # hole header, index 161: 28 bytes; the loader copies 32
+A4B8C7 t A4B8E2 8AA85C  # hole header, index 164: 28 bytes; the loader copies 32
+A4B8E3 t A4B8FE 8AA859  # hole header, index 163: 28 bytes; the loader copies 32
+A4B8FF t A4B91A 8AA71E  # hole header, index 58: 28 bytes; the loader copies 32
+A4B91B t A4B936 8AA71B  # hole header, index 57: 28 bytes; the loader copies 32
+A4B937 t A4B952 8AA856  # hole header, index 162: 28 bytes; the loader copies 32
+A4B953 t A4B96E 8AA712  # hole header, index 54: 28 bytes; the loader copies 32
+A4B96F t A4B98A 8AA715  # hole header, index 55: 28 bytes; the loader copies 32

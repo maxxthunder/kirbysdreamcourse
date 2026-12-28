@@ -2,7 +2,7 @@
 
 Read from the code of the US, European and Japanese Super NES carts and tested in Mesen 2.
 Full notes: [docs/kdc.md](docs/kdc.md) (codes, with links to the other parts: how it plays, debug and unused content,
-Kirby Bowl's text in English, region differences). Codes as data: [docs/kdc_codes.json](docs/kdc_codes.json).
+Kirby Bowl's text in English, region differences, the programs compared cart against cart). Codes as data: [docs/kdc_codes.json](docs/kdc_codes.json).
 
 - ★ **Soft reset:** hold L + R + Select + Start during play (all three carts).
 - ★ **Unlock everything:** `6DAD-4761` `6DA7-4FA1` (map select, sound room, dance select, extra courses) and
@@ -42,7 +42,7 @@ Kirby Bowl's text in English, region differences). Codes as data: [docs/kdc_code
 - ★ **A graphics viewer left in the Japanese cart**: `4687-44D0` `CC87-4400` `6D87-4460` make Start open it (four
   pages of video RAM, recolour, scroll; L + R + Select + Start leaves it for the title).
 - ★ **Every US / European difference** explained: 50 Hz re-timing of the dances and scripts (music untouched), the
-  region test, the copier warning's wording, controller pictures recoloured to the European pad's coloured buttons, a
+  region test, the copier warning's wording, the controller pictures (Kirby Bowl's coloured buttons, which only the US cart changed), a
   faster result-card count-up and faster members-list stars.
 - ★ **More Game Genie codes:** low or high gravity, super bounce, no bounce, no rolling friction, max power every
   shot, keep your ability after a lost life, UFO fuel that never runs down (US/Europe and Japan).
@@ -66,19 +66,25 @@ Kirby Bowl's text in English, region differences). Codes as data: [docs/kdc_code
   recorder (`kirbybowl_flightrec.ips`).
 - ★ **Kirby Bowl keeps older enemy layouts for five 2P holes**; every object code was hit in Mesen (four empty enemy
   slots, seven unused Gordo paths); two old demo endings sit between the demos with no pointer.
+- ★ **Nineteen bugs** of the US and European game made to happen, most with a code against them: a Gordo you can roll through, King Dedede arriving
+  although you hit him, won lives lost with COURSE SELECT SCREEN.
+- ★ **King Dedede's unused pictures** on the screen with codes: a laugh (?), and a full turn curled up.
+- ★ **The three programs as named source** (`disasm/`): `python tools/rebuild_check.py [us|jp|tee]` lists a cart from your own ROM, builds it again and compares it, byte for byte.
+  [Cart against cart](docs/kdc_versions.md) says what changed from the prototype to Kirby Bowl to Dream Course.
 
 **Special Tee Shot prototype** ([docs/tee.md](docs/tee.md)), the game Dream Course grew out of: ★ a tile viewer nothing
 calls, ★ an input recorder switched by the first ROM byte that replays a recorded game exactly (the attract demo is
 such a recording), ★ placeholder hole names (MAP0A, EE, DD, HOLEXA…) that show on screen, ★ four extra classes
 ("Extra.1"–"Extra.4") whose holes load and play, every one an old copy of WELCOME whose shorter step strip lets the
 ball roll further, except the attract demo's hole, with the main classes' overviews shifted by a row, ★ holes 9 and 10
-with small layouts but no tee, which crash, ★ a switched-off camera dead zone, ★ a second L + R + Select + Start that
+of each class, the bonus stages, which have no cup and crash when started as ordinary holes, ★ a switched-off camera dead zone, ★ a second L + R + Select + Start that
 fully restarts the game, ★ the soft reset, which here returns to the class select, and ★ codes for max power and any
 class. ★ Its ball physics are Dream Course's (a traced roll matches to the fraction) except the wall bounce, how bouncing
 ends and the spin; the older WELCOME rolls further because of its layout. ★ A hidden SELECT BALL row (NORMAL / SUPER) in the shot menu,
-reachable with `DD30-17A3`, and a 120-update look-ahead behind every shot. None of its 80 holes made it into Dream Course.
+reachable with `DD30-17A3` and meant as the reward for a class at 11 under par or better (`C230-14D3`), and a 120-update look-ahead behind every shot. ★ Bonus stages
+reached by ordinary play, wind, a hidden hole select (`DF8D-1D08`), evening and night with a cup that switches them, and a code that opens the extra classes after Master (`6DAC-CDB4` + `D1AC-CD24`). None of its 80 holes made it into Dream Course.
 
-Hole viewer: `holes.html`, every hole in 3D with the game's own ball physics. 3D prints: `print.html`, any hole or course, or a course of your own, as a file for a 3D printer. Codes page: `index.html`, one card per code or finding for each cart (US, Europe, Japan, prototype) with screenshots, a search box and patch downloads, plus a save editor, an IPS patcher and a Game Genie converter that
+The book: `book/`, an illustrated guide to all three games with every hole in it, as web pages and as one PDF to print (`tools/book.py`). Hole viewer: `holes.html`, every hole in 3D with the game's own ball physics. Your own holes: `make.html`, draw one, play it, share it, put it on the cart, shuffle the whole game, or play 64 new holes (`patches/kdc_new_courses.ips`, from `courses/`). 3D prints: `print.html`, any hole or course, or a course of your own, as a file for a 3D printer. Stories: `stories/`, seventeen short ones with pictures. Codes page: `index.html`, one card per code or finding for each cart (US, Europe, Japan, prototype) with screenshots, a search box and patch downloads, plus a save editor, an IPS patcher and a Game Genie converter that
 run in the browser (works offline and installs as an app; built by `python tools/build_codes.py` then `python tools/build_page.py`; `node tools/check_page.mjs` checks it).
 
 ROMs are not included: put them in `roms/`. Tools are described at the end of the notes.

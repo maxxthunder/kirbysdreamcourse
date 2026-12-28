@@ -1,0 +1,8 @@
+# bank $84, reached from the actor scripts of bank $81: op 07 calls a routine, op 09 sets the one run every frame
+8485B9 0 0  # script $819070, op 09
+8487E4 0 0  # script $818F97, op 09
+84C1EB 0 0  # script $81BE21, op 09
+84B1A2 0 0  # script $81BE36, op 07
+84B1A7 0 0  # script $81BE3C, op 07
+84B1AC 0 0  # script $81BE42, op 07
+84E3EB 0 0  # script $81DDB4, op 07

@@ -1,0 +1,4 @@
+# two runs of data in $808000-$80BFFF that look like code
+808FC9 t 808FD1 808FBF  # one DMA list record, sent by $808FBE: $1800 bytes of $7F:0000 to VRAM $4400
+80A024 t 80A02B 809FF9  # four words, read by the two routines before it
+80A02C 0 0  # follows those words; nothing calls it

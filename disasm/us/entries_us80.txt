@@ -1,0 +1,558 @@
+# Banks $80-$86: tables among the code, DMA and palette lists. Made by hand from the reading code; format: tools/disasm.py.
+# The pointer of a t line is the operand of the instruction that reads the table, or the word that points to the list.
+809B10 p 4 2
+82C615 0 0
+82CDFE 0 0
+82DBF2 0 0
+82DE72 0 0
+83AEC2 0 0
+808288 t 8082A7 80825E  # what palettes to send: 4 rows of size, address, CGRAM and channel words by palette_changed (0-3); row 0 is skipped, the last word of a row is never read; read at $80825D in nmi_send_palette
+8087D5 t 8087DC 8087C0  # first register of each DMA channel, $00-$70 by channel (0-7); read at $8087BF in hdma_queue_near
+8091F7 t 8091FF 80917E  # the nine bytes that start a dissolve's DMA entry in RAM, copied with MVN (A = 8); read at $80917D in dissolve_start
+809200 t 809203 80916D  # 0 or 9, where the entry of dissolve 0 or 1 lies; X is 0 or 2; read at $80916C in dissolve_start
+809204 t 809207 8091A5  # 0 or $1000, its half of the buffer at $7EB746; X is 0 or 2; read at $8091A4 in dissolve_start
+80931C t 80932B 80930D  # bit of a pixel in both planes, by column (0-7); read at $80930C in dissolve_mix
+80932C t 80933B 809316  # the same bits turned round; read at $809315 in dissolve_mix
+80A656 t 80A927 80A4B6  # cosine_table to its end: 361 words, the last for 360 degrees, which no reader asks for; read at $80A4B5 in cosine_deg
+80C99D t 80C9D4 80C98C  # lists of banks by course (28; lists are shared), picked by course_x2; then 8 bytes by hole; read at $80C98B in play_hole_music
+80C9D5 t 80C9DC 80C99D  # entry 0, 8 of $80C99D
+80C9DD t 80C9E4 80C99F  # entry 1, 9 of $80C99D
+80C9E5 t 80C9EC 80C9A1  # entry 2, 10 of $80C99D
+80C9ED t 80C9F4 80C9A3  # entry 3, 11 of $80C99D
+80C9F5 t 80C9FC 80C9A5  # entry 4, 12 of $80C99D
+80C9FD t 80CA04 80C9A7  # entry 5, 13 of $80C99D
+80CA05 t 80CA0C 80C9A9  # entry 6, 14 of $80C99D
+80CA0D t 80CA14 80C9AB  # entry 7, 15 of $80C99D
+80CA15 t 80CA1C 80C9BD  # entry 16, 24 of $80C99D
+80CA1D t 80CA24 80C9BF  # entry 17, 25 of $80C99D
+80CA25 t 80CA2C 80C9C1  # entry 18, 26 of $80C99D
+80CA2D t 80CA34 80C9C3  # entry 19, 27 of $80C99D
+80CA35 t 80CA3C 80C9C5  # entry 20, 21, 22, 23 of $80C99D
+80CAC7 t 80CAEE 80CABF  # screen layouts by number: 20 words; the numbers in use are $00-$06, $08, $09, $0B-$0D and $0F-$13, so $07, $0A and $0E are set up by nobody; read at $80CABE in screen_setup
+80CB37 t 80CB48 80CAD5  # entry 7 of $80CAC7
+80CBA3 t 80CBB4 80CADB  # entry 10 of $80CAC7
+80CBC7 t 80CBD4 80CAE3  # entry 14 of $80CAC7
+80CCF8 t 80CD00 80CCE8  # DMA list, 1 transfer and $FF; sent at $80CCE7 in tiles_water
+80CD01 t 80CD02 80CCFB  # word the DMA list at $80CCF8 fills with
+80CE17 t 80CE18 80CE09  # word a DMA list fills with: its source stands still
+80CEDA t 80CEE2 80CECA  # DMA list, 1 transfer and $FF; sent at $80CEC9 in sprites_cup_in_kirby
+80CF06 t 80CF0B 80CEFE  # DMA lists by handicap (0-2): 3 words; read at $80CEFD in sprites_gauge
+80CF0C t 80CF24 80CF0A  # DMA list, 3 transfers and $FF; pointer at $80CF0A
+80D030 t 80D037 80D028  # DMA lists by who holed? (0 nobody, 1 player 2, 2 player 1, 3 both): 4 words; read at $80D027 in sprites_who_holed
+80D038 t 80D039 80D030  # entry 0 of that table is no list but BRA to itself, the hang the game uses for "cannot happen"
+80D08D t 80D095 80D086  # DMA list, 1 transfer and $FF; sent at $80D085 in sprites_hole_in_one
+80D252 t 80D255 80D24A  # two DMA lists by player for a routine nobody calls; read at $80D249 in sprites_7c90_unused
+80D256 t 80D266 80D252  # DMA list, 2 transfers and $FF; pointer at $80D252
+80D267 t 80D277 80D254  # DMA list, 2 transfers and $FF; pointer at $80D254
+80D3ED t 80D3F0 80D3DF  # first colour by player: 2 words; read at $80D3DE in colours_fireball
+80D527 t 80D536 80D509  # the same in the second scene; read at $80D508 in colours_backdrop
+80D663 t 80D66A 80D653  # packed tiles, address by number (0-3); read at $80D652 in map_score_card
+80D66B t 80D672 80D658  # the same, bank word; read at $80D657 in map_score_card
+80D7F7 t 80D7FF 80D7E8  # DMA list, 1 transfer and $FF; sent at $80D7E7 in tiles_turning_switch
+80D819 t 80D821 80D812  # DMA list, 1 transfer and $FF; sent at $80D811 in tiles_water_switch
+80D822 t 80D82A 80D80A  # DMA list, 1 transfer and $FF; sent at $80D809 in tiles_water_switch
+80D869 t 80D8AA 80D849  # palette lists by course, first scene: 33 words; a list is five times (count, address, first colour) and $FF; read at $80D848 in colours_ground_day
+80D8AB t 80D8EC 80D861  # palette lists by course, second scene: 33 words; read at $80D860 in colours_ground_night
+80DA2D t 80DA4C 80D8AB  # entry 0, 8, 16, 24 of $80D8AB
+80DA6D t 80DA8C 80D8AF  # entry 2, 10, 18, 26 of $80D8AB
+80DA8D t 80DAAC 80D8B1  # entry 3, 11, 19, 27 of $80D8AB
+80DAAD t 80DACC 80D8B3  # entry 4, 12, 20, 28 of $80D8AB
+80DACD t 80DAEC 80D8B5  # entry 5, 13, 21, 29 of $80D8AB
+80DAED t 80DB0C 80D8B7  # entry 6, 22 of $80D8AB
+80DB0D t 80DB2C 80D8B9  # entry 7, 23 of $80D8AB
+80DB2D t 80DB4C 80D8C7  # entry 14, 15, 30, 31 of $80D8AB
+80DB4D t 80DB6C 80D8EB  # entry 32 of $80D8AB
+80DB6D t 80DC1C 818AF3  # slope_pull_table: 4 words for each of 22 abilities; read at $818AF2 in roll_plain
+80DC1D t 80DC48 82A485  # gravity by ability, 22 words; most readers take one entry by its long address and nobody gets past ability 10; read at $82A484 in flip_water
+80DC49 t 80DCF8 8180EA  # rolling_friction_table: 4 words (0, 2, 4, 6 of friction_kinds) for each of 22 abilities; read at $8180E9 in ball_update
+80DD17 t 80DD23 81C208  # by spin (0-12, 6 is none): 13 bytes; read at $81C207 in launch_spin
+80DD24 t 80DD30 81C1F0  # by spin (0-12): 13 bytes; read at $81C1EF in launch_spin
+80DD33 t 80DD4C 81C23B  # by spin (0-12): 13 words; read at $81C23A in launch_spin
+80DD4D t 80DD59 81C279  # by spin (0-12): 13 bytes; read at $81C278 in launch_spin
+80DD60 t 80DD65 83DFCC  # gauge_lengths by handicap (0-2): 3 words; read at $83DFCB in handicap_load
+80DD66 t 80DD68 83DFE1  # by handicap (0-2): 3 bytes; read at $83DFE0 in handicap_load
+80DD69 t 80DD6A 82836F  # a constant with one reader; read at $82836E in water_drag
+80DD6B t 80DD6C 828345  # a constant with one reader; read at $828344 in water_drag_roll
+80DD83 t 80DD84 828FC9  # a constant with one reader; read at $828FC8 in trampoline_constants
+80DD85 t 80DD86 828FD0  # a constant with one reader; read at $828FCF in trampoline_constants
+80DD87 t 80DD88 828FDC  # a constant with one reader; read at $828FDB in trampoline_constants
+80DD8B t 80DDB6 82935C  # by ability: 22 words; read at $82935B in roll_jump_strip_y
+80DDB7 t 80DDE2 829348  # by ability: 22 words; read at $829347 in land_jump_strip_y
+80DDE3 t 80DDEA 82A813  # factor and limit of land_push: a pair for most abilities and a pair for Wheel, whose index is 2 where 4 is meant, so the last word is never read; read at $82A812 in land_push
+80DDEB t 80DDEC 82A87E  # a constant with one reader; read at $82A87D in land_push_ym
+80DDF1 t 80DDF2 829F25  # a constant with two readers; read at $829F24 in roll_turning_72
+80DDF3 t 80DDF4 82A000  # a constant with two readers; read at $829FFF in land_turning_72
+80DDF5 t 80DE20 828F11  # by ability: 22 words; read at $828F10 in land_sand
+80DE21 t 80DE4C 828F36  # by ability: 22 words; read at $828F35 in roll_sand
+80DE4D t 80DE78 82A6F7  # by ability: 22 words; read at $82A6F6 in land_arrow_y
+80DE79 t 80DEA4 82A76F  # by ability: 22 words; read at $82A76E in roll_arrow_y
+80DEA5 t 80DED0 82A7F6  # by ability: 22 words, 0 where land_push does nothing; read at $82A7F5 in land_push
+80DED1 t 80DEFC 82A892  # by ability: 22 words; read at $82A891 in roll_push
+80DEFD t 80DF28 80C73B  # by ability: 22 words; read at $80C73A in change_turn
+80DF29 t 80DF54 82DB87  # by ability: 22 words; read at $82DB86 in hurt_by_ability
+80DF55 t 80DF80 82DB8E  # by ability: 22 words; read at $82DB8D in hurt_by_ability
+80ED3A t 80F0E1 80DFC7  # object_types: 4 bytes (list, start routine) for each of 234 types; the unread ones are types never made; read at $80DFC6 in make_object
+80FF0A t 80FF3F 808394  # dma_modes: 3 bytes for each of 18 modes ($00-$33 by threes); lists of the game use a few; read at $808393 in nmi_send_dma_queue
+81801A t 81801B 818013  # what the checksum loop takes away from its sum; read at $818012 in protection_check
+819629 t 819660 8195DE  # height of the corner to take off, 28 words by the word index in $BA; code follows; read at $8195DD in ground_corner_far
+81985D t 81987C 819857  # wall handlers by corner ($DA22 x 4 + quarter): 16 words, 0 where there is no wall; read at $819856 in slope_leave_y_down
+81988F t 8198AE 819889  # the same for the second corner; read at $819888 in slope_leave_x_up
+8198C1 t 8198E0 8198BB  # the same for the third; read at $8198BA in slope_leave_y_up
+8198F3 t 819912 8198ED  # the same for the fourth; read at $8198EC in slope_leave_x_down
+819C3D t 819D80 8199F2  # what a step between two walls gives: 9 rows of 4 x 9 bytes; read at $8199F1 in slope_leave_scan
+819EA9 t 819EB0 819419  # by edge (0-3): 4 words; read at $819418 in step_edge_x_low
+819EB1 t 819EB8 819431  # by edge (0-3): 4 words; read at $819430 in step_edge_x_low
+819EB9 t 819ED8 819447  # bounce_matrix_list: 16 words; the matrices end at 13 ($819FC2), so the last three point into code, and bounce never asks above 12; read at $819446 in bounce
+819ED9 t 819FC2 81944C  # bounce_matrices: 13 of nine words; read at $81944B in bounce
+81A3AD t 81A3B1 81A393  # one byte by the spark's place (0-4); read at $81A392 in ball_wall_spark
+81A3B6 t 81A405 81A34B  # where the wall spark goes: 4 bytes for each of 4 sides and 5 places; read at $81A34A in ball_wall_spark
+81BE74 t 81BE79 81BE6B  # three words; read at $81BE6A in pause_menu_mark
+81D2EF t 81D3AE 81D0B2  # by row: 96 words; read at $81D0B1 in stamp_add_background
+81D3AF t 81D40E 81D09D  # by row: 48 words; read at $81D09C in stamp_add_background
+81ECC8 t 81ECD7 81ECA9  # the medal's picture by medal (0-3) and flash (0 or 4): 8 words; read at $81ECA8 in members_medal_draw
+81ECD8 t 81ED47 81EC79  # where the eight medals of a member go: 7 rows of 8 byte pairs by $531C; read at $81EC78 in members_medals_draw
+81EF89 t 81EF8A 81EF83  # word a DMA list fills with: its source stands still
+81F1E9 t 81F208 81F12C  # map pieces of a member's progress by course (0-15): 16 words; read at $81F12B in members_draw_progress
+81F4D7 t 81F4DA 81F4C3  # two words; read at $81F4C2 in members_erase_ask
+82864E t 828651 828636  # colours by under_water (0 or 1), player 1: 2 words; read at $828635 in make_splash
+828652 t 828655 82863F  # colours by under_water (0 or 1), player 2: 2 words; read at $82863E in make_splash
+828D4E t 828D59 828BD0  # what goes to $6B86, by the shape of the cup's cell (0-5): 0 for flat (1), 1 and 2 for the straight slopes 5 and 4, $FFFF where no cup stands; 6 words; read at $828BCF in place_cup
+829202 t 829219 829068  # first rail by terrain code and cell: 24 bytes; read at $829067 in guard_rail_hit
+82921A t 829229 829079  # guard rails: 4 bytes for each of 4 kinds, compared at three addresses; read at $829078 in guard_rail_hit
+82922A t 8292B9 8292BA  # four tables of 6 x 6 bytes, which rail was crossed, by the sides of both (words at $8292BA) and by the two rails
+829BED t 829BF4 829B6B  # step along x by way (0-3): 4 words; read at $829B6A in rail_gordo_speed
+829BF5 t 829BFC 829B71  # step along y by way (0-3): 4 words; read at $829B70 in rail_gordo_speed
+829BFD t 829C7C 829BA4  # 1 where the ball goes the gordo's way?: 32 bytes of $D9E0 for each of 4 ways; read at $829BA3 in rail_gordo_speed
+829C7D t 829C8C 829B90  # 1 where a gordo turns?: 4 x 4 bytes; read at $829B8F in rail_gordo_speed
+82B703 t 82B70D 82B570  # enemy_height_steps: one byte for terrain codes $4D-$57; read at $82B56F in make_intro_enemies
+82B7D2 t 82B7E9 82B76A  # by enemy kind (0-23): 24 bytes; read at $82B769 in copy_enemy_layouts
+82B7EA t 82B801 82B773  # by enemy kind: 24 bytes; read at $82B772 in copy_enemy_layouts
+82B802 t 82B831 82B78D  # by enemy kind: 24 words; read at $82B78C in copy_enemy_layouts
+82B832 t 82B861 82B783  # by enemy kind: 24 words; read at $82B782 in copy_enemy_layouts
+82B90F t 82B93E 82B8B9  # by enemy kind: 24 words; read at $82B8B8 in send_enemy_graphics
+82BB82 t 82BB8A 82BACD  # tile by the joins two cells share (0-8): 9 bytes; read at $82BACC in join_rail_cell
+82BB8B t 82BBAD 82BB77  # joins of the rail tiles $80-$A2: 35 bytes; read at $82BB76 in rail_joins
+82C41E t 82C449 82C3C0  # collision_tomato_table: 22 words by this ball's ability; a row is 11 bytes by the other's (0-10); read at $82C3BF in collision_tomatoes
+82C44A t 82C454 82C41E  # entry 0, 12, 13, 15, 17, 19, 20 of $82C41E
+82C455 t 82C45F 82C420  # entry 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 14, 18 of $82C41E
+82C460 t 82C46A 82C426  # entry 4 of $82C41E
+82C46B t 82C475 82C43E  # entry 16 of $82C41E
+82C476 t 82C480 82C448  # entry 21 of $82C41E
+82DCA1 t 82DCB0 82DC7C  # frame when hurt by direction (0-15): 16 bytes; read at $82DC7B in hurt_start_flat
+838077 t 838078 838075  # entry 0 of the jump table by picked_course (1-8): no routine
+838220 t 838231 838185  # by course (0-8): 9 words; read at $838184 in map_camera_previous
+838232 t 838243 83817E  # by course (0-8): 9 words; read at $83817D in map_camera_previous
+8382F1 t 838308 8382D7  # long pointers by picked_course (0-7); 0 has none; read at $8382D6 in map_kirby_fly_to_course
+839380 t 83938F 839344  # x offset, picked at random (0-7): 8 words; read at $839343 in map_screen_effect
+839390 t 83939F 83934F  # speed along x, by the same random number: 8 words; read at $83934E in map_screen_effect
+839A24 t 839A35 838F64  # x on the map by course (0-8): 9 words; read at $838F63 in map_medal_award
+839A36 t 839A47 838F6F  # y on the map by course (0-8): 9 words; read at $838F6E in map_medal_award
+839C42 t 839C53 839BFA  # lists by picked_course (0-7): 8 words and a $FFFF nobody reads; read at $839BF9 in map_reveal_course
+839C88 t 839CA1 839C46  # entry 2 of $839C42
+839CA2 t 839CBB 839C48  # entry 3 of $839C42
+839CBC t 839CD5 839C4A  # entry 4 of $839C42
+839CD6 t 839CEF 839C4C  # entry 5 of $839C42
+839CF0 t 839D09 839C4E  # entry 6 of $839C42
+839D0A t 839D23 839C50  # entry 7 of $839C42
+839D24 t 839D33 839C34  # lists by picked_course (0-7): 8 words; a list is four words, then word pairs up to $0FFF; read at $839C33 in map_reveal_course
+839D72 t 839D8F 839D28  # entry 2 of $839D24
+839D90 t 839DAF 839D2A  # entry 3 of $839D24
+839DB0 t 839DCD 839D2C  # entry 4 of $839D24
+839DCE t 839DEF 839D2E  # entry 5 of $839D24
+839DF0 t 839E11 839D30  # entry 6 of $839D24
+839E12 t 839E2F 839D32  # entry 7 of $839D24
+83A74A t 83A756 83A747  # HDMA table of the map's sky: 4 times a line count and a scroll word, then 0
+83AE29 t 83AE50 83ADE1  # tiles of one HUD star, 4 bytes for each of 10 places; read at $83ADE0 in hud_draw_star
+83B052 t 83B08C 83AFBC  # text of the pause menu when $ED9B is set, up to its $FF; read at $83AFBB in pause_menu_open
+83B6F4 t 83B6F5 83B6D6  # word a DMA list fills with: its source stands still
+83BF51 t 83BF53 83BF2F  # by who won ($D7FA: 0 player 1, 1 player 2, 2 a draw): 3 bytes to $D7E0; read at $83BF2E in dance_from_menu
+83C1B7 t 83C1B8 83C1A9  # word a DMA list fills with: its source stands still
+83C631 t 83C633 83C5C2  # by who won ($D7FA: 0 player 1, 1 player 2, 2 a draw): 3 bytes; read at $83C5C1 in dance_draw_results
+83CB34 t 83CB35 83CB2E  # word a DMA list fills with: its source stands still
+83CBD9 t 83CBF8 83CB94  # first list by course (0-31): 32 bytes; read at $83CB93 in scorecard_course_name
+83CBF9 t 83CBFC 83CB9C  # DMA lists: 2 words; read at $83CB9B in scorecard_course_name
+83CC06 t 83CC0E 83CBFB  # DMA list, 1 transfer and $FF; pointer at $83CBFB
+83CC0F t 83CC1E 83CBAC  # DMA lists: 8 words; read at $83CBAB in scorecard_course_name
+83CC28 t 83CC30 83CC11  # DMA list, 1 transfer and $FF; pointer at $83CC11
+83CC31 t 83CC39 83CC13  # DMA list, 1 transfer and $FF; pointer at $83CC13
+83CC3A t 83CC42 83CC15  # DMA list, 1 transfer and $FF; pointer at $83CC15
+83CC43 t 83CC4B 83CC17  # DMA list, 1 transfer and $FF; pointer at $83CC17
+83CC4C t 83CC54 83CC19  # DMA list, 1 transfer and $FF; pointer at $83CC19
+83CC55 t 83CC5D 83CC1B  # DMA list, 1 transfer and $FF; pointer at $83CC1B
+83CC67 t 83CC86 83CBB8  # second list by course (0-31): 32 bytes; read at $83CBB7 in scorecard_course_name
+83CC87 t 83CC8E 83CBC0  # DMA lists: 4 words; read at $83CBBF in scorecard_course_name
+83CCA1 t 83CCA9 83CC8B  # DMA list, 1 transfer and $FF; pointer at $83CC8B
+83CCAA t 83CCB2 83CC8D  # DMA list, 1 transfer and $FF; pointer at $83CC8D
+83CD21 t 83CD29 83CCF0  # DMA list, 1 transfer and $FF; sent at $83CCEF in ranking_card_load
+83CD2A t 83CD39 83CCFF  # DMA lists: 8 words; read at $83CCFE in ranking_card_load
+83CD67 t 83CD6F 83CD34  # DMA list, 1 transfer and $FF; pointer at $83CD34
+83CD70 t 83CD78 83CD36  # DMA list, 1 transfer and $FF; pointer at $83CD36
+83CD93 t 83CDA3 83CE25  # y of the holes on the score card: 8 words read one byte early, so the last byte is left over; read at $83CE24 in result_card
+83CDB7 t 83CDC7 83C9C3  # the same for the record card; read at $83C9C2 in scorecard_draw_record
+83CDCA t 83CDD9 83CE74  # by hole (0-7): 8 words; read at $83CE73 in result_card
+83CDDC t 83CDEB 83CE97  # by hole (0-7): 8 words; read at $83CE96 in result_card
+83CDEE t 83CDFD 83CE6F  # by hole (0-7): 8 words; read at $83CE6E in result_card
+83CE00 t 83CE0F 83CE92  # by hole (0-7): 8 words; read at $83CE91 in result_card
+83D212 t 83D239 83D1FE  # 20 words; read at $83D1FD in scorecard_digit_draw
+83D23A t 83D24D 83D1BC  # pictures of an animation: 10 words, 0 ends it; read at $83D1BB in scorecard_number_draw
+83D24E t 83D261 83D1CA  # and how long each stays: 10 words; read at $83D1C9 in scorecard_number_draw
+83D391 t 83D3A2 83D31A  # x of the letters of HOLE IN ONE (0-8): 9 words; read at $83D319 in hole_in_one_show
+83D3A3 t 83D3B4 83D315  # y of the letters (0-8), a row a word: 9 words; read at $83D314 in hole_in_one_show
+83D3B5 t 83D3C6 83D327  # what each letter (0-8) gets in $539C, 1 and then 8 to 64 by eights: 9 words; read at $83D326 in hole_in_one_show
+83D3C7 t 83D3CC 83D347  # 3 words; read at $83D346 in hole_in_one_show
+83D3CD t 83D3D2 83D34E  # 3 words; read at $83D34D in hole_in_one_show
+83D3D3 t 83D3D8 83D355  # 3 words; read at $83D354 in hole_in_one_show
+83D3D9 t 83D3EC 83D367  # 9 words and a 0; read at $83D366 in hole_in_one_show
+83DA3F t 83DA40 83DA39  # word a DMA list fills with: its source stands still
+83DEA1 t 83DEB6 83DE5F  # how a handicap is drawn (0-2): rows of 8 bytes, of which 6 are read; read at $83DE5E in handicap_draw_value
+83DF06 t 83DF0D 83DEF5  # 4 words; read at $83DEF4 in handicap_colour_label
+83FAB7 t 83FAC7 83FA13  # DMA list, 2 transfers and $FF; sent at $83FA12 in medal_message_screen
+83FAC8 t 83FAD0 83FA24  # DMA list, 1 transfer and $FF; sent at $83FA23 in medal_message_screen
+83FAD1 t 83FAD9 83FA51  # DMA list, 1 transfer and $FF; sent at $83FA50 in medal_message_screen
+83FADA t 83FAE5 83FA46  # the medal messages: 6 words (congratulations, great job, way to go; then the same for the EXTRA courses), each text up to its $FF; read at $83FA45 in medal_message_screen
+83FAE6 t 83FAEA 83FA85  # HDMA record of that screen: mode, register and table ($83FAEB); read at $83FA84 in medal_message_screen
+83FAEB t 83FB01 83FAE8  # its table: line counts and widths, up to a 0
+83FB02 t 83FB71 83FADA  # entry 0 of $83FADA
+83FB72 t 83FBEA 83FADC  # entry 1 of $83FADA
+83FBEB t 83FC59 83FADE  # entry 2 of $83FADA
+83FC5A t 83FCCF 83FAE0  # entry 3 of $83FADA
+83FCD0 t 83FD4E 83FAE2  # entry 4 of $83FADA
+83FD4F t 83FDC4 83FAE4  # entry 5 of $83FADA
+84804F t 84805F 84801C  # DMA list, 2 transfers and $FF; sent at $84801B in copier_warning
+8484AF t 8484F0 8482B6  # by course (0-32): 33 words; read at $8482B5 in water_palette
+8484F1 t 848532 8482BD  # by course (0-32): 33 words; read at $8482BC in water_palette
+84890C t 848912 8488D9  # by spin away from the middle (0-6): 7 bytes; read at $8488D8 in ball_spin_sound
+8489A6 t 8489AC 84894A  # by spin away from the middle (0-6): 7 bytes; read at $848949 in ball_spin_sound_check
+8489AD t 8489B3 848954  # by spin away from the middle (0-6): 7 bytes; read at $848953 in ball_spin_sound_check
+848AF0 t 848AF3 8489FC  # by player: 2 words; read at $8489FB in ufo_palette
+848AF4 t 848AF7 848A98  # by player: 2 words; read at $848A97 in ufo_palette_blink
+848AF8 t 848AFA 848A4F  # 3 bytes; read at $848A4E in ufo_palette_wait_low_fuel
+848B47 t 848B49 848B0A  # 3 bytes; read at $848B09 in ufo_palette_frame
+848B4A t 848B4C 848B14  # 3 bytes; read at $848B13 in ufo_palette_frame
+848B4D t 848B58 848B37  # palettes of the UFO by state (0-2) and player: 6 words; read at $848B36 in ufo_palette_frame
+848BEA t 848BEB 848B84  # 2 bytes; read at $848B83 in ufo_palette_turn
+848BEC t 848BF3 848BC0  # waits: 7 bytes and a 0; read at $848BBF in ufo_palette_turn
+848DC5 t 848DCA 848DB3  # by $D7FC, who won x 2: 3 words; read at $848DB2 in course_select_winner_blink
+848DCB t 848DD6 848CB6  # by who won ($D7FA: 0 player 1, 1 player 2, 2 a draw): 3 pairs of words; read at $848CB5 in course_select_effects
+849291 t 8492AA 8490C4  # where the spin mark goes, x by panel_side_spin (0-12): 13 words; read at $8490C3 in shot_panel_draw
+8492C5 t 849342 8490A1  # pictures of the gauge by gauge_step (63 words; step 0 is never drawn); read at $8490A0 in shot_panel_draw
+849343 t 849348 849099  # and the full gauge by handicap (0-2): 3 words; read at $849098 in shot_panel_draw
+849349 t 84934E 848F89  # by handicap (0-2): 3 words; read at $848F88 in shot_panel_object
+849DB9 t 849DDA 849AD2  # colours of a card that flashes: 32 steps and $FFFF; read at $849AD1 in hud_cards_draw
+849DDB t 849E06 849A2C  # the same: 42 steps and $FFFF; read at $849A2B in hud_cards_draw
+849E07 t 849E66 849B85  # ability_card_pictures: 48 words, two for each of 24 cards; 0 where there is no second one; read at $849B84 in hud_cards_draw
+849F00 t 849F10 849E19  # DMA list, 2 transfers and $FF; pointer at $849E19
+849F66 t 849F76 849E31  # DMA list, 2 transfers and $FF; pointer at $849E31
+849F77 t 849F87 849E35  # DMA list, 2 transfers and $FF; pointer at $849E35
+849F99 t 849FA9 849E3B  # DMA list, 2 transfers and $FF; pointer at $849E3B
+849FAA t 849FBA 849E3F  # DMA list, 2 transfers and $FF; pointer at $849E3F
+849FEE t 849FFE 84FB5B  # DMA list, 2 transfers and $FF; sent at $84FB5A in ending
+849FFF t 84A00F 849E57  # DMA list, 2 transfers and $FF; pointer at $849E57
+84A043 t 84A0A2 849CBE  # the other player's card pictures: 48 words in the same order; read at $849CBD in hud_cards_draw
+84A109 t 84A119 84A049  # DMA list, 2 transfers and $FF; pointer at $84A049
+84A12B t 84A13B 84A051  # DMA list, 2 transfers and $FF; pointer at $84A051
+84A13C t 84A14C 84A055  # DMA list, 2 transfers and $FF; pointer at $84A055
+84A15E t 84A16E 84A05D  # DMA list, 2 transfers and $FF; pointer at $84A05D
+84A16F t 84A17F 84A061  # DMA list, 2 transfers and $FF; pointer at $84A061
+84A191 t 84A1A1 84A069  # DMA list, 2 transfers and $FF; pointer at $84A069
+84A1A2 t 84A1B2 84A06D  # DMA list, 2 transfers and $FF; pointer at $84A06D
+84A1B3 t 84A1C3 84A071  # DMA list, 2 transfers and $FF; pointer at $84A071
+84A1D5 t 84A1E5 84A077  # DMA list, 2 transfers and $FF; pointer at $84A077
+84A1E6 t 84A1F6 84A07B  # DMA list, 2 transfers and $FF; pointer at $84A07B
+84A22A t 84A23A 84A08F  # DMA list, 2 transfers and $FF; pointer at $84A08F
+84A23B t 84A24B 84A093  # DMA list, 2 transfers and $FF; pointer at $84A093
+84A3EE t 84A41F 84A3C3  # an animation: 12 pairs of DMA list and wait, then 0; read at $84A3C2 in ability_swap_show
+84A554 t 84A583 84A52A  # the ability card while the UFO's fuel runs out: DMA lists by ability (0-11) and player, 24 words; read at $84A529 in ufo_fuel_count
+84A584 t 84A5AB 84A545  # the count of what is left, shown in its place: DMA lists by $D776 / 60 (0-9) and player, 20 words; read at $84A544 in ufo_fuel_count
+84A5AC t 84A5D0 84A4F8  # frames of each step while the fuel runs out: 36 bytes and a 0; read at $84A4F7 in ufo_fuel_count
+84A5D1 t 84A5E1 84A5A8  # DMA list, 2 transfers and $FF; pointer at $84A5A8
+84A5E2 t 84A5F2 84A5A4  # DMA list, 2 transfers and $FF; pointer at $84A5A4
+84A5F3 t 84A603 84A5A0  # DMA list, 2 transfers and $FF; pointer at $84A5A0
+84A604 t 84A614 84A59C  # DMA list, 2 transfers and $FF; pointer at $84A59C
+84A615 t 84A625 84A598  # DMA list, 2 transfers and $FF; pointer at $84A598
+84A626 t 84A636 84A594  # DMA list, 2 transfers and $FF; pointer at $84A594
+84A637 t 84A647 84A590  # DMA list, 2 transfers and $FF; pointer at $84A590
+84A648 t 84A658 84A58C  # DMA list, 2 transfers and $FF; pointer at $84A58C
+84A659 t 84A669 84A588  # DMA list, 2 transfers and $FF; pointer at $84A588
+84A66A t 84A67A 84A584  # DMA list, 2 transfers and $FF; pointer at $84A584
+84A67B t 84A68B 84A5AA  # DMA list, 2 transfers and $FF; pointer at $84A5AA
+84A68C t 84A69C 84A5A6  # DMA list, 2 transfers and $FF; pointer at $84A5A6
+84A69D t 84A6AD 84A5A2  # DMA list, 2 transfers and $FF; pointer at $84A5A2
+84A6AE t 84A6BE 84A59E  # DMA list, 2 transfers and $FF; pointer at $84A59E
+84A6BF t 84A6CF 84A59A  # DMA list, 2 transfers and $FF; pointer at $84A59A
+84A6D0 t 84A6E0 84A596  # DMA list, 2 transfers and $FF; pointer at $84A596
+84A6E1 t 84A6F1 84A592  # DMA list, 2 transfers and $FF; pointer at $84A592
+84A6F2 t 84A702 84A58E  # DMA list, 2 transfers and $FF; pointer at $84A58E
+84A703 t 84A713 84A58A  # DMA list, 2 transfers and $FF; pointer at $84A58A
+84A714 t 84A724 84A586  # DMA list, 2 transfers and $FF; pointer at $84A586
+84ADA8 t 84ADAB 84AD2B  # x offset for the player who rides ($6B84, 0 or 1): 2 words; read at $84AD2A in leave_rider
+84ADAC t 84ADAF 84AD3D  # speed along x for the player who rides ($6B84, 0 or 1): 2 words; read at $84AD3C in leave_rider
+84ADB0 t 84ADB3 84AD44  # fraction of that speed for the player who rides ($6B84, 0 or 1): 2 words; read at $84AD43 in leave_rider
+84ADB4 t 84ADB7 84AD36  # y offset for the player who rides ($6B84, 0 or 1): 2 words; read at $84AD35 in leave_rider
+84ADB8 t 84ADBB 84AD4B  # speed along y for the player who rides ($6B84, 0 or 1): 2 words; read at $84AD4A in leave_rider
+84ADBC t 84ADBF 84AD52  # fraction of that speed for the player who rides ($6B84, 0 or 1): 2 words; read at $84AD51 in leave_rider
+84ADDD t 84ADEC 84ADD3  # DMA lists by that player and the pose (0-3): 8 words; read at $84ADD2 in leave_rider_send_pose
+84AE08 t 84AE10 84ADE3  # DMA list, 1 transfer and $FF; pointer at $84ADE3
+84AE2C t 84AE34 84ADEB  # DMA list, 1 transfer and $FF; pointer at $84ADEB
+84B05C t 84B07B 84AF6B  # picture, picked at random (0-15): 16 words; read at $84AF6A in smoke_piece
+84B07C t 84B09B 84AF60  # x offset, by the same random number: 16 words; read at $84AF5F in smoke_piece
+84B09C t 84B0BB 84AF72  # speed along x, by the same random number: 16 words; read at $84AF71 in smoke_piece
+84BC60 t 84BC71 84BC4B  # steps of the letters' bob: 8 words and $63; read at $84BC4A in hole_in_one_letter_bob
+84C305 t 84C334 84C2ED  # pictures of an animation: 24 words, 0 is none; read at $84C2EC in extra_life_banner
+84C335 t 84C366 84C2F4  # how long each stays: 24 words and $FFFF; read at $84C2F3 in extra_life_banner
+84CAE3 t 84CAED 84CA44  # one byte by slope class, up to the code after it; read at $84CA43 in stand_up_or_curl
+84CC56 t 84CC75 84CC1E  # the same for player 2: 16 words; read at $84CC1D in gauge_ball_colours_frame
+84D38D t 84D392 84D2C9  # by the ground under the cup ($6B86: 0 flat, 1 and 2 the straight slopes): 3 words; read at $84D2C8 in cup_open
+84D45A t 84D45F 84D431  # by the ground under the cup ($6B86: 0 flat, 1 and 2 the straight slopes): 3 words; read at $84D430 in cup_marker
+84D676 t 84D67B 84D46A  # x offset by the ground under the cup ($6B86: 0 flat, 1 and 2 the straight slopes): 3 words; read at $84D469 in cup_flash
+84D67C t 84D681 84D475  # y offset by the ground under the cup ($6B86: 0 flat, 1 and 2 the straight slopes): 3 words; read at $84D474 in cup_flash
+84D90F t 84D914 84D76A  # y offset by the ground under the cup ($6B86: 0 flat, 1 and 2 the straight slopes): 3 words; read at $84D769 in cup_star_2p
+84D915 t 84D91A 84D7D0  # by the ground under the cup ($6B86: 0 flat, 1 and 2 the straight slopes): 3 words; read at $84D7CF in cup_star_rises
+84DADF t 84DAEA 84DABC  # by the ground under the cup ($6B86: 0 flat, 1 and 2 the straight slopes) and $539C: 6 words; read at $84DABB in cup_star_hit
+84DC4D t 84DC57 84DC11  # waits of the turning tiles: 10 bytes and $FF; read at $84DC10 in turning_tile_second
+84DC58 t 84DC7F 84DBEE  # their DMA lists: 2 x 10 words; read at $84DBED in turning_tile_forward
+84DCDA t 84DCE2 84828D  # DMA list, 1 transfer and $FF; pointer at $84828D
+84DCE3 t 84DCEB 84DC6E  # DMA list, 1 transfer and $FF; pointer at $84DC6E
+84DCEC t 84DCF4 84DC70  # DMA list, 1 transfer and $FF; pointer at $84DC70
+84DCF5 t 84DCFD 84DC72  # DMA list, 1 transfer and $FF; pointer at $84DC72
+84DCFE t 84DD06 84DC74  # DMA list, 1 transfer and $FF; pointer at $84DC74
+84DD07 t 84DD0F 84DC76  # DMA list, 1 transfer and $FF; pointer at $84DC76
+84DD10 t 84DD18 84DC78  # DMA list, 1 transfer and $FF; pointer at $84DC78
+84DD19 t 84DD21 84DC7A  # DMA list, 1 transfer and $FF; pointer at $84DC7A
+84DD22 t 84DD2A 84DC7C  # DMA list, 1 transfer and $FF; pointer at $84DC7C
+84DD2B t 84DD33 84DC7E  # DMA list, 1 transfer and $FF; pointer at $84DC7E
+84DD55 t 84DD84 84DD41  # gordo pictures of the tiles $80-$97: 24 words; read at $84DD40 in gordo_setup
+84DD85 t 84DD9C 84DD4B  # by the same tiles: 24 bytes; read at $84DD4A in gordo_setup
+84E051 t 84E0D8 84E043  # where a rail tile ($80-$A1) leads?: 4 bytes for each of the 34; read at $84E042 in gordo_move_x_minus
+84E1F5 t 84E216 84E1E0  # frames of an animation: 33 bytes and $FF; read at $84E1DF in kracko_frame
+84F2F2 t 84F2FB 84F2E8  # DMA lists: 5 words; read at $84F2E7 in scene_switch_visitor_pose
+84F2FC t 84F304 84F2F2  # DMA list, 1 transfer and $FF; pointer at $84F2F2
+84F8B8 t 84F8C7 84F881  # y offset, picked at random (0-7): 8 words; read at $84F880 in scene_switch_trail_chance
+84F8C8 t 84F8D7 84F88D  # x offset, by the same random number: 8 words; read at $84F88C in scene_switch_trail_chance
+84F9A2 t 84F9A5 84F98F  # by player: 2 words; read at $84F98E in stars_swap_owners
+84FC73 t 84FC74 84FC54  # word a DMA list fills with: its source stands still
+858085 t 8580A4 8580E3  # y offset, picked at random (0-15): 16 words; read at $8580E2 in dust_burst_place
+8580A5 t 8580C4 8580ED  # x offset, by the same random number: 16 words; read at $8580EC in dust_burst_place
+858183 t 85819A 858149  # 6 pairs of words; read at $858148 in burnt_colours_step
+8582E7 t 858306 8582D3  # y offset, picked at random (0-15): 16 words; read at $8582D2 in smoke_puff_place
+858307 t 858326 8582DD  # x offset, by the same random number: 16 words; read at $8582DC in smoke_puff_place
+858651 t 858670 85863D  # y offset, picked at random (0-15): 16 words; read at $85863C in hi_jump_puff_place
+858671 t 858690 858647  # x offset, by the same random number: 16 words; read at $858646 in hi_jump_puff_place
+858691 t 8586B0 85860B  # speed along x by direction ($D75E, 0-15): 16 words; read at $85860A in hi_jump_puff_place
+85880A t 85880D 8587A6  # by player: 2 words; read at $8587A5 in obj_spark_bolts
+858946 t 858949 858917  # by player: 2 words; read at $858916 in obj_spark_sparkle
+858B8E t 858BAD 858B78  # x offset, picked at random (0-15): 16 words; read at $858B77 in sand_landing_burst_place
+858BAE t 858BCD 858B83  # y offset, by the same random number: 16 words; read at $858B82 in sand_landing_burst_place
+858CCB t 858CCE 858BF9  # DMA lists by player: 2 words; read at $858BF8 in obj_recover_hop
+858CCF t 858CD2 858C13  # DMA lists by player: 2 words; read at $858C12 in obj_recover_hop
+858CD3 t 858CE3 858CCB  # DMA list, 2 transfers and $FF; pointer at $858CCB
+858CE4 t 858CF4 858CCD  # DMA list, 2 transfers and $FF; pointer at $858CCD
+858CF5 t 858CFD 858CCF  # DMA list, 1 transfer and $FF; pointer at $858CCF
+858CFE t 858D06 858CD1  # DMA list, 1 transfer and $FF; pointer at $858CD1
+858E1A t 858E39 858E04  # x offset, picked at random (0-15): 16 words; read at $858E03 in hit_star_place
+858E3A t 858E59 858E0F  # y offset, by the same random number: 16 words; read at $858E0E in hit_star_place
+859220 t 859237 859163  # by enemy kind (0-23): 24 bytes; read at $859162 in obj_enemy
+859238 t 859267 85917C  # by enemy kind: 24 words; read at $85917B in obj_enemy
+859268 t 85926D 8591F9  # by the ground under the cup ($6B86: 0 flat, 1 and 2 the straight slopes): 3 words; read at $8591F8 in enemy_main
+85926E t 859279 85914F  # y offset by object_drift_y, the shape of the cell? (0-5; 1 is flat, 4 and 5 the straight slopes): 6 words; read at $85914E in obj_enemy
+85941E t 859425 8593FE  # 4 words; read at $8593FD in enemy_animate_48
+8596F3 t 859722 859564  # by enemy kind: 24 words; read at $859563 in enemy_animate_common
+859723 t 859752 85959A  # by enemy kind: 24 words; read at $859599 in enemy_animate_common
+85977E t 8597AD 85976A  # by enemy kind: 24 words; read at $859769 in enemy_draw
+8597AE t 8597B9 85975B  # by object_drift_y, the shape of the cell? (0-5; 1 is flat, 4 and 5 the straight slopes): 6 words; read at $85975A in enemy_draw
+859945 t 859950 85990A  # by object_drift_y, the shape of the cell? (0-5; 1 is flat, 4 and 5 the straight slopes): 6 words; read at $859909 in enemy_fly_step
+859B87 t 859B96 859B79  # 8 words; read at $859B78 in game_over_objects
+859B97 t 859BA6 859B74  # 8 words; read at $859B73 in game_over_objects
+85AFA9 t 85AFAC 85ADA4  # by player: 2 words; read at $85ADA3 in obj_ufo
+85AFAD t 85AFAF 85AF12  # frames a step stays, by ufo_dropping (0-2): 3 bytes; read at $85AF11 in ufo_animate
+85AFB0 t 85AFB9 85AF26  # how many steps the animation has, by $D75E (0 in the air, on the ground the slope class, 0-8?, 9 when it ends): 10 bytes; read at $85AF25 in ufo_animate
+85AFBA t 85AFCD 85AF49  # lists of a frame number a step, by $D75E (0-9): 10 words to bytes; three lists ($85AFD1, $85AFD5, $85AFDB) have a fourth byte that no step reaches; read at $85AF48 in ufo_animate
+85AFCE t 85AFCE 85AFBA  # entry 0 of $85AFBA
+85AFCF t 85AFCF 85AFBC  # entry 1 of $85AFBA
+85AFD0 t 85AFD0 85AFBE  # entry 2 of $85AFBA
+85AFD1 t 85AFD4 85AFC0  # entry 3 of $85AFBA
+85AFD5 t 85AFD8 85AFC2  # entry 4 of $85AFBA
+85AFD9 t 85AFD9 85AFC4  # entry 5 of $85AFBA
+85AFDA t 85AFDA 85AFC6  # entry 6 of $85AFBA
+85AFDB t 85AFDE 85AFC8  # entry 7 of $85AFBA
+85AFDF t 85AFDF 85AFCA  # entry 8 of $85AFBA
+85AFE0 t 85AFE5 85AFCC  # entry 9 of $85AFBA
+85AFE6 t 85AFF9 85AF62  # player 1's lists of a DMA list a step, by $D75E (0-9): 10 words to lists of words; read at $85AF61 in ufo_animate
+85AFFA t 85B00D 85AF68  # player 2's, the same way: 10 words; read at $85AF67 in ufo_animate
+85B00E t 85B00F 85AFE6  # player 1, entry 0 of $85AFE6: 1 step
+85B010 t 85B011 85AFFA  # player 2, entry 0 of $85AFFA: 1 step
+85B012 t 85B013 85AFE8  # player 1, entry 1 of $85AFE6: 1 step
+85B014 t 85B015 85AFFC  # player 2, entry 1 of $85AFFA: 1 step
+85B016 t 85B017 85AFEA  # player 1, entry 2 of $85AFE6: 1 step
+85B018 t 85B019 85AFFE  # player 2, entry 2 of $85AFFA: 1 step
+85B01A t 85B021 85AFEC  # player 1, entry 3 of $85AFE6: 3 steps, so the fourth word is never read
+85B022 t 85B029 85B000  # player 2, entry 3 of $85AFFA: 3 steps, so the fourth word is never read
+85B02A t 85B031 85AFEE  # player 1, entry 4 of $85AFE6: 3 steps, so the fourth word is never read
+85B032 t 85B039 85B002  # player 2, entry 4 of $85AFFA: 3 steps, so the fourth word is never read
+85B03A t 85B03B 85AFF0  # player 1, entry 5 of $85AFE6: 1 step
+85B03C t 85B03D 85B004  # player 2, entry 5 of $85AFFA: 1 step
+85B03E t 85B03F 85AFF2  # player 1, entry 6 of $85AFE6: 1 step
+85B040 t 85B041 85B006  # player 2, entry 6 of $85AFFA: 1 step
+85B042 t 85B047 85AFF4  # player 1, entry 7 of $85AFE6: 3 steps
+85B048 t 85B04D 85B008  # player 2, entry 7 of $85AFFA: 3 steps
+85B04E t 85B04F 85AFF6  # player 1, entry 8 of $85AFE6: 1 step
+85B050 t 85B051 85B00A  # player 2, entry 8 of $85AFFA: 1 step
+85B052 t 85B05D 85AFF8  # player 1, entry 9 of $85AFE6: 6 steps
+85B05E t 85B069 85B00C  # player 2, entry 9 of $85AFFA: 6 steps
+85B06A t 85B07A 85B052  # DMA list, 2 transfers and $FF; pointer at $85B052
+85B07B t 85B08B 85B016  # DMA list, 2 transfers and $FF; pointer at $85B016
+85B08C t 85B09C 85B05A  # DMA list, 2 transfers and $FF; pointer at $85B05A
+85B09D t 85B0AD 85B02C  # DMA list, 2 transfers and $FF; pointer at $85B02C
+85B0AE t 85B0BE 85B02E  # DMA list, 2 transfers and $FF; pointer at $85B02E
+85B0BF t 85B0CF 85B030  # DMA list, 2 transfers and $FF; pointer at $85B030; only ever a fourth step ($D75E 3 and 4), which is never played
+85B0D0 t 85B0E0 85B03A  # DMA list, 2 transfers and $FF; pointer at $85B03A
+85B0E1 t 85B0F1 85B05C  # DMA list, 2 transfers and $FF; pointer at $85B05C
+85B0F2 t 85B102 85B058  # DMA list, 2 transfers and $FF; pointer at $85B058
+85B103 t 85B113 85B044  # DMA list, 2 transfers and $FF; pointer at $85B044
+85B114 t 85B124 85B046  # DMA list, 2 transfers and $FF; pointer at $85B046
+85B125 t 85B135 85B05E  # DMA list, 2 transfers and $FF; pointer at $85B05E
+85B136 t 85B146 85B018  # DMA list, 2 transfers and $FF; pointer at $85B018
+85B147 t 85B157 85B066  # DMA list, 2 transfers and $FF; pointer at $85B066
+85B158 t 85B168 85B034  # DMA list, 2 transfers and $FF; pointer at $85B034
+85B169 t 85B179 85B036  # DMA list, 2 transfers and $FF; pointer at $85B036
+85B17A t 85B18A 85B038  # DMA list, 2 transfers and $FF; pointer at $85B038; only ever a fourth step ($D75E 3 and 4), which is never played
+85B18B t 85B19B 85B03C  # DMA list, 2 transfers and $FF; pointer at $85B03C
+85B19C t 85B1AC 85B068  # DMA list, 2 transfers and $FF; pointer at $85B068
+85B1AD t 85B1BD 85B064  # DMA list, 2 transfers and $FF; pointer at $85B064
+85B1BE t 85B1CE 85B04A  # DMA list, 2 transfers and $FF; pointer at $85B04A
+85B1CF t 85B1DF 85B04C  # DMA list, 2 transfers and $FF; pointer at $85B04C
+85B1E0 t 85B1F0 85AEE1  # DMA list, 2 transfers and $FF; sent at $85AEE0 in ufo_follow_ball
+85B1F1 t 85B201 85AEE9  # DMA list, 2 transfers and $FF; sent at $85AEE8 in ufo_follow_ball
+85B3B8 t 85B3DB 85B3AA  # 2 words by player, then 8 words for each by direction ($D75E / 2); read at $85B3A9 in parasol_float_frame
+85B3FF t 85B41E 85B3E7  # by direction ($D75A / 2, 0-7): 8 pairs of words; read at $85B3E6 in parasol_float_draw
+85B549 t 85B58C 85B529  # 2 words by player, then 16 words for each by direction ($D75E); read at $85B528 in parasol_roll_step
+85B5D9 t 85B618 85B599  # by direction ($D75A, 0-15): 16 pairs of words; read at $85B598 in parasol_roll_draw
+85B69D t 85B6C0 85B68F  # 2 words by player, then 8 words for each by direction ($D75E / 2); read at $85B68E in parasol_landed_pose
+85B6DC t 85B6FB 85B249  # x and y offset by direction ($D75A / 2, 0-7): 8 pairs of words; read at $85B248 in parasol_fold_wait_draw
+85B80D t 85B81D 85B6AF  # DMA list, 2 transfers and $FF; pointer at $85B6AF
+85B840 t 85B850 85B6A9  # DMA list, 2 transfers and $FF; pointer at $85B6A9
+85B851 t 85B861 85B6A7  # DMA list, 2 transfers and $FF; pointer at $85B6A7
+85B8A6 t 85B8B6 85B3C2  # DMA list, 2 transfers and $FF; pointer at $85B3C2
+85B8B7 t 85B8D7 85B569  # DMA list, 4 transfers and $FF; pointer at $85B569
+85B8D8 t 85B8F8 85B56B  # DMA list, 4 transfers and $FF; pointer at $85B56B
+85B93B t 85B95B 85B561  # DMA list, 4 transfers and $FF; pointer at $85B561
+85B95C t 85B97C 85B55F  # DMA list, 4 transfers and $FF; pointer at $85B55F
+85B97D t 85B99D 85B55D  # DMA list, 4 transfers and $FF; pointer at $85B55D
+85B99E t 85B9BE 85B55B  # DMA list, 4 transfers and $FF; pointer at $85B55B
+85B9BF t 85B9DF 85B559  # DMA list, 4 transfers and $FF; pointer at $85B559
+85B9E0 t 85B9F0 85B6BF  # DMA list, 2 transfers and $FF; pointer at $85B6BF
+85BA24 t 85BA34 85B6B7  # DMA list, 2 transfers and $FF; pointer at $85B6B7
+85BA35 t 85BA45 85B3DA  # DMA list, 2 transfers and $FF; pointer at $85B3DA
+85BA46 t 85BA56 85B3D8  # DMA list, 2 transfers and $FF; pointer at $85B3D8
+85BA79 t 85BA89 85B3D2  # DMA list, 2 transfers and $FF; pointer at $85B3D2
+85BA8A t 85BAAA 85B589  # DMA list, 4 transfers and $FF; pointer at $85B589
+85BB2F t 85BB4F 85B57F  # DMA list, 4 transfers and $FF; pointer at $85B57F
+85E26B t 85E2AA 85E22D  # how the four pieces fly off: 4 rows of 8 words; read at $85E22C in lost_life_flight
+85E845 t 85E854 85E7C3  # x of a bubble by $D7C4 (0-7): 8 words; read at $85E7C2 in obj_bubble_stream
+85E855 t 85E864 85E7BE  # its y: 8 words; read at $85E7BD in obj_bubble_stream
+85E865 t 85E874 85E7C8  # its layer: 8 words; read at $85E7C7 in obj_bubble_stream
+85E875 t 85E87C 85E81B  # row of the next table, picked at random (0-7): 8 bytes; read at $85E81A in bubble_stream_next
+85E87D t 85E882 85E829  # waits between bubbles, 3 pairs of bytes; the index at $85E81A-$85E827 is laid out for 6 columns, so half the time it runs on into the code that follows; read at $85E828 in bubble_stream_next
+85EA2F t 85EA4E 85E8A0  # x and y offset, picked at random (0-7): 8 pairs of words; read at $85E89F in obj_bubble_burst
+868035 t 868045 86801C  # DMA list, 2 transfers and $FF; sent at $86801B in wrong_console_screen
+8681C8 t 8681D3 8680DE  # what goes to $6B86, by the shape of the cell? (0-5), the same as $828D4E: 6 words; read at $8680DD in obj_intro_enemy
+868410 t 868420 868395  # DMA list, 2 transfers and $FF; sent at $868394 in obj_intro_parasol_fold
+8688B2 t 8688D5 868888  # 6 rows of 3 words; read at $868887 in intro_tree_draw
+868E1A t 868EA9 868E05  # a path: 36 pairs of words by $531C; read at $868E04 in intro_trio_part_step
+86BEDF t 86BEE7 86BE2F  # DMA list, 1 transfer and $FF; sent at $86BE2E in intro_kirby_leaves_2
+86BEE8 t 86BEF0 86BE57  # DMA list, 1 transfer and $FF; sent at $86BE56 in intro_kirby_leaves_2
+86BEF1 t 86BEF9 86BE73  # DMA list, 1 transfer and $FF; sent at $86BE72 in intro_kirby_leaves_2
+86BEFA t 86BF02 86BE9B  # DMA list, 1 transfer and $FF; sent at $86BE9A in intro_kirby_leaves_2
+86BF03 t 86BF0B 86BDBE  # DMA list, 1 transfer and $FF; sent at $86BDBD in intro_kirby_leaves_1
+86BF0C t 86BF14 86BD8D  # DMA list, 1 transfer and $FF; sent at $86BD8C in intro_kirby_leaves_1
+86BF15 t 86BF1D 86BD7F  # DMA list, 1 transfer and $FF; sent at $86BD7E in intro_kirby_leaves_1
+86BF1E t 86BF36 86E344  # DMA list, 3 transfers and $FF; sent at $86E343 in course_2p3_intro
+86BF49 t 86BF59 86B30F  # DMA list, 2 transfers and $FF; sent at $86B30E in course_2_intro_5
+86BF5A t 86BF6A 86ABC2  # DMA list, 2 transfers and $FF; sent at $86ABC1 in course_5_intro
+86BFB3 t 86BFC3 86B2AD  # DMA list, 2 transfers and $FF; sent at $86B2AC in course_2_intro_5
+86BFC4 t 86BFD4 86E60F  # DMA list, 2 transfers and $FF; sent at $86E60E in course_2p4_intro
+86BFD5 t 86BFE5 86E61F  # DMA list, 2 transfers and $FF; sent at $86E61E in course_2p4_intro
+86BFE6 t 86BFF6 86E5EA  # DMA list, 2 transfers and $FF; sent at $86E5E9 in course_2p4_intro
+86BFF7 t 86C007 86E661  # DMA list, 2 transfers and $FF; sent at $86E660 in course_2p4_intro
+86C008 t 86C018 86ACA9  # DMA list, 2 transfers and $FF; sent at $86ACA8 in course_5_intro
+86C019 t 86C029 86AC6D  # DMA list, 2 transfers and $FF; sent at $86AC6C in course_5_intro
+86C03B t 86C04B 86AE0E  # DMA list, 2 transfers and $FF; sent at $86AE0D in course_5_intro
+86C04C t 86C05C 86AE1C  # DMA list, 2 transfers and $FF; sent at $86AE1B in course_5_intro
+86C05D t 86C06D 86AF06  # DMA list, 2 transfers and $FF; sent at $86AF05 in course_5_intro
+86C06E t 86C07E 86A6A8  # DMA list, 2 transfers and $FF; sent at $86A6A7 in course_1_intro
+86C07F t 86C08F 86A71A  # DMA list, 2 transfers and $FF; sent at $86A719 in course_1_intro
+86C090 t 86C0A0 86A728  # DMA list, 2 transfers and $FF; sent at $86A727 in course_1_intro
+86C0A1 t 86C0B1 86A736  # DMA list, 2 transfers and $FF; sent at $86A735 in course_1_intro
+86C0B2 t 86C0C2 86A744  # DMA list, 2 transfers and $FF; sent at $86A743 in course_1_intro
+86C0C3 t 86C0D3 86A752  # DMA list, 2 transfers and $FF; sent at $86A751 in course_1_intro
+86C0D4 t 86C0E4 869702  # DMA list, 2 transfers and $FF; sent at $869701 in course_8_intro_2
+86C0E5 t 86C0F5 86BAE6  # DMA list, 2 transfers and $FF; sent at $86BAE5 in course_6_intro
+86C0F6 t 86C106 86BAF4  # DMA list, 2 transfers and $FF; sent at $86BAF3 in course_6_intro
+86C107 t 86C117 86BB0E  # DMA list, 2 transfers and $FF; sent at $86BB0D in course_6_intro
+86C118 t 86C128 86BB1C  # DMA list, 2 transfers and $FF; sent at $86BB1B in course_6_intro
+86C129 t 86C139 86BB2A  # DMA list, 2 transfers and $FF; sent at $86BB29 in course_6_intro
+86C13A t 86C14A 86BB38  # DMA list, 2 transfers and $FF; sent at $86BB37 in course_6_intro
+86C14B t 86C15B 86BB4F  # DMA list, 2 transfers and $FF; sent at $86BB4E in course_6_intro
+86C15C t 86C16C 86A9EC  # DMA list, 2 transfers and $FF; sent at $86A9EB in course_1_intro
+86C16D t 86C17D 86A99E  # DMA list, 2 transfers and $FF; sent at $86A99D in course_1_intro
+86C17E t 86C18E 86A8E2  # DMA list, 2 transfers and $FF; sent at $86A8E1 in course_1_intro
+86C18F t 86C190 86C181  # word the DMA list at $86C17E fills with
+86C191 t 86C1A1 86A995  # DMA list, 2 transfers and $FF; sent at $86A994 in course_1_intro
+86C1A2 t 86C1B2 86A8FF  # DMA list, 2 transfers and $FF; sent at $86A8FE in course_1_intro
+86C208 t 86C210 86AF20  # DMA list, 1 transfer and $FF; sent at $86AF1F in course_5_intro
+86C211 t 86C219 86EC34  # DMA list, 1 transfer and $FF; sent at $86EC33 in course_2p2_intro
+86C21A t 86C222 869636  # DMA list, 1 transfer and $FF; sent at $869635 in course_8_intro_2
+86C223 t 86C22B 869644  # DMA list, 1 transfer and $FF; sent at $869643 in course_8_intro_2
+86C22C t 86C234 869652  # DMA list, 1 transfer and $FF; sent at $869651 in course_8_intro_2
+86C235 t 86C23D 869660  # DMA list, 1 transfer and $FF; sent at $86965F in course_8_intro_2
+86C298 t 86C2B8 86A108  # DMA list, 4 transfers and $FF; sent at $86A107 in course_7_intro
+86C2B9 t 86C2C1 86A0EC  # DMA list, 1 transfer and $FF; sent at $86A0EB in course_7_intro
+86C432 t 86C43A 86BB71  # DMA list, 1 transfer and $FF; sent at $86BB70 in course_6_intro
+86C43B t 86C443 86BB93  # DMA list, 1 transfer and $FF; sent at $86BB92 in course_6_intro
+86DA15 t 86DA20 86D9ED  # 6 words; read at $86D9EC in intro_p2_colours
+86DAA4 t 86DAB4 86C954  # DMA list, 2 transfers and $FF; sent at $86C953 in course_2p3_intro_p2
+86DAB5 t 86DAC5 86C962  # DMA list, 2 transfers and $FF; sent at $86C961 in course_2p3_intro_p2
+86DAF2 t 86DB02 86D99F  # DMA list, 2 transfers and $FF; sent at $86D99E in course_2p1_intro_p2
+86DB03 t 86DB13 86D9AF  # DMA list, 2 transfers and $FF; sent at $86D9AE in course_2p1_intro_p2
+86DB14 t 86DB24 86D9C2  # DMA list, 2 transfers and $FF; sent at $86D9C1 in course_2p1_intro_p2
+86DB47 t 86DB57 86C9C2  # DMA list, 2 transfers and $FF; sent at $86C9C1 in course_2p3_intro_p2
+86DC13 t 86DC23 86CE1F  # DMA list, 2 transfers and $FF; sent at $86CE1E in course_2p4_intro_p2
+86DC24 t 86DC34 86CE2D  # DMA list, 2 transfers and $FF; sent at $86CE2C in course_2p4_intro_p2
+86DC35 t 86DC45 86CE48  # DMA list, 2 transfers and $FF; sent at $86CE47 in course_2p4_intro_p2
+86DC46 t 86DC56 86CD41  # DMA list, 2 transfers and $FF; sent at $86CD40 in course_2p4_intro_p2
+86DC57 t 86DC67 86CD4F  # DMA list, 2 transfers and $FF; sent at $86CD4E in course_2p4_intro_p2
+86DC68 t 86DC78 86CD5D  # DMA list, 2 transfers and $FF; sent at $86CD5C in course_2p4_intro_p2
+86DC79 t 86DC89 86CD70  # DMA list, 2 transfers and $FF; sent at $86CD6F in course_2p4_intro_p2
+86DC93 t 86DC9B 86C9DC  # DMA list, 1 transfer and $FF; sent at $86C9DB in course_2p3_intro_p2
+86DCE4 t 86DCEC 86CD92  # DMA list, 1 transfer and $FF; sent at $86CD91 in course_2p4_intro_p2
+86DCED t 86DCF5 86CDA3  # DMA list, 1 transfer and $FF; sent at $86CDA2 in course_2p4_intro_p2
+86DCF6 t 86DCFE 86CDB1  # DMA list, 1 transfer and $FF; sent at $86CDB0 in course_2p4_intro_p2
+86DCFF t 86DD07 86CDBF  # DMA list, 1 transfer and $FF; sent at $86CDBE in course_2p4_intro_p2
+86DD08 t 86DD10 86CDCD  # DMA list, 1 transfer and $FF; sent at $86CDCC in course_2p4_intro_p2
+86DD11 t 86DD19 86CDDB  # DMA list, 1 transfer and $FF; sent at $86CDDA in course_2p4_intro_p2
+86DDDF t 86DDEF 86D8B0  # DMA list, 2 transfers and $FF; sent at $86D8AF in course_2p1_intro_p2
+86DDF0 t 86DE00 86CC45  # DMA list, 2 transfers and $FF; sent at $86CC44 in course_2p4_intro_p2
+86DE34 t 86DE44 86C7AE  # DMA list, 2 transfers and $FF; sent at $86C7AD in course_2p3_intro_p2
+86DE45 t 86DE55 86C7D8  # DMA list, 2 transfers and $FF; sent at $86C7D7 in course_2p3_intro_p2
+86DE56 t 86DE66 86C7CA  # DMA list, 2 transfers and $FF; sent at $86C7C9 in course_2p3_intro_p2
+86DE67 t 86DE77 86C822  # DMA list, 2 transfers and $FF; sent at $86C821 in course_2p3_intro_p2
+86DE78 t 86DE88 86C84C  # DMA list, 2 transfers and $FF; sent at $86C84B in course_2p3_intro_p2
+86DE89 t 86DE99 86C83E  # DMA list, 2 transfers and $FF; sent at $86C83D in course_2p3_intro_p2
+86DECD t 86DEE5 86D1DD  # DMA list, 3 transfers and $FF; sent at $86D1DC in course_2p2_intro_p2
+86DEE6 t 86DEEE 86D38C  # DMA list, 1 transfer and $FF; sent at $86D38B in obj_intro_kirby_2_leaves
+86DEEF t 86DEF7 86D3B4  # DMA list, 1 transfer and $FF; sent at $86D3B3 in obj_intro_kirby_2_leaves
+86DEF8 t 86DF00 86D3D0  # DMA list, 1 transfer and $FF; sent at $86D3CF in obj_intro_kirby_2_leaves
+86DF01 t 86DF09 86D3F8  # DMA list, 1 transfer and $FF; sent at $86D3F7 in obj_intro_kirby_2_leaves
+86E8B6 t 86E8C1 86E88E  # 6 words; read at $86E88D in intro_p1_colours
+86F8FE t 86F93D 86F19E  # by course (0-31): 32 words; read at $86F19D in obj_intro_shadow
+86FDE7 t 86FDE8 86FDE1  # word a DMA list fills with: its source stands still
+86FDF2 t 86FDFA 86FD53  # DMA list, 1 transfer and $FF; sent at $86FD52 in course_intro_load
+86FE75 t 86FEB4 86FC9F  # enemies of the course intros by course (0-31): 32 words; a list is records of four words (type, x, y, z) up to $FFFF; read at $86FC9E in course_intro_screen
+86FEBF t 86FED0 86FE9B  # entry 19, 27 of $86FE75
+86FED1 t 86FEDA 86FE7D  # entry 4, 12 of $86FE75
+86FEDB t 86FEEC 86FE99  # entry 18, 26 of $86FE75
+86FF0F t 86FF20 86FE79  # entry 2, 10, 23, 31 of $86FE75
+86FF21 t 86FF32 86FE81  # entry 6, 14 of $86FE75
+86FF33 t 86FF54 86FE7B  # entry 3, 11, 20, 28 of $86FE75
+86FF81 t 86FF9A 86FEA1  # entry 22, 30 of $86FE75
+86FF9B t 86FFB4 86FE7F  # entry 5, 13 of $86FE75

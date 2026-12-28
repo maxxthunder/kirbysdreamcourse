@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The ground, the water and the wind · The Dream Course Field Guide</title>
+<meta name="description" content="Every kind of square and what it does to the ball, from sand to warps, with the prototype’s wind and machines.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://maxxthunder.github.io/kirbysdreamcourse/book/03-the-ground.html">
+<meta property="og:title" content="The ground, the water and the wind">
+<meta property="og:description" content="Every kind of square and what it does to the ball, from sand to warps, with the prototype’s wind and machines.">
+<meta property="og:image" content="https://maxxthunder.github.io/kirbysdreamcourse/book/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://maxxthunder.github.io/kirbysdreamcourse/book/03-the-ground.html">
+<meta name="theme-color" content="#17121c">
+<link rel="icon" type="image/png" href="../docs/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+1+Code:wght@600&display=swap">
+<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "IMG" || !/\.gif$/.test(i.src) || !matchMedia("(prefers-reduced-motion: reduce)").matches) return; const c = document.createElement("canvas"); c.width = i.naturalWidth; c.height = i.naturalHeight; c.getContext("2d").drawImage(i, 0, 0); try { i.src = c.toDataURL(); } catch (x) {} }, true);</script>
+<link rel="stylesheet" href="../stories/story.css">
+<link rel="stylesheet" href="book.css">
+<style>
+/* the site's menu, the same on every page (tools/menu.py) */
+#site { display: flex; gap: 8px; }
+#site a { flex: 1; text-align: center; padding: 9px 4px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  font: 800 16px/1.4 var(--body); text-decoration: none; white-space: nowrap; }
+#site a:hover { border-color: var(--pink); }
+#site a[aria-current] { border-color: var(--pink); background: var(--pink-soft); }
+@media (max-width: 600px) { #site { gap: 5px; } #site a { font-size: 14px; padding: 12px 2px; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">To the text</a>
+<nav id="site" aria-label="Site"><a href="../">Codes</a><a href="../holes.html">Play</a><a href="../make.html">Make</a><a href="../print.html">3D print</a><a href="../stories/">Stories</a><a href="../#tools">Tools</a></nav>
+<nav aria-label="Book"><a href="./">← The Dream Course Field Guide</a></nav>
+<main id="main">
+<p class="kicker">Chapter 3</p>
+<h1>The ground, the water and the wind</h1>
+<p class="lede">Every kind of square and what it does to the ball, from sand to warps, with the prototype’s wind and machines.</p>
+<nav class="toc" aria-label="On this page"><ul><li><a href=#ch-03-everything-you-can-roll-over>Everything you can roll over</a></li><li><a href=#ch-03-water>Water</a></li><li><a href=#ch-03-warps>Warps</a></li><li><a href=#ch-03-gordos-and-the-cloud-with-the-lightning>Gordos, and the cloud with the lightning</a></li><li><a href=#ch-03-the-cup-that-is-not-there>The cup that is not there</a></li><li><a href=#ch-03-off-the-edge>Off the edge</a></li><li><a href=#ch-03-day-and-night>Day and night</a></li><li><a href=#ch-03-wind>Wind</a></li><li><a href=#ch-03-ground-that-moves>Ground that moves</a></li></ul></nav>
+<p>A Gordo on rails does not care whether you are ready. It was going round before you started to aim, it goes round while you turn the shot one degree left and one degree back, and it will be somewhere else by the time you let go. The ground works the other way. It waits, and it does the same thing every single time.</p>
+
+<p>Every hole is a sheet of squares, and each square holds a height, a shape, perhaps a rail along its edges, and one number that says what it is: sand, water, an arrow, a trampoline. When the ball lands on a square or rolls over it, the game looks up that number in one of two long lists, one for landing and one for rolling. That is all there is to it. This chapter walks through the list.</p>
+
+<figure><img src="../docs/img/holes/course_3.webp" width="1200" height="440" alt="The eight holes of course 3 in small pictures on a dark ground: purple and white checks with sand, water, belts and warps" loading=lazy><figcaption>The eight holes of course 3, drawn from their data. Sand, water, spikes, arrows, warps, belts and trampolines: nearly everything in this chapter is on one of them.</figcaption></figure>
+
+  <div class="facts">
+    <div class="fact"><b>27</b><small>shapes of ground, flat ones and slopes</small></div>
+    <div class="fact"><b>256</b><small>places in each of the two lists</small></div>
+    <div class="fact"><b>36</b><small>of the 128 one-player holes have a warp</small></div>
+    <div class="fact"><b>34</b><small>of the 128 have water</small></div>
+  </div>
+
+<h2 id="ch-03-everything-you-can-roll-over">Everything you can roll over</h2>
+<p>Most kinds were put under the ball and shot over on the real game, one after the other. The last column is a good place to meet it.</p>
+
+<table>
+<thead><tr><th>Square</th><th>What it does</th><th>See it on</th></tr></thead>
+<tbody>
+<tr><td>Sand</td><td>The ball stops dead. Wheel, Fireball and UFO do not notice it, and Stone does not when it lands.</td><td><a href="05a-courses.html#h-2-1">Course 2, hole 1</a></td></tr>
+<tr><td>Bumper post</td><td>Throws the ball back. It looks like a tree with a face. Spark clears it away.</td><td><a href="05a-courses.html#h-1-1">Course 1, hole 1</a></td></tr>
+<tr><td>Spikes</td><td>Kirby is thrown up and on, the way he was going, and loses tomatoes.</td><td><a href="05a-courses.html#h-1-4">Course 1, hole 4</a></td></tr>
+<tr><td>Gentle push</td><td>Leans on the ball in one direction. Easy to miss, and it adds up.</td><td><a href="05a-courses.html#h-2-7">Course 2, hole 7</a></td></tr>
+<tr><td>Arrow</td><td>In the middle of the square the ball is turned the way the arrow points; it keeps its speed and loses its spin. Not for Stone, Fireball, Needle, Wheel or UFO.</td><td><a href="05a-courses.html#h-1-2">Course 1, hole 2</a></td></tr>
+<tr><td>Dash tile</td><td>A burst of speed. Not for Stone, Needle or UFO.</td><td><a href="05a-courses.html#h-4-6">Course 4, hole 6</a></td></tr>
+<tr><td>Jump strip</td><td>A line down the middle that throws the ball up. Not for Stone, Fireball or UFO.</td><td><a href="05a-courses.html#h-2-8">Course 2, hole 8</a></td></tr>
+<tr><td>Trampoline</td><td>Whatever lands on it bounces.</td><td><a href="05a-courses.html#h-3-1">Course 3, hole 1</a></td></tr>
+<tr><td>Conveyor</td><td>Adds a little speed every frame, or carries a ball that is nearly still.</td><td><a href="05a-courses.html#h-3-4">Course 3, hole 4</a></td></tr>
+<tr><td>Rotating tile</td><td>Turns the ball’s direction while it is on it.</td><td><a href="05a-courses.html#h-2-3">Course 2, hole 3</a></td></tr>
+<tr><td>Its switch</td><td>Stops the rotating tiles, or sets them going again. Rolling over its middle is enough; once a visit.</td><td><a href="05a-courses.html#h-3-4">Course 3, hole 4</a></td></tr>
+<tr><td>Guard rail</td><td>A wall you can see through. No ball was ever found to roll through a straight one.</td><td><a href="05a-courses.html#h-1-1">Course 1, hole 1</a></td></tr>
+<tr><td>Warp</td><td>In at one end, out at the other.</td><td><a href="05a-courses.html#h-1-4">Course 1, hole 4</a></td></tr>
+<tr><td>Water</td><td>Kirby sinks and loses a tomato.</td><td><a href="05a-courses.html#h-1-7">Course 1, hole 7</a></td></tr>
+<tr><td>Water switch</td><td>Drains the water, or lets it back in.</td><td><a href="05a-courses.html#h-1-8">Course 1, hole 8</a></td></tr>
+<tr><td>Day and night switch</td><td>Only in two-player holes. See below.</td><td><a href="05c-two-players.html#h-2p2-1">2P course 2, hole 1</a></td></tr>
+</tbody>
+</table>
+
+<aside class="box"><h3>The square that never lets go</h3><p>The shapes include a dimple, a dip in the middle of one square. No hole of the finished games uses it, and it is easy to see why: the ball rocks to and fro in it and never comes to rest.</p></aside>
+
+<p class="curious"><b>For the curious:</b> The codes run from <code>04</code> for sand and <code>05</code> for spikes to <code>B0</code>–<code>B9</code> for warps. The two lists are at <code>$818136</code> (landing) and <code>$818451</code> (rolling).</p>
+
+<h2 id="ch-03-water">Water</h2>
+<p>How big the splash is depends on how hard you fall in; there are three sizes. The tomato is the same.</p>
+<p>There are four ways across. The first costs nothing: a fly shot with strong top spin skips like a flat stone. Four or five steps of top spin give one skip, all six give two, and anything less gives a splash. The other three are abilities. Freeze turns the water it touches to ice and slides over it. Wheel drives on the surface. The UFO flies over it until its fuel is gone.</p>
+
+<div class="holes one"><article class="hole"><h3><a href="05e-demo-play.html#h-demo-7">Demo 7: Shot on the Water</a></h3><img src="../book/img/holes/demo-7.webp" width="560" height="380" alt="Demo 7: Shot on the Water, drawn in 3D" loading=lazy><dl><div><dt>Size</dt><dd>17 × 3 squares</dd></div><div><dt>Enemies</dt><dd>2 without an ability</dd></div><div><dt>On it</dt><dd>water</dd></div></dl><p class=line>Two ponds one after the other, with an enemy on the land behind each.</p><p class=play><a href="../holes.html#hole=176" aria-label="Play Demo 7: Shot on the Water">Play it</a></p></article></div>
+
+<p>The fifth way is to get rid of the water. <a href="05a-courses.html#h-1-8">Course 1, hole 8</a> and <a href="05a-courses.html#h-3-8">Course 3, hole 8</a>, and the same two holes of the extra game, have a switch that drains it. The ball has to cross the middle of the square, and while the water goes the whole game stands still for 65 frames, a little over a second. Cross it again and the water comes back. It flips once a visit, so a ball that lingers does not flip it twice.</p>
+
+<p>The switch is older than Kirby. The prototype’s <a href="05g-special-tee-shot.html#h-tee-amateur-1">BLUE LAKE</a> has one at the end of a pier.</p>
+
+<aside class="box"><h3>Water that freezes the game</h3><p>The list has places for a few kinds of water that no hole uses. Three of them end in an instruction that jumps to itself. One was put on a course to see, and the moment the ball touched it everything stopped for good. The picture is in <a href="10-lost-holes.html">chapter 10</a>.</p></aside>
+
+<h2 id="ch-03-warps">Warps</h2>
+<p>A warp has two ends, and it does not care which one you use. You come out in the middle of the other plate, and your direction is turned to fit the way that plate points. Side spin is turned along with you, so a curve goes on curving on the far side.</p>
+<p>The game has four groups of warps, so a hole could hold four pairs. The code goes further than the holes ever did. It can deal with three or four plates in one group, and then draws the exit at random. No hole has that. A few were built by hand to try it, and three and four plates worked: the exit was random, and always a real one.</p>
+<p>A single plate on its own is another matter. The game draws random numbers for an exit that does not exist and never stops: 120,000 draws in half a minute, and a frozen screen. Five plates would be one too many for the game as well (from the code).</p>
+
+<div class="holes one"><article class="hole"><h3><a href="05a-courses.html#h-3-2">Course 3, hole 2</a></h3><img src="../book/img/holes/3-2.webp" width="560" height="380" alt="Course 3, hole 2, drawn in 3D" loading=lazy><dl><div><dt>Size</dt><dd>9 × 21 squares</dd></div><div><dt>Enemies</dt><dd>Parasol, Spark, Hi-Jump</dd></div><div><dt>On it</dt><dd>1 Gordo, 4 warps, 6 bumper posts, sand, spikes, gentle pushes, arrows, jump strips, conveyors</dd></div><div><dt>Fewest shots</dt><dd>2</dd></div><div><dt>Best round</dt><dd>2</dd></div></dl><p class=line>The three enemies stand side by side at the far end, between two arrows that point at them.</p><p class=play><a href="../holes.html#hole=17" aria-label="Play Course 3, hole 2">Play it</a></p></article></div>
+
+<p>A warp also plays the villain in two of the game’s bugs and in one endless ride. They are in <a href="09-bugs.html">the chapter on bugs</a>.</p>
+
+<h2 id="ch-03-gordos-and-the-cloud-with-the-lightning">Gordos, and the cloud with the lightning</h2>
+<p>A Gordo bounces Kirby off and costs a tomato. Some stand, some run on rails, and some bob up and down on the spot. The bobbing ones climb through 12 heights and back down, nine frames at each stop. The round takes 198 frames, 3.3 seconds. That clock was running before you took your shot, so count, and then shoot.</p>
+
+<div class="holes one"><article class="hole"><h3><a href="05a-courses.html#h-4-4">Course 4, hole 4</a></h3><img src="../book/img/holes/4-4.webp" width="560" height="380" alt="Course 4, hole 4, drawn in 3D" loading=lazy><dl><div><dt>Size</dt><dd>10 × 15 squares</dd></div><div><dt>Enemies</dt><dd>7 without an ability</dd></div><div><dt>On it</dt><dd>2 Gordos, 2 warps, water</dd></div><div><dt>Fewest shots</dt><dd>1</dd></div><div><dt>Best round</dt><dd>1</dd></div></dl><p class=line>Home of the shot that never ends: at aim 79 and power 59 Kirby bounced off one Gordo for over eight minutes of play.</p><p class=play><a href="../holes.html#hole=27" aria-label="Play Course 4, hole 4">Play it</a></p></article></div>
+
+<p>Kracko, the thundercloud, keeps his own time too. His lightning does nothing to Stone, Spark or the UFO, and Spark can knock him out of the sky.</p>
+<p>What does the hurting is a small note the game leaves itself during the frame, and it acts on the note at the end. For spikes it reads: throw him on, up, until his next landing. For a Gordo: bounce him off, and forget it by the next frame. Hold that thought. On rails the forgetting can go wrong, and that is the first bug of <a href="09-bugs.html">chapter 9</a>.</p>
+
+<h2 id="ch-03-the-cup-that-is-not-there">The cup that is not there</h2>
+<p>Look through the data of all the holes in the finished games and you will not find a cup. The last enemy left standing turns into it, at the very moment the one before it is hit. That is why every hole needs two enemies at least. With a single one there would never be a cup.</p>
+<p>The game stops for about 150 frames to show it to you. Then the ball rolls on, <em>the same shot</em>. So a hole in one means this: hit every enemy but one, and run on into the place where the last one stood. The search for this book found 27 one-player holes where that can be done without any ability. On the other 101 it found none in three searches of 60,000 shots each, which is not proof.</p>
+
+<figure><img src="../docs/img/hole_in_one.webp" width="776" height="224" alt="Three moments on course 1: HOLE IN ONE in coloured letters, then 1up over the cup, then the same cup after an ordinary finish" loading=lazy><figcaption>HOLE IN ONE, and the life it gives. It is the only way in the game to win one. On the right an ordinary finish.</figcaption></figure>
+
+<p>A slow ball drops into the cup, a fast one rolls straight over it.</p>
+
+<h2 id="ch-03-off-the-edge">Off the edge</h2>
+<p>Out of bounds costs the stroke, and alone it costs a life as well. The ball goes back to where it lay. The enemies stay hit. So there is a way to use it: on <a href="05a-courses.html#h-2-1">Course 2, hole 1</a> one stroke opened the cup and then flew off the course, and the next went straight into that cup. It was played like that on the real game.</p>
+
+<h2 id="ch-03-day-and-night">Day and night</h2>
+<p>Twenty of the two-player holes in the atlas hold a small sun-and-moon switch. According to the code a touch flips the course to darker colours, a sun or a moon comes by, and every star that is already won goes over to the other player, the one over the cup too. This was read from the program and not played for this book.</p>
+<p>Here too the prototype was first, and there it was seen. <a href="05g-special-tee-shot.html#h-tee-beginner-4">Beginner hole 4</a> has two cups. One is real, drawn at random. The other has a blue middle: roll across it and night falls, roll back and it is day again.</p>
+
+<div class="holes one"><article class="hole"><h3><a href="05g-special-tee-shot.html#h-tee-beginner-4">Beginner, hole 4: GAP</a></h3><img src="../book/img/holes/tee-beginner-4.webp" width="560" height="380" alt="Beginner, hole 4: GAP, drawn in 3D" loading=lazy><dl><div><dt>Size</dt><dd>12 × 6 squares, 47 of them ground</dd></div><div><dt>Par</dt><dd>4</dd></div><div><dt>Figures</dt><dd>2 golden, two cups</dd></div><div><dt>On it</dt><dd>3 bumpers and posts, sand, turning tiles, bouncy floor (?), guard rails</dd></div></dl><p class=line>The spare cup is a switch: a putt across it turned day into night, and a putt back brought the day again.</p></article></div>
+
+<figure><img src="../docs/img/show_wind_day_night.webp" width="516" height="224" alt="The hole GAP twice: by day with a blue sky, the spare cup with a blue middle, and at night, with the red ball on the spare cup, whose middle is yellow now" loading=lazy><figcaption>GAP by day and by night. The hole was reached with a hidden hole select; the putts were ordinary ones. A film of it is in <a href="06-secrets.html">chapter 6</a>.</figcaption></figure>
+
+<p>The ball has to roll. One that bounced through the cup changed nothing. Fifteen of the prototype’s holes have such a pair, but on two of them, both eighth holes, the switch is dead: hole 8 is always played at night, and holes 6 and 7 at sunset.</p>
+
+<h2 id="ch-03-wind">Wind</h2>
+<p>The finished games have none. The prototype asks you for it, right after the class.</p>
+
+<table>
+<thead><tr><th>Choice</th><th>Strength</th><th></th></tr></thead>
+<tbody>
+<tr><td>NO WIND</td><td>0</td><td></td></tr>
+<tr><td>I</td><td>1 to 3</td><td rowspan="3">Strength and one of four directions are drawn anew for each hole, and an arrow on the panel shows them.</td></tr>
+<tr><td>II</td><td>4 to 6</td></tr>
+<tr><td>III</td><td>7 to 9</td></tr>
+<tr><td>?</td><td>0 to 9</td><td>Two players only. Changes before every stroke of player 1.</td></tr>
+</tbody>
+</table>
+<p>III was seen to give 8, the rest of the table is from the code. So is the rule that wind only pushes a ball in the air. Keep it on the ground and there is no weather.</p>
+<p>How much is a 9? On the first hole, WELCOME, the same shot straight up was tried in all four directions with the wind forced to 9. Two directions carried the ball 1.6 squares away, one 0.8, and the last blew it off the course.</p>
+
+<p class="curious"><b>For the curious:</b> The day and night squares are <code>58</code> and <code>59</code>, the water switch <code>5C</code> and <code>5D</code>, the kinds of water that freeze the game <code>60</code>, <code>62</code> and <code>63</code>. The cup is <code>08</code>, written at <code>$828BC0</code>. The wind’s number is <code>$80DD0B</code> on the US cart; in the prototype it is at <code>$828642</code>, and the push at <code>$80E7A0</code>.</p>
+
+<figure><img src="../docs/img/show_wind_rest.webp" width="516" height="224" alt="The first hole of the prototype twice: the red ball at rest beside the tee, and at rest further away with a 9 in the wind field of the panel" loading=lazy><figcaption>Where the shot comes to rest: left without wind, right with wind 9 in one of the kinder directions.</figcaption></figure>
+
+<p>Alone, you only meet the menu in classes you have already left behind, or once all of them are done. And since the extra classes never open in the prototype as it is, a single player can never have wind in Master. A code brings the menu up everywhere: <code>6D87-3D27</code>.</p>
+
+<h2 id="ch-03-ground-that-moves">Ground that moves</h2>
+<p>The prototype’s floor is livelier than Dream Course’s ever is. Its belts give the ball their own speed, however fast it came. On BIG WAVE a ridge travels through the floor itself. Others throw the ball over the sea or let a bridge appear. Chapters <a href="01-three-games.html">1</a> and <a href="08-from-cart-to-cart.html">8</a> follow what became of them all, and <a href="07-what-was-cut.html">chapter 7</a> has the ones that never reached a hole.</p>
+
+<figure id="film-show-gadget-wave"><a class=film href="../docs/img/gif/show_gadget_wave.gif"><img src="../book/img/stills/show_gadget_wave-14.webp" class="x2" width="256" height="224" alt="A ridge of raised tiles with a black gap at its end runs through the floor toward the red ball" loading=lazy><span>Play the film</span></a><figcaption><a href="05g-special-tee-shot.html#h-tee-beginner-5">BIG WAVE</a>. The ridge catches the ball at the far side and carries it back faster than it came. No code.</figcaption></figure>
+<nav class="turn" aria-label="Chapters"><a rel="prev" href="02-the-ball.html"><small>Before</small>2 The ball</a><a rel="next" href="04-abilities.html"><small>Next</small>4 Ten abilities, two players, one king</a></nav>
+</main>
+<script>
+for (const a of document.querySelectorAll("a.film")) {   // a film plays, and stops, in its place; without this script the link opens it
+  const im = a.querySelector("img"), say = a.querySelector("span"), still = im.src; a.setAttribute("role", "button"); a.setAttribute("aria-pressed", "false");
+  a.onclick = ev => { ev.preventDefault(); const on = im.src === still; im.src = on ? a.href : still; say.textContent = on ? "Stop the film" : "Play the film"; a.setAttribute("aria-pressed", on); };
+  a.onkeydown = ev => { if (ev.key === " ") { ev.preventDefault(); a.click(); } };
+}
+</script>
+</body>
+</html>

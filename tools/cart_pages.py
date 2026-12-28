@@ -1,7 +1,7 @@
 """Link previews: a page of its own for each cart, g/<cart>/index.html, so a shared link shows that cart (chat apps
 read the page's og: tags and never see the #cart part of the main page's address); it sends the reader straight on to
 the cart on the main page. Preview pictures (1200x630): docs/og/site.jpg for the main page, docs/og/<cart>.jpg for
-each cart. Also writes sitemap.xml (the main page, the cart pages and the stories) and robots.txt.
+each cart. Also writes sitemap.xml (the main pages, the stories and the book) and robots.txt.
 
     python tools/cart_pages.py   (reads the carts from tools/page_template.html, the card counts from docs/kdc_codes.json)
 """
@@ -111,10 +111,13 @@ def main():
             "Shoot, play a round, watch the best shots")
     picture(pics / "print.jpg", ["kdc"], "prints/bowl.png", "3D print the holes", "Any hole or whole course of Kirby's Dream Course, in one colour or many",
             "Large prints clip together")
+    picture(pics / "make.jpg", ["kdc"], "make.webp", "Make your own hole", "Draw it, play it in 3D with the game's own physics, share it as a link",
+            "Or play 64 new holes, or shuffle the whole game")
     stories = ROOT / "stories/stories.json"
-    urls = [SITE, SITE + "holes.html", SITE + "print.html"]   # the cart pages only redirect (they exist for link previews), so they are not listed
+    urls = [SITE, SITE + "holes.html", SITE + "print.html", SITE + "make.html"]   # the cart pages only redirect (they exist for link previews), so they are not listed
     if stories.exists():
         urls += [SITE + "stories/"] + [SITE + "stories/" + s["file"] for s in json.loads(stories.read_text(encoding="utf-8"))]
+    urls += [SITE + "book/"] + [SITE + "book/" + p.name for p in sorted((ROOT / "book").glob("[0-9]*.html"))]
     (ROOT / "sitemap.xml").write_bytes(('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join("  <url><loc>%s</loc></url>\n" % u for u in urls) + "</urlset>\n").encode("utf-8"))
     (ROOT / "robots.txt").write_bytes(("User-agent: *\nAllow: /\nSitemap: %ssitemap.xml\n" % SITE).encode("utf-8"))

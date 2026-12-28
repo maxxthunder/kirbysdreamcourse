@@ -1,7 +1,7 @@
 // Abilities for docs/js/ballsim.js, by running the cart's own code on the simulator's memory (tools/cpu65816.mjs): $82CDBB each
 // frame and $82C875 on the frame B is pressed. withAbilities(sim, rom) returns { press, used }: set press to the pass B goes down in (0 = never)
 // before each launch(); used turns true when that B did something. Enemies hit then give their ability ($82B6EB), and B uses it once a stroke or pickup.
-// Not covered: UFO and Tornado's steering, what the ability's own objects do (freezing, the spark field) and terrain the port refuses.
+// Not covered: UFO and Tornado's steering, what the ability's own objects do (freezing, bolts) and terrain the port refuses.
 import { cpu } from "./cpu65816.mjs";
 export function withAbilities(sim, rom) {
   const m = sim.ram, c = cpu(rom, m), w = a => m[a] | m[a + 1] << 8, h = { press: 0, used: false };

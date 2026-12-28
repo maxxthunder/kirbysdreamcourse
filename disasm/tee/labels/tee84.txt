@@ -1,0 +1,541 @@
+# Special Tee Shot, bank $84: loading, hole objects of the later kind, the ball behind walls, score card, class select, result screens
+# sound
+848000 sound_upload  # IPL protocol: blocks from [$C5] to $2140-$2143, BBAA then CC
+8480B4 song_block_request  # A 0-14, nothing if it is the one in song_block_now
+8480C9-8480E6 song_block_handlers  # jump table of song_block_request
+8480E7 song_block_0  # the driver ($9A:8000), then on into song_block_1
+8480FC song_block_1  # the title
+848104 song_block_2  # sign-in and class select
+84810C song_block_3  # results
+848114 song_block_4  # block 4 of $8480C9
+84811C song_block_5  # block 5
+848124 song_block_6  # block 6
+84812C song_block_7  # block 7
+848134 song_block_8  # block 8
+84813C song_block_9  # block 9
+848144 song_block_10  # block 10
+84814C song_block_11  # block 11
+848154 song_block_12  # block 12
+84815C song_block_13  # block 13
+848164 song_block_14  # block 14
+848172 song_block_send  # $FF to port 0, a frame, then sound_upload from X:A
+84818D song_command_aim  # ? $0100, or $0102 with night_on set, except on the last hole
+84819E song_command_ball  # ? $0101 or $0103, the same choice
+8481AF-848268 sound_effect_times_priorities  # pairs (frames, priority) by sound number, read at $8085B5
+# graphics sets
+8482D9 load_graphics_set  # JSL entry
+8482DD load_graphics_set_near  # A 0-12
+8482E9-848302 graphics_set_handlers  # jump table
+848303 load_low_post_tiles  # set 10: one of two lists by hazard_touched, which a cell of code $06 sets
+848313-84831B low_post_tiles_dma_1  # ? read by load_low_post_tiles when hazard_touched is set
+84831C-848324 low_post_tiles_dma_0  # ? the same, hazard_touched clear
+848325 load_water_tiles  # ? set 7: by $9D65, which a switch flips
+848332 load_floor_tiles  # ? set 5: by $9D61, which a switch flips
+84833F load_unpacked_tiles_2000  # set 9: $7E411D to VRAM $2000
+848344 load_unpacked_tiles_32e0  # set 6: $7E411D to VRAM $32E0
+84834C-848354 switched_tiles_dma_1  # load_floor_tiles, load_water_tiles and hole_tiles_send
+848355-84835D switched_tiles_dma_0  # the same three, switch the other way
+84835E-848366 unpacked_tiles_dma_32e0  # read by load_unpacked_tiles_32e0
+848367-84836F unpacked_tiles_dma_2000  # read by load_unpacked_tiles_2000
+848370 load_hole_graphics  # set 0: hole_tiles_send, then the backdrop tiles
+848374 load_hole_objects_tiles  # set 8: a list by $C9DD, another while night_on is set
+848389-848390 hole_tiles_by_cup  # list by $C9DB, last list of hole_tiles_send
+848391-848398 hole_objects_tiles_night  # list by $C9DD while night_on is set, read by load_hole_objects_tiles
+848399-8483A0 hole_objects_tiles_day  # list by $C9DD otherwise
+8483A1-84840C hole_objects_tiles_dma  # the lists the three pointer tables above name
+84840D load_overview_graphics  # ? set 1: $92:CF5D, $808DC3
+848422-84842A overview_graphics_dma  # read there
+84842B load_class_menu_graphics  # set 2: $92:ADD3
+848440-848448 class_menu_graphics_dma  # read there
+848449 load_title_graphics  # set 3: $92:8000, title and logo
+84845E-848466 title_graphics_dma  # read there
+848467 load_finished_graphics  # set 11: the picture of the class-finished scene
+848489-848491 finished_graphics_dma  # read by load_finished_graphics and load_winner_graphics
+848492 load_winner_graphics  # set 12: the two-player result
+8484B4-8484BC winner_graphics_dma_unused  # a copy of the list at $848489 that nothing reads
+8484BD load_overview_tiles  # set 4: the overview's tiles by class
+8484CB-8484DA overview_tiles_by_class  # Extra.3 has the wrong one of the two
+8484DB-8484E3 overview_tiles_dma_0  # classes 0, 1, 4, 5
+8484E4-8484EC overview_tiles_dma_1  # classes 2, 3, 6, 7
+8484ED hole_tiles_send  # tiles of a hole by $9E23 and the two switches
+84854C-848554 hole_tiles_dma  # hole_tiles_send, always
+848555-84855D hole_tiles_dma_plain  # hole_tiles_send unless $9E23 is 1
+84855E-848566 hole_tiles_dma_water  # ? $9E23 is 1, $9D65 clear
+848567-84856F hole_tiles_dma_switched  # ? $9D61 set
+848570 name_picture_send  # the drawn name at $FB10 as 2-plane tiles, then list A
+84859F-8485A7 name_picture_dma_one  # list for name_picture_send, one piece
+8485A8-8485B8 name_picture_dma_two  # list in two pieces
+# the launcher that runs on rails (codes $F0-$FB)
+8485B9 launcher_patrol_frame  # actor $8A, every frame: one of up to four launchers in turn
+8485F0-8485F7 launcher_patrol_ways  # jump table by launcher_way
+8485F8 launcher_patrol_ym  # way 0: along y
+848609 launcher_patrol_yp  # way 2: along y, the ends the other way round
+84861D launcher_patrol_xm  # way 1: along x
+84862E launcher_patrol_xp  # way 3: along x, the ends the other way round
+8486D3-8486D8 launcher_frame_times  # by step of launcher_animation
+8486D9-8486E4 launcher_frames  # frames by the same step
+8486E5 launcher_lane_end_y  # to $00-$02
+8486F3 launcher_lane_start_y  # to $00-$02
+848701 launcher_lane_end_x  # to $00-$02
+848710 launcher_lane_start_x  # to $00-$02
+84871F launcher_move_y  # adds the speed, turns at the end
+84877B launcher_turn_round  # speed times -1
+848786 launcher_move_x  # the same along x
+# the travelling wave (codes $D0-$D4, $D8-$DC, $E0-$E4, $E8-$EC)
+8487E4 wave_frame  # actor $16, every frame: the shown wave one step on
+84880C wave_step_ahead  # one step for the ball that runs ahead of the picture, from ball_update
+84882F wave_place_step  # next entry of a place script, $FF starts again
+848857 wave_up_place_ahead  # ways $D0 and $E8, for the ball
+848897 wave_down_place_ahead_far  # JSL entry of the next
+84889B wave_down_place_ahead  # ways $D8 and $E0, for the ball
+8488DB wave_up_place_shown  # the same for the picture
+84891B wave_down_place_shown  # the same for the picture
+84895B wave_height_step  # next entry of a height script
+84898D wave_up_height_ahead  # height at the ball's place
+8489BD wave_down_height_ahead_far  # JSL entry of the next
+8489C1 wave_down_height_ahead  # height at the ball's place
+8489F1 wave_up_height_shown  # for the crest drawn
+848A21 wave_down_height_shown  # for the crest drawn
+848A54 wave_draw_xp  # actor $14, codes $D0-$D4
+848AB0 wave_draw_ym  # actor $12, codes $E8-$EC
+848B0D wave_draw_xm  # actor $15, codes $D8-$DC
+848B6C wave_draw_yp  # actor $13, codes $E0-$E4
+848CF8 wave_tiles_send  # $3A0 bytes of bank $93 to VRAM $7010 or $7210
+848D40-848D73 wave_tiles_offsets  # word by wave frame, read by wave_tiles_send
+# the SPECIAL that hops from place to place
+848BC9 special_item_setup  # actor $3A at the first place in special_item_places
+848CA7 cell_to_screen_far  # JSL entry of the next
+848CAB cell_to_screen  # A cell x and y as bytes, X and Y the parts in the cell; the ground there on the screen
+# dash tiles, codes $10-$13
+848D74 dash_tile_send  # tiles of the step in dash_tile_step
+848DC9-848DF0 dash_tile_offsets  # two words a step, read by dash_tile_send
+848DF1 dash_tile_frame  # actors $20 and $21: next step
+# pickups, the figures of the BONUS row, object code $BB
+848E09 pickup_setup  # actor $52: takes the bonus hole's code $BA beside it off the map and keeps its place
+848F07 bonus_hole_open  # actor $52 after the fourth item: code $BA back on the map, actor $55
+848F3E pickup_face_ball  # every 8 frames: the frame that looks at the ball
+848F86 pickup_extra_ball  # taken: one more ball (not in the bonus game), actor $53
+848FCD objects_palette_pulse  # ? actor $54: every 4 frames the next of four colour sets ($839B4A)
+# lifts, codes $70-$79 (in none of the 80 hole slots)
+848FFE lift_step_ahead  # for the ball, from ball_update, when lifts_moving
+849038 lift_next  # X on by one, 0 after the $FF
+849045 lift_step_shown  # actors $30-$33: the same for the picture
+# flaps, codes $14-$1F: a ball caught by one comes out of the other flap with its code
+84907A flap_pass_step  # by ball_caught_stage, while a flap holds the ball
+849089-849090 flap_pass_steps  # jump table
+849091 flap_pass_catch  # stage 0: keeps the ground height, 20 updates to wait
+8490D3 flap_pass_wait_in  # stage 1, then flap_pass_to_partner
+849109 flap_pass_wait_out  # stage 2: 20 more updates at the other flap
+849130 flap_pass_leave  # stage 3: once the plate is level, out with a fixed speed
+8491F3 flap_pass_way  # ? Z: which of a pair of ways out
+8491FF-849206 flap_pass_speeds_x  # by flap_way, codes $14-$17
+849207-84920E flap_pass_speeds_y  # the same for y
+84920F-84921E flap_pass_speeds_x_4  # by flap_way, codes $18-$1F
+84921F-84922E flap_pass_speeds_y_4  # the same for y
+84922F flap_pass_to_partner  # the other object with the same code; ball and camera goal there
+8492B4-8492BF flap_pass_place_x  # part of the cell where the ball comes out
+8492C0-8492CB flap_pass_place_y  # the same for y
+8492CC-8492D7 flap_pass_screen_x_add  # added to flap_exit_screen_x
+8492D8-8492E3 flap_pass_screen_y_add  # added to flap_exit_screen_y
+8492E4 flap_pass_camera  # glides to the other flap, everything else held
+84932B ball_to_ground_height  # ball height = height under it
+# lifts against the ball
+84935B lift_ball_side  # which side of a one-cell lift (codes $70, $75) the ball is on, rolling ($80B0FF) and landing ($80B176)
+8493D4 lift_part_at  # part of the cell under the ball, table $85C583
+8493F9 lift_ball_side_big  # the same for the four-cell lifts (codes $71-$74, $76-$79), rolling ($80B24D) and landing ($80B2A9)
+849523 lift_part_for_code_far  # JSL entry of the next
+849527 lift_part_for_code  # part by feature code
+84955C speed_at_least  # doubles x and y speed until one is $A0 or more
+# frames that look at the ball
+849595 face_ball_frame_far  # JSL entry of the next
+849599 face_ball_frame  # A = place block; the frame by the direction to the ball, 14 a row, row by height
+8495CE-849609 face_ball_directions  # pairs (direction below, frame)
+84960A face_ball_frame_12_far  # JSL entry of the next, for the cup at $83AC20
+84960E face_ball_frame_12  # the same with 12 frames a row
+849643-849672 face_ball_directions_12  # pairs as above
+849673 ball_place_to_face  # the ball's own place, or the one shown while it runs
+8496BE direction_to_ball  # distance on both axes, then the angle ($808912)
+84970E face_ball_row  # row times the frames a row
+849718 face_ball_height_row  # row 0-2 by distance and height
+849759 wall_is_wave_edge  # ? a wave code ($D0 up) and heights within $1000: no bounce
+84977E side_of_line  # A 0-5, place in the cell in $08 and $0C: which side of that line, 0 or 1
+84978E-849799 side_of_line_handlers  # jump table
+84979A side_of_line_half_x  # line 0
+8497A2 side_of_line_half_y  # line 1
+8497AA side_of_line_anti  # line 2: x + y
+8497B6 side_of_line_diagonal  # line 3
+8497CC side_of_line_anti_high  # line 4
+8497E2 side_of_line_diagonal_low  # line 5
+849800 bonus_game_setup  # tees, cups and the bonus hole's code become 7, then a tee and a cup from $85C843-$85C933
+8498AC jump_strip_kick  # from jump_strip_x and jump_strip_y: speed_z up by the height left under level 3
+849997 wall_spark  # ball_run's event bit $20: actor $0C at the wall and its sound
+849A07-849A0E wall_spark_x  # by side
+849A0F-849A16 wall_spark_y  # by side
+849A17-849A1E wall_spark_sound_words  # by side: $031A, $0351, $0352, $0353
+849A1F-849A28 wind_directions  # 0, $0300, 0, -$0300, 0: x by wind direction, y one word further on; read at $80E7A5 and $80E7C5
+849A29-849A68 wall_edge_kinds  # ? shape x 4 + side, read by wall_on_side
+849A69 cup_marker_make  # ? actor $08 at the cup
+849A90 cup_marker_remove  # ? the actor in $C953
+849AA0 wrong_cup_enter  # over a cup of the class's pair ($4C and $4D, extra classes $4E and $4F) that is not the one in use: event $80 once, which swaps day and night
+849AEA load_backdrop_map  # by class and hole, another map from hole 5 on; the bonus game has its own
+849B31-849B39 backdrop_map_dma  # to VRAM $4400
+849B3A-849B4A backdrop_map_dma_bonus  # the bonus game
+849B4B-849B6A backdrop_maps  # by class and half, packed in bank $99
+# the ball and its shadow behind walls: pieces drawn over them
+849BDB ball_cover  # each frame while the ball runs, X = slot shown
+849C5D cover_ball  # pieces over the ball
+849D24 cover_shadow  # pieces over the shadow
+849D48-849D4F cover_shadow_handlers  # jump table by cover_side
+849D50 cover_shadow_side_1  # the wall on the left
+849D77 cover_shadow_side_2  # the wall on the right
+849DAF cover_shadow_none  # rts
+849DB0 cover_ball_again  # what was found last frame
+849DBF-849DC6 cover_ball_again_handlers  # jump table
+849DC7 cover_ball_again_1  # side 1
+849DEF cover_ball_again_2  # side 2
+849E1E cover_clear  # nothing in front
+849E31 cover_ball_hidden  # the ball all behind
+849E41 ball_height_level  # ball height as a whole level
+849E4D cover_piece_draw  # one piece by layout from cover_piece_lists
+849E80 cover_heights  # height of the wall found and of the ball
+849E99 cover_find_walls  # by the diagonal of cells the ball is on
+849EFB-849F00 cover_find_handlers  # jump table by half of the cell
+849F01 cover_find_this_column  # one column
+849F34 cover_find_left_column  # and the one on the left
+849F85-849F8C cover_left_handlers  # jump table: neither, first, second, both
+849F8D cover_find_right_column  # and the one on the right
+849FDF-849FE6 cover_right_handlers  # jump table: neither, first, second, both
+849FE7 cover_left_neither  # no wall
+849FEA cover_left_both  # two walls, the nearer first
+84A06F-84A074 cover_left_both_first  # jump table by wall_facing
+84A086-84A08B cover_left_both_second  # jump table by wall_facing
+84A08C cover_left_both_sides  # both handled as one
+84A09A cover_left_first  # only the first
+84A09E cover_left_first_side  # side by its facing
+84A0C3 cover_left_second  # only the second
+84A0D1 cover_left_second_side  # side by its facing
+84A0F8 cover_no_side  # cover_side 0
+84A0FD cover_right_neither  # no wall
+84A100 cover_right_both  # as cover_left_both
+84A185-84A18A cover_right_both_first  # jump table by wall_facing
+84A19C-84A1A1 cover_right_both_second  # jump table by wall_facing
+84A1A2 cover_right_both_sides  # both handled as one
+84A1AE cover_right_first_side  # side by its facing
+84A1B8 cover_right_first  # only the first
+84A1E3 cover_right_second  # only the second
+84A1E7 cover_right_second_side  # side by its facing
+84A210 cover_no_wall  # nothing in front of the ball
+84A223 cover_nearer_first  # ? keeps the first of two walls if it is nearer
+84A255 cover_nearer_second  # ? keeps the second
+84A284 cover_height_difference  # wall height minus ball height
+84A2A6 wall_facing  # 0-2 by the cell's shape
+84A2E8 wall_in_column  # looks through a diagonal's list, 10 bytes a wall
+84A31A wall_height_at_ball  # by shape
+84A331-84A350 wall_height_handlers  # jump table by shape 0-15
+84A351 wall_height_shape_4  # by place in the cell
+84A367 wall_height_shape_5  # the same, another slope
+84A37D wall_height_shape_6  # another
+84A393 wall_height_shape_7  # another
+84A3A9 wall_height_shape_8  # another
+84A3C8 wall_height_shape_9  # another
+84A3DA wall_height_shape_11  # another
+84A3EC wall_height_shape_12  # another
+84A409 wall_height_shape_13  # another
+84A41B wall_height_shape_15  # another
+84A42D wall_height_scale  # times $5A82, half the root of 2
+84A436 wall_height_scale_part  # the same for a part already in A
+84A44A wall_height_flat  # 0
+84A44F wall_height_full  # a whole level
+84A47B ball_line_on_wall  # where the line of sight meets the wall; carry clear: too far
+84A525 wall_cell_screen  # cell of the wall to its place
+84A538 shadow_on_wall_place_1  # facing 1
+84A56B shadow_on_wall_place_2  # facing 2
+84A59E shadow_on_wall_draw  # the shadow's piece on the wall
+84A5D6 shadow_piece_facing_1  # by shape
+84A5ED-84A60C shadow_piece_handlers_1  # jump table
+84A612 shadow_piece_83_down  # half a cell down, then piece $83
+84A615 shadow_piece_83  # piece $83 of cover_piece_lists
+84A621 shadow_piece_84_lower_unused  # a cell down, then piece $84; nothing jumps here
+84A626 shadow_piece_84  # half a cell down, piece $84
+84A634 shadow_piece_85  # half a cell down, piece $85
+84A642 shadow_piece_facing_2  # by shape
+84A659-84A678 shadow_piece_handlers_2  # jump table
+84A67E shadow_piece_80_down  # half a cell down, then piece $80
+84A681 shadow_piece_80  # piece $80
+84A68C shadow_piece_81_too  # half a cell down, piece $81, as the next one
+84A691 shadow_piece_81  # half a cell down, piece $81
+84A69F shadow_piece_82  # piece $82
+84A6AE cover_cell_down_unused  # a cell down the screen; no caller
+84A6C2 cover_half_cell_down  # half a cell
+84A6D6 cover_half_cell_up  # half a cell
+84A6EA shadow_piece_to_screen  # place of the piece
+84A720-84A83F cover_piece_lists  # pieces by side and height, read by cover_piece_draw
+# score card
+84A840 score_card_hole  # after a hole
+84A873 score_card_end  # after the last hole, or with no balls left: then TRY AGAIN?
+84A8C7 score_card_pause  # from the pause menu ($82B520)
+84A8E8 score_card_run  # loads, draws, waits for score_card_buttons
+84A910 score_card_fill  # pars, scores and totals into the map
+84A95B score_card_player_mark  # a player's cells
+84A981-84A988 score_card_mark_places  # by players and row
+84A989-84A98E score_card_mark_tiles_1  # upper tiles
+84A98F-84A994 score_card_mark_tiles_2  # lower tiles
+84A995 score_card_pars  # the eight pars
+84A9F3-84AA04 score_card_par_digits  # tiles
+84AA05-84AA16 score_card_par_digits_2p  # tiles on the two-player card
+84AA17-84AA26 score_card_par_places  # one-player card
+84AA27-84AA36 score_card_par_places_2p  # two-player card
+84AA37-84AA46 score_card_par_places_extra  # ? third set of places
+84AA47 score_card_scores  # both players
+84AA8D score_card_player_row  # one player's eight scores and total
+84AB5B-84AB8A score_card_score_places  # by card and hole
+84AB8B-84AB92 score_card_total_places  # by card and player
+84AB93 score_card_match_totals  # match play: holes won
+84AC01 score_card_match_word  # ? one of three words by who leads
+84AC35-84AC64 score_card_match_word_tiles  # three words, read there
+84AC65-84AC6C score_card_match_word_places  # by player
+84AC6D score_card_match_mark  # ? mark of the hole's winner
+84AC8F-84ACB6 score_card_match_mark_tiles  # read there
+84ACB7 score_card_number  # sign and two digits
+84AD2E-84AD65 score_card_digits  # two tiles a digit
+84AD66-84AD6B score_card_number_colours  # par, over, under
+84AD6C score_card_load  # graphics, names and map
+84ADDB-84ADE3 score_card_map_dma  # map to VRAM
+84ADE4-84ADEC score_card_map_dma_2  # the second list
+84ADED score_card_wait  # A frames
+84ADF8 score_card_window  # the dark window behind the card
+84AE55-84AE56 score_card_window_settings  # $2125 by players
+84AE57-84AE5E score_card_window_tables  # pointers by card and players
+84AE5F-84AECC score_card_windows  # HDMA tables; $AEB3 is the one of the TRY AGAIN? box
+84AECD load_class_pars  # the class's eight pars to hole_pars
+# card after the bonus game
+84AF03 bonus_card  # the strokes won there come off the score
+84AF39 bonus_card_count  # one by one from bonus_hits_kept to the total
+84AF90 bonus_card_draw  # both numbers
+84AFAF bonus_card_blink  # three steps of the little mark
+84AFC2 bonus_card_blink_step  # draws one, waits 3 frames
+84AFCE-84AFEB bonus_card_blink_scripts  # three draw scripts
+84AFEC bonus_card_fill  # loads the card and draws names and numbers
+84B0A3-84B0C6 bonus_card_word_tiles  # read by bonus_card_fill
+84B0C7-84B0D6 bonus_card_par_places  # by hole
+84B0D7-84B0E6 bonus_card_score_places  # by hole
+84B0E7-84B0EF bonus_card_map_dma  # whole map
+84B0F0-84B0F8 bonus_card_rows_dma  # two rows, while counting
+84B0F9-84B101 bonus_card_rows_dma_2  # the total at the end
+84B102 bonus_card_number  # A at map place X, Y digits; three: with a sign
+84B16A-84B1A1 bonus_card_digits  # two tiles a digit, then blank, =, +, -
+84B1A2 bonus_card_colours_1  # actor $3C: colours at $99:9C9C
+84B1A7 bonus_card_colours_2  # $99:9CAC
+84B1AC bonus_card_colours_3  # $99:9CBC
+84B1B1 bonus_card_colours_4  # $99:9CCC
+84B1BF bonus_card_load  # graphics and map
+# results and records
+84B1FB work_out_winner  # result_1p, result_2p and winner, by strokes or holes won
+84B239 match_result  # holes won up to the hole in A
+84B28F stroke_totals  # scores minus pars up to the hole in A, less the bonus strokes
+84B2ED attract_demo  # Extra.4 hole 1 played from attract_demo_input
+84B384 attract_demo_end  # back to the title
+84B39E-84B49B attract_demo_input  # recorded buttons, 254 bytes
+84B49C rank_all_classes  # rank_class for 0-7
+84B4CD rank_class_far  # JSL entry of the next
+84B4D1 rank_class  # sorts all members' best rounds of a class; the best five to $701A30
+84B652 rank_swap  # two entries of the five sort lists
+84B699 record_insert  # this round into the member's five best of the class
+# hole intro
+84B7F6 hole_intro_text  # class, hole, par and name
+84B959 hole_intro_number  # one digit
+84B9B7-84B9C6 hole_intro_class_words  # draw scripts by class
+84B9C7-84B9CE hole_intro_hole_columns  # by class
+84B9CF-84B9D6 hole_intro_par_columns  # by class
+84B9D7-84B9DE hole_intro_par_word_columns  # by class
+84B9DF-84BB80 hole_intro_class_scripts  # eight words
+84BB81-84BB9C hole_intro_par_script  # "Par"
+84BB9D-84BBAC hole_intro_name_quotes  # tiles in front of and behind the name
+84BBAD-84BBDA hole_intro_word_unused  # draw script of a word of 10 x 2 tiles at 11, 3; no pointer to it in the bank
+84BBDB-84BBE3 hole_intro_dma  # clears the text map
+84BBE4-84BD86 hole_intro_map  # packed
+# SELECT CLASS and SELECT WIND
+84BD87 class_select  # loads the screen, class_select_input, then the wind window, until both are answered
+84BE1C class_select_input  # Up, Down, A and B; class_choice, menu_answer
+84BE71 class_select_next  # up to classes_open, then 0
+84BE89 class_select_previous  # and the scroll between classes 0-3 and 4-7
+84BEFF class_colours_frame  # actor $85: lights the word of a new class
+84BF18 class_lit_call  # actor $85, blinking
+84BF1F class_unlit_call  # actor $85, blinking
+84BF26 wind_select  # NO WIND, I, II, III, and ? with two players; one player: only for classes below the newest one, so never for Master
+84C0C2 wind_window_open  # slides in, 32 frames
+84C0F5 wind_cursor_place  # by wind_choice
+84C10C-84C115 wind_cursor_x  # thread variable 1 of actor $57
+84C116-84C11F wind_cursor_y  # thread variable 2 of actor $57
+84C120-84C129 wind_word_scripts_lit  # pointers by wind_choice
+84C12A-84C16F wind_word_scripts  # five draw scripts
+84C170-84C17D wind_mark_script  # draws the ? word
+84C17E-84C18B wind_mark_script_clear  # clears it
+84C18C-84C1B5 wind_title_script  # "SELECT WIND" over "SELECT CLASS"
+84C1B6-84C1C7 wind_words_unlit_dma  # one colour over the words, then its byte
+84C1C8-84C1D1 wind_window_clear_dma  # window map
+84C1D2-84C1DA wind_window_clear_dma_2  # the second map
+84C1DB-84C1EA wind_window_table  # HDMA table copied to window_table
+84C1EB wind_word_frame  # actor $86: lights the word of a new choice
+84C215 wind_word_lit  # by wind_choice
+84C223 wind_words_unlit  # all of them
+84C22B wind_window_move  # four edges by A
+84C26B wind_window_edges  # edges into the HDMA table, cut at the screen's side
+84C2CA class_wait_frames  # A frames
+84C2D4 class_first_page  # 1 for classes 0-3, 0 for 4-7
+84C2F1 class_page_scroll  # backdrop by class_page
+84C315 class_screen_load  # graphics, maps and colours, for class select and the round's end
+84C395-84C39D class_screen_dma  # map
+84C39E class_scroll_hdma  # two tables: the title stands still, the page scrolls
+84C3E7-84C3F0 class_scroll_hdma_setup  # two entries for hdma_queue
+84C3F1 class_signs_make  # a sign in front of each of the eight slopes
+84C431-84C440 class_signs_open  # frame variable by class, open
+84C441-84C450 class_signs_closed  # the same, not open: the stop sign
+84C451-84C460 class_signs_x  # by class
+84C461-84C470 class_signs_y  # by class
+84C471 class_sign_make  # actor $7C
+84C48B class_screen_text  # one of seven texts
+84C496-84C4A3 class_screen_texts  # pointers
+84C4A4-84C4F2 class_screen_scripts  # draw scripts: 0 SELECT CLASS, 2 the result line, 5 SELECT WIND
+84C4F3 class_ball_leave_wait  # the ball rolls off before the round
+84C508 class_unlit  # word of class A
+84C518 class_lit  # word of class A
+84C528 class_cursors_make  # one ball, or two with two players
+84C589 class_cursor_make  # ball and its shadow, slots to X and Y
+84C5A7 class_cursors_place  # places into the actors
+84C5E4 class_cursors_find  # places by class_choice
+84C60F class_cursors_find_2p  # the two side by side
+84C66D actor_undo_scroll_y  # ? y minus $FC94
+84C67B class_words  # draws all eight class words
+84C683-84C7FF class_words_script  # draw script
+84C800-84C847 class_words_unlit_dma  # 9 bytes a class
+84C848-84C88F class_words_lit_dma  # 9 bytes a class
+84C890-84C893 class_word_colour_bytes  # what those lists fill with
+84C894-84C89B class_cursors_2p_x  # offset by page and player
+84C89C-84C8A3 class_cursors_2p_y  # offset by page and player
+84C8A4-84C8B3 class_cursor_x  # by class
+84C8B4-84C8C3 class_cursor_y  # by class
+# the end of a round
+84C8C4 round_end  # out of balls: the card; two players: the winner; else class_finished, the class page with the score and a menu
+84C943 class_opens_scene  # dark, then the new class's word and sign
+84C9B8-84C9C2 class_opens_dma  # clears a line
+84C9C3 round_end_parts  # unlock, window, actors, score, sign, names and saving
+84C9D6 new_class_sign  # the stop sign of the class just opened
+84CA24 round_end_blinkers  # actors $7E and $7D
+84CA60 class_unlock  # next class after a finished one; stays at Master
+84CAAA class_unlock_extra_unused  # would open all eight and mark the save; the BRA at $84CAA8 always steps over it
+84CB00 round_result_2p_unused  # who won; round_end has left with two players before it can get here
+84CB3B round_result_out_of_balls_unused  # the same: round_end leaves earlier when a player is out of balls
+84CB65 result_window  # window table by players and winner
+84CB98-84CBA1 result_window_1p  # HDMA table
+84CBA2-84CBB0 result_window_menu  # table with the menu, class_page 1
+84CBB1-84CBBF result_window_menu_right  # table with the menu, class_page 0
+84CBC0-84CBC9 result_window_p1  # table, only player 1
+84CBCA-84CBD3 result_window_p2  # table, only player 2
+84CBD4-84CBE3 result_window_2p  # table, both
+84CBE4 round_result_score  # total against par
+84CC2C round_result_p1  # sign and number
+84CC42 round_result_p2  # sign and number, a line lower
+84CC58 round_result_number  # two digits
+84CC9C round_result_digit  # one of round_result_digits
+84CCB3 round_result_sign  # by the flags: over, even, under
+84CCC9-84CD40 round_result_digits  # ten draw scripts of 12 bytes
+84CD41-84CD4C round_result_blank  # eleventh script
+84CD4D-84CD58 round_result_plus  # over par
+84CD59-84CD64 round_result_minus  # under par
+84CD65-84CD70 round_result_even  # par
+84CD71 round_result_names  # names, then save_round
+84CDAE save_round  # classes open to the member's record and its sum, then record_insert and rank_class
+84CE49 round_end_menu  # SCORE, TOP 5, CLASS SELECT, MEMBERS LIST
+84CEA4-84CEAB round_end_menu_handlers  # jump table
+84CEB5 round_end_menu_score  # the card again
+84CEC6 round_end_menu_top_5  # the ranking
+84CEDB round_end_menu_class_select  # round_end_answer 1
+84CEE4 round_end_menu_members  # round_end_answer 2
+84CEED round_end_reload  # the page again after a card
+84CF3B round_end_menu_window  # window on the free side
+84CF55 round_end_menu_draw  # frame, words and the lit one
+84CF83-84CF8A round_end_menu_lit_right  # pointers by row
+84CF8B-84CF92 round_end_menu_lit_left  # pointers by row, class_page 1
+84CF93-84CFDA round_end_menu_lit_scripts  # eight draw scripts
+84CFDB-84D04A round_end_menu_word_tiles  # tiles those scripts take
+84D04B-84D053 round_end_menu_script_right  # draws round_end_menu_map
+84D054-84D05C round_end_menu_script_left  # the same at the other side
+84D05D-84D1C4 round_end_menu_map  # 180 tiles
+84D1C5 result_ball_wait  # until the ball has reached its slope
+84D1D2 result_ball_burst  # actor $7B
+84D1F6 result_balls_make  # ball or balls that roll in
+84D26C result_faces_make  # called at $84C923, but returns at once: it wants two players, and round_end has left before with two. Left over with round_result_2p_unused
+84D2CC result_random_pose_unused  # actor $7F, made only by result_faces_make, which never gets that far
+84D2D7 result_ball_hit  # actor $49 where the ball strikes
+84D30A new_class_lit  # actor $7D, blinking
+84D311 new_class_unlit  # actor $7D, blinking
+84D318 winner_score_colour_1  # actor $7E: a palette over the winner's score
+84D328 winner_score_colour_2  # the next
+84D338 winner_score_colour_3  # the next
+84D348-84D3AD winner_score_dma  # six lists: three colours by player
+84D3AE-84D3B0 winner_score_bytes  # what they fill with
+84D3B1 game_over_letters  # out of balls: GAME OVER falls in, actor $63
+84D3F4 hole_out_letters  # HOLE OUT, seven actors $64-$6A, after the last hole
+84D42D letter_make  # actor A off the screen
+84D439 try_again_choice  # TRY AGAIN? YES, NO on the card; try_again 2 = no
+84D4A4-84D589 try_again_box_script  # draw script
+84D58A-84D5B7 try_again_yes_script  # YES lit
+84D5B8-84D5E5 try_again_no_script  # NO lit
+84D5E6-84D5EB result_faces_first  # by winner
+84D5EC-84D5F1 result_faces_second  # by winner
+84D5F2-84D601 result_ball_start_x  # by class
+84D602-84D611 result_ball_start_y  # by class
+# finishing a class, and the winner of two
+84D612 class_finished  # the first time only: picture, text and a scene; then marks the save
+84D6AA winner_scene  # two players: picture, PLAYER n WINS, then the menu
+84D72C winner_menu_draw  # SCORE, CLASS SELECT, MEMBERS LIST
+84D74C winner_menu_score  # the card, then the picture again
+84D76D-84D852 winner_menu_script  # draw script
+84D853-84D858 winner_menu_lit  # pointers by row
+84D859-84D8E2 winner_menu_lit_scripts  # three draw scripts
+84D8E3 winner_names_card  # box with both names; tests match play and does the same either way
+84D905-84D90D winner_names_script  # draws the box
+84D90E-84DB0D winner_names_map  # copied to $511D
+84DB0E class_finished_text  # YOU FINISHED, the class, SCORE
+84DB7D-84DB7F class_finished_signs  # "=", "+", "-"
+84DB80-84DB8F class_finished_texts  # pointers by class
+84DB90 winner_text  # the class, then who won
+84DBAA-84DBB9 winner_class_texts  # pointers by class
+84DBBA-84DBBF winner_texts  # pointers: player 1, player 2, draw
+84DBC0 big_text  # x, y, colour, frames a letter, frames after, then letters to "*"; ">" half a space, "@n" a byte from big_text_values
+84DC48 big_letter  # one letter, with the star in front if the text asks for it
+84DCAF-84DCB7 big_letter_dma  # the text map
+84DCB8 big_letter_place  # x and y to the map
+84DCC9-84DD48 big_letter_pointers  # by letter from space on
+84DD49-84DE98 big_letter_tiles  # four words a letter, also for the hole intro
+84DE99-84DF9A class_finished_scripts  # big_text scripts
+84DF9B-84DFAE you_get_a_text_unused  # "YOU GET A"; nothing points here
+84DFAF-84DFC4 super_ball_text_unused  # "SUPER BALL"; nothing points here
+84DFC5-84E0CD winner_scripts  # big_text scripts: classes, PLAYER 1 WINS, PLAYER 2 WINS, DROW
+84E0CE winner_scene_load  # picture by winner
+84E1F4-84E1F9 winner_pictures  # packed in bank $98, by winner
+84E1FA-84E20A winner_map_dma  # maps
+84E20B-84E213 winner_name_dma_1  # player 1's name
+84E214-84E21C winner_name_dma_2  # player 2's name
+84E21D class_finished_load  # picture, colours, actors
+84E2E9-84E2F1 finished_tiles_dma  # both scenes
+84E2F2-84E302 finished_map_dma  # maps
+84E303 finished_wait_frames  # A frames
+84E30D letter_star_send  # star to the place of the next letter, waits until it is there
+84E32B letter_star_place  # actor $95: letter_star_x and letter_star_y
+84E338 finished_colours  # ? the light to start with, $99:9688
+84E367 finished_actor_8f  # ? actor $94 leaves actor $8F in its place
+84E37D finished_actor_to_list_2  # actor $8F: draw list 2
+84E384 finished_actor_8e  # actor $8D makes actor $8E
+84E396 finished_actors_90_91  # actor $8E makes both
+84E3B9 finished_actor_92  # with sound $5A
+84E3D6 finished_actor_93  # with sound $58
+84E3EB finished_sound_58  # actor $8F
+84E3F3 finished_actor_94  # with sound $58
+84E410 spotlight_follow  # actor $9B: its x, kept on the screen, to spotlight_x
+84E42E finished_step_sound  # actor $9B: sound $5B. Meant to take turns with $5C, but LDA #$035B at $84E43A stands between the toggle and its BNE, so $84E43F is never reached
+84E447 finished_scene_start  # actors $9B and $8D
+84E468 finished_colours_1  # actor $9A, 30 frames each
+84E48B finished_colours_2  # actor $9A, 30 frames each
+84E4AE-84FFFF empty_84  # stripes of $00 and $FF up to $84FFFF, a few stray bits

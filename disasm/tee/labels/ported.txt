@@ -1,0 +1,50 @@
+# names carried over from disasm/us by matching the code
+808489 hdma_start_queued  # same code as US 8083E7
+80849E hdma_start_queued_now  # same code as US 8083FC
+8084CA save_return_point  # same code as US 80841A
+8084EE jump_to_return_point  # same code as US 80843E
+8087D5 div_u16_u8_near  # same code as US 80A485
+80C451 guard_rail_bounce_x  # same code as US 82914A
+80C45D guard_rail_bounce_y  # same code as US 829156
+80C469 guard_rail_bounce_anti  # same code as US 829162
+80C6B5 roll_push_xp  # same code as US 82A8BB
+80C6C3 roll_push_xm  # same code as US 82A8C9
+80C6DC roll_push_yp  # same code as US 82A8E2
+80F061 step_edge_y_low  # same code, in the same order as US 8193EA
+80F069 step_edge_x_high  # same code, in the same order as US 8193F2
+80F071 step_edge_y_high  # same code, in the same order as US 8193FA
+80F368 guide_ground_edge_y_up  # same code, in the same order as US 81AA9A
+8182F3 dma_send_list  # same code as US 808696
+8183C2 transfer_buffer_take  # same code as US 808768
+8183C6 transfer_buffer_take_near  # same code as US 80876C
+818807 hdma_queue_near  # same code as US 80879D
+8286DC set_last_hole  # same code as US 80C2F5
+829BC8 eighth_signed  # same code as US 8285CB
+82B7A9 camera_glide  # same code as US 81BA8A
+838C53 actor_unlink  # same code as US 809CB1
+838C6F actor_to_free_list  # same code, in the same order as US 809CCD
+838C79 actor_free_threads  # 89% the same code, between the same neighbours as US 809CD7
+838CB5 thread_take  # same code, in the same order as US 809D09
+838CD4 thread_unlink  # same code as US 809D25
+83A175 map_draw_all  # same code as US 80BB8B
+83A198 map_column_number  # same code as US 80BBAE
+83A1AD map_row_number  # same code as US 80BBC3
+83A1C2 map_draw_row  # 92% the same code, called from the same place as US 80BBD8
+83A382 map_draw_column  # 94% the same code, called from the same place as US 80BD87
+83A4F7 map_draw_scrolled  # same code as US 80BEF2
+83A55F camera_to_scroll  # 92% the same code, called from the same place as US 80BF4D
+# named by what the prototype's own code does; the US twin is another routine or has no caller there
+80DCE1 player_holed_out  # shot_loop comes here with in_cup set: hole_out, the awards, then the other player or the end of the hole
+80ECA3 step_glide_up_check  # inside ball_move_ground: the glide up a step ends once the ball is at the ground's height
+8289E9 wind_change_now  # inside wind_change, past its tests: before player 1's stroke new strength and way at random
+83A02C camera_look_ahead  # US 80BAB4: the camera runs ahead of the moving ball; not while camera_ahead_held
+83BD60 ball_step_playback  # third entry of ball_step, shot_phase 2: draws the ball from the rings of its last places, with their sounds
+83BF47 ball_events_tail  # inside ball_step_playback, after the swap of day and night: the rest of track_events
+83C52B cup_marker_off  # end of ball_effects_step: takes the cup's marker away when the ball is not in the cup
+83D833 result_letter_colours  # hole_result letters: load_colours 9, A the variant
+848C06 special_item_frame_step  # actor $3A, every frame: the SPECIAL hops to its next place each 60 frames
+8180A2 set_bg_mode  # screen mode; called at $808D5A, $8097B9, $8287C7, $828806, $85801D. US 8084EF has no caller
+818553 draw_lists_clear  # empties the ten lists; called at $818438. US 808AE1 has no caller
+83A194 map_column_number_far  # long entry of the next; called at $83D238, $83D357, $83EB41, $83ED2B
+818930 frames_play_near  # A frames of play. US 83A661 is the same loop, there for the course map
+838D2D thread_by_number  # called at $8388B5 for script op $14. US 809D72 has no caller

@@ -1,0 +1,537 @@
+# Banks $80-$84 of Kirby Bowl: what ported.txt left out, by hand and by the twin in the US cart (its place in the same table,
+# or the same instructions between the same neighbours). Format: tools/disasm.py
+808000 reset  # same as US 808000 but starts with the CLC / XCE the US cart has at $80FF00, so bank $80 runs 2 bytes ahead of the US one from here
+808817 quarter_bits  # same bytes as US 808815, read by the same code
+808ECE ram_check_words  # same place and use as US 808ECC, read by the same code
+808EDF shuffled_list_unused  # same code as US 808EDD
+808F31 shuffled_list_place_unused  # same code as US 808F2F
+808F4C frame_sprites_only_unused  # same code as US 808F4A
+80920A dissolve_step  # same code as US 809208
+809250 dissolve_step_near  # same code as US 80924E
+809273-8092B2 dissolve_order  # same bytes as US 809271, read by the same code
+8092B3 dissolve_tiles  # same code as US 8092B1
+809306 dissolve_mix  # same code as US 809304
+8095B8 script_ops  # same place and use as US 8095B6, read by the same code
+809632 script_ops_short  # same place and use as US 809630, read by the same code
+809B12-809B19 script_changes  # same place and use as US 809B10, read by the same code
+809B21 script_change_or  # same bytes as US 809B1F, between the same neighbours
+809B28 script_change_add  # same bytes as US 809B26, between the same neighbours
+809B30 script_change_xor  # same place and use as US 809B2E, between the same neighbours
+809B4E-809B55 script_fields  # same bytes as US 809B4C, read by the same code
+809F0D after_actors_none  # same code as US 809F0B
+809F0E-809F19 actor_animations  # same place and use as US 809F0C, read by the same code
+80A099 stream_to_vram_object  # same code as US 80A097
+80A5A4 sine_table  # same bytes as US 80A5A2, read by the same code
+80A658 cosine_table  # same bytes as US 80A656, read by the same code
+80A928-80AA27 arctan_table  # same bytes as US 80A928, read by the same code
+80AC78 sound_driver_blocks  # same bytes as US 80AA99, read by the same code
+80B5A8 sound_version_text  # same bytes as US 80B3C9, between the same neighbours
+80B908 sample_uploads  # same place and use as US 80B729, read by the same code
+80B924 sound_uploads  # same place and use as US 80B745, read by the same code
+80B9AC-80BA29 sound_channels  # same bytes as US 80B7C9, read by the same code
+80BA2A-80BAA7 sound_priorities  # same bytes as US 80B847, read by the same code
+80BAA8-80BB25 sound_lengths  # same bytes as US 80B8C5, read by the same code
+80C65D screen_setups  # same place and use as US 80CAC7, read by the same code
+80C7A1 stream_cup  # same code as US 80CC0B
+80C7C6 stream_hole_in_one  # same code as US 80CC30
+80C7D3 stream_sun_moon  # same code as US 80CC3D
+80C7FF stream_out_of_bounds  # same code as US 80CC69
+80C831 load_background_hang  # same code as US 80CC9B
+80C833 tiles_hole  # same code as US 80CC9D
+80C856 tiles_hole_again  # same code as US 80CCC0
+80C875 tiles_water  # same code as US 80CCDF
+80C899 tiles_score_screen  # same code as US 80CD03
+80C8AF tiles_name_entry  # same code as US 80CD19
+80C8C5 tiles_map  # same code as US 80CD2F
+80C8DB tiles_dance  # same code as US 80CD45
+80C8FF load_map_background_hang  # same code as US 80CD69
+80C901 tiles_map_2  # same code as US 80CD6B
+80C935 load_text_tiles_hang  # same code as US 80CD9F
+80C937 tiles_hud  # same code as US 80CDA1
+80C979 tiles_font  # same code as US 80CDE3
+80C98F tiles_hud_course_map  # same code as US 80CDF9
+80C9AF tiles_font_other_unused  # same code as US 80CE19
+80C9BC-80C9C4 dma_font_other  # same bytes as US 80CE26, read by the same code
+80C9C5 tiles_members_backdrop  # same code as US 80CE2F
+80CA1D load_sprites_hang  # same code as US 80CE87
+80CA1F sprites_common  # same code as US 80CE89
+80CA35 sprites_6100_again  # same code as US 80CE9F
+80CA46 sprites_6400_again  # same code as US 80CEB0
+80CA57 sprites_cup_in_kirby  # same code as US 80CEC1
+80CA79 sprites_gauge_bar  # same code as US 80CEE3
+80CADD sprites_cleared_hole  # same code as US 80CF47
+80CAF6 sprites_cup  # same code as US 80CF60
+80CB38 sprites_cup_kirby  # same code as US 80CFA2
+80CB49 sprites_name_entry  # same code as US 80CFB3
+80CB75 sprites_hole_start  # same code as US 80CFDF
+80CBEA sprites_both_players  # same code as US 80D054
+80CBF2 sprites_result_card  # same code as US 80D05C
+80CC1B sprites_hole_in_one  # same code as US 80D085
+80CC2C sprites_sun_moon  # same code as US 80D096
+80CC56 sprites_map_part_unused  # same code as US 80D0C0
+80CC63-80CC6B dma_map_part  # same bytes as US 80D0CD, read by the same code
+80CC6C sprites_out_of_bounds  # same code as US 80D0D6
+80CDB2 sprites_lost_life  # same code as US 80D21C
+80CDC3 sprites_flyers  # same code as US 80D22D
+80CE0E load_controller_sprites  # same code as US 80D278
+80CE41 sprites_fight  # same code as US 80D2AB
+80CE4D-80CE65 dma_sprites_fight  # read by sprites_fight through decompress_and_send
+80CE66 unpack_shot_sprites  # same code as US 80D2D0
+80CE74 sprites_map  # same code as US 80D2DE
+80CE8A unpack_fight_gauge  # same code as US 80D2F4
+80CEE2 load_colours_hang  # same code as US 80D34A
+80CEE4 colours_boot  # same code as US 80D34C
+80CF01 colours_all  # same code as US 80D369
+80CF16 colours_hole  # same code as US 80D37E
+80CF32 colours_map_select  # same code as US 80D39A
+80CF3F colours_players  # same code as US 80D3A7
+80CF45 colours_player_1  # same code as US 80D3AD
+80CF5C colours_player_2  # same code as US 80D3C4
+80CF73 colours_fireball  # same code as US 80D3DB
+80CF89 colours_player_other_unused  # same code as US 80D3F1
+80CF9B colours_score_screen  # same code as US 80D403
+80CFBD colours_name_editor  # same code as US 80D425
+80CFD7 colours_hud  # same code as US 80D43F
+80CFEC colours_hud_message  # same code as US 80D454
+80CFF9 colours_aiming  # same code as US 80D461
+80D006 colours_cup_in  # same code as US 80D46E
+80D013 colours_dance  # same code as US 80D47B
+80D03F colours_game_over_step  # same code as US 80D4A7
+80D053 colours_score_card  # same code as US 80D4BB
+80D068 colours_cleared_course  # same code as US 80D4D0
+80D075 colours_backdrop  # same code as US 80D4DD
+80D0CF colours_course_3_unused  # same code as US 80D537
+80D0DC colours_sun_moon  # same code as US 80D544
+80D0F1 colours_sprite_row_b1  # same code as US 80D559
+80D0FE colours_map  # same code as US 80D566
+80D120 colours_map_sprites  # same code as US 80D588
+80D12D colours_game_over  # same code as US 80D595
+80D142 colours_player_1_dry  # same code as US 80D5AA
+80D14F colours_flyers  # same code as US 80D5B7
+80D15C colours_out_of_bounds  # same code as US 80D5C4
+80D189 colours_fight_row_b0  # same code as US 80D5F1
+80D196 colours_fight_sprites  # same code as US 80D5FE
+80D1A3 colours_fight_ground  # same code as US 80D60B
+80D1B0 colours_opening  # Japan only: load_colours $1E, all 256 colours of a picture of the opening demo ($89D156), picked by $EDC9
+80D1CC-80D1D3 colours_opening_places  # read by colours_opening: a word per picture, in bank $98; the last two are the same
+80D1E6 load_card_map_hang  # same code as US 80D62A
+80D1E8 map_score_screen  # same code as US 80D62C
+80D1FE map_score_card  # same code as US 80D642
+80D238 load_unused_graphics  # same code as US 80D67C
+80D252-80D263 dma_unused_graphics  # same bytes as US 80D696, read by the same code
+80D381 tiles_day_night_switch  # same code as US 80D7C5
+80D3A3 tiles_turning_switch  # same code as US 80D7E7
+80D3C5 tiles_water_switch  # same code as US 80D809
+80D3F5 colours_ground_day  # same code as US 80D839
+80D40D colours_ground_night  # same code as US 80D851
+80D729 slope_pull_table  # same bytes as US 80DB6D, read by the same code
+80D7D9 gravity_table  # same bytes as US 80DC1D, read by the same code
+80D805 rolling_friction_table  # same bytes as US 80DC49, read by the same code
+80D8BF power_scale  # same bytes as US 80DD03, read by the same code
+80D91C gauge_lengths  # same bytes as US 80DD60, read by the same code
+80DBC5 object_list_add  # same place and use as US 80E009, read by the same code
+80E2EE object_make_part  # same code as US 80E732
+80E349 object_frame_wait  # same code as US 80E78D
+80E377 object_set_place  # same code as US 80E7BB
+80E39D object_set_angle  # same code as US 80E7E1
+80E3BC object_set_radius  # same code as US 80E800
+80E3DB object_set_pull  # same code as US 80E81F
+80E400 object_set_drift  # same code as US 80E844
+80E41D object_set_path  # same code as US 80E861
+80E46A object_stop_path  # same code as US 80E8AE
+80E483 object_set_angle_radius  # same code as US 80E8C7
+80E4B6 object_set_angle_pull  # same code as US 80E8FA
+80E4EF object_set_radius_pull  # same code as US 80E933
+80E528 object_path_draw  # same code as US 80E96C
+80E530 object_path_draw_screen  # same code as US 80E974
+80E676 polar_cosine  # same bytes as US 80EABA, read by the same code
+80E6F6 polar_sine  # same bytes as US 80EB3A, read by the same code
+80E8F6 object_types  # same place and use as US 80ED3A, read by the same code
+80F2DE nmi_hook_opening_scroll  # Japan only: the opening demo's NMI hook ($89D543), puts bg1_x in the two words of its HDMA table at $120F
+80FF00 reset_vector  # as US 80FF00 without its CLC / XCE; goes to $808000
+80FF04 nmi_vector  # as US 80FF06; goes to nmi
+80FF08 dma_modes  # same bytes as US 80FF0A, read by the same code
+818298 map_row_number_far_unused  # same code as US 80BBBF; nothing calls it
+8182AD map_draw_row_far_unused  # same code as US 80BBD4; nothing calls it
+8189F4 landing_handlers  # same place and use as US 818136, read by the same code
+818D0F rolling_handlers  # same place and use as US 818451, read by the same code
+8194D0-8194E9 friction_kinds  # same bytes as US 818C12, read by the same code
+819756-8198BD direction_steps  # same bytes as US 818E98, read by the same code
+819B8E-819BCD ball_wall_spark_places  # same bytes as US 8192D0, read by the same code
+819BCE-819C4D edge_heights  # same bytes as US 819310, read by the same code
+819C5E wobble_stub_unused  # same code as US 8193A0
+819C62 wobble_off  # same code as US 8193A4
+819DF2 ground_flat  # same code as US 819534
+819DF7 ground_rises_x  # same code as US 819539
+819DFC ground_rises_y  # same code as US 81953E
+819FAC point_flat  # same code as US 8196EE
+819FB1 point_rises_x  # same code as US 8196F3
+819FB5 point_rises_y  # same code as US 8196F7
+81A1D1 slope_leave_x_up_y_down  # same code as US 819913
+81A1DE slope_leave_x_up_y_up  # same code as US 819920
+81A1EE slope_leave_x_down_y_up  # same code as US 819930
+81A1FE slope_leave_x_down_y_down  # same code as US 819940
+81A403-81A41E slope_leave_shapes  # same bytes as US 819B45, read by the same code
+81A63F-81A71E slope_classes  # same bytes as US 819D81, read by the same code
+81A71F-81A730 slope_normals_x  # same bytes as US 819E61, read by the same code
+81A731-81A742 slope_normals_y  # same bytes as US 819E73, read by the same code
+81A743-81A754 slope_pulls_x  # same bytes as US 819E85, read by the same code
+81A755-81A766 slope_pulls_y  # same bytes as US 819E97, read by the same code
+81A777 bounce_matrix_list  # same bytes as US 819EB9, read by the same code
+81A797 bounce_matrices  # same bytes as US 819ED9, read by the same code
+81AB78 shot_phase_hook_none_1  # same code as US 81A2BA
+81AB8C shot_phase_hook_none_2  # same code as US 81A2CE
+81B2F8 guide_build_end  # same code as US 81AA3A
+81B2FC-81B301 guide_lengths  # same bytes as US 81AA3E, read by the same code
+81B363 guide_ground_edge_x  # same code as US 81AAA5
+81B385 guide_ground_landed  # same code as US 81AAC7
+81B401 guide_long_edge_y  # same code as US 81AB43
+81B405 guide_long_edge_x_up  # same code as US 81AB47
+81B407 guide_long_edge_x  # same code as US 81AB49
+81B45F guide_long_landed  # same code as US 81ABA1
+81BD13-81BE12 wall_codes  # same bytes as US 81B455, read by the same code
+81BFE7-81C14E aim_steps  # same bytes as US 81B729, read by the same code
+81C14F-81C1A8 loft_steps_unused  # same bytes as US 81B891, read by the same code
+81C74F shot_panel  # same code as US 81BE91
+81CABD-81CB3C gauge_ground  # same bytes as US 88A670, read by the same code
+81CB3D-81CBBC gauge_fly  # same bytes as US 88A6F0, read by the same code
+828324-828343 water_skip_speeds  # same bytes as US 828324, read by the same code
+82840E water_edge_hang  # same code as US 82840E
+828410 water_depth_64  # same code as US 828410
+828589-82858C water_skim_factors  # same bytes as US 828589, read by the same code
+828656 roll_kracko  # same code as US 828656
+8286B9 land_kracko  # same code as US 8286B9
+8287C9 kracko_diamond  # same code as US 8287C9
+82884A kracko_body_height  # same code as US 82884A
+82888C kracko_side_hit  # same code as US 82888C
+8288F1 kracko_bounce  # same code as US 8288F1
+828919 kracko_bounce_top  # same code as US 828919
+828944 kracko_bounce_45  # same code as US 828944
+828949 kracko_bounce_135  # same code as US 828949
+828963 roll_codes_4d_52  # same code as US 828963
+828CE8-828CEF drop_last_enemy_frames  # same bytes as US 828CE8, read by the same code
+828F9D roll_trampoline  # same code as US 828F9D
+82967B-829692 gordo_heights  # same bytes as US 82967B, read by the same code
+829693 roll_bobbing_gordo  # same code as US 829693
+829A9D-829ABE rail_shapes  # same bytes as US 829A9D, read by the same code
+829CAB-829CBE conveyor_words  # same bytes as US 829CAB, read by the same code
+829CBF roll_conveyor_ym  # same code as US 829CBF
+829CFC roll_conveyor_xp  # same code as US 829CFC
+829D39 roll_conveyor_yp  # same code as US 829D39
+829D76 roll_conveyor_xm  # same code as US 829D76
+829E43 conveyor_carry_plus  # same code as US 829E43
+82A090 turning_tile_at  # same code as US 82A090
+82A175 roll_turning_switch  # same code as US 82A175
+82A1B1 land_turning_switch  # same code as US 82A1B1
+82A1FD turning_switch_middle  # same code as US 82A1FD
+82A20E wake_ball_on_turning_tile  # same code as US 82A20E
+82A25D land_scene_switch  # same code as US 82A25D
+82A2F5 roll_scene_switch  # same code as US 82A2F5
+82A335 flip_scene  # same code as US 82A335
+82A385 scene_switch_middle  # same code as US 82A385
+82A3C0 start_scene_change  # same code as US 82A3C0
+82A3EB land_water_switch  # same code as US 82A3EB
+82A43E roll_water_switch  # same code as US 82A43E
+82A45D flip_water  # same code as US 82A45D
+82A538-82A53F water_colour_fade  # same as US 82A538: count, places and a pointer, to $949C04 here, to the same colours
+82A540 water_switch_middle  # same code as US 82A540
+82A576 roll_spikes  # same code as US 82A576
+82ABE2 warp_draw_table_1  # same code as US 82ABE2
+82ABE7 warp_draw_table_2  # same code as US 82ABE7
+82ABEC warp_draw_table_3  # same code as US 82ABEC
+82AC0C-82AC4B warp_draws  # same bytes as US 82AC0C, read by the same code
+82AC6C-82AC73 warp_exit_offsets  # same bytes as US 82AC6C, read by the same code
+82AEF5-82AF08 cup_sounds  # same bytes as US 82AEF5, read by the same code
+82B230-82B24F corner_heights  # same bytes as US 82B477, read by the same code
+82B4A4-82B4BB enemy_abilities  # same bytes as US 82B6EB, read by the same code
+82B4BC enemy_height_steps  # same place and use as US 82B703, read by the same code
+82B51A-82B521 enemy_tile_places  # same bytes as US 82B761, read by the same code
+82B6F8-82B727 enemy_graphics  # same place and use as US 82B93F, read by the same code
+82B728-82B757 enemy_layouts  # same place and use as US 82B96F, read by the same code
+82B758-82B76F enemy_graphics_banks  # same place and use as US 82B99F, read by the same code
+82BB75-82BD74 object_code_types  # same place and use as US 82BDBC, read by the same code
+82C1D7 collision_tomato_table  # same place and use as US 82C41E, read by the same code
+82C279 collision_shooter_none  # same code as US 82C4C0
+82C473-82C49E collision_shooter_table  # same place and use as US 82C6BA, read by the same code
+82C49F-82C4E0 collision_shooter_results  # same bytes as US 82C6E6, between the same neighbours
+82C4E1-82C50C collision_other_table  # same place and use as US 82C728, read by the same code
+82C50D-82C54E collision_other_results  # same bytes as US 82C754, between the same neighbours
+82C6C3 ability_start_handlers  # same place and use as US 82C90A, read by the same code
+82C6D9 ability_start_none  # same code as US 82C920
+82C71E parasol_start  # same code as US 82C965
+82C78D fireball_start  # same code as US 82C9D4
+82C84E-82C85D fireball_pictures  # same bytes as US 82CA95, read by the same code
+82C8BA tornado_start  # same code as US 82CB01
+82C9C7 spark_start  # same code as US 82CC0E
+82C9FC hi_jump_start  # same code as US 82CC43
+82CA9E ufo_start  # same code as US 82CCE5
+82CB6C-82CB73 ufo_pictures  # same bytes as US 82CDB3, read by the same code
+82CBA1 ability_air_handlers  # same place and use as US 82CDE8, read by the same code
+82CE0A wheel_air  # same code as US 82D05A
+82CF69 hi_jump_air  # same code as US 82D1B9
+82CFB8 ufo_air  # same code as US 82D208
+82D17D-82D1B4 ufo_step_table  # same bytes as US 82D3CD, read by the same code
+82D322 ability_ground_handlers  # same place and use as US 82D572, read by the same code
+82D3D9 fireball_ground  # same code as US 82D629
+82D558 wheel_ground  # same code as US 82D7A8
+82D5D6 spark_ground  # same code as US 82D826
+82D5D7 hi_jump_ground  # same code as US 82D827
+82D643 ufo_ground  # same code as US 82D893
+82D715 was_on_conveyor_unused  # same code as US 82D965
+82D731 was_on_turning_tile_unused  # same code as US 82D981
+82D7C5 ability_change_parasol  # same code as US 82DA15
+82D7D4 ability_change_lean  # same code as US 82DA24
+82D925-82D928 bounce_press_factors  # same bytes as US 82DB75, read by the same code
+82DAA7-82DAAC frozen_ball_words  # same bytes as US 82DCF7, read by the same code
+82DCAA flat_air  # same code as US 82DEFA
+82DCAB frozen_air  # same code as US 82DEFB
+82DDBA blown_ground  # same code as US 82E00A
+82DDBB flat_ground  # same code as US 82E00B
+82DDBC frozen_ground  # same code as US 82E00C
+82DF08-82DF13 squashed_waits  # same bytes as US 82E158, read by the same code
+82EABE turn_to_ym  # same code as US 82ED0E
+82EE3C find_hiding_cell_old_unused  # Japan only, nothing calls it: a second find_hiding_cell that reads the list 2 bytes lower, at $A3B2; ? the bank's last 73 bytes from a build that much longer, like old_tail_82
+82EE5E search_hiding_list_old_unused  # Japan only: search_hiding_list for the one above, the same but for the 2 bytes
+82EE85-82EF9C old_tail_82  # no caller: the 8 bytes before it again, then the code from $82ED2C to $82EE3B as it stood $161 bytes on (its call goes to $EF54, its ball variables lie $A lower); ? the bank's end in two older builds
+838000 map_camera_move  # same code as US 838000
+838048 map_camera_to_new_course  # same code as US 838048
+838089 map_camera_curve_1  # same code as US 838089
+83809F map_camera_curve_2  # same code as US 83809F
+8380B5 map_camera_curve_3  # same code as US 8380B5
+8380CB map_camera_curve_4  # same code as US 8380CB
+8380E1 map_camera_curve_5  # same code as US 8380E1
+8380F7 map_camera_curve_6  # same code as US 8380F7
+83810D map_camera_curve_7  # same code as US 83810D
+838123 map_camera_curve_8  # same code as US 838123
+83815B map_camera_next  # same code as US 83815B
+83816E map_camera_previous  # same code as US 83816E
+8381EA map_camera_add_offset  # same code as US 8381EA
+838205 map_camera_subtract_offset  # same code as US 838205
+838244 map_kirby  # same code as US 838244
+83828B map_kirby_new_course  # same code as US 83828B
+8382F1-838308 map_fly_paths  # read by map_kirby_fly_to_course: a long pointer per course to how he lands, none for the first
+83859E map_castle_appear  # same code as US 83859E
+838B6E castle_palette_flash_1  # same code as US 838B6E
+838B73 castle_palette_flash_2  # same code as US 838B73
+838B78 castle_palette_flash_3  # same code as US 838B78
+838B7D castle_palette_flash_4  # same code as US 838B7D
+838F32 map_medal  # same code as US 838F32
+838F53 map_medal_award  # same code as US 838F53
+838FE1 map_new_medal  # same code as US 838FE1
+839159 map_star  # same code as US 839159
+839194 map_star_centre_left  # same code as US 839194
+83919D map_star_up_left  # same code as US 83919D
+8391B2 map_star_centre_right  # same code as US 8391B2
+8391BB map_star_up_right  # same code as US 8391BB
+8391D0 map_star_down_left  # same code as US 8391D0
+8391E5 map_star_down_right  # same code as US 8391E5
+8392AC map_trail_kind_0  # same code as US 8392AC
+8392B1 map_trail_kind_1  # same code as US 8392B1
+8392B6 map_trail_kind_2  # same code as US 8392B6
+83A955 number_draw_tens  # same code as US 83AAD5
+83A973 number_draw_hundreds  # same code as US 83AAF3
+83A991 number_draw_thousands  # same code as US 83AB11
+83A9AF number_draw_ten_thousands  # same code as US 83AB2F
+83AD5A hud_open_unused  # same code as US 83AEDA
+83AE64 pause_menu_text  # same place and use as US 83AFE4, read by the same code
+83B23B text_box_plain  # same code as US 83B3B4, which nothing calls; here obj_story_text draws the story's pages with it ($898026)
+83B333-83B342 text_palettes  # same bytes as US 83B4AC, read by the same code
+83B5DB-83B60B title_list  # same place and use as US 83B7A7, read by the same code
+83B658 title_two_players  # same code as US 83B824
+83B6A7 title_demo_play  # same code as US 83B873
+83B6AD dance_select  # same code as US 83B879
+83B78F title_map_select  # same code as US 83B95B
+83B7E1 title_sound_room  # same code as US 83B9A5
+83C067 dance_stage_scroll  # same code as US 83C225
+83C0FD dance_stage_sides_draw  # same code as US 83C2BB
+83C185 dance_lights  # same code as US 83C343
+83CD29-83CD3A scorecard_number_places  # read by result_card: nine words, column by column
+83CF22 scorecard_number  # same code as US 83D0E0
+83CF9E scorecard_make_sparkle  # same code as US 83D15C
+83D0A4 scorecard_sparkle  # same code as US 83D262
+83D883 course_intro_screen  # same work as US 86FC95: loads, makes the intro's enemies and objects $C7 and $C8, waits for a button or the script
+83D8EE course_intro_load  # same work as US 86FD00
+83DBA3 order_dice  # same code as US 83DB41 with other graphics: the dice that settle who starts
+83E292-83E2AA map_select_dma  # same bytes as US 82FB35, read by the same code
+83E2CB-83E2D2 map_select_rows  # same bytes as US 82FB6E, read by the same code
+83E300-83E32B map_select_row_dma  # same place and use as US 82FBA3, read by the same code
+8480EF cup_palette_cycle  # same code as US 8480EF
+848253 dash_tile_palette  # same code as US 848253
+848586 scene_switch_palette  # same code as US 848586
+8485FB turning_switch_palette  # same code as US 8485FB
+84864C water_switch_palette  # same code as US 84864C
+84869D switch_palette_frame  # same code as US 84869D
+8486C8 ball_palette_flicker  # same code as US 8486C8
+84876C conveyor_palette  # same code as US 84876C
+8489D7 ufo_palette  # same code as US 8489D7
+848A25 ufo_palette_wait_low_fuel  # same code as US 848A25
+848A72 ufo_palette_blink  # same code as US 848A72
+848AB9 ufo_palette_done  # same code as US 848AB9
+848AFB ufo_palette_frame  # same code as US 848AFB
+848B59 ufo_palette_turn  # same code as US 848B59
+848BF4 title_palette  # object $07, the title's: two steps of colours, three more three times over, three more, then 299 frames; US 848BF4 has other steps and a flicker
+848C70 title_logo_shine_step  # hands one of the steps, $1C bytes each from $988E3E on (number in $531C), to load_palette; US 848C4E writes five colours itself
+848C90 course_select_effects  # same code as US 848CAF
+848D6F lone_return_84  # same code as US 848D8E
+848D70 course_select_winner_blink  # same code as US 848D8F
+848DB8 medal_message_palette  # same code as US 848DD7
+848DFF-848E04 medal_message_palette_steps  # same bytes as US 848E1E, read by the same code
+848E05 medal_message_drift  # same code as US 848E24
+848EAA rail_puff_kind_0  # same code as US 848EC9
+848EBF rail_puff_kind_1  # same code as US 848EDE
+848ED4 rail_puff_kind_2_4  # same code as US 848EF3
+848EE9 rail_puff_kind_3_5  # same code as US 848F08
+848F16 wall_puff  # same code as US 848F35
+848F64 shot_panel_object  # same code as US 848F83
+849425 demo_controller  # same code as US 849444
+8494E4 order_die  # same code as US 849503
+84962F order_prompt  # same code as US 84964E
+849682 order_prompt_off  # same code as US 8496A1
+8496A0 order_prompt_again  # same code as US 8496BF
+8496D0 order_prompt_check  # same code as US 8496EF
+849743 shot_number_popup  # same code as US 849762
+849848 hud_cards_no_turn_mark  # same code as US 849867
+849856 hud_cards  # same code as US 849875
+849DE8 ability_card_pictures  # same place and use as US 849E07, read by the same code
+84A4C7 ufo_fuel_count  # same code as US 84A4E6
+84A706 order_players  # same code as US 84A725
+84A77F order_players_draw  # same code as US 84A79E
+84A7B3 hole_result_star  # same code as US 84A7D2
+84A853 hole_result_rider  # same code as US 84A872
+84AC14 leave_rider  # same code as US 84AC33
+84AD89-84ADA0 leave_rider_places  # read by leave_rider: six pairs of words, place and speed for the star's two sides
+84AE16 leave_star_shine  # same code as US 84AE35
+84AE71 star_trail_speeding_up  # same code as US 84AE90
+84AE9A star_trail_steady  # same code as US 84AEB9
+84AEC1 smoke_trail  # same code as US 84AEE0
+84AF1D smoke_piece  # same code as US 84AF3C
+84B0C2 star_trail_piece  # same code as US 84B0E1
+84B174 star_palette_blink  # same code as US 84B193
+84B240 rainbow_palette_cycle  # same code as US 84B25F
+84B2C7 fight_trail_piece  # same code as US 84B2E6
+84B367 fight_star_burst_make  # same code as US 84B386
+84B37D fight_star_1  # same code as US 84B39C
+84B3F4 fight_star_2  # same code as US 84B413
+84B46B fight_star_3  # same code as US 84B48A
+84B4E2 fight_star_4  # same code as US 84B501
+84B6BC hole_start_kirby  # same code as US 84B6DB
+84B8AA hole_start_star  # same code as US 84B8C9
+84BBF3-84BC04 hole_in_one_letter_x_speeds  # same bytes as US 84BC12, read by the same code
+84BC05-84BC16 hole_in_one_letter_y_speeds  # same bytes as US 84BC24, read by the same code
+84BC17 hole_in_one_letter_bob  # same code as US 84BC36
+84BC53 firework_piece_init  # same code as US 84BC72
+84BC81 firework  # same code as US 84BCA0
+84BCBA firework_start  # same code as US 84BCD9
+84BCF8 firework_rocket  # same code as US 84BD17
+84BD47 firework_second_ring  # same code as US 84BD66
+84BD67 firework_core  # same code as US 84BD86
+84BD86 firework_long_1  # same code as US 84BDA5
+84BDD9 firework_short_1  # same code as US 84BDF8
+84BDFE firework_long_2  # same code as US 84BE1D
+84BE6D firework_short_2  # same code as US 84BE8C
+84BEA0 firework_long_3  # same code as US 84BEBF
+84BF0F firework_short_3  # same code as US 84BF2E
+84BF42 firework_long_4  # same code as US 84BF61
+84BFB1 firework_short_4  # same code as US 84BFD0
+84BFE4 firework_long_5  # same code as US 84C003
+84C037 firework_short_5  # same code as US 84C056
+84C05C firework_long_6  # same code as US 84C07B
+84C0CB firework_short_6  # same code as US 84C0EA
+84C0FE firework_long_7  # same code as US 84C11D
+84C16D firework_short_7  # same code as US 84C18C
+84C1A0 firework_long_8  # same code as US 84C1BF
+84C20F firework_short_8  # same code as US 84C22E
+84C242 firework_piece_drift  # same code as US 84C261
+84C26C firework_piece_to_centre  # same code as US 84C28B
+84C288 extra_life_banner  # same code as US 84C2A7
+84C2E6-84C315 extra_life_banner_frames  # read by extra_life_banner: 24 pictures
+84C316-84C347 extra_life_banner_waits  # read by extra_life_banner: frames of each, $FFFF ends it
+84C348 extra_life_banner_draw  # same code as US 84C367
+84C392-84C3C1 extra_life_banner_places  # same bytes as US 84C3B1, read by the same code
+84C3E1 star_ring_make  # same code as US 84C400
+84C425 star_ring_1  # same code as US 84C444
+84C4A1 star_ring_2  # same code as US 84C4C0
+84C513 star_ring_3  # same code as US 84C532
+84C58A star_ring_4  # same code as US 84C5A9
+84C5FC star_ring_5  # same code as US 84C61B
+84C678 star_ring_6  # same code as US 84C697
+84C6EA star_ring_7  # same code as US 84C709
+84C761 star_ring_8  # same code as US 84C780
+84C7D3 tired_kirby  # same code as US 84C7F2
+84C909 ability_change_puff  # same code as US 84C928
+84C9A8 stand_up_or_curl  # same code as US 84C9C7
+84CACF shot_puff  # same code as US 84CAEE
+84CB34 gauge_ball_colours  # same code as US 84CB53
+84CFF3 course_8_tiles  # same code as US 84D012
+84D0E6 course_8_tiles_frame_2  # same code as US 84D105
+84D1FD bumper_post_draw  # same code as US 84D21C
+84D265 bumper_post_hit_1  # same code as US 84D284
+84D26A bumper_post_hit_2  # same code as US 84D289
+84D2A4 cup_open  # same code as US 84D2C3
+84D441 cup_flash  # same code as US 84D460
+84D676 cup_glow  # same code as US 84D695
+84D6A4 cup_flash_tail  # same code as US 84D6C3
+84D6EC cup_flash_tail_check  # same code as US 84D70B
+84DACC cup_star_twin  # same code as US 84DAEB
+84DB0D cup_star_twin_end  # same code as US 84DB2C
+84DB3F cup_star_twin_end_2  # same code as US 84DB5E
+84DB4B turning_tile_animation  # same code as US 84DB6A
+84DB78 turning_tile_frame  # same code as US 84DB97
+84DB8B turning_tile_forward_on  # same code as US 84DBAA
+84DB92 turning_tile_forward_off  # same code as US 84DBB1
+84DB97 turning_tile_forward  # same code as US 84DBB6
+84DBD7 turning_tile_second_on  # same code as US 84DBF6
+84DBDE turning_tile_second_off  # same code as US 84DBFD
+84DBE3 turning_tile_second  # same code as US 84DC02
+84DD7E gordo_bobbing  # same code as US 84DD9D
+84DEB7 gordo_moving  # same code as US 84DED6
+84E0BA gordo_puff  # same code as US 84E0D9
+84E147 kracko_init  # same code as US 84E166
+84E195 kracko_frame  # same code as US 84E1B4
+84E1F8 kracko_draw  # same code as US 84E217
+84E235 kracko_calm  # same code as US 84E254
+84E248 kracko_calm_loop  # same code as US 84E267
+84E24B kracko_pattern_1  # same code as US 84E26A
+84E25E kracko_pattern_1_step_2  # same code as US 84E27D
+84E26E kracko_pattern_1_step_3  # same code as US 84E28D
+84E27E kracko_pattern_1_step_4  # same code as US 84E29D
+84E28E kracko_pattern_1_step_5  # same code as US 84E2AD
+84E29E kracko_pattern_1_step_6  # same code as US 84E2BD
+84E2AE kracko_pattern_1_step_7  # same code as US 84E2CD
+84E2BE kracko_pattern_1_step_8  # same code as US 84E2DD
+84E2CE kracko_pattern_1_step_9  # same code as US 84E2ED
+84E2D1 kracko_pattern_2  # same code as US 84E2F0
+84E2E4 kracko_pattern_2_step_2  # same code as US 84E303
+84E2F4 kracko_pattern_2_step_3  # same code as US 84E313
+84E304 kracko_pattern_2_step_4  # same code as US 84E323
+84E314 kracko_pattern_2_step_5  # same code as US 84E333
+84E324 kracko_pattern_2_step_6  # same code as US 84E343
+84E334 kracko_pattern_2_step_7  # same code as US 84E353
+84E344 kracko_pattern_2_step_8  # same code as US 84E363
+84E354 kracko_pattern_2_step_9  # same code as US 84E373
+84E648 kracko_lightning  # same code as US 84E667
+84E724 kracko_lightning_draw  # same code as US 84E743
+84E7F4 kracko_lightning_sound  # same code as US 84E813
+84E82A lightning_spark_init  # same code as US 84E849
+84E856 lightning_spark_check  # same code as US 84E875
+84E866 lightning_spark_1  # same code as US 84E885
+84E90D lightning_spark_2  # same code as US 84E92C
+84EA42 lightning_spark_3  # same code as US 84EA61
+84EB02 lightning_spark_4  # same code as US 84EB21
+84EC1D lightning_spark_5  # same code as US 84EC3C
+84ECDD lightning_spark_6  # same code as US 84ECFC
+84ED9D lightning_spark_7  # same code as US 84EDBC
+84EE9C kracko_smashed  # same code as US 84EEBB
+# Outside these banks, read by them
+8A8000 height_low  # same bytes as US 888000, read by the same code
+8A80C8 height_high  # same bytes as US 8880C8, read by the same code
+8A8190 slope_heights  # same bytes as US 888190, read by the same code
+8A8990 cup_bowl  # same bytes as US 888990, read by the same code
+8A9190 turning_tile_bitmap  # same bytes as US 889190, read by the same code
+8A9390 gordo_matrices  # same bytes as US 889390, read by the same code
+8AA470 rail_turn_bitmap  # same bytes as US 88A470, read by the same code
+89B4F9 demos  # same place and use as US 88C870, read by the same code
+98A378-98AD97 course_palettes  # same bytes as US 98DF64: nine ground palettes
+# The bytes before them again, ? as they fell in a longer build; see also old_tail_82, _85, _86, _88 and _9c
+80F418-80F421 old_tail_80  # the 10 bytes before it again; no pointer to it found
+81D836-81D842 old_tail_81  # the 13 bytes before it again, but the jump at the end goes to $81D6F5, not $81D6E8; no pointer to it found

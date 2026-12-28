@@ -1,0 +1,663 @@
+# Banks $85, $86 and $87, and the sound data the upload tables of bank $80 point to. No other bank above $87 holds code.
+# Format: tools/disasm.py. A note that starts with "?" rests on inference, not only on code followed.
+# "type" is the object type (the table at $80ED3A), "set" the byte after a ram_make_part call. An object's routine runs
+# until it waits; "hook" is a routine an object asks to be run every frame, "draw" one that draws it.
+
+# effects round the ball
+858000 obj_dust_burst  # type $1C: puffs round the ball, made where Stone lands ($82CE8A)
+8580C5 dust_burst_place  # puts one puff at its offset from the ball
+8580F4 obj_burnt_colours  # type $1D: steps the player's colours after Fireball or a hurt ($82D018, $82DE95)
+85813E burnt_colours_step  # sends the next palette of the list for this player
+85815F burnt_colours_watch  # hook: once $D76C is set the normal palette goes back and the object ends
+85819B obj_smoke_trail  # type $1E: makes a smoke puff ($1F) every 2 frames, then ever more slowly; after Fireball or a hurt
+8581C3 smoke_trail_2  # next stage, a puff every 3 frames
+8581DF smoke_trail_3  # next stage, a puff every 4 frames
+8581FB smoke_trail_4  # next stage, a puff every 5 frames
+858217 smoke_trail_end  # last stage: removes the object
+85821D smoke_trail_watch  # hook: follows the ball and ends early on $D76C
+858273 obj_smoke_puff  # type $1F: one puff of the smoke trail
+8582B7 smoke_puff_place  # random offset from the ball
+858327 obj_fireball_flame  # type $20: the flame behind the ball while Fireball runs
+8583A9 fireball_flame_depth  # one step nearer while the ball goes from 90 to 180 degrees, else as the ball
+8583CC fireball_flame_watch  # hook: ends when the ability has ended
+8583E3 fireball_flame_draw  # draw, at the ball
+8583F0 obj_tornado_wind  # type $21, made by the Tornado state ($82CB50) and an intro ($869A0B)
+85843B tornado_wind_watch  # hook: follows the ball, ends when the ability has ended
+858470 obj_tornado_sand  # type $22: shown only while the terrain ($D8DE) is 4, sand
+8584DD tornado_sand_step  # hook: follows the ball, hides off sand
+85851D obj_freeze_mist  # type $1B, made by freeze_start: puffs of cold and glints round the iced ball
+85857C freeze_mist_watch  # hook: follows the ball; ends in the cup or once $D76C is set
+8585AF obj_hi_jump_puff  # type $23: puffs of a Hi-Jump ($82CC93)
+8585FA hi_jump_puff_place  # one puff at its offset from the ball
+8586B1 obj_spark_colours  # type $24: the colour cycle of Spark, green and yellow
+858739 spark_colours_watch  # hook: puts the normal palette back and ends
+858751 spark_colours_step  # sends the next Spark palette for this player
+85878A obj_spark_bolts  # type $25: the lightning running over the ball
+85880E spark_bolts_watch  # hook: follows the ball, ends when the ability has ended
+85883F spark_bolts_draw  # draw, at the ball
+858855 obj_spark_sparkles  # type $26: makes four sparkles ($27) every 7 frames
+8588EC spark_sparkles_watch  # hook: ends when the ability has ended
+85890D obj_spark_sparkle  # type $27: one yellow sparkle of Spark
+85894A obj_shot_dust  # ? type $28: four made one after the other at the start of a strong shot ($82C796); the picture not seen
+858993 obj_landing_puff  # type $29: the puff where the ball lands ($819B61)
+8589EF obj_sand_spray  # type $2A: makes a grain ($2D) every 3 frames while the ball rolls in sand
+858A25 sand_spray_watch  # hook: ends when the ball is out, the ability is over, or the ball bounces off a step or wall ($DA50, $DA52) or leaves the sand ($693E)
+858A4A obj_sand_spray_grain  # type $2D: one puff of sand
+858A57 obj_sand_splash  # type $2B: two are made when a spinning ball lands in sand
+858AF2 obj_sand_landing_burst  # type $2C: the Parasol landing in sand ($82CF18)
+858B54 sand_landing_burst_place  # one puff at its offset from the ball
+858BCE obj_recover_hop  # ? type $17: made at $80C87E for ability value $E; a little hop with two pictures, then the normal frame
+858CBD recover_hop_frame  # hook: copies the object's frame to $0B7E, the frame Kirby shows
+858D07 obj_balls_hit_start  # type $2E: two balls meet; $6940 counts repeats
+858D3A obj_enemy_hit_start  # type $2F: an enemy is hit ($82EED8), placed in front of the ball
+858DB2 obj_hit_star  # type $30: one star of a hit
+858DF5 hit_star_place  # its offset from the point of the hit
+858E5A obj_water_skip_end  # type $35: the splash of a skip under $B00 ($828509) or of the last one ($828306)
+858E96 obj_water_skip_splash  # type $36: the splash of a fast skip ($828509) or of a spinning one ($8282A6)
+858EE7 obj_splash_small  # type $37: make_splash ($828604), fall speed under $110
+858F2D obj_splash_big  # type $39: make_splash, $1F0 and more; makes the drops ($3A), then goes on as $38
+858F3D obj_splash_medium  # type $38: make_splash, $110 to $1EF; the big one goes on here
+858F8C obj_splash_big_drops  # type $3A: a second row of seven pictures, only with $39
+858FFC obj_wheel_water_start  # type $41: Wheel goes on to the water; makes the sprays
+859045 obj_wheel_water_spray  # type $42: the spray behind Wheel on water
+859084 wheel_water_watch  # hook: follows the ball, ends when it is off the water ($69D8) or no longer Wheel
+8590AD obj_enemy_colour_cycle  # type $77: four palettes for the enemies' shining colours
+8590D5 enemy_colour_cycle_step  # hook: sends a row of $98C922 to colour $F0
+
+# enemies
+859126 obj_enemy  # type $49: every enemy with an ability or none, codes $40-$52 and $57 ($82BDBC)
+8591A0 enemy_main  # sets its picture, waits, and counts it in and out of $697E
+85930F enemy_animation_hold  # hook while $6976 (enemies stand still in the lost-life scene)
+85932A enemy_animate_40  # hook for code $40: five pictures of its own ($859399)
+8593AD enemy_animate_48  # hook for code $48: four pictures of its own ($859416)
+859426 enemy_animate_49  # hook for code $49: four pictures of its own ($85948D)
+85949D enemy_animate_4c  # hook for code $4C: eight pictures of its own ($85950C)
+85952C enemy_animate_common  # hook for the other codes: tables $8596F3 and $859723
+859753 enemy_draw  # draws the enemy through its layout table
+8597BA enemy_dma_pair  # sends the two halves of the picture
+8597DC enemy_knocked_away  # an enemy that was hit: makes the puff ($5F) and flies off
+85987E enemy_fly_resume  # where the flight goes on after each wait
+859892 enemy_fly_step  # hook: speed and fall of the flight
+859951 enemy_fly_turn  # -1 or 1: which way a flying enemy turns, from the ball's direction and its quarter of the course; also for $84DA9C
+85998A enemy_fly_turn_quarter_0  # first case of the table at $859982
+859999 enemy_fly_turn_quarter_1  # second case
+8599A8 enemy_fly_turn_quarter_2  # third case
+8599B9 enemy_fly_turn_quarter_3  # fourth case
+8599D0 obj_last_enemy_descend  # ? type $5C: the last enemy, when raised, comes down 5 a frame before it turns into the cup
+859A3B-859A42 rising_bytes_859A3B  # ? eight rising bytes; read as code they would start with a BRK, and no reader was found
+859A43 last_enemy_blink  # hook of type $5C: swaps two pictures, 3 and 1 frames ($859A64)
+
+# the game over screen with CONTINUE and GAME END
+859A68 obj_game_over_colours  # type $B1: the colour cycles of the game over screen, until a button
+859AAC game_over_colours_1  # hook: colours $61-$63 from $98DF1C, every 16 frames
+859AF1 game_over_colours_2  # hook: colours $71-$73 from $98DF22, every 12 frames
+859B36 obj_game_over_timer  # type $B0: 600 frames, a falling star or none every 60
+859B54 game_over_timer_tick  # hook: counts down; at 0 sets $ECE3 (answered), so the screen goes on by itself
+859BA7 obj_falling_star  # type $B2: a star that falls and leaves a trail ($B3)
+859C12 falling_star_speed  # hook: its speed
+859C39 obj_falling_star_trail  # type $B3: one piece of the trail
+859CAB obj_game_over_logo  # ? type $B5: a still picture at $D8,$B6, where the screen shows the game's logo
+859CE6 obj_continue_shadow  # ? type $B6: a still picture under Kirby ($6C,$BF) made after CONTINUE is picked
+859D21 obj_continue_choice_blink  # type $B7: the picked word blinks
+859D63 continue_choice_colours  # sends the colours of one word
+859D82 obj_star_burst  # type $BC: pieces ($BD) fly out from the star ($6986), sound $55
+859E44 obj_star_burst_piece  # type $BD: one piece, 15 frames
+859E63 obj_continue_hand  # type $B4: the hand at CONTINUE and GAME END; starts the scene of the choice
+859F9D continue_hand_up  # moves the hand to the upper word
+859FE9 continue_hand_down  # moves the hand to the lower word
+85A035 continue_scroll  # moves the words off the screen 8 lines a frame; sets $6988 when they are gone
+85A074 continue_after_choice  # hook: scrolls, and A ends the scene early
+85A094 continue_input  # Up, Down and Select change the choice, A takes it; with protection_result set it does not go back to CONTINUE
+85A0D4 obj_sleep_z_maker  # type $B9: a Z every 32 frames over the sleeping Kirby
+85A0E0 sleep_z_make  # makes one, while $6984 is set
+85A0EF obj_sleep_z  # type $BA: one Z floating up
+85A15C obj_continue_kirby  # type $B8: Kirby asleep on the screen
+85A1E5 continue_objects_watch  # hook: removes Kirby and the Zs once $6984 is 0
+85A225 obj_continue_scene  # type $BB: goes to the entry of $85A236 for its set byte
+85A262 continue_scene_make  # set 0: CONTINUE was picked: makes sets 9, 2 and 1
+85A274 continue_kirby_draw  # draw: moves and draws Kirby
+85A295 continue_scene_kirby  # set 1: Kirby wakes and rides off on the star
+85A455 continue_kirby_pose  # pose A of group 9, sent and set as the frame
+85A468 continue_star_follow  # hook: keeps Kirby at the star ($6986)
+85A478 continue_scene_star  # set 2: the star ($6986)
+85A570 game_end_scene_make  # set 3: GAME END was picked: makes sets 4, 6, $A, 5, 7, $15 and 8
+85A592 game_end_scene_kirby  # ? set 4: the first large figure of the GAME END scene
+85A892 game_end_scene_star  # ? set 6: comes from the left; clears $6988
+85A911 game_end_puffs_1  # ? set 7: five pictures at each of three places once the words are gone ($6988)
+85A9E7 game_end_puffs_2  # ? set $15: the same at two more places
+85AA7E game_end_debris_make  # set 8: makes sets $B-$10
+85AA9C continue_debris_make  # set 9: makes sets $11-$14
+85AAB2 game_end_debris_1  # set $B: a piece that flies off once $6988 is 1; goes on in $11's code
+85AAC9 continue_debris_1  # set $11: a piece that flies off at once, sound 8
+85AB2C game_end_debris_2  # set $C: waits for $6988, then as $12
+85AB43 continue_debris_2  # set $12: a piece that flies off
+85AB9C game_end_debris_3  # set $D: waits for $6988; no twin in the other scene
+85ABFD game_end_debris_4  # set $E: waits for $6988, then as $14
+85AC14 continue_debris_4  # set $14: a piece that flies off
+85AC6D game_end_debris_5  # set $F: waits for $6988, then as $13
+85AC84 continue_debris_3  # set $13: a piece that flies off
+85ACD8 game_end_debris_6  # set $10: waits for $6988; no twin in the other scene
+85AD39 game_end_snore  # set $A: long wait, then sound $33 every 2 seconds
+85AD9A game_end_snore_end  # stands after an endless loop: nothing was found that reaches it
+
+# UFO and Parasol
+85ADA0 obj_ufo  # type $31: the UFO Kirby flies as ($82CD16)
+85AE63 ufo_cup_sound  # the sound of the UFO reaching the cup
+85AE8F ufo_follow_ball  # hook of type $31, set at $85ADAA: the fuel gauge, then the ball's place; at the end of the ability the UFO goes
+85AEF5 ufo_animate  # steps its picture and sends the tiles
+85AF78 ufo_draw  # draw: UFO and its shadow at the ball
+85B202 obj_parasol_fold  # type $34: the parasol folds up
+85B220 parasol_fold_wait_draw  # draw while it is still open
+85B2DC parasol_fold_draw  # draw of the folding pictures
+85B2FC obj_parasol  # type $33: goes by $D778: 0 on the ground, 1 in the air, 2 just landed
+85B31E parasol_floating  # state 1: opens and floats
+85B358 parasol_float_loop  # state 1 again without opening
+85B375 parasol_float_frame  # where each frame of floating goes on
+85B3DC parasol_float_draw  # draw while floating
+85B47B parasol_out_turn  # hook: turns the parasol of a ball that is out
+85B4A6 parasol_rolling  # state 0: carried while the ball rolls
+85B4E8 parasol_roll_loop  # state 0 again
+85B4FA parasol_roll_frame  # where each frame of rolling goes on
+85B503 parasol_roll_step  # hook: picture from the ball's direction and speed
+85B58D parasol_roll_draw  # draw while rolling
+85B619 parasol_landed  # state 2: the pictures of a landing
+85B655 parasol_landed_loop  # state 2 again
+85B667 parasol_landed_frame  # where each frame of the landing goes on
+85B670 parasol_landed_pose  # sets the picture for this step of the landing
+85B6C1 parasol_landed_offset  # its height over Kirby for this step
+85B6FC parasol_landed_draw  # draw of the landing
+85B7AA parasol_place  # hides Kirby's own frame in a warp, else sets the frame that goes with the parasol
+85B7F8 parasol_kirby_frame  # the frame of Kirby holding it
+
+# dances after a hole
+85BBB3 obj_dance_rise  # type $8E: Kirby's star rises over the dance screen, one a player
+85BC6C dance_rise_draw  # draw; at the top it makes the dancer ($94, $95) and runs protection_check_2
+85BCF1 obj_dance_open  # type $8A: the stars that open the dance
+85BD1B dance_open_stars  # makes the ring of stars ($8B)
+85BDDB obj_dance_star  # type $8B: one star flying out
+85BE2A obj_dance_p1  # type $94: player 1's dancer, its shadow and the two copies, by set ($85BE3B)
+85BE47 dance_p1_main  # set 0: comes in, then goes by $D7FC (who won)
+85BEBF dance_p1_win  # $D7FC 0: player 1 won or plays alone
+85BED6 dance_p1_medal  # next: the medal, if there is one
+85BEE6 dance_p1_split  # next: splits into three
+85BEF6 dance_p1_opening  # next: the opening moves, then the dance of the table
+85BEFE dance_p1_draw  # $D7FC 2: a draw
+85BF15 dance_p1_draw_steps  # the draw's steps, then the shared end in $83EFE7
+85BF2A dance_p1_lose  # $D7FC 1: player 2 won
+85BF34 obj_dance_p2  # type $95: player 2's dancer and shadow, by set ($85BF45)
+85BF4D dance_p2_main  # set 0: comes in, then goes by $D7FC
+85BFC3 dance_p2_win  # $D7FC 1
+85BFDA dance_p2_split  # next: splits into three
+85BFEA dance_p2_opening  # next: the opening moves
+85BFF2 dance_p2_draw  # $D7FC 2: a draw
+85C009 dance_p2_draw_steps  # the draw's steps
+85C01E dance_p2_lose  # $D7FC 0
+85C109 obj_medal  # type $97: the medal over the dancer (made at $85C04F when $EC4B says so)
+85C152 medal_turning  # counts four turns while it moves in
+85C17F medal_turning_2  # three turns in place, then four sparkles, the drop to Kirby and a flicker
+85C270 medal_sparkle_1  # first case of $85C268: a sparkle in one direction
+85C27B medal_sparkle_2  # second case
+85C286 medal_sparkle_3  # third case
+85C291 medal_sparkle_4  # fourth case
+85C2FA dance_finish  # the end part that belongs to dance $698C
+85C33D dance_left_copy  # set 3: the copy on the left, 24 to the side
+85C35D dance_left_start  # its shadow, a wait, then its part of dance $698C
+85C3E7 dance_left_finish  # its end part of the dance
+85C42A dance_music_start  # hook: starts track $8D (CDANCE) after 10 frames
+85C43E dance_right_copy  # set 2: the copy on the right
+85C45E dance_right_start  # its shadow, a wait, then its part of dance $698C
+85C4D3 dance_right_finish  # its end part of the dance
+85C727 dance_p1_shadow  # set 1 of $94: the shadow under player 1's dancer
+85C72D dance_p2_shadow  # set 1 of $95: the shadow under player 2's dancer
+85C7CB dance_shadow_finish  # its end part
+85C812 dance_left_shadow  # set 5: the shadow of the left copy
+85C88B dance_left_shadow_finish  # its end part
+85C8D2 dance_right_shadow  # set 4: the shadow of the right copy
+85C94B dance_right_shadow_finish  # its end part
+85C992 dance_shadow_follow  # keeps a shadow under its dancer
+85C9A1 dance_shadow_setup  # picture, depth and place of a shadow
+85C9F2 obj_dance_split  # type $96: the pieces of the split into three, by set ($85CA15)
+85CB31 dance_split_left  # set 0: the figure that goes left
+85CB94 dance_split_right  # set 1: the figure that goes right
+85CBF7 dance_split_spark_1  # set 2: a spark in one direction
+85CC41 dance_split_spark_2  # set 3
+85CC8B dance_split_spark_3  # set 4
+85CCD5 dance_split_spark_4  # set 5
+85CD1F dance_make_copy  # makes a $95 as a copy with set A
+85CD38 dance_pose  # A pose group, Y pose: builds and sends the picture
+85CD64 dance_follow_parent  # copies the place of the parent dancer
+85CD74 dance_copy_place  # copies place and depth to a new object
+85CD87 dance_draw  # draw of a dancer
+85CDA9 dance_shadow_draw  # draw of a shadow
+85CDC4 dance_pose_facing  # pose group 2 plus the way it faces
+85CDD1 dance_pose_2_last  # pose group 2, pose $05
+85CDD4 dance_pose_2  # pose group 2, pose A
+85CDDC dance_pose_4  # pose group 4, pose A
+85CDE4 dance_pose_1  # pose group 1, pose A
+85CDEC dance_pose_3_first  # pose group 3, pose 0
+85CDEF dance_pose_3  # pose group 3, pose A
+85CDF7 dance_pose_5  # pose group 5, pose A
+85CDFF dance_pose_6  # pose group 6, pose A
+85CE07 dance_pose_8  # pose group 8, pose A
+85CE0F dance_pose_9  # pose group 9, pose A
+
+# warp, dash tile, lost life, bubbles
+85CE17 obj_warp_in  # type $3F: Kirby goes into a warp
+85CEB4 obj_warp_out  # type $40: he comes out of the other one
+85CF2D obj_dash_dust  # type $3D: the dust of a dash tile
+85CF4E dash_dust_make  # makes one piece ($3E) with the ball's direction
+85CF74 dash_dust_check_0  # first case of $85CF6C: dust only if the ball's y speed ($D87E) is below 0
+85CF7B dash_dust_check_1  # second case: x speed ($D87A) 0 or more
+85CF82 dash_dust_check_2  # third case: y speed 0 or more
+85CF89 dash_dust_check_3  # fourth case: x speed below 0
+85CFE1 obj_dash_dust_piece  # type $3E: 16 directions ($85CFF2) of four pieces each
+85D012 dash_dust_dir_0  # direction 0 of 16: goes to one of its four pieces
+85D027 dash_dust_dir_0_piece_1  # piece 1: start and path for this direction
+85D06E dash_dust_dir_0_piece_2  # piece 2: start and path for this direction
+85D0B5 dash_dust_dir_0_piece_3  # piece 3: start and path for this direction
+85D0EB dash_dust_dir_0_piece_4  # piece 4: start and path for this direction
+85D121 dash_dust_dir_1  # direction 1 of 16: goes to one of its four pieces
+85D136 dash_dust_dir_1_piece_1  # piece 1: start and path for this direction
+85D17D dash_dust_dir_1_piece_2  # piece 2: start and path for this direction
+85D1C4 dash_dust_dir_1_piece_3  # piece 3: start and path for this direction
+85D206 dash_dust_dir_1_piece_4  # piece 4: start and path for this direction
+85D23C dash_dust_dir_2  # direction 2 of 16: goes to one of its four pieces
+85D251 dash_dust_dir_2_piece_1  # piece 1: start and path for this direction
+85D293 dash_dust_dir_2_piece_2  # piece 2: start and path for this direction
+85D2D5 dash_dust_dir_2_piece_3  # piece 3: start and path for this direction
+85D317 dash_dust_dir_2_piece_4  # piece 4: start and path for this direction
+85D34D dash_dust_dir_3  # direction 3 of 16: goes to one of its four pieces
+85D362 dash_dust_dir_3_piece_1  # piece 1: start and path for this direction
+85D3A4 dash_dust_dir_3_piece_2  # piece 2: start and path for this direction
+85D3E6 dash_dust_dir_3_piece_3  # piece 3: start and path for this direction
+85D41C dash_dust_dir_3_piece_4  # piece 4: start and path for this direction
+85D452 dash_dust_dir_4  # direction 4 of 16: goes to one of its four pieces
+85D467 dash_dust_dir_4_piece_1  # piece 1: start and path for this direction
+85D4AE dash_dust_dir_4_piece_2  # piece 2: start and path for this direction
+85D4F0 dash_dust_dir_4_piece_3  # piece 3: start and path for this direction
+85D526 dash_dust_dir_4_piece_4  # piece 4: start and path for this direction
+85D561 dash_dust_dir_5  # direction 5 of 16: goes to one of its four pieces
+85D576 dash_dust_dir_5_piece_1  # piece 1: start and path for this direction
+85D5BD dash_dust_dir_5_piece_2  # piece 2: start and path for this direction
+85D5FA dash_dust_dir_5_piece_3  # piece 3: start and path for this direction
+85D630 dash_dust_dir_5_piece_4  # piece 4: start and path for this direction
+85D66B dash_dust_dir_6  # direction 6 of 16: goes to one of its four pieces
+85D680 dash_dust_dir_6_piece_1  # piece 1: start and path for this direction
+85D6C2 dash_dust_dir_6_piece_2  # piece 2: start and path for this direction
+85D704 dash_dust_dir_6_piece_3  # piece 3: start and path for this direction
+85D735 dash_dust_dir_6_piece_4  # piece 4: start and path for this direction
+85D76B dash_dust_dir_7  # direction 7 of 16: goes to one of its four pieces
+85D780 dash_dust_dir_7_piece_1  # piece 1: start and path for this direction
+85D7C2 dash_dust_dir_7_piece_2  # piece 2: start and path for this direction
+85D804 dash_dust_dir_7_piece_3  # piece 3: start and path for this direction
+85D83A dash_dust_dir_7_piece_4  # piece 4: start and path for this direction
+85D86B dash_dust_dir_8  # direction 8 of 16: goes to one of its four pieces
+85D880 dash_dust_dir_8_piece_1  # piece 1: start and path for this direction
+85D8C2 dash_dust_dir_8_piece_2  # piece 2: start and path for this direction
+85D909 dash_dust_dir_8_piece_3  # piece 3: start and path for this direction
+85D93F dash_dust_dir_8_piece_4  # piece 4: start and path for this direction
+85D97A dash_dust_dir_9  # direction 9 of 16: goes to one of its four pieces
+85D98F dash_dust_dir_9_piece_1  # piece 1: start and path for this direction
+85D9D1 dash_dust_dir_9_piece_2  # piece 2: start and path for this direction
+85DA13 dash_dust_dir_9_piece_3  # piece 3: start and path for this direction
+85DA49 dash_dust_dir_9_piece_4  # piece 4: start and path for this direction
+85DA7F dash_dust_dir_a  # direction 10 of 16: goes to one of its four pieces
+85DA94 dash_dust_dir_a_piece_1  # piece 1: start and path for this direction
+85DAD6 dash_dust_dir_a_piece_2  # piece 2: start and path for this direction
+85DB18 dash_dust_dir_a_piece_3  # piece 3: start and path for this direction
+85DB4E dash_dust_dir_a_piece_4  # piece 4: start and path for this direction
+85DB84 dash_dust_dir_b  # direction 11 of 16: goes to one of its four pieces
+85DB99 dash_dust_dir_b_piece_1  # piece 1: start and path for this direction
+85DBDB dash_dust_dir_b_piece_2  # piece 2: start and path for this direction
+85DC1D dash_dust_dir_b_piece_3  # piece 3: start and path for this direction
+85DC53 dash_dust_dir_b_piece_4  # piece 4: start and path for this direction
+85DC84 dash_dust_dir_c  # direction 12 of 16: goes to one of its four pieces
+85DC99 dash_dust_dir_c_piece_1  # piece 1: start and path for this direction
+85DCDB dash_dust_dir_c_piece_2  # piece 2: start and path for this direction
+85DD1D dash_dust_dir_c_piece_3  # piece 3: start and path for this direction
+85DD53 dash_dust_dir_c_piece_4  # piece 4: start and path for this direction
+85DD89 dash_dust_dir_d  # direction 13 of 16: goes to one of its four pieces
+85DD9E dash_dust_dir_d_piece_1  # piece 1: start and path for this direction
+85DDE0 dash_dust_dir_d_piece_2  # piece 2: start and path for this direction
+85DE22 dash_dust_dir_d_piece_3  # piece 3: start and path for this direction
+85DE58 dash_dust_dir_d_piece_4  # piece 4: start and path for this direction
+85DE8E dash_dust_dir_e  # direction 14 of 16: goes to one of its four pieces
+85DEA3 dash_dust_dir_e_piece_1  # piece 1: start and path for this direction
+85DEE5 dash_dust_dir_e_piece_2  # piece 2: start and path for this direction
+85DF27 dash_dust_dir_e_piece_3  # piece 3: start and path for this direction
+85DF5D dash_dust_dir_e_piece_4  # piece 4: start and path for this direction
+85DF93 dash_dust_dir_f  # direction 15 of 16: goes to one of its four pieces
+85DFA8 dash_dust_dir_f_piece_1  # piece 1: start and path for this direction
+85DFEA dash_dust_dir_f_piece_2  # piece 2: start and path for this direction
+85E027 dash_dust_dir_f_piece_3  # piece 3: start and path for this direction
+85E058 dash_dust_dir_f_piece_4  # piece 4: start and path for this direction
+85E08E obj_lost_life  # type $BE: Kirby and eight stars when a life is lost, by set ($85E0A5)
+85E0B7 lost_life_kirby  # set 0: makes the counter's objects, then Kirby flies off
+85E224 lost_life_flight  # one step of his flight
+85E2AB lost_life_star_1  # set 1: the star in one of the eight directions
+85E343 lost_life_star_2  # set 2: the star in one of the eight directions
+85E3DB lost_life_star_3  # set 3: the star in one of the eight directions
+85E473 lost_life_star_4  # set 4: the star in one of the eight directions
+85E50B lost_life_star_5  # set 5: the star in one of the eight directions
+85E5A3 lost_life_star_6  # set 6: the star in one of the eight directions
+85E63B lost_life_star_7  # set 7: the star in one of the eight directions
+85E6D3 lost_life_star_8  # set 8: the star in one of the eight directions
+85E76B obj_bubble_stream  # type $43: bubbles from the ball under water
+85E7EF bubble_stream_next  # where the stream goes on after a wait
+85E836 bubble_stream_watch  # hook: ends when the ball leaves the water
+85E883 obj_bubble_burst  # type $44: several bubbles at once
+85E8D3 bubble_burst_end  # removes the object
+85E8D9 obj_bubble  # type $45: one bubble of a waiting Kirby under water ($879C43, $87BAF0)
+85E8F6 bubble_end  # removes the object; the shared rising code follows at $85E8FC
+
+# the scene of a ball that is out ($839589, when bit 0 of $D876 is set)
+85EA4F obj_out_carrier  # ? type $AA: comes down with Kirby, stops, and goes up again; what it is was not seen
+85EB4B out_carrier_animate_1  # hook: 4 or, with $6A2E set, 5 pictures on the way down
+85EB9B out_carrier_animate_2  # hook: one picture, or 5 with $6A2E set, on the way up
+85EC1A obj_out_carrier_part  # ? type $AB: the carrier's second sprite; its sound is $16 or, with $6A2E set, $17
+85EC7C out_carrier_part_watch  # hook: ends with the carrier
+85EC8B out_carrier_part_animate  # hook: six pictures ($85ECA6), and ends with the carrier
+85ECB2 obj_out_kirby  # type $AC: Kirby in that scene
+85EFE9 out_kirby_fall_1  # hook: fall, $0F00 a frame
+85EFFD out_kirby_fall_2  # hook: fall, $2E00 a frame
+85F011 out_kirby_pose  # sets his picture and sends it
+85F021 obj_out_splash  # type $AE: the splash, makes the second one ($AF)
+85F07F obj_out_splash_2  # type $AF: the second splash
+85F0E0 obj_out_dizzy_stars  # ? type $AD: stars over his head, with the falling tomato ($7D)
+85F13F out_dizzy_stars_follow  # hook: keeps them over him, ends once $69C0 is set
+85F169 out_spot_in_cup  # carry set when the place he comes down at is in the cup
+85F187 out_follow_parent  # copies the place of the parent object
+85F1A7 out_kirby_draw  # draw of Kirby
+85F1D2 out_draw  # draw of the scene's other sprites
+85F1F0 out_spot_terrain  # terrain code of the place he comes down at
+
+# the screen after the King Dedede fight is won ($87F020), and the ending
+85F20E obj_fight_won_text  # ? type $E2: one large layout ($85F5) for 180 frames
+85F227 fight_won_text_draw  # draw, at $80,$70
+85F239 obj_fight_won_flash  # type $E3: flashes the colours, makes $E5 and 16 stars ($E4)
+85F2CE fight_won_flash_step  # sends row n of the palettes at $98F9D2 to colour $21
+85F349 fight_won_send_palette  # 28 bytes from $98:X to colour $32, for type $E5
+85F356 obj_fight_won_star  # type $E4: 16 directions
+85F46B obj_ending_kirby  # type $E7: Kirby in the ending
+85F57D ending_kirby_draw  # draw
+85F5A3 ending_scroll  # hook: scrolls layer $86 by 1.5 a frame
+85F5BA obj_ending_letters  # type $E8: the letters of the ending; $ED9D is their state
+85F6D4 ending_letters_draw  # draw
+85F6EC obj_ending_colours  # type $E6: flickers palettes $A and $B in the ending and starts the two hooks
+85F763 ending_sky_scroll  # hook: scrolls $8A, $0280 of $10000 a frame
+85F773 ending_colours_cycle  # hook: colours $27-$29 every 2 frames, $37-$39 every 6
+85F7F0 obj_ending_text  # type $E9: the text of the ending
+
+# course intros: objects
+868046 obj_intro_enemy  # type $C3: an enemy of the intro ($82B530)
+8681D4 intro_enemy_descend  # as the last enemy: makes $5C and waits for it
+86824B intro_cup_open  # makes the cup's objects ($4A, $4E, $4F, $4B)
+8682B2 obj_intro_scroll  # type $CA: scrolls the intro's background
+8682FD obj_intro_logo  # ? type $C4: a still picture at $D8,$C2, where the screen shows the game's logo
+86831A obj_intro_spark_sparkles  # type $C9: the sparkles of Spark in the intro of course 2
+868371 obj_intro_parasol_fold  # type $D1: the parasol folds up
+8683FB intro_parasol_fold_draw  # draw
+868421 intro_kracko_setup  # layouts and first state, as $84E166 does for Kracko in play
+86844C intro_kracko_draw_unused  # draw of body and eye; intro_kracko_setup asks for $84E217 instead
+868489 obj_intro_kracko  # type $CB: Kracko (the layouts of object codes $AC-$AE)
+8684E6 intro_kracko_attack  # flashes and makes the lightning ($CC)
+8685B5 obj_intro_lightning  # type $CC: Kracko's lightning; makes types $55-$5B as $84E667 does in play
+868691 intro_lightning_draw  # draw: two pictures stepped by the tables $84E7DF and $84E801
+868712 obj_intro_gordo  # type $CD: a bobbing Gordo, steps through the table of codes $90-$97 ($84DE0F)
+86876C intro_gordo_draw  # draw: Gordo and shadow; when knocked out makes the burst ($3B)
+8687CF obj_intro_tree  # ? type $CE: made in almost every intro; the tree of object code 2: same burst at its end ($CC27), a blink table of its own
+86884A intro_tree_draw  # draw: steps the blink table at $8688B2
+8688D6 obj_intro_dizzy_stars  # ? type $CF: stars turning over a figure
+86897D intro_dizzy_stars_follow  # hook: keeps them over it
+86898C obj_intro_walker  # type $D0: a two-picture enemy that moves by itself, by set ($8689C4)
+868B66 intro_walker_path_0  # set 0: from $80,$78
+868BDB intro_walker_path_1  # set 1
+868C1D intro_walker_path_2  # set 2: crosses to the left at $48, then to the right at $68, again and again
+868AF8 intro_walker_path_3  # set 3: 11 steps one way, 11 back, turning its picture
+868A6F intro_walker_path_4  # set 4: up and down by three steps
+868A01 intro_walker_path_5  # set 5: seven steps in direction $EA, seven in $6A
+8689D2 intro_walker_path_6  # set 6: straight on in direction $16
+868CC0 obj_intro_trio  # ? type $D2, in the intro of course 7 ($86A471): a small sprite at $A0,$38 with three more ($D3)
+868D4A obj_intro_trio_part  # ? type $D3: one of the three, on a path of 36 steps
+868DF2 intro_trio_part_step  # one step of that path
+868EAA obj_intro_dedede  # type $D4: King Dedede in the last intro
+86915B intro_dedede_draw_1  # draw
+869190 intro_dedede_draw_2  # draw with the other part order
+8691DC intro_dedede_draw_part  # draws one part at his place
+8691F3 obj_intro_flames  # type $D6: the flames of Fireball in an intro, four of them ($86F0E5)
+869269 intro_flames_rise  # hook: moves one flame
+8692CE intro_flames_follow  # hook: keeps it at its figure
+8692DD obj_intro_dust_burst  # type $D8: the dust burst of Stone in an intro
+
+# course intros: scripts of Kirby, the table is course_intro_scripts
+869440 course_8_intro  # course 8 (King Dedede)
+8694A5 course_8_intro_2  # goes on after the wait
+8699E6 intro_tornado_start  # makes the wind ($21) and sets the Tornado pictures
+869A18 course_4_intro  # course 4, and again for 2P courses that do not exist
+869A6F course_4_intro_2  # a later part, entered through a stored address
+869A95 course_4_intro_3  # a later part, entered through a stored address
+869AAB course_4_intro_4  # a later part, entered through a stored address
+869ABB course_4_intro_5  # a later part, entered through a stored address
+869CC7 course_4_intro_6  # a later part, entered through a stored address
+869CED course_4_intro_7  # a later part, entered through a stored address
+869D0C course_4_intro_8  # a later part, entered through a stored address
+869D2E course_4_intro_9  # a later part, entered through a stored address
+869D44 course_4_intro_10  # a later part, entered through a stored address
+869D54 course_4_intro_11  # a later part, entered through a stored address
+869DEF course_7_intro  # course 7
+86A539 course_1_intro  # course 1
+86AA48 intro_parasol_draw  # draw of the open parasol over Kirby
+86AA61 course_5_intro  # course 5
+86AF44 course_2_intro  # course 2 (Kracko), and again for 2P courses that do not exist
+86B12F course_2_intro_2  # a later part, entered through a stored address
+86B172 course_2_intro_3  # a later part
+86B18E course_2_intro_4  # a later part
+86B1F1 course_2_intro_5  # a later part
+86B3E0 intro_ability_star_far  # intro_ability_star for a JSL
+86B3E4 intro_ability_star  # Kirby gets an ability: the star effect of type $15 at his place
+86B40E intro_hi_jump_puffs  # six Hi-Jump puffs ($23)
+86B48F intro_spark_start  # Spark against Kracko: its graphics, colours ($24), sparkles ($C9) and bolts ($25)
+86B520 intro_ball_follow  # hook: copies his place to the ball's ($091E, $093E, $0B1E) so the ball effects follow
+86B543 course_6_intro  # course 6, and again for 2P courses that do not exist
+86BBD9 obj_intro_kirby_leaves  # type $C6: Kirby after the script, by course ($86BBEA)
+86BC2A intro_kirby_leaves_1  # the way 28 of the 32 entries use
+86BE13 intro_kirby_leaves_2  # the way of entries $12 and $1A (2P course 3)
+86A1B4 intro_kirby_leaves_3  # the way of entries 6 and $E (course 7)
+86C444 obj_intro_kirby_2  # type $D5: player 2's Kirby, by course ($86C499); the entries 0-$F are this routine itself
+86C4D9 course_2p3_intro_p2  # his script in 2P course 3
+86CA02 course_2p4_intro_p2  # his script in 2P course 4
+86CE87 intro_dust_burst_make  # makes a Stone dust burst at his place
+86CE9E course_2p2_intro_p2  # his script in 2P course 2
+86D370 obj_intro_kirby_2_leaves  # type $D7: player 2's Kirby after the script
+86D43C course_2p1_intro_p2  # his script in 2P course 1, and the filler of the table
+86D9E7 intro_p2_colours  # hook: player 2's six palettes back to normal, one every 4 frames
+86DF13 course_2p3_intro  # 2P course 3
+86E4D4 course_2p3_intro_wait  # hook: delay before its next part
+86E4E7 course_2p4_intro  # 2P course 4
+86E7DF course_2p4_intro_objects  # makes that intro's Gordos and the rest
+86E888 intro_p1_colours  # hook: player 1's six palettes back to normal, one every 4 frames
+86E8C2 course_2p2_intro  # 2P course 2
+86ED0E intro_wait_forever  # where a script ends: waits until the screen is left
+86ED23 course_2p1_intro  # 2P course 1
+86F0E5 intro_four_flames  # makes four flames ($D6)
+86F16D obj_intro_shadow  # type $C7: the shadow under Kirby, by course ($86F1B7)
+86F1F7 course_2p3_intro_shadow  # its path in 2P course 3
+86F3FF course_2p4_intro_shadow  # its path in 2P course 4
+86F545 course_2p2_intro_shadow  # its path in 2P course 2
+86F693 course_2p1_intro_shadow  # its path in 2P course 1
+86F8B3 obj_intro_shadow_follow  # type $C8, and the default of $C7: a shadow that just follows
+86F93E course_3_intro_shadow  # its path in course 3
+86F9CF course_6_intro_shadow  # its path in course 6
+86FAC5 course_2_intro_shadow  # its path in course 2
+86FBC3 course_4_intro_shadow  # its path in course 4
+86FBFF course_5_intro_shadow  # its path in course 5
+86FC80 intro_shadow_follow_step  # hook: copies Kirby's place, keeps the ground's height
+86FC95 course_intro_screen  # the whole intro: loads it, plays track $93, runs until the script ends or a button
+86FD00 course_intro_load  # graphics, palettes and screen registers
+86FDFB course_intro_title  # EXTRA, COURSE and the number, one player only
+86FE41 course_intro_title_word  # copies one word of the title, two rows of tiles
+
+# pose scripts (tools/poses.py): one slot per Kirby in $6830-$68C0
+87803B kirby_anim_clear  # both slots free ($FFFF)
+87804C kirby_anim_start  # script A (table kirby_animations) in slot X
+878085 kirby_anim_stop_number  # the same for slot number A (0-7) in place of the offset; no call was found
+878087 kirby_anim_stop  # slot X free
+87808E kirby_anim_frame  # each frame: runs the slot's hook and, when its wait is over, the next operations
+87814E kirby_op_dma_frame_wait  # operation 0: send tiles, set the frame, wait
+878179 kirby_op_jump  # 1: go on at an address
+878185 kirby_op_jump_by  # 2: go on at entry [variable] of a list
+8781A0 kirby_op_call_code  # 3: call a routine
+8781B0 kirby_op_call_return  # where the called routine comes back to
+8781B3 kirby_op_store  # 4: store a word
+8781C6 kirby_op_dma  # 5: send tiles
+8781D3 kirby_op_frame  # 6: set the frame
+8781E5 kirby_op_wait  # 7: wait n frames
+8781F9 kirby_op_dma_frame  # 8: send tiles, set the frame
+878215 kirby_op_dma_wait  # 9: send tiles, wait
+878221 kirby_op_frame_wait  # $A: set the frame, wait
+878232 kirby_op_dma_frame_wait_set  # $B, $C and $D: tiles, frame and wait a routine left in $DA, $DC and $DE
+878259 kirby_op_colours_by  # $25: palette by a variable
+878296 kirby_op_colours_by_wait  # $26: the same, then wait
+8782E4 kirby_op_colours  # $E: send a palette
+878304 kirby_op_dma_colours  # $F: tiles and palette
+878310 kirby_op_colours_wait  # $10: palette, wait
+878330 kirby_op_hook  # $11: a routine to run every frame
+87833E kirby_op_no_hook  # $12: no such routine any more
+878346 kirby_op_dma_by  # $13: tiles by a variable
+878371 kirby_op_dma_by_wait  # $14: the same, then wait
+8783AB kirby_op_frame_by  # $15: frame by a variable
+8783DA kirby_op_store_by  # $16: store a word by a variable
+87840A kirby_op_gosub  # $17: go to an address, keep the place
+87841D kirby_op_gosub_by  # $18: the same by a variable
+878447 kirby_op_return  # $19: back to the kept place
+878451 kirby_op_inc  # $1A: add 1 to the slot's variable
+878461 kirby_op_dec  # $1B: take 1 from it
+878471 kirby_op_inc_wait  # $1C: add 1, wait
+878492 kirby_op_dec_wait  # $1D: take 1, wait
+8784B3 kirby_op_and  # $1E: AND the variable
+8784C8 kirby_op_or  # $1F: OR
+8784DD kirby_op_eor  # $20: EOR
+8784F2 kirby_op_add  # $21: add
+878508 kirby_op_sub  # $22: subtract
+878522 kirby_op_wait_var  # $23: wait as long as the variable says
+87853C kirby_op_wait_by  # $24: wait by a list
+87856B kirby_op_sound  # $27: play a sound effect
+878579 kirby_op_music  # $28: play a track
+878587 kirby_op_hold  # $29: wait without end
+878592 kirby_op_loop  # $2A: start of a loop, n times
+8785A6 kirby_op_loop_end  # $2B: back to its start until the count is 0
+8785B5 kirby_op_end  # $2C: ends the script; writes 0, not $FFFF, to the slot's player word
+
+# King Dedede
+8785BD obj_fight_status  # type $DE: the fight's status line
+8785E7 fight_status_draw  # draw: his hit points and the lives
+87869B obj_dedede  # type $D9: King Dedede himself, by the frame wanted in $ED1D
+8789E9 dedede_reached_colours  # hook: his colours when he is reached
+878AC0 dedede_draw  # draw of his parts
+878B91 dedede_stop  # clears his speeds
+878C15 obj_dedede_hit_star  # type $DA: a star when he is hit
+878C7F dedede_hit_star_draw  # draw
+878CA8 obj_dedede_entrance  # type $DF: he comes in at the start; sets $ED41
+878E96 dedede_entrance_draw  # draw while he comes in
+878EAC dedede_entrance_draw_2  # draw with the other part order
+878EEA fight_camera_nudge  # adds A to $D926 (camera_y), for the jolt when he lands
+878EF2 dedede_send_graphics  # makes the object ($DB) that sends what $ED4B-$ED4F ask for
+878EFA obj_dedede_dma  # type $DB: sends the pieces asked for in $ED4B-$ED4F
+878FEE dedede_beaten_2  # the beaten scene, a later part
+879001 dedede_beaten_3  # a later part
+879014 dedede_beaten_4  # a later part
+879027 dedede_beaten_5  # a later part
+87903A dedede_beaten_6  # a later part, up to his way off the screen
+87915B dedede_beaten_up  # 24 lines up
+879160 dedede_beaten_down  # 24 lines down
+87916B dedede_beaten_smoke  # hook: makes smoke ($E0)
+87917E dedede_beaten_draw  # draw
+879194 obj_dedede_smoke  # type $E0: one puff of that smoke
+879236 obj_fight_win_kirby  # type $E1: Kirby after the win
+87932A fight_win_kirby_draw  # draw
+879351 obj_minion  # types $DC and $DD: the two enemies King Dedede sends out
+87941F minion_attack  # goes for the ball
+8794EC minion_knocked  # was hit and flies off
+8795AB minion_walk_straight  # walks along its row
+8795DE minion_walk_sidestep  # changes to another row
+879673 minion_to_floor  # puts it on the floor's height
+879688 minion_at_row  # are its place's row and $6B66 the same (Z)
+879697 minion_set_speed  # speed from the table at $8796B0
+8796B0-8796D7 minion_speeds  # ten words along x, then ten along y, read by minion_set_speed
+8796D8 minion_walk_frame  # next walking picture
+8796F8 minion_stop  # clears its speeds
+879705 minion_move  # adds the speeds, turns them into screen places
+879798 minion_hit_test  # hook: against both balls; sets $ED55 or $ED57
+879873 minion_draw  # draw
+8798C9 fight_ball_depth  # depth of a ball against him and the two enemies
+87996B minion_depth  # depth of one enemy against the others
+8799DE fight_is_behind  # 1 when the first point has the smaller x and the larger y, else 0
+
+# routines the pose scripts call
+879A32 p1_ball_depth  # hook: fight_ball_depth for player 1
+879A85 p2_ball_depth  # hook: the same for player 2
+879B85 p1_stop_check  # hook: ends player 1's rolling pictures when the ball stops
+87BA37 p2_stop_check  # the same for player 2
+879C31 p1_make_bubbles  # makes bubbles ($45) for player 1 waiting under water
+87BADE p2_make_bubbles  # the same for player 2
+87A710 p1_next_facing  # next of the directions Kirby turns through
+87C596 p2_next_facing  # the same for player 2
+87AB28 kirby_plain_frame  # player 1 and 2: the plain picture without an animation
+87D8A8 kirby_script_remove_object  # called by a script: removes the object in $4E1A ($80C4F7)
+87D8AD kirby_script_recolour_tiles  # ? called by a script: rebuilds $100 bytes of tiles from $7EB664 with the table $39DA
+87DA00 kirby_pose_send  # builds pose A and sends it
+87DA0C kirby_pose_build  # copies the pose's tile list and layout to RAM for the slot in $17F9; X its tile list, A its layout
+
+# the King Dedede fight
+87E554 fight_load  # graphics, palettes and objects of the fight
+87E68D fight_start  # clears the fight's variables, his health to $18, at least 2 lives, status line and Kirby's animation
+87E719 fight_entrance  # waits for him to come in ($ED41), then the Kirby panel ($68)
+87E767 dedede_fight  # the fight's main loop: shots, hits, lives, the win
+87E8CE fight_lost_life_scene  # a life lost in the fight
+87E918 fight_warp_in  # the warp at the cup: type $3F and a wait for $699C
+87E94C fight_warp_to_start  # ball and Kirby back to the start, type $40
+87EB48 dedede_load_graphics  # palette set $1B and his tiles; A 0, 1 or 2 picks how many of the three blocks
+87EB86 dedede_set_frame  # sends the tiles of frame A and sets its parts ($ED11-$ED17)
+87EF98 in_dedede_box  # carry and A 1: is the point $14-$1B in his box ($87EEE4-$87EEE8)
+87F020 fight_won_screen  # the screen after the win: types $E2 and $E3
+
+# sound data: blocks of length, address in the sound chip's RAM, bytes; a length of 0 ends it. Sent through sample_uploads (at
+# the start) and sound_uploads (each track, always to $6502). Track names: Japan's sound test.
+958000-95FD15 sound_samples  # sample_uploads: 24 or so samples to $8200
+95FD16-95FEEF sound_instruments  # sample_uploads: 78 settings of 6 bytes to $0600
+95FEF0-95FF0D sound_note_tables  # ? sample_uploads: 24 bytes to $03E0, rising values: note lengths and loudness
+968000-96AA07 sound_effect_data  # ? sample_uploads: to $3B00, starts with pointers into itself; not a sample or a track, so the effects
+96AA08-96AB4D sound_sample_directory  # sample_uploads: start and loop pairs to $0400
+96AB4E-96B97D music_yamayama  # sound_uploads entry 6: track $84, YAMAYAMA in Japan's sound test
+96B97E-96C6B7 music_ishikawa  # sound_uploads entry 7: track $85, ISHIKAWA in Japan's sound test
+96C6B8-96D1FC music_damedame  # sound_uploads entry 8: track $86, DAMEDAME in Japan's sound test
+96D1FD-96DFBC music_sawayaka  # sound_uploads entry 9: track $87, SAWAYAKA in Japan's sound test
+96DFBD-96EE05 music_normal  # sound_uploads entry 11: track $89, NORMAL in Japan's sound test
+96EE06-96F8A0 music_nigiyaka  # sound_uploads entry 10: track $88, NIGIYAKA in Japan's sound test
+96F8A1-96FB21 music_cdance  # sound_uploads entry 15: track $8D, CDANCE in Japan's sound test
+96FB22-96FDEC music_cupone  # sound_uploads entry 26: track $98, CUPONE in Japan's sound test
+96FDED-96FF9C music_cupin  # sound_uploads entry 25: track $97, CUPIN in Japan's sound test
+978000-978B80 music_white  # sound_uploads entry 12: track $8A, WHITE in Japan's sound test
+978B81-979D97 music_yumeyume  # sound_uploads entry 14: track $8C, YUMEYUME in Japan's sound test
+979D98-97A3BA music_course_1p  # sound_uploads entry 23: track $95, COURSE 1P in Japan's sound test
+97A3BB-97ABF3 music_course_2p  # sound_uploads entry 24: track $96, COURSE 2P in Japan's sound test
+97ABF4-97B9A6 music_score  # sound_uploads entry 19: track $91, SCORE in Japan's sound test
+97B9A7-97C40F music_name  # sound_uploads entry 22: track $94, NAME in Japan's sound test
+97C410-97C507 music_ob  # sound_uploads entry 17: track $8F, OB in Japan's sound test
+97C508-97D288 music_title  # sound_uploads entry 4: track $82, TITLE in Japan's sound test
+97D289-97D2FF music_byoon  # sound_uploads entry 3: track $81, BYOON in Japan's sound test
+97D300-97D412 music_medal  # sound_uploads entry 1: track $7F, MEDAL in Japan's sound test
+97D413-97D465 music_muon  # sound_uploads entry 0: track $7E, MUON in Japan's sound test
+97D466-97D813 music_present_for_you  # sound_uploads entry 5: track $83, PRESENT FOR YOU in Japan's sound test
+97D814-97DD74 music_eyecatch  # sound_uploads entry 21: track $93, EYECATCH in Japan's sound test
+97DD75-97E69A music_game_0  # sound_uploads entry 27: track $99, GAME 0 in Japan's sound test
+97E69B-97EDA7 music_next_hole  # sound_uploads entry 20: track $92, NEXT HOLE in Japan's sound test
+97EDA8-97FF0E music_saigo  # sound_uploads entry 13: track $8B, SAIGO in Japan's sound test
+988000-9881A6 music_ob2  # sound_uploads entry 18: track $90, OB2 in Japan's sound test
+9881A7-98841B music_continue  # sound_uploads entry 16: track $8E, CONTINUE in Japan's sound test
+98841C-988908 music_game_over  # sound_uploads entry 32: track $9E, GAME OVER in Japan's sound test
+988909-988E62 music_boss_kita  # sound_uploads entry 29: track $9B, BOSS KITA in Japan's sound test
+988E63-98964F music_boss_deta  # sound_uploads entry 30: track $9C, BOSS DETA in Japan's sound test
+989650-98991B music_boss_bkht  # sound_uploads entry 31: track $9D, BOSS BKHT in Japan's sound test
+98991C-989F95 music_boss_dedede  # sound_uploads entry 28: track $9A, BOSS DEDEDE in Japan's sound test
+989F96-98BC01 music_epilogue  # sound_uploads entry 2: track $80, EPILOGUE in Japan's sound test

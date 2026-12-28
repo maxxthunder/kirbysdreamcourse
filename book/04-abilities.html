@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ten abilities, two players, one king · The Dream Course Field Guide</title>
+<meta name="description" content="What each copied ability does, how to carry one along, how scores and medals work, what happens when two balls meet, and the last fight.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://maxxthunder.github.io/kirbysdreamcourse/book/04-abilities.html">
+<meta property="og:title" content="Ten abilities, two players, one king">
+<meta property="og:description" content="What each copied ability does, how to carry one along, how scores and medals work, what happens when two balls meet, and the last fight.">
+<meta property="og:image" content="https://maxxthunder.github.io/kirbysdreamcourse/book/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://maxxthunder.github.io/kirbysdreamcourse/book/04-abilities.html">
+<meta name="theme-color" content="#17121c">
+<link rel="icon" type="image/png" href="../docs/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+1+Code:wght@600&display=swap">
+<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "IMG" || !/\.gif$/.test(i.src) || !matchMedia("(prefers-reduced-motion: reduce)").matches) return; const c = document.createElement("canvas"); c.width = i.naturalWidth; c.height = i.naturalHeight; c.getContext("2d").drawImage(i, 0, 0); try { i.src = c.toDataURL(); } catch (x) {} }, true);</script>
+<link rel="stylesheet" href="../stories/story.css">
+<link rel="stylesheet" href="book.css">
+<style>
+/* the site's menu, the same on every page (tools/menu.py) */
+#site { display: flex; gap: 8px; }
+#site a { flex: 1; text-align: center; padding: 9px 4px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  font: 800 16px/1.4 var(--body); text-decoration: none; white-space: nowrap; }
+#site a:hover { border-color: var(--pink); }
+#site a[aria-current] { border-color: var(--pink); background: var(--pink-soft); }
+@media (max-width: 600px) { #site { gap: 5px; } #site a { font-size: 14px; padding: 12px 2px; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">To the text</a>
+<nav id="site" aria-label="Site"><a href="../">Codes</a><a href="../holes.html">Play</a><a href="../make.html">Make</a><a href="../print.html">3D print</a><a href="../stories/">Stories</a><a href="../#tools">Tools</a></nav>
+<nav aria-label="Book"><a href="./">← The Dream Course Field Guide</a></nav>
+<main id="main">
+<p class="kicker">Chapter 4</p>
+<h1>Ten abilities, two players, one king</h1>
+<p class="lede">What each copied ability does, how to carry one along, how scores and medals work, what happens when two balls meet, and the last fight.</p>
+<nav class="toc" aria-label="On this page"><ul><li><a href=#ch-04-how-it-works>How it works</a></li><li><a href=#ch-04-the-ten>The ten</a></li><li><a href=#ch-04-where-to-get-them>Where to get them</a></li><li><a href=#ch-04-the-roulette>The roulette</a></li><li><a href=#ch-04-a-round-is-one-long-hole>A round is one long hole</a></li><li><a href=#ch-04-shots-lives-and-medals>Shots, lives and medals</a></li><li><a href=#ch-04-when-two-balls-meet>When two balls meet</a></li><li><a href=#ch-04-the-last-fight>The last fight</a></li></ul></nav>
+<p>Ten enemies stand on the first hole of course 6, and a soft little fly shot is on its way to them. It knocks over two, and one of those gave Fireball. Three and three quarter seconds after the tee B goes down. Kirby bursts into flame, seven more are swept away, and the tenth, the only one left, turns into the cup. He drops in.</p>
+
+<figure id="film-nine-in-one"><a class=film href="../docs/img/gif/nine_in_one.gif"><img src="../book/img/stills/nine_in_one-41.webp" class="x2" width="256" height="224" alt="Kirby bounces off a row of enemies on the brown course 6, bursts into flame, knocks out the rest and drops into the cup" loading=lazy><span>Play the film</span></a><figcaption><a href="05a-courses.html#h-6-1">Course 6, hole 1</a> in one shot, played on the real game with a script on the buttons. Without an ability the best that was found is four.</figcaption></figure>
+
+  <div class="facts">
+    <div class="fact"><b>10</b><small>abilities</small></div>
+    <div class="fact"><b>1</b><small>use in each shot, and one more for each new one you pick up</small></div>
+    <div class="fact"><b>300</b><small>frames the roulette spins if you leave it alone</small></div>
+    <div class="fact"><b>12</b><small>of 16 courses with a gold medal round</small></div>
+  </div>
+
+<h2 id="ch-04-how-it-works">How it works</h2>
+<p>Hit an enemy that carries an ability and it is yours. Hit one that carries none and you keep what you have. Press B while Kirby is moving, and the ability goes off. Once a shot is the rule, but pick up another on the way and B works again in the same shot. Under water it does nothing.</p>
+<p>All but Spark wipe out the spin you gave the shot. And the ability in hand <strong>goes along to the next hole</strong>. You start each course with empty hands, and a lost life empties them too, unless a code stops that.</p>
+
+<figure><img src="../docs/img/gg_keep_ability.webp" width="516" height="224" alt="Kirby back on the tee after losing a life, twice: with the plain picture at the lower left, and with the picture of an ability still there" loading=lazy><figcaption>After a lost life. Left the game as it is, right with the code <code>C2EA-3D0D</code>: the ability is still in hand.</figcaption></figure>
+
+<h2 id="ch-04-the-ten">The ten</h2>
+<p>What follows was read from the program, and the main numbers were measured on the real game with each ability used on a rolling ball. To have all ten at hand, a code was used that makes every enemy give the one you want. Speeds are in squares a second. For comparison, a full-power ground shot starts at 4.4.</p>
+
+<h3>The four brakes: Stone, Needle, Parasol, and Freeze, which is none</h3>
+<p><strong>Stone</strong> is an anchor. In the air it stops dead and drops straight down, with one small bounce. On the ground it stops at once. On a slope it slides: the demo warns you about that, twice.</p>
+<p><strong>Needle</strong> pins him to the ground where he is, on a slope too, and the next shot is played from there. That is what it has over Stone.</p>
+<p><strong>Parasol</strong> brakes slowly on the ground, so open it early. Its real use is in the air. It halves his speed forward, lets him sink gently, and left and right steer. Close to the ground it folds up.</p>
+<p><strong>Freeze</strong> looks like a brake and is the opposite. The ice makes him lose speed a sixth more slowly, so the same roll goes a fifth further. Water he touches turns to ice, and he slides over it.</p>
+
+<figure><img src="../docs/img/ability_needle.webp" class="x2" width="256" height="224" alt="The Stone demo with the picture of Needle at the lower left; Kirby is in the air beside a ramp" loading=lazy><figcaption>The game’s own Stone demo, with a code that makes its enemy give Needle. This is how all ten were tried first.</figcaption></figure>
+
+<h3>The two rockets: Fireball and Wheel</h3>
+<p><strong>Fireball</strong> is a dash at 7.3 squares a second, along the line you aimed. For 20 frames there is neither gravity nor friction, then come 10 frames of braking. The first 20 frames alone are worth nearly two and a half squares. A wall ends it with a hop. In the best rounds found for this site no ability is used more often.</p>
+<p><strong>Wheel</strong> is a little slower, 5.5 squares a second, but it never slows down. Up a hill, through sand, across water: it drives until it meets something. A wall gives it a hop, and when it lands the ride is over.</p>
+
+<div class="holes one"><article class="hole"><h3><a href="05e-demo-play.html#h-demo-16">Demo 16: Wheel's Skill</a></h3><img src="../book/img/holes/demo-16.webp" width="560" height="380" alt="Demo 16: Wheel&#x27;s Skill, drawn in 3D" loading=lazy><dl><div><dt>Size</dt><dd>13 × 10 squares, 46 of them ground</dd></div><div><dt>Enemies</dt><dd>Wheel ×3</dd></div><div><dt>On it</dt><dd>water</dd></div></dl><p class=line>At the top of the ramp the way turns and goes on over a pond, and Wheel stays on top of water.</p><p class=play><a href="../holes.html#hole=166" aria-label="Play Demo 16: Wheel&#x27;s Skill">Play it</a></p></article></div>
+
+<h3>The three flyers: Hi-Jump, Tornado, UFO</h3>
+<p><strong>Hi-Jump</strong> is a second launch in the middle of the shot, steeper than any fly shot at 65 degrees. It rises two squares’ worth and stays up for more than five seconds. Use it on a ground shot to clear what is in the way, on a fly shot to reach a high ledge. It ends a little after the top or at a wall, and from there he is a plain ball again.</p>
+<p><strong>Tornado</strong> lifts off, comes down, and whirls along the ground for six and a half seconds in all. Left and right bend its path. Against a wall it does something odd: it is thrown off at four times the speed for 8 frames.</p>
+<p><strong>UFO</strong> flies level at a slow and steady 1.6 squares a second, and you steer it. The tank holds 615 frames, ten and a quarter seconds, which is worth about 17 squares. (On the slower European clock the same tank lasts 12.3 seconds.) B lets you off early. When the tank is empty he drops, wherever that is.</p>
+
+<div class="holes one"><article class="hole"><h3><a href="05e-demo-play.html#h-demo-20">Demo 20: UFO's Skill</a></h3><img src="../book/img/holes/demo-20.webp" width="560" height="380" alt="Demo 20: UFO&#x27;s Skill, drawn in 3D" loading=lazy><dl><div><dt>Size</dt><dd>12 × 7 squares, 66 of them ground</dd></div><div><dt>Enemies</dt><dd>UFO ×6</dd></div><div><dt>On it</dt><dd>3 Gordos, 3 bumper posts</dd></div></dl><p class=line>Three trees and then three Gordos stand across the way, and the last UFO is on a low strip beyond them.</p><p class=play><a href="../holes.html#hole=169" aria-label="Play Demo 20: UFO&#x27;s Skill">Play it</a></p></article></div>
+
+<h3>And Spark, for the difficult cases</h3>
+<p><strong>Spark</strong> does not change the roll at all. It is a fence of electricity. What it does is clear the way: Kracko goes, and so do the bumper posts that look like trees. Kracko’s own lightning cannot hurt it. (Nor Stone, nor the UFO.)</p>
+
+<h2 id="ch-04-where-to-get-them">Where to get them</h2>
+<table>
+<thead><tr><th>Ability</th><th>First met on</th><th>Enemies with it, normal game</th><th>Extra game</th></tr></thead>
+<tbody>
+<tr><td>Stone</td><td><a href="05a-courses.html#h-3-5">Course 3, hole 5</a></td><td>12</td><td>12</td></tr>
+<tr><td>Parasol</td><td><a href="05a-courses.html#h-1-6">Course 1, hole 6</a></td><td>6</td><td>6</td></tr>
+<tr><td>Fireball</td><td><a href="05a-courses.html#h-6-1">Course 6, hole 1</a></td><td>7</td><td>18</td></tr>
+<tr><td>Needle</td><td><a href="05a-courses.html#h-4-5">Course 4, hole 5</a></td><td>7</td><td>16</td></tr>
+<tr><td>Tornado</td><td><a href="05a-courses.html#h-4-1">Course 4, hole 1</a></td><td>9</td><td>16</td></tr>
+<tr><td>Wheel</td><td><a href="05a-courses.html#h-2-4">Course 2, hole 4</a></td><td>3</td><td>7</td></tr>
+<tr><td>Spark</td><td><a href="05a-courses.html#h-2-2">Course 2, hole 2</a></td><td>8</td><td>3</td></tr>
+<tr><td>Hi-Jump</td><td><a href="05a-courses.html#h-1-3">Course 1, hole 3</a></td><td>13</td><td>35</td></tr>
+<tr><td>Freeze</td><td><a href="05a-courses.html#h-3-7">Course 3, hole 7</a></td><td>6</td><td>7</td></tr>
+<tr><td>UFO</td><td><a href="05a-courses.html#h-7-1">Course 7, hole 1</a></td><td>5</td><td>11</td></tr>
+</tbody>
+</table>
+<p>Of the 276 enemies in the normal game 200 have nothing to give. In the extra game it is 163 of 294. So the extra courses offer far more help: 131 enemies with an ability, against 76.</p>
+
+<h2 id="ch-04-the-roulette">The roulette</h2>
+<p>Some enemies start a roulette instead. It is a two-player thing: none of the 128 one-player holes has one. The picture at the lower left runs through nothing, Stone, Parasol, Fireball and so on to UFO, one step every three frames, with a tick each time. A stops it on what is showing. If you wait, it stops by itself after five seconds, one step past where it began.</p>
+<p>There is no chance in it. It counts, and so could you: the whole circle has eleven steps and takes just over half a second. One of the eleven is nothing at all.</p>
+
+<figure><img src="../docs/img/roulette.webp" class="x2" width="256" height="224" alt="Kirby on course 1 beside an enemy, with the picture of Parasol at the lower left" loading=lazy><figcaption>Stopped on Parasol with A. This was a one-player game, thanks to a code that gives the roulette to every enemy.</figcaption></figure>
+
+<p class="curious"><b>For the curious:</b> The roulette is at <code>$828DD2</code>, the use of an ability at <code>$82C875</code>. The codes that make every enemy give one ability, or the roulette, are in <a href="06-secrets.html">chapter 6</a>.</p>
+
+<h2 id="ch-04-a-round-is-one-long-hole">A round is one long hole</h2>
+<p><a href="05a-courses.html#h-1-5">Course 1, hole 5</a> has a Hi-Jump enemy of its own, and it takes a plain Kirby two shots. Bring Hi-Jump from hole 3, use it nearly four seconds into the shot, and it takes one. That is the whole secret of a good round: an ability you have no use for here may be worth a shot on the next tee.</p>
+<p>A computer search planned all 16 courses like this. The rounds below were then really played, on the US cart and without a break, and the game itself added up the totals and gave the medals.</p>
+
+<table>
+<thead><tr><th>Course</th><th>Best round</th><th>Gold at</th><th>Medal</th><th>Abilities used</th></tr></thead>
+<tbody>
+<tr><td>Course 1</td><td>11</td><td>14</td><td>gold</td><td>Hi-Jump</td></tr>
+<tr><td>Course 2</td><td>12</td><td>14</td><td>gold</td><td>Wheel</td></tr>
+<tr><td>Course 3</td><td>17</td><td>17</td><td>gold</td><td>none</td></tr>
+<tr><td>Course 4</td><td>11</td><td>17</td><td>gold</td><td>none</td></tr>
+<tr><td>Course 5</td><td>18</td><td>18</td><td>gold</td><td>Spark</td></tr>
+<tr><td>Course 6</td><td>16</td><td>16</td><td>gold</td><td>Fireball</td></tr>
+<tr><td>Course 7</td><td>15</td><td>14</td><td>silver</td><td>UFO, Spark</td></tr>
+<tr><td>Course 8</td><td>21</td><td>18</td><td>silver</td><td>Hi-Jump, Fireball, Tornado, UFO</td></tr>
+<tr><td>Extra 1</td><td>13</td><td>13</td><td>gold</td><td>Tornado, Fireball, Freeze</td></tr>
+<tr><td>Extra 2</td><td>15</td><td>15</td><td>gold</td><td>Fireball, Hi-Jump, Wheel</td></tr>
+<tr><td>Extra 3</td><td>18</td><td>17</td><td>silver</td><td>Needle, Stone, Hi-Jump, UFO</td></tr>
+<tr><td>Extra 4</td><td>16</td><td>17</td><td>gold</td><td>Hi-Jump, Fireball</td></tr>
+<tr><td>Extra 5</td><td>15</td><td>15</td><td>gold</td><td>Hi-Jump, UFO, Spark</td></tr>
+<tr><td>Extra 6</td><td>13</td><td>16</td><td>gold</td><td>Fireball, Hi-Jump, Tornado</td></tr>
+<tr><td>Extra 7</td><td>15</td><td>16</td><td>gold</td><td>Hi-Jump, Fireball</td></tr>
+<tr><td>Extra 8</td><td>16</td><td>15</td><td>silver</td><td>Wheel, Freeze, Fireball, Tornado</td></tr>
+</tbody>
+</table>
+<p>That is 242 shots for 128 holes. On the four silver ones the search stopped a single shot short of gold (three on course 8). It does not prove that gold is out of reach there. The shots themselves are in the hole viewer on the site; some of them want B on one exact frame.</p>
+
+<h2 id="ch-04-shots-lives-and-medals">Shots, lives and medals</h2>
+<p>There is no par. Your score is the number of shots, and eight holes make a total. Gold has a limit of its own on each course. Silver is always 5 above it and bronze 12 above.</p>
+<ul>
+<li>A shot costs a tomato. Each enemy you knock out and each hole you finish gives one back, up to four.</li>
+<li>If a shot ends with no tomato left, a life goes. A continue costs nothing in the score.</li>
+<li>A hole in one is the only way to win a life, up to 99 of them.</li>
+<li>The life counter shows 0 for your last one. You still get to play it.</li>
+<li>The shot counter stops at 99. By a quirk of the counting nobody can ever score 98 on a hole: that player gets 99.</li>
+</ul>
+
+<figure><img src="../docs/img/ranking_pictures.webp" width="528" height="72" alt="Five small black and white portraits in frames" loading=lazy><figcaption>The five who are in every ranking before you are. They look like Poppy Bros. Jr., Gordo, Bomber, Kirby and Meta Knight. The best of them always sits at or just under the silver line, and none reaches gold.</figcaption></figure>
+
+<p>In the ranking a tie goes to the member who has played the course fewer times. The game has thought about the ends of the scale as well. With scores written in by hand, a total of 0 took gold and first place, and the worst total there can be, 792, came last without a medal.</p>
+
+<figure><img src="../docs/img/course_clear.webp" width="776" height="224" alt="Three moments: a dance on a checkered stage, the best score and the player’s score, and the course map with course 2 open" loading=lazy><figcaption>A cleared course: the dance, the scores, and the next course opens. For this picture the first hole was made the last one.</figcaption></figure>
+
+<h2 id="ch-04-when-two-balls-meet">When two balls meet</h2>
+<p>Two players have six tomatoes each and no lives. The first to knock out an enemy takes its star, and hitting an enemy in the other’s colour steals it. Whoever holes out gets two tomatoes and tees off first on the next hole. More stars win.</p>
+<p>And then there is the other ball. <strong>Bump into it while neither of you is using an ability, and the abilities in hand change places.</strong> You get theirs, they get yours. If yours is Needle and theirs is the UFO, a gentle tap is the best shot on the course.</p>
+<p>A bump hurts, too. The table says how many tomatoes it costs, read from the code; about 230 random strokes on the real game were logged beside it.</p>
+
+<table>
+<thead><tr><th>You hit them with</th><th>The other player is plain</th><th>still in Stone</th><th>still in Needle</th></tr></thead>
+<tbody>
+<tr><td>nothing</td><td>they lose 1</td><td>nobody</td><td><strong>you lose 2</strong></td></tr>
+<tr><td>Stone</td><td>they lose 2</td><td>nobody</td><td>they lose 1</td></tr>
+<tr><td>Needle</td><td>they lose 2</td><td><strong>you lose 1</strong></td><td>nobody</td></tr>
+<tr><td>Fireball or Spark</td><td>they lose 2</td><td>they lose 2</td><td>they lose 2</td></tr>
+<tr><td>Freeze</td><td>nobody</td><td>nobody</td><td><strong>you lose 2</strong></td></tr>
+<tr><td>UFO</td><td>they lose 2</td><td>nobody</td><td>nobody</td></tr>
+<tr><td>Parasol, Tornado, Wheel, Hi-Jump</td><td>they lose 2</td><td>nobody</td><td><strong>you lose 2</strong></td></tr>
+</tbody>
+</table>
+<p>Stone and Needle are the two that stay on between turns. So ending your turn in Needle is a trap laid for the other player, and only Stone, Fireball and Spark can spring it unhurt and make you pay. Freeze costs them no tomato, but a frozen player loses a turn. The other abilities leave their mark as well: Wheel leaves the other player flat, Fireball burnt, Spark shocked. Whatever they are knocked into, water, spikes or thin air, is charged on top.</p>
+
+<p>Giving up from the pause menu hands the win to the other player, whichever of the two does it. The US menu does not tell you: the line is called COURSE SELECT SCREEN there, and “give up” in Japan. Both balls in the cup with one shot is no trouble at all. Level on stars is a draw.</p>
+
+<h2 id="ch-04-the-last-fight">The last fight</h2>
+<p>King Dedede has 24 points of health and climbs into a machine for the occasion. Rolling into him does nothing except push him back half a square. Only a ball from the air hurts, and the height decides, not the force.</p>
+
+<figure><img src="../docs/img/dedede_hit.webp" class="x2" width="256" height="224" alt="King Dedede in a big walking machine on a dark checkered floor, Kirby on the green strip in front, two small helpers at the sides" loading=lazy><figcaption>A fly shot on its way. All 15 fly shots tried took 6 points off him.</figcaption></figure>
+
+<p>So four good fly shots win, and no fewer can: 6 is the most a shot takes. The game does have a row for 8, but it begins just above the height where he can be touched. In the extra game every hit counts half, and eight shots are needed. Four were enough on the real game, with nothing but button presses and no life lost.</p>
+
+<figure><img src="../docs/img/dedede_wait.webp" width="776" height="224" alt="Three moments of the fight: a small helper walks at Kirby, reaches him, and in the last the front strip glows orange with the life counter at 0" loading=lazy><figcaption>Do nothing, and this happens. A helper is there after about 12 seconds. When the king himself arrives, all your lives are gone at once.</figcaption></figure>
+
+<p>That is the part to know. Helpers cost a life each. King Dedede at the tee ends the fight however many lives you have left, because his arrival sets the counter to 0. So it is a race, and he is always walking. The music changes when he is three rows away, except on your last life; <a href="09-bugs.html">chapter 9</a> has more on that.</p>
+<p>He moves the same way every time. Only which of the two helpers comes out first is drawn at random. The helpers may have been meant to come faster and faster (?): the game has a list of eight waits, from six seconds down to a sixth of one, and never gets past the first.</p>
+
+<figure><img src="../docs/img/rng_dedede.webp" width="516" height="224" alt="The same moment of the fight twice, once with a small helper on the left of the king, once on the right" loading=lazy><figcaption>The same moment, the same buttons, another random number: the helper comes from the other side.</figcaption></figure>
+
+<p class="curious"><b>For the curious:</b> His health is <code>$ED2D</code>, the damage by height at <code>$87EF88</code>, the waits of the helpers at <code>$878959</code>, his arrival at <code>$8788C5</code>. The table of two balls is at <code>$82C41E</code>, the medal limits at <code>$81C735</code>.</p>
+<nav class="turn" aria-label="Chapters"><a rel="prev" href="03-the-ground.html"><small>Before</small>3 The ground, the water and the wind</a><a rel="next" href="05-atlas.html"><small>Next</small>5 The atlas</a></nav>
+</main>
+<script>
+for (const a of document.querySelectorAll("a.film")) {   // a film plays, and stops, in its place; without this script the link opens it
+  const im = a.querySelector("img"), say = a.querySelector("span"), still = im.src; a.setAttribute("role", "button"); a.setAttribute("aria-pressed", "false");
+  a.onclick = ev => { ev.preventDefault(); const on = im.src === still; im.src = on ? a.href : still; say.textContent = on ? "Stop the film" : "Play the film"; a.setAttribute("aria-pressed", on); };
+  a.onkeydown = ev => { if (ev.key === " ") { ev.preventDefault(); a.click(); } };
+}
+</script>
+</body>
+</html>

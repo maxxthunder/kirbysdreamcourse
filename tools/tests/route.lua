@@ -10,7 +10,7 @@ MAXF = 900000
 local P = emu.memType.snesPrgRom
 local cur, hset, v, aiming, cup
 local function on(o, f) emu.addMemoryCallback(f, emu.callbackType.exec, o, o, emu.cpuType.snes, P) end
-on(0x130A4, function() if cur and not hset then hset = true emu.writeWord(0x6A5A, cur // 8, W) emu.writeWord(0x6A5E, cur % 8, W) end end)
+on(0x130A4, function() if cur and not hset then hset = true emu.writeWord(0x6A5A, cur // 8, W) emu.writeWord(0x6A5C, cur // 8 * 2, W) emu.writeWord(0x6A5E, cur % 8, W) end end)
 on(0x0B5AC, function() aiming = true end)
 on(0x0C04C, function() if v then emu.writeWord(0xD9B4, v[1], W) emu.writeWord(0x6B3A, v[2], W) emu.writeWord(0x6B50, v[3], W) emu.writeWord(0x6B52, v[4], W) v = nil end end)
 -- TRACE = n: prints the ball block of the hole's nth stroke, 'L hex' at the launch and 'E pass hex' at the start of each pass (bs_trace.lua's hex)

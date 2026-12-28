@@ -1,0 +1,622 @@
+# Banks $83 and $84 of the US cart, named by reading the code. "OBJ nn" is the object type whose entry in the table of
+# object starts points here; "made by" the routine that creates it. "?" marks a name that rests on inference.
+# Format: tools/disasm.py. On the course map N in a name is the course counted from 0: 1 is the second, 8 Dedede's.
+
+# bank $83: the course map's camera
+838000 map_camera_move  # OBJ A7: three kinds of move, adds the way to the start in $698E/$6990, gives $6992/$6994
+838048 map_camera_to_new_course  # kind 0: waits for its variable, then takes the curve for picked_course
+838089 map_camera_curve_1  # from the table at $838077, by picked_course
+83809F map_camera_curve_2  # from the table at $838077
+8380B5 map_camera_curve_3  # from the table at $838077
+8380CB map_camera_curve_4  # from the table at $838077
+8380E1 map_camera_curve_5  # from the table at $838077
+8380F7 map_camera_curve_6  # from the table at $838077
+83810D map_camera_curve_7  # from the table at $838077
+838123 map_camera_curve_8  # from the table at $838077: straight, to the last course
+83815B map_camera_next  # kind 1: one course on; shares the rest of map_camera_previous
+83816E map_camera_previous  # kind 2: one course back; speeds x and y from $838220 and $838232 by course, sound $66
+8381EA map_camera_add_offset  # per-frame routine for one course back: start plus the way gone
+838205 map_camera_subtract_offset  # per-frame routine for one course on and for a new one: start less the way gone
+
+# the course map: the player's figure, the castle, medals, stars
+838244 map_kirby  # OBJ A2: the player's figure on the map, four variants
+83828B map_kirby_new_course  # variant of map_kirby: takes off with map_take_off_burst, then flies
+8382A9 map_kirby_fly_to_course  # path by picked_course from $8382F1, comes back at map_kirby_landed
+838309 map_kirby_landed  # where the path scripts return to
+8383D0 map_kirby_arrive  # variant of map_kirby: starts in map_take_off_burst and comes in
+838402 map_kirby_first_visit  # variant of map_kirby: sound $67, flies in from below; for map_first_visit
+8384B4 map_kirby_castle_opens  # variant of map_kirby made by map_castle_check: makes map_castle_appear
+8384D2 map_kirby_fly_to_castle  # where the variant above goes on after its path, through $641C
+83859E map_castle_appear  # OBJ 9D, made by map_kirby_castle_opens
+8385D8 map_castle_flicker  # the castle shows and hides in ever shorter turns, with the palette flashes, then sparks
+8389E5 map_castle_puff  # variant of map_castle_appear: a puff over the castle
+838A29 map_castle_spark_1  # one of four sparks sent off by map_castle_appear
+838A79 map_castle_spark_2  # the second
+838AC9 map_castle_spark_3  # the third
+838B19 map_castle_spark_4  # the fourth
+838B69 castle_palette_base  # the castle's colours from $98DBD0
+838B6E castle_palette_flash_1  # from $98DBF0
+838B73 castle_palette_flash_2  # the next 32 bytes
+838B78 castle_palette_flash_3  # the next
+838B7D castle_palette_flash_4  # the next
+838B82 castle_palette_flash_5  # from $98DC70
+838B87 castle_palette_last  # from $98DC90, and shows the castle's frame 0
+838BA8 map_castle  # OBJ 9E, made by map_castle_check: the castle once it is there
+838C2B map_kirby_path_1  # table $8382F1, entries 1 and 4
+838C6B map_kirby_path_2  # table $8382F1, entries 2 and 7
+838CF7 map_kirby_path_3  # table $8382F1, entry 3
+838D8A map_kirby_path_5  # table $8382F1, entry 5
+838DED map_kirby_path_6  # table $8382F1, entry 6
+838E21 map_kirby_idle  # per-frame routine once he stands on the course
+838E6B map_kirby_shadow  # ? OBJ A8, made by map_kirby: one picture whose frame map_kirby sets in $D7B6
+838E9E map_kirby_shadow_frame  # ? per-frame routine of the object above: copies $D7B6
+838EA5 map_background_swap  # OBJ 9B, made by map_screen_setup: swaps two pictures of the background every 30 frames
+838EE3 map_palette_cycle  # per-frame routine of the same object: 22 bytes to colour $41 from $98DA70, extra $98DB20
+838F32 map_medal  # OBJ 9F, made by map_show_medals: a course's medal
+838F53 map_medal_award  # OBJ A0: shows the medal in $EC3B, just won, and makes map_new_medal
+838FE1 map_new_medal  # OBJ A1: that medal's place on the map
+839002 map_reveal_puff  # OBJ 9C, made by map_reveal_course: four variants
+839023 map_reveal_puff_1  # variant 0 of map_reveal_puff
+839077 map_reveal_puff_2  # variant 1
+8390BE map_reveal_puff_3  # variant 2
+839105 map_reveal_puff_4  # variant 3
+839159 map_star  # OBJ A6: a star thrown off, way by its variant
+839194 map_star_centre_left  # way of map_star
+83919D map_star_up_left  # way of map_star
+8391B2 map_star_centre_right  # way of map_star
+8391BB map_star_up_right  # way of map_star
+8391D0 map_star_down_left  # way of map_star
+8391E5 map_star_down_right  # way of map_star
+83920F map_burst_setup  # shared start of the two bursts below
+83923F map_take_off_burst  # OBJ A3, made when he takes off or arrives: four of map_star
+839278 map_enter_burst  # OBJ A4, made by map_kirby_landed when a course is picked
+8392AC map_trail_kind_0  # per-frame routine: a trail piece of kind 0
+8392B1 map_trail_kind_1  # the same, kind 1
+8392B6 map_trail_kind_2  # the same, kind 2, and the making of map_trail_piece for all three
+8392FE map_trail_piece  # OBJ A5
+83932E map_trail_as_star  # kind 0 of map_trail_piece: goes on in star_trail_piece's code at $84B0FC
+8393A0 map_trail_backwards  # kinds of map_trail_piece that move against the way flown
+8393E0 map_trail_reverse_speed  # negates a speed and halves it until it is below $30
+
+# the DEMO PLAY menu's cursor, the demo's caption, the ball after going out of bounds
+839409 demo_menu_cursor  # OBJ 09, made by the demo menu at $82F67F
+839446 demo_menu_cursor_draw  # its per-frame routine: draws the cursor at $ED5F/$ED61
+8394A4 demo_caption_player  # OBJ 08, made with demo_controller_object at $80F1D0: shows a demo's caption boxes in turn
+839576 demo_caption_close  # puts back what the caption box covered
+839589 bring_ball_back  # A = player: puts the ball back after out of bounds, with objects $AA and $AC
+83963E ball_set_draw_priority  # the ball's drawing priority for the player in X
+839653 load_player_position  # a player's position to $40-$4A
+
+# the course map's screen
+83967D map_screen_setup  # graphics, layers, windows and map_background_swap; called first by map_kirby_enters
+8397F6 map_show_medals  # a map_medal for every course with a word in $EC4F, 16 further on in the extra game
+839835 map_first_visit  # carry when a bit in save_flags was clear: sets it and makes the figure's first visit
+839884 map_castle_check  # bit 2 of $EC4B: the castle appears; else shows map_castle if it is open
+8398BC map_open_new_course  # bit 1 of $EC4B: uncovers the next course and flies there
+839904 map_kirby_enters  # the ordinary arrival, then the loop of the map
+839A48 map_panel_load  # the panel's tiles to the buffer map_draw_panel writes
+839A5C map_draw_panel  # the picked course's name and the lives
+839B16 map_draw_lives_digit  # one digit of the lives
+839B43 map_draw_open_courses  # every course up to highest_course without the show
+839BF2 map_reveal_course  # with the puffs
+839E30 map_uncover_course  # copies the course's patches into the map
+839EA5 map_copy_patch  # a rectangle of map tiles to another place
+839EE5 map_clear_patch  # a rectangle of map tiles set to the empty one
+83A22F map_unpack_course_tiles  # unpacks the picture the patches come from
+83A268 map_draw_all_rows  # fills both layers once, row by row
+83A2BD map_set_tile_xy  # X/Y in pixels to the tile column and row
+83A2CF map_scroll_update  # draws the rows and columns that come into sight as $6992/$6994 move
+83A3F0 map_dma_lists_init  # empty upload lists for a column and a row
+83A456 map_column_buffer  # where the first layer's columns are gathered, and their place in VRAM
+83A46F map_column_buffer_2_unused  # hidden: the same for the second layer; no caller
+83A481 map_row_buffer  # where the first layer's rows are gathered, and their place in VRAM
+83A49A map_row_buffer_2  # the second layer's; only map_draw_all_rows uses it
+83A4AC map_column_address  # map address and VRAM address of a column
+83A4DC map_column_tiles  # its tiles to the buffer
+83A520 map_row_address  # map address and VRAM address of a row
+83A564 map_row_tiles  # its tiles to the buffer
+83A5A4 map_tile_address  # address of one map tile
+83A5E3 map_dma_entry_init  # one entry of an upload list
+83A5FD map_split_tile_xy  # block and tile inside it from a tile place
+83A62A map_tile_address_cached  # map_tile_address only when the block has changed
+83A63D map_frame  # one frame of the map: scroll, uploads, the sky
+83A661 map_wait_frames  # A times map_frame
+83A66C map_wait_object  # sets $D7BA and runs map_frame until an object of the map clears it
+83A678 map_sky_scroll_init  # HDMA to BG3's scroll from $120F, filled from $83A75C
+83A6B6 fight_sky_scroll_init  # the same for the last fight; from $87E5CF
+83A6CF map_sky_scroll_reset  # back to the start; from $80F944
+83A716 map_sky_scroll_update  # half a pixel a frame, more for nearer strips
+
+# the panel at the edge of the screen: numbers, stars, tomatoes
+83AA05 hud_init  # draws it all and makes hud_cards
+83AA57 number_split_digits  # A to five digits, $40 ten thousands to $44 ones
+83AA9A number_blank_zeros  # digits from $40 on that are leading noughts become $0A, blank
+83AAB9 number_draw  # A digits of $40-$44, X the font times 2, Y the tile address; the ones first
+83AAD5 number_draw_tens  # then the tens, if asked for
+83AAF3 number_draw_hundreds  # then the hundreds
+83AB11 number_draw_thousands  # then the thousands
+83AB2F number_draw_ten_thousands  # then the ten thousands
+83AB4E number_digit_lives  # number_draw's font: the lives
+83AB58 number_digit_shot  # number_draw's font: the shot
+83AB6A number_digit_hole  # number_draw's font: the hole
+83AB8B number_digit_wins_p1  # number_draw's font: the first player's count, $D7E0
+83AB9C number_digit_wins_p2  # number_draw's font: the second player's
+83ABDD tomatoes_take_queued  # A from the queue: $01 in the high byte takes one off, else tomatoes_add_one
+83ABEC tomatoes_add_one  # up to 4 with one player, 6 with two; sound $52
+83AD0A hud_draw_numbers  # lives, shot and hole, or both players' wins
+83AD71 hud_draw_stars  # two players: the stars of each, $6A10 and $6A12 with those pending
+83ADAE hud_draw_star_row  # one player's: fives, then ones
+83ADE0 hud_draw_star  # one of them
+83AE51 hud_copy_edges  # two columns at either end of the panel's tile map, kept apart to be sent as columns
+83AE80 hud_redraw  # hud_draw_numbers, hud_copy_edges and hud_draw_tomatoes
+83AE88 hud_draw_tomatoes  # the tomatoes, then sends the panel
+83AE8C hud_send_stars  # two players: sends the four columns the stars are drawn in
+83AEDA hud_open_unused  # hidden: an opener with no caller
+83AEEB hud_open  # brings the panel up, with an HDMA table for one player or two; not while $69A0 is set
+83AF44 hud_open_for_tomatoes  # from tomato_queue_open: the panel while tomatoes change
+83AF82 hud_close  # puts the panel away and leaves $691A set
+83AF96 hud_hide  # puts the panel away and clears $691A
+83AFA7 pause_menu_open  # the panel with pause_menu_text
+83AFDC pause_menu_send  # sends the pause menu's tiles
+83B0B1 count_up_stars_2p  # end of a hole with two players: pending stars go over one by one
+83B12A hud_faces_play  # makes hud_face for one or both players and waits until they are done
+83B180 hud_wait_frame  # X = 0 frame_play, else a plain frame
+83B1A1 number_readout_right_unused  # hidden: number_readout_unused from the right edge
+83B1B2 number_readout_draw_unused  # hidden: the drawing for both
+83B214 spin_panel_input  # makes shot_panel_object and moves the spin with the cross, again every 12 frames
+
+# text boxes
+83B326 text_box_restore  # sends the tiles the box covered
+83B33D text_box_open  # clears the box's part of the map, then text_print
+83B3B4 text_box_plain_unused  # ? the same for one fixed box, five lines of clear tiles; no caller found
+83B406 text_print  # a text by its codes: a letter, $F6-$FE and $FF
+83B44C text_newline  # code $FE
+83B48A text_set_palette  # codes $F6-$FD: attribute from text_palettes
+83B49C text_end  # code $FF: only returns
+83B49D text_tile_offset  # tile place of the column and row in the box
+83B4AC-83B4BB text_palettes  # read by text_set_palette: eight attribute words
+
+# the title and its menus
+83B4BC boot_logo_screen  # makes boot_logo_fade; the first screen
+83B557 title_screen  # makes title_cursor, title_bouncing_ball and title_palette; goes on through title_list
+83B7D8 title_one_player  # title_list, first entry
+83B824 title_two_players  # title_list, second entry
+83B873 title_demo_play  # title_list
+83B95B title_map_select  # title_list, MAP SELECT: normal or extra, then map_select_screen
+83B9A5 title_sound_room  # title_list: SOUND TEST
+83BACC menu_clear_text  # empties the menu's tile map
+83BAD7 menu_print  # one text, letter by letter
+83BB44 menu_run  # menu_draw, then moves the cursor until a choice; negative for back
+83BB4A menu_draw  # a menu from a list of steps, jumps by step
+83BB73 menu_op_position  # step: where the next text goes
+83BB87 menu_op_item  # step: an entry, left out when its flag word is 0
+83BBC1 menu_op_text  # step: a text
+83BC51 menu_place_cursor  # the cursor to the entry in $EA86
+
+# the dance after a course
+83BEFE dance_from_menu  # dance_screen for dance_select's pick
+83C0B6 dance_load_names  # the names shown on the scoreboard
+83C225 dance_stage_scroll  # OBJ 90, made by dance_screen
+83C2BB dance_stage_sides_draw  # its draw routine: the two ends of the stage
+83C2F0 dance_stage_shake  # its per-frame routine: a little up and down
+83C343 dance_lights  # OBJ 91, made by dance_screen: groups of colours, each with its own clock
+83C385 dance_lights_frame  # its per-frame routine: runs the clocks
+83C45E dance_lights_send  # sends one group's colours, step table at $83C472 on
+83C54A dance_draw_number  # up to three digits by dance_draw_digit
+83C566 dance_draw_digit  # one big digit
+83C5BE dance_draw_results  # the two pictures for the result in $D7FA
+83C5D9 dance_draw_result_word  # one of them, a block of tiles from $94ED12
+83C637 dance_scoreboard  # OBJ 92, made at $85C590 and $85C70A when the last pose is struck
+83C6E9 dance_digit_sparkles  # four of dance_digit_sparkle around a digit
+83C71B dance_digit_sparkle  # OBJ 93
+83DFFE dance_open_a  # dancer's opening, from the step tables at $85C2D6
+83E132 dance_open_b  # the same, second opening
+83E1D9 dance_open_b_left  # its dancer on the left
+83E2AD dance_open_b_right  # its dancer on the right
+83E381 dance_open_c  # third opening
+83E48A dance_open_c_left  # its dancer on the left
+83E58E dance_open_c_right  # its dancer on the right
+83E698 dance_shadow_open_a  # ? steps of a second object beside dance_open_a, from $85C7A7: sideways moves and waits only
+83E6E4 dance_shadow_open_b  # ? the same beside dance_open_b
+83E6F8 dance_shadow_open_b_left  # ? beside dance_open_b_left
+83E744 dance_shadow_open_b_right  # ? beside dance_open_b_right
+83E790 dance_shadow_open_c  # ? beside dance_open_c
+83E7C0 dance_shadow_open_c_left  # ? beside dance_open_c_left
+83E7F0 dance_shadow_open_c_right  # ? beside dance_open_c_right
+83E820 dance_finish_a  # dancer's finish, from the same step tables
+83E91D dance_finish_b  # the second finish
+83EA43 dance_finish_c  # the third
+83EBA7 dance_finish_d  # the fourth: makes two more dancers
+83EC43 dance_finish_d_first  # one of the pair
+83ED96 dance_finish_d_second  # the other
+83EE2E dance_shadow_finish_a  # ? the second object beside dance_finish_a
+83EE97 dance_shadow_finish_b  # ? beside dance_finish_b
+83EEE4 dance_shadow_finish_c  # ? beside dance_finish_c
+83EF31 dance_shadow_finish_d  # ? beside dance_finish_d
+83EF4D dance_shadow_finish_d_first  # ? beside dance_finish_d_first
+83EFAF dance_shadow_finish_d_second  # ? beside dance_finish_d_second
+
+# the end of a hole and of a course, the score card
+83C745 hole_clear_leave  # after the cup: the player flies off on the star; its two-player test does nothing
+83C787 course_clear_leave  # the same after the last hole
+83C7CF leave_setup  # shared by both: graphics and leave_make_objects
+83C81D leave_make_objects  # makes leave_star, star_palette_blink and star_trail
+83C874 leave_camera_rise  # the camera goes up with him
+83C8A0 camera_to_cup  # camera_glide until the cup is in the middle
+83C8DD scorecard_setup  # screen and layers for the score card
+83C9BA scorecard_draw_record  # the eight holes of the best round and its total
+83C9FF result_screen  # the card after a course: result_card, then the medal
+83CAEE result_card_slide_in  # moves the card in from the side
+83CB48 scorecard_load  # its tiles and tile map
+83CB88 scorecard_course_name  # the course's name on it
+83CCB3 ranking_card_load  # the same card for the ranking; from $81F9CE
+83CEF9 scorecard_add_hole  # writes the hole just done, with sparkles
+83CFB6 scorecard_draw_holes  # all holes done so far, for one player or two
+83CFF7 scorecard_draw_holes_1p  # scores from $D80A
+83D02E scorecard_draw_holes_2p  # both players' words from $D80A and $D81A, and their sums
+83D081 scorecard_put_number  # makes one scorecard_number for up to three digits
+83D0E0 scorecard_number  # OBJ 8C, made by scorecard_put_number
+83D15C scorecard_make_sparkle  # makes scorecard_sparkle
+83D177 scorecard_number_draw  # draw routine of scorecard_number
+83D1EF scorecard_digit_draw  # one digit
+83D262 scorecard_sparkle  # OBJ 8D, nothing over a blank digit
+83D296 scorecard_sparkle_draw  # its draw routine
+83D2AB hole_in_one_show  # only when shots is 2: hole_in_one_letter and firework; else music $97
+83D3ED hole_result_screen  # the card between holes
+83D4BC hole_result_make_player  # makes hole_result_star, hole_result_rider and star_trail
+
+# two players: the course select
+83D518 course_select  # two players' list of courses with the wins; one player goes to the map
+83D6FA course_select_new_win  # when the counts have changed since last shown: draws the new ones, sound and blinking
+83D761 course_select_load_text  # its tile map
+83D76E course_select_draw_wins  # both players' wins and losses, and the draws
+83D7B2 course_select_two_digits  # a number in two digits
+83D7BF course_select_digit  # one of them
+83D7E1 course_select_flash  # course_select_colour_course for this course in the caller's colours
+83D7E8 course_select_highlight  # the picked course lit, the one before it not
+83D7FF course_select_colour_course  # sends the colours of one course's entry
+
+# game over
+83D856 game_over_screen  # title, score card, then the menu
+83D88D game_over_load  # its graphics
+83D8CC game_over_title  # the words come in
+83D944 game_over_scorecard  # the card so far
+83D9AB game_over_menu  # makes objects $B4, $B5, $B8 and $B9; answer in game_over_choice
+
+# recorded play for the demos
+83DAA6 demo_playback_stop  # clears the running flag
+83DAAA demo_playback_read  # the pad from the recording; carry when a button is really pressed
+83DB10 title_demo_next  # the title's next demo, round and round by $ECE5
+83DB2D demo_play_start_picked  # DEMO PLAY's demo, by demo_picked
+
+# two players: who goes first, and the handicap
+83DCCA order_dice_roll  # makes order_prompt and waits for both dice
+83DD22 handicap_draw_all  # the menu's three rows
+83DD4E handicap_draw_row  # one row: both players' values
+83DD5C handicap_dim_row  # a row not picked
+83DD62 handicap_menu  # ? three settings of 0-2 per player at $ECFB, $ECFF and $ED03; what they do is in handicap_load, the word is ours
+83DE10 handicap_change  # Left or Right of a pad on the row picked
+83DE48 handicap_draw_value  # lights one of the three values
+83DEB7 handicap_move_cursor  # dims the row in $42 and lights the one in $40
+83DEF0 handicap_colour_label  # palette of a row's name
+83DF0E handicap_colour_row  # palette of a row
+83DF35 handicap_colour_tiles  # palette bits of A tiles
+83DF6A order_wait_frames  # A times order_frame
+83DF77 order_frame  # one frame of these screens: moves the background
+83DFAA handicap_clear  # noughts to $ECFB-$ED05
+83DFC0 handicap_load  # the player's: top of the gauge, bounces the guide shows, frames a step of a fly shot's spin takes
+83F9EA medal_message_screen  # the screen that shows medal_message, with medal_message_palette
+
+# bank $84: palette objects
+848060 boot_logo_fade  # OBJ 02, made by boot_logo_screen
+8480EF cup_palette_cycle  # OBJ 6E, made when the last enemy becomes the cup: colours $FA on, four steps
+848152 cup_palette_step  # its step times the 10 bytes of a set
+848160 hole_palette_pulse  # OBJ 6F, made for every hole at $80C473: colour $7F up and down
+8481B7 hole_palette_pulse_2  # its per-frame routine: colour $71, slower
+8481F0 jump_strip_palette  # OBJ 79, made for every hole at $80C47A: colour $6A fades in while a ball is on a jump strip
+848240 jump_strip_palette_way  # its per-frame routine: up while $6A1E or $6A20 is set, a word per player, by jump_strip_x and _y
+848253 dash_tile_palette  # OBJ 73, made at $82BD57 for terrain $18-$1B: warp_palette's cycle at a frame count of 3
+848258 warp_palette  # OBJ 72, made at $82BD57 for codes $B0-$B9: 10 bytes to colour $6B, four steps from $98DCD0
+848293 water_palette  # OBJ 71, made at $82BD05 for terrain $60-$6F; other colours while the water is frozen
+848533 water_palette_frame  # its per-frame routine: stands still while water_off
+84855C water_palette_send  # sends one step
+848586 scene_switch_palette  # OBJ 74, made at $82BC80 with switch $58 in the hole; by $6A2E
+8485FB turning_switch_palette  # OBJ 75, made at $82BCB7 with switch $5A; by turning_on
+84864C water_switch_palette  # OBJ 76, made at $82BCD2 with switch $5C; by water_off
+84869D switch_palette_frame  # shared by the three: the colours for on or off
+8486C8 ball_palette_flicker  # OBJ 78, made at $82DAB4 by bounce_press: a press of A just before a bounce
+848749 ball_palette_flicker_end  # its per-frame routine: stops it when the state is over
+84876C conveyor_palette  # OBJ 70, made at $82BCE8 for terrain $30-$3B: 8 bytes to colour $41, four steps
+8487D4 conveyor_sound  # its per-frame routine: sound $15 again every 34 frames while the ball is on $30-$3B
+848825 jump_strip_sound  # OBJ 7B, made at $82948A by jump_strip_kick: sound $24, then $25 when $D882 turns negative
+848853 tired_sound  # ? OBJ 7D, made by tired_kirby: sound $30 three times
+848882 tired_sound_check  # ? its per-frame routine: ends with $692E
+848891 ball_spin_sound  # OBJ 7C, made at $82C7FF with the shot
+84891A ball_spin_sound_check  # its per-frame routine: by speed, spin and what is under the ball
+8489B4 ball_spin_sound_air  # its per-frame routine in the air
+8489D7 ufo_palette  # OBJ 32, made by ufo_start
+848A25 ufo_palette_wait_low_fuel  # its next part: until $D776 runs low
+848AFB ufo_palette_frame  # per-frame routine of both parts, set at $848A3F: sends the next colours when its count is out; $579C is the part
+848B59 ufo_palette_turn  # draw routine, set at $848A09: three sets of colours in turn, at a pace by $D77A
+848A72 ufo_palette_blink  # then blinks
+848AB9 ufo_palette_done  # and puts the ball's colours back
+848BF4 title_palette  # OBJ 05, made by title_screen
+848C4E title_logo_shine_step  # one step of the shine over the logo
+848C87 title_palette_flicker  # its per-frame routine
+848CAF course_select_effects  # OBJ A9, made by course_select
+848D37 course_select_effects_frame  # its per-frame routine: moves the background, turns the colours
+848D8E lone_return_84  # a lone RTL; no jump, table or pointer to it found
+848D8F course_select_winner_blink  # per-frame routine: a winner's colours blink white
+848DD7 medal_message_palette  # OBJ 7A, made by medal_message_screen
+848E1E-848E23 medal_message_palette_steps  # six offsets into $98F840, read by medal_message_palette
+848E24 medal_message_drift  # its per-frame routine, set at $848DD7: moves the first layer a pixel a frame along both axes
+848E2B map_select_palette_pulse  # OBJ 07, made at $82F9B2 by map_select_screen: colours $1E and $1F up and down
+848E6D map_select_palette_send  # one step of it, from $98F94A
+
+# puffs
+848E95 rail_puff  # OBJ 47, made at $8291C7 at the end of the guard rail bounces: six kinds by $531C
+848EC9 rail_puff_kind_0  # frame list $C989 from frame 4
+848EDE rail_puff_kind_1  # frame list $C989 from frame 0
+848EF3 rail_puff_kind_2_4  # frame list $CBC3
+848F08 rail_puff_kind_3_5  # frame list $C989 from frame 16
+848F35 wall_puff  # OBJ 46, made at $81A37E by ball_wall_spark; its animation serves rail_puff too
+
+# the shot panel, the demo's pad, the dice
+848F83 shot_panel_object  # OBJ 10, made at $81BF8D and by spin_panel_input: gauge and spin
+849079 shot_panel_draw  # its draw routine
+84912E shot_panel_tomatoes  # the tomatoes on it
+84925C gauge_palette  # the gauge's colours for the player
+849426 demo_controller_object  # OBJ 06, made at $80F1BD: sets up demo_controller
+8494F3 demo_controller_part  # one button's picture
+849503 order_die  # OBJ 0B, made twice by order_dice
+8495E9 order_die_roll_frame  # its per-frame routine while it rolls
+849604 order_die_draw  # its draw routine
+84964E order_prompt  # OBJ 0C, made by order_dice_roll: who has to press
+8496A1 order_prompt_off  # where its script goes on: the words off
+8496BF order_prompt_again  # where its script goes on after that: back to the words
+8496EF order_prompt_check  # its per-frame routine: with the dice different it ends, with both the same it waits
+849719 order_dice_tick_sound  # sound $13 every 8 frames
+849762 shot_number_popup  # OBJ 12, made at $81BF14 with the shot, one player: the number in $D9B2 beside him
+8497EB shot_number_popup_rise  # its draw routine while it goes up
+849806 shot_number_popup_step  # its per-frame routine after that
+84981D shot_number_popup_draw  # its draw routine
+849837 shot_number_popup_digit  # one digit
+
+# the players' cards on the panel
+849867 hud_cards_no_turn_mark  # OBJ 0F, made by course_select: hud_cards without the mark for the turn
+849875 hud_cards  # OBJ 0E, made by hud_init: faces, tomatoes and abilities of both
+8498EC hud_cards_frame  # its per-frame routine
+84991B tomato_queue_open  # a queued tomato opens the panel
+84992C tomato_queue_wait  # waits for it
+849935 tomato_queue_step  # tomatoes_take_queued, then the next
+84996D tomato_queue_close  # and closes the panel
+849998 hud_turn_palette  # the card of the player whose turn it is
+8499FA hud_cards_draw  # its draw routine
+849D3F hud_card_changed_p1  # notes that the first player's ability picture has changed
+849D6B hud_card_changed_p2  # the same for the second
+84A27F hud_face  # OBJ 11, made by hud_faces_play; the play by its variant
+84A2E7 hud_face_still  # one frame, 32 frames long
+84A2FE hud_face_change  # goes from the plain face to the one asked for
+84A338 hud_face_back_and_forth  # two steps up and two down, four times
+84A3A3 ability_swap_show  # from $82C403: the cards while the abilities change places
+84A4E6 ufo_fuel_count  # called by ufo_follow_ball: the ability's card and the seconds of fuel left ($D776 / 60) in turn, with sound $42
+84A725 order_players  # OBJ 0A, made by order_dice: both players' pictures
+84A79E order_players_draw  # its draw routine
+
+# leaving a hole on the star
+84A7D2 hole_result_star  # OBJ 88, made by hole_result_make_player
+84A872 hole_result_rider  # OBJ 89, made with it
+84A8B1 object_follow_parent  # per-frame routine: the place of the object in $531C plus $541C/$549C
+84A8CA leave_star  # OBJ 80, made by leave_make_objects
+84A8E3 leave_star_fly  # its flight, kinds by $691E; makes leave_rider and leave_star_shine
+84AC33 leave_rider  # OBJ 81, made at $84AB52 by leave_star: him getting on and riding
+84ADC0 leave_rider_send_pose  # his picture for pose X and player
+84AE35 leave_star_shine  # ? OBJ 85, made at $84A9A6: a picture that stays on the star
+84AE6F star_trail  # OBJ 83, made by leave_make_objects and hole_result_make_player
+84AE90 star_trail_speeding_up  # its pieces come faster and faster
+84AEB9 star_trail_steady  # at one rate
+84AEC5 star_trail_loop  # OBJ C0, made at $86A129, $86D316 and $86E47A: the steady part, until $ECCB
+84AEE0 smoke_trail  # ? OBJ 8F, made at $85BBF3; makes rainbow_palette_cycle too
+84AF21 trail_make_piece  # makes a piece of the type in $6922 where the trail is
+84AF3C smoke_piece  # ? OBJ 86
+84AFBC smoke_piece_fall  # ? its per-frame routine
+84AFE9 smoke_piece_bounce  # ? one kind of fall: a small hop first
+84B02A smoke_piece_drop  # ? another: straight down
+84B0BC smoke_piece_where  # ? per-frame routine: its kind of fall by how high it is
+84B0E1 star_trail_piece  # OBJ 84
+84B193 star_palette_blink  # OBJ 82, made with every ride on the star
+84B25F rainbow_palette_cycle  # ? OBJ 87, made by smoke_trail: colours from $F2
+84B2E6 fight_trail_piece  # OBJ BF
+84B36B fight_star_burst  # OBJ C1, made at $86A071
+84B386 fight_star_burst_make  # makes the four below
+84B39C fight_star_1  # variant of fight_star_burst
+84B413 fight_star_2  # the second
+84B48A fight_star_3  # the third
+84B501 fight_star_4  # the fourth
+84B578 fight_star_palette  # OBJ C2, made at $86A031
+
+# coming to a hole
+84B6DB hole_start_kirby  # OBJ 68, made at $82B2B9 and $87E736: he falls onto the tee; sets $692A when down
+84B830 hole_start_gravity  # its per-frame routine
+84B844 hole_start_trail  # OBJ 6A, made by hole_start_kirby
+84B8C9 hole_start_star  # OBJ 69, made by hole_start_kirby
+84B9B8 object_copy_parent_xy  # per-frame routine: the place of the object in $531C
+84B9C8 hole_start_star_breaks  # OBJ 6B, made at the end of hole_start_star; not in the last fight
+84BA95 hole_start_star_glow  # ? OBJ 6C, made at $84BA5D: a picture, then colour $C4 round 16 steps
+84BAED hole_start_flash  # ? OBJ 6D, made by hole_start_kirby: colours $B2-$B4 blink 14 times
+84BB1C hole_start_flash_send  # ? its three colours, from $98CE3C
+
+# the hole in one
+84BB38 hole_in_one_letter  # OBJ 63, made by hole_in_one_show
+84BC12-84BC23 hole_in_one_letter_x_speeds  # nine words read by hole_in_one_letter
+84BC24-84BC35 hole_in_one_letter_y_speeds  # nine more
+84BC72 firework_piece_init  # shared start of the pieces below
+84BCA0 firework  # OBJ 64, made by hole_in_one_show; the piece by its variant
+84BCD9 firework_start  # variant: chooses the place and sends firework_rocket up
+84BD17 firework_rocket  # variant: up, then the pieces
+84BD66 firework_second_ring  # variant
+84BD86 firework_core  # variant: the middle
+84BDA5 firework_long_1  # variant: one of eight that fly far
+84BE1D firework_long_2  # the next
+84BEBF firework_long_3  # the next
+84BF61 firework_long_4  # the next
+84C003 firework_long_5  # the next
+84C07B firework_long_6  # the next
+84C11D firework_long_7  # the next
+84C1BF firework_long_8  # the last
+84BDF8 firework_short_1  # variant: one of eight that stay near
+84BE8C firework_short_2  # the next
+84BF2E firework_short_3  # the next
+84BFD0 firework_short_4  # the next
+84C056 firework_short_5  # the next
+84C0EA firework_short_6  # the next
+84C18C firework_short_7  # the next
+84C22E firework_short_8  # the last
+84C261 firework_piece_drift  # per-frame routine of a piece after its burst
+84C28B firework_piece_to_centre  # a piece's start: the rocket's place
+84BC36 hole_in_one_letter_bob  # its per-frame routine, set at $84BB5A: up and down, one step of the table at $84BC60 every 8 frames
+84C2A7 extra_life_banner  # OBJ 67, made at $80F620 when a hole in one gives a life
+
+# around the ball
+84C367 extra_life_banner_draw  # its draw routine, set at $84C2B9: the picture 24 times, at the places in the table at $84C3B1
+84C3B1-84C3E0 extra_life_banner_places  # 24 offsets x, y, read by extra_life_banner_draw
+84C3E1 star_ring  # OBJ 16, made at $82C019 by a shot at full power; nine variants
+84C400 star_ring_make  # variant 0: makes the other eight
+84C444 star_ring_1  # variant 1
+84C4C0 star_ring_2  # variant 2
+84C532 star_ring_3  # variant 3
+84C5A9 star_ring_4  # variant 4
+84C61B star_ring_5  # variant 5
+84C697 star_ring_6  # variant 6
+84C709 star_ring_7  # variant 7
+84C780 star_ring_8  # variant 8
+84C7F2 tired_kirby  # ? OBJ 13, made at $80F922: over the ball while that player has no tomatoes
+84C84C tired_kirby_frame  # ? its per-frame routine: gone with a tomato, in the cup or out of bounds
+84C88C waiting_kirby  # ? OBJ 14, made at $80C7FB: over a ball at rest, looks one way or another by chance
+84C901 waiting_kirby_check  # ? its per-frame routine: gone when the ball moves
+84C928 ability_change_puff  # OBJ 15, made at $82D9DF by ability_change_pose, and at $86B3FE
+84C9C7 stand_up_or_curl  # ? OBJ 1A, made at $81BEF7 and $81C095 as the shot panel opens or is left: hop with sound $27
+84CAC7 stand_up_or_curl_frame  # ? his frame by the way in $D7CC
+84CAEE shot_puff  # OBJ 19, made at $82BFEC as the ball is hit
+84CB53 gauge_ball_colours  # OBJ 18, made at $81BFF7 as the gauge starts
+84CBCF gauge_ball_colours_frame  # its per-frame routine: the shade by gauge_step
+
+# moving tiles of each course
+84CD2A course_tile_animation  # OBJ 7E, made at $80C4EF: jumps by course, the extra ones alike
+84CD52 course_1_tiles  # its entry for course 1
+84CE83 course_4_tiles_none  # its entry for course 4: nothing moves
+84CE98 course_3_7_tiles  # its entry for courses 3 and 7
+84CEE9 course_2_5_tiles  # its entry for courses 2 and 5
+84CF62 course_2_5_tiles_frame  # its per-frame routine
+84CFCD course_6_tiles  # its entry for course 6
+84D012 course_8_tiles  # its entry for course 8
+84D09D course_8_tiles_frame  # its per-frame routine
+84D105 course_8_tiles_frame_2  # the other one
+
+# things on a hole
+84D161 bumper_post  # OBJ 48, code $02 in object_code_types
+84D21C bumper_post_draw  # its per-frame routine: draws the post, two pictures in turn, and its shadow
+84D284 bumper_post_hit_1  # word 1 of the table at $84D20E: the first picture after a hit, drawn by bumper_post_hit_2
+84D289 bumper_post_hit_2  # draws it after a hit, for 59 frames
+84D2C3 cup_open  # OBJ 4A, made at $828D06 and $86826A: puts the cup into the ground, step by step, when $6B8A is set
+84D42B cup_marker  # ? OBJ 4B, made at $82AD16 and $86829C: a still picture on the cup until $6974 changes
+84D460 cup_flash  # OBJ 4E, made at $828D28 and $86828C: flashes, sets $6B8A for cup_open, then rises
+84D682 cup_flash_rise  # its per-frame routine: sets $6B8E after 20 frames
+84D695 cup_glow  # ? OBJ 4F, made with cup_flash: a still picture until $6B8E
+84D6C3 cup_flash_tail  # OBJ 50, made by cup_flash as it rises; gone with $6B8E
+84D70B cup_flash_tail_check  # its per-frame routine
+84D717 cup_star_2p  # OBJ 61, made at $828D2F: the star over the cup with two players
+84D7CA cup_star_rises  # where its script goes on: comes out of the cup
+84D8EB cup_star_taken  # where its script goes on once taken: the same objects as a ball in the cup
+84D91B cup_star_make_twin  # makes cup_star_twin
+84DA04 cup_star_spin_down  # its per-frame routine: slows the spin
+84DA48 cup_star_hit  # a ball touches it: its owner changes, sound from $28 up
+84DAEB cup_star_twin  # OBJ 62
+84DB2C cup_star_twin_end  # where its script returns to
+84DB5E cup_star_twin_end_2  # the same for the other way it can go
+84DB6A turning_tile_animation  # OBJ 7F, made at $82BBF6 for each of the codes $70 to $7A in the hole
+84DB97 turning_tile_frame  # its per-frame routine, jumps by kind
+84DBAA turning_tile_forward_on  # turns only while turning_on
+84DBB1 turning_tile_forward_off  # only while it is off
+84DBB6 turning_tile_forward  # always: next picture by the times at $84DC42
+84DBF6 turning_tile_second_on  # the second set of pictures, while turning_on
+84DBFD turning_tile_second_off  # while it is off
+84DC02 turning_tile_second  # always: by the times at $84DC4D
+84DD34 gordo_setup  # code less $80: frame list from $84DD55, way from $84DD85
+84DD9D gordo_bobbing  # OBJ 4D, codes $90-$97 in object_code_types
+84DED6 gordo_moving  # OBJ 4C, codes $80-$8F in object_code_types
+84DF2F gordo_moving_draw  # its draw routine: Gordo and shadow
+84DF75 gordo_moving_frame  # its per-frame routine, jumps by way
+84DF9E gordo_move_y_minus  # one of the four ways
+84DFB4 gordo_move_x_plus  # one of the four ways
+84DFCA gordo_move_y_plus  # one of the four ways
+84DFE0 gordo_move_x_minus  # one of the four ways, and the end of the rail for all
+
+# Kracko: codes $AC-$AE in object_code_types; the code that leaves his hurt state is in bank $82
+84E166 kracko_init  # shared start of the three
+84E1B4 kracko_frame  # per-frame routine: his picture
+84E217 kracko_draw  # draw routine: him and his shadow
+84E254 kracko_calm  # OBJ 51, code $AC: stays and throws no lightning
+84E267 kracko_calm_loop  # where his script returns to
+84E26A kracko_pattern_1  # OBJ 52, code $AD
+84E27D kracko_pattern_1_step_2  # return address of the script before it
+84E28D kracko_pattern_1_step_3  # the next
+84E29D kracko_pattern_1_step_4  # the next
+84E2AD kracko_pattern_1_step_5  # the next
+84E2BD kracko_pattern_1_step_6  # the next
+84E2CD kracko_pattern_1_step_7  # the next
+84E2DD kracko_pattern_1_step_8  # the next
+84E2ED kracko_pattern_1_step_9  # back to the first
+84E2F0 kracko_pattern_2  # OBJ 53, code $AE
+84E303 kracko_pattern_2_step_2  # return address of the script before it
+84E313 kracko_pattern_2_step_3  # the next
+84E323 kracko_pattern_2_step_4  # the next
+84E333 kracko_pattern_2_step_5  # the next
+84E343 kracko_pattern_2_step_6  # the next
+84E353 kracko_pattern_2_step_7  # the next
+84E363 kracko_pattern_2_step_8  # the next
+84E373 kracko_pattern_2_step_9  # back to the first; the scripts they share follow
+84E667 kracko_lightning  # OBJ 54, made at $84E5BC: makes the seven sparks
+84E743 kracko_lightning_draw  # its draw routine
+84E813 kracko_lightning_sound  # only when it is on the screen
+84E849 lightning_spark_init  # shared start of the seven
+84E875 lightning_spark_check  # per-frame routine: ends with its parent
+84E885 lightning_spark_1  # OBJ 55, made by kracko_lightning and at $8685E8
+84E92C lightning_spark_2  # OBJ 56
+84EA61 lightning_spark_3  # OBJ 57
+84EB21 lightning_spark_4  # OBJ 58
+84EC3C lightning_spark_5  # OBJ 59
+84ECFC lightning_spark_6  # OBJ 5A
+84EDBC lightning_spark_7  # OBJ 5B
+
+# enemies hit, switch $58, the stars of two players
+84E0D9 gordo_puff  # OBJ 3B, made at $86877E by object $CD, a Gordo by the frame table $84DE0F it uses, as it goes
+84EEBB kracko_smashed  # OBJ 3C, made at $8286E3 by land_kracko where the ability takes him off the hole
+84EF28 cup_tomato_rises  # ? OBJ 5E, made at $82AF98 when the ball is in the cup and by cup_star_taken: picture $BEA2 rises
+84EFC1 enemy_tomato_rises  # ? OBJ 5D, made at $828B49 just before queue_tomatoes: the same over the enemy
+84F04B rising_tomato_draw  # ? draw routine of both
+84F066 enemy_to_star_puff  # ? OBJ 5F, made at $8597F9 and $868173 just where the object takes its next picture
+84F0B9 scene_switch_visitor  # OBJ 65, made at $82A3D7 as switch $58 goes: comes in, changes the scene, leaves
+84F0D6 scene_switch_visitor_0  # its show for $6A2E = 0
+84F2E5 scene_switch_visitor_pose  # sends one of its pictures
+84F329 scene_switch_visitor_1  # its show for $6A2E = 1
+84F5BC scene_switch_trail  # a trail piece every four frames
+84F5EE scene_switch_visitor_slow  # its per-frame routine: slows it on the way in
+84F60A scene_switch_flash  # its per-frame routine: colours $B2 blink while the scene changes
+84F654 scene_switch_extra  # OBJ 66, made by the two shows: three kinds
+84F667 scene_switch_companion  # kind 0: a picture that stays on the visitor
+84F6AF scene_switch_companion_frame  # its per-frame routine
+84F6C6 scene_switch_companion_animate  # its frame
+84F715 scene_switch_companion_send  # that frame's tiles
+84F76B scene_switch_companion_palette  # colours from $B5, four steps
+84F7B9 scene_switch_puff  # kind 1
+84F7EB scene_switch_trail_piece  # kind 2
+84F871 scene_switch_trail_chance  # its place and speed by chance
+84F8D8 stars_change_owner  # OBJ 60, made by scene_switch_visitor with two players
+84F916 stars_change_owner_blink  # its per-frame routine
+84F939 stars_swap_owners  # every star and the one over the cup to the other player; counts $6A10 and $6A12 again
+
+# the title's objects
+84F9E1 title_cursor  # OBJ 04, made by title_screen
+84FA1D title_bouncing_ball  # OBJ 03, made by title_screen; start speeds at $84FAB4
+84FAE4 title_bounce_at_edges  # its per-frame routine

@@ -17,10 +17,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+1+Code:wght@600&display=swap">
-<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "IMG" || !/\.gif$/.test(i.src) || !matchMedia("(prefers-reduced-motion: reduce)").matches) return; const c = document.createElement("canvas"); c.width = i.naturalWidth; c.height = i.naturalHeight; c.getContext("2d").drawImage(i, 0, 0); try { i.src = c.toDataURL(); } catch (x) {} }, true);</script>
 <link rel="stylesheet" href="story.css">
+<style>
+/* the site's menu, the same on every page (tools/menu.py) */
+#site { display: flex; gap: 8px; }
+#site a { flex: 1; text-align: center; padding: 9px 4px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  font: 800 16px/1.4 var(--body); text-decoration: none; white-space: nowrap; }
+#site a:hover { border-color: var(--pink); }
+#site a[aria-current] { border-color: var(--pink); background: var(--pink-soft); }
+@media (max-width: 600px) { #site { gap: 5px; } #site a { font-size: 14px; padding: 12px 2px; } }
+</style>
 </head>
 <body>
+<nav id="site" aria-label="Site"><a href="../">Codes</a><a href="../holes.html">Play</a><a href="../make.html">Make</a><a href="../print.html">3D print</a><a href="../stories/" aria-current=page>Stories</a><a href="../#tools">Tools</a></nav>
 <nav><a href="../index.html#us">← Codes: Kirby&#x27;s Dream Course (USA)</a> · <a href="./">All stories</a></nav>
 <main>
   <p class="kicker">Story · Kirby&#x27;s Dream Course (USA)</p>
@@ -50,7 +61,12 @@
     <p>Pose groups <code>$87DB32</code>, graphics lists <code>$87DDE2</code>–<code>$87E553</code>; the from-behind graphics <code>$8EAFC6</code>–<code>$8EB7A6</code>. The intros' own lists: <code>$86C259</code>–<code>$86C28F</code> (player 1) and <code>$86DCDB</code>–<code>$86DD11</code> (player 2). Intro object <code>$869340</code>, scripts table <code>$8693B0</code>; course 3's script <code>$86A2EA</code>. The spare layout is <code>$899684</code>. Poses walked with <code>tools/tests/ps_poses.lua</code>, the intro run with <code>tools/tests/ps_p86.lua</code>.</p>
   </details>
 
-  <p class="meta" style="border:0"><a href="./">More stories →</a></p>
+  <h2>Next story</h2>
+  <ul class="list" style="margin-top:12px">
+    <li><a href="from-tee-to-dream.html"><img src="../docs/img/stories/from-tee-to-dream.webp" alt="" loading="lazy"><div><small>Special Tee Shot (prototype)</small><b>From Tee Shot to Dream Course: what survived</b>
+      <span>Between the 1992 prototype and Kirby Bowl most of the program was written again. But the ball still obeys the same laws, and on flat ground it rolls just as far.</span></div></a></li>
+  </ul>
+  <p class="meta" style="border:0;margin-top:18px"><a href="./">All 17 stories →</a></p>
 </main>
 </body>
 </html>

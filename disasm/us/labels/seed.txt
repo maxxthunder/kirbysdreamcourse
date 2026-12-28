@@ -1,0 +1,218 @@
+# What the docs and tools had already worked out, with the file that says how it was shown. "play", "hidden", "kdc",
+# "regions" and "text" are docs/kdc_play.md, kdc_hidden.md, kdc.md, kdc_regions.md and kdc_text.md; "sim" is
+# docs/js/ballsim.js, whose port of these routines matches the cart pass by pass (tools/ballsim_check.mjs).
+# Format: tools/disasm.py. New names go in a file of their own next to this one.
+
+# bank $80: boot, frame, sound, arithmetic, tables, one game's flow
+808000 reset  # reset vector; boot, hidden (protection check)
+808696 dma_send_list  # tools/port_mapsel.py: A = bank, X = address of a DMA list; the Japanese $808698
+808815 quarter_bits  # sim: bit per cell quarter, tested against the edge layer $7B90
+8087DD random  # play: one random step, returns a byte; the only generator
+808ECC ram_check_words  # hidden: ninten / halken, copied to RAM and summed at boot
+808EDD shuffled_list_unused  # hidden: the numbers 0 to A-1 in random order at $379A; no caller
+808F78 frame_play  # one frame of play: camera, map, objects, sprites, wait
+808FB6 frames_play  # A times frame_play; regions: the cleared-course waits
+808FE8 fade_in_unused  # hidden: a fade-in nothing calls
+80900E fade_query_unused  # hidden: a fade query nothing calls
+809564 script_step  # hidden: the script engine that draws objects
+809B54 script_op_0F  # hidden: handler of script op $0F
+809DA8 frame_hook_none  # hidden: the empty default of the per-frame hook $087C, the only one ever installed
+809DA9 bg_auto_scroll_unused  # hidden: adds a speed to the four layers' positions; nothing calls it
+809F18 decompress  # tools/holes.py: the packed layers and graphics
+80A342 mul_s16_u8  # sim: signed 16 x 8, product in $389E-$38A0
+80A378 mul_s16  # sim: signed 16 x 16 through the PPU multiplier, product in $389E-$38A1
+80A3F5 mul_u16  # sim: unsigned 16 x 16, product in $389E-$38A1
+80A453 mul_u16_u8  # sim: unsigned 16 x 8, product in $389E
+80A4C1 direction_deg  # sim: direction of a speed in degrees, 0-359
+80A546 div_to_256ths  # sim: small x 256 / big
+80A5A2 sine_table  # play: the aim's sine; words by degree
+80A656 cosine_table  # play: the aim's cosine; the sine table 90 words on
+80A928-80AA27 arctan_table  # sim: read by direction_deg, one byte per 256th
+80B3C9 sound_version_text  # hidden: *Ver S1.20*, never shown
+80B4AC play_music  # hidden: takes a number from $7E up
+80B542 play_sound  # hidden: takes a number from $01 to $7D
+80B729 sample_uploads  # hidden: table of sample uploads
+80B745 sound_uploads  # hidden: table of 33 upload streams
+80BA55 camera_follow  # regions: moves the camera an eighth of the way to its target
+80BF90 boot_seed_random  # play: boot sets the random state to $0701 and $0001
+80BFD3 soft_reset_seed_random  # play: the soft reset does the same
+80C2F5 set_last_hole  # hidden: sets $6A62 on the eighth hole
+80C688 reset_ball_constants  # sim: copies gravity, friction and bounce before every stroke
+80C71E change_turn  # play: 2P, clears nearly every state of the player who shot
+80C840 check_ability_value  # play: passes 0 to $15, hangs on purpose on more
+80D67C load_unused_graphics  # hidden: entry 2 of $80D622; no caller asks for it
+80D278 load_controller_sprites  # regions: entry $14 of $80CE45
+80DB6D slope_pull_table  # play: by ability; the plain ball first
+80DC1D gravity_table  # play: by ability
+80DC49 rolling_friction_table  # play: by ability
+80DD03 power_scale  # play: times the gauge table entry gives the shot's power
+80DFBA make_object  # tools/cpu65816.mjs: A = type, returns the slot in Y
+80E4F2 make_object_2  # tools/cpu65816.mjs: makes an object, returns the slot in Y
+80ED3A object_types  # entries.txt: 4 bytes a type, script and list; read by make_object
+80F23F course_start  # kdc: where the course select's exit and RETRY go on
+80F79F save_shot_unused  # hidden: copies the shot's working values back into the player's slots; no caller
+80F816 two_player_winner  # play: compares the two players' wins
+
+# bank $81: the ball, the launch, saves, titles
+818000 protection_check  # hidden: sums $808117-$80814B against $81801A, result in $3798
+81801C ball_update  # play: once a frame per ball
+81811B ball_landing  # play: jumps by terrain code through landing_handlers
+818136 landing_handlers  # play: 256 long pointers by terrain code
+818436 ball_rolling  # play: jumps by terrain code through rolling_handlers
+818451 rolling_handlers  # play: 256 long pointers by terrain code
+818751 copy_ball_block  # sim: keeps $D9EC-$DA0B as one pass earlier at $DA0C
+818905 land_plain  # sim: plain ground, landing
+818A56 roll_plain  # sim: plain ground, rolling
+818D17 ground_side_spin  # sim: a ground shot's spin turns the speed each pass
+818D52 spin_decay_off  # hidden: a bare RTL, called one byte short of the decay below
+818D53 spin_decay_unused  # hidden: moves the spin toward 0 on a ground shot
+819001 walls_and_edges  # sim: edge crossed, wall, height step and direction
+8193A0 wobble_stub_unused  # hidden: calls the RTS one byte before the wobble
+8193A5 wobble_unused  # hidden: every 16th call a random push to the ball's speed
+819444 bounce  # sim: turns the speed by one of the 3 x 3 matrices
+819479 ball_cell  # sim: cell under the ball, its shape, height, terrain code and ground height
+819793 mul_high_s  # sim: signed, high word of twice the product
+8197A9 mul_high_u  # sim: product << 1, high word
+819EB9 bounce_matrix_list  # sim: which matrix a wall or slope uses
+819ED9 bounce_matrices  # sim: the 3 x 3 matrices
+81AF82 aiming_guide  # play: runs a second ball ahead for the dotted line
+81B455-81B554 wall_codes  # tools/terrain.py: a byte per terrain code, 1 a wall, 2 the $60-$6F walls
+81B6C3 aim_next_45  # L and R while aiming: the next multiple of 45 degrees from aim_degrees, by aim_steps
+81BA0B launch_velocity  # sim: power and aim to speed x, y, z
+81BB3D ball_on_ground  # sim: sets the ball's height to the ground's
+81C12E gauge_spin_input  # play: moves the spin while the gauge waits
+81C1D5 launch_spin  # sim: spin panel to $D9CC and $D9CE
+81C2E9 launch_power  # sim: gauge step to power $6ADC
+81C310 save_boot_check  # play: tools/tests/bug_save.lua; wipes a file with a bad progress word or checksum
+81C4B7 file_checksum  # play: course block, flags, progress and rankings, plus $1357
+81C735-81C774 medal_limits  # play: 4 bytes a course, bronze, silver and gold totals
+81C775 medal_for_total  # tools/scoring.py: counts the limits not beaten
+81C7E8 set_unlock_flags  # kdc: ORs the five files' medals into $EAA9-$EAB3
+81C8C6 rank_records  # play: 25 saved and 5 built-in entries, lowest first
+81CAB7 builtin_ranking  # tools/scoring.py: pointers to 5 entries of 14 bytes per course
+81CFAA name_pictures  # tools/scoring.py: table of the pictures below
+81E796 picture_demo  # tools/scoring.py: 32 x 24, one bit, reads DEMO
+81E7F6 picture_map_select  # tools/scoring.py: reads MAP SELECT
+81E856 builtin_name_pictures  # play: $60 bytes each, the built-in entries' names
+81EB7B medal_editor_gate  # play: only on file 5, and only if it exists
+81FC45 score_screen  # hidden: BEST SCORE / YOUR SCORE, saves
+
+# bank $82: terrain, enemies, holes, abilities
+82840E water_edge_hang  # play: a branch to itself, reached by codes $62 and $63
+828967 roll_enemy  # sim: enemy cells $40-$57
+828990 enemy_hit_test  # sim
+828A2E enemy_hit  # sim: takes the enemy off the list and hands over its ability
+828B5C place_cup  # play: the last enemy's cell becomes the cup
+828DD2 ability_roulette  # play: steps every 3 frames, stops on A or after 100
+828F30 roll_sand  # sim
+828F4E sand_constants  # play: friction and bounce by ability
+82967B-829692 gordo_heights  # play: 12 heights of the bobbing ones
+829653 land_bobbing_gordo  # sim: codes $90-$97
+829693 roll_bobbing_gordo  # sim: codes $90-$97
+82997E on_rail  # sim: whether the ball is on the line of a rail piece
+829C8D gordo_hurt  # sim: hurt state and spin cleared
+82A086 turning_tile  # play: turns the ball by the bitmap at $889190
+82A175 roll_turning_switch  # sim: flips $6A2A once a visit
+82A1B1 land_turning_switch  # sim: flips $6A2A once a visit
+82A43E roll_water_switch  # sim: flips $69CA once a visit
+82A3EB land_water_switch  # sim: flips $69CA once a visit
+82A55E land_spikes  # sim: a hurt and the spin cut
+82A576 roll_spikes  # sim
+82A5F7 dash_tile  # sim: codes $18-$1B, $300 a pass up to $2000
+82A7B7 arrow_turn  # sim: speed turned to the arrow, the cross part dropped
+82AA02 warp  # play: codes $B0-$B9
+82AC6C-82AC73 warp_exit_offsets  # play: which way the exit's arrow points
+82B0A4 hole_index  # play: course and hole to the index of the pointer tables
+82B14B load_layers_5_to_7  # tools/holes.py: $93B0, $9BB0 and $8BB0
+82B1CA load_hole  # tools/holes.py: header and ten packed layers
+82B6EB-82B702 enemy_abilities  # play: a byte per enemy code $40-$57
+82B703 enemy_height_steps  # sim: codes $4D and up
+82B93F-82B96E enemy_graphics  # tools/enemy_pics.py: a word per enemy code
+82B96F-82B99E enemy_layouts  # tools/enemy_pics.py: a word per enemy code
+82B99F-82B9B6 enemy_graphics_banks  # tools/enemy_pics.py: a byte per enemy code
+82BA87 join_rails  # sim: rail pieces rebuilt from their neighbours
+82BC59 read_switch_counts  # play: the switches' starting states
+82BDBC-82BFBB object_code_types  # play: a word per object code
+82C199 balls_collide  # play: tools/tests/bug_2p.lua
+82C3B2 collision_tomatoes  # play: what touching the other ball costs
+82C41E collision_tomato_table  # play: by the abilities of the two
+82C3FB swap_abilities  # play: if neither is in use
+82C4A5 collision_hang  # play: hangs on purpose on a pair the tables do not have
+82C875 use_ability  # play: B, once a pickup
+82C90A ability_start_handlers  # play
+82C921 stone_start  # play: tools/tests/ab_phys.lua
+82C965 parasol_start  # play: tools/tests/ab_phys.lua
+82C9D4 fireball_start  # play: tools/tests/ab_phys.lua
+82CAA5 needle_start  # play: tools/tests/ab_phys.lua
+82CB01 tornado_start  # play: tools/tests/ab_phys.lua
+82CB77 wheel_start  # play: tools/tests/ab_phys.lua
+82CC0E spark_start  # entry 7: play: tools/tests/ab_phys.lua
+82CC43 hi_jump_start  # play: tools/tests/ab_phys.lua
+82CCAE freeze_start  # entry 9: play: tools/tests/ab_phys.lua
+82CCE5 ufo_start  # play: tools/tests/ab_phys.lua
+82CDBB ability_frame  # tools/ability.mjs: each frame of an ability
+82CDE8 ability_air_handlers  # play: each frame in the air, by ability
+82D572 ability_ground_handlers  # play: each frame on the ground, by ability
+82DB9A apply_hurt  # play: the state in $D780, after the frame's checks
+82DE32 hurt_frame  # sim: before the frame's own checks
+82E701 gordo_hit_box  # sim: the ball against a Gordo in the middle of the cell
+82E7B0 equal_balls_hit  # sim: the parts along the line between them swapped
+82ED4C turn_speed  # sim: by an angle in degrees
+82EDE9 mirror_speed  # sim: in a line at an angle
+82F302 clear_shot_unused  # hidden: fills some twenty values with $9999; nothing calls it
+82F5BA demo_play_menu  # hidden: title entry 2
+82F8AF demo_play_check_word  # hidden: of the save bytes
+
+# bank $83: maps, scores, dances
+839338 map_screen_effect  # play: draws random numbers
+83ABAD queue_tomatoes  # queues A with $00 on top at $68FA; hidden: +1
+83ABC5 queue_tomatoes_down  # the same with $01 on top; hidden: -1
+83AFE4 pause_menu_text  # regions: CONTINUE / COURSE SELECT SCREEN / QUIT
+83B190 number_readout_unused  # hidden: a three-digit number in sprites; nothing calls it
+83B7A7-83B7D7 title_list  # hidden: the title menu's items and the flags that open them
+83B879 dance_select  # hidden: title entry 5
+83BF57 dance_screen  # hidden: after a cleared course and from DANCE SELECT
+83CE12 result_card  # regions: the hole scores of the course
+83D4F6 store_hole_score  # play: the shot counter less one
+83DB41 order_dice  # play: 2P, who goes first
+83DBD1 order_dice_shuffle  # play: 8 start delays
+83F985 medal_message  # hidden: after the last course; text at $83FB80
+
+# banks $84-$87: objects, intros, the boss
+848000 copier_warning  # regions
+849444 demo_controller  # regions: object 6, lights the buttons the demo presses
+849E07 ability_card_pictures  # play: $00-$0B abilities, $0C-$17 faces
+84FB26 ending  # hidden: starts EPILOGUE and the ending objects
+859B67 game_over_objects  # play: after a Dedede game over
+85C2D6 dance_scripts  # hidden: the first of the twelve step tables
+85F307 obj_fight_won_colours  # type $E5, made at $85F271: four rounds through three palettes behind the 16 stars
+868000 wrong_console_screen  # regions: NOT DESIGNED FOR YOUR ... screen
+869340 course_intro  # hidden: runs one script per course
+8693B0 course_intro_scripts  # hidden: a word per course
+86A2EA course_3_intro  # hidden: the extra course 3 too
+878000 protection_check_2  # hidden: from object type $8E
+8780E9 kirby_animation_step  # tools/poses.py: interpreter of the animations at $879ADE
+878A2C minion_timer  # play: the object that times Dedede's minions
+878B9B dedede_arrives  # play
+879AD8 kirby_animations  # tools/poses.py
+87DACA pose_lookup  # hidden: pose group and pose to a layout and graphics
+87DB32 pose_groups  # hidden: ten groups
+87E8C4 fight_life_loss  # kdc: tools/tests/pr2_lives.lua
+87E9F2 dedede_queue_dma_unused  # hidden: all three at once; no caller
+87EA11 queue_dma  # hidden: one of $ED4B, $ED4D, $ED4F
+87EEEE dedede_hit_test  # play: every frame after the ball
+87EF88-87EF97 dedede_damage  # play: by height above the floor
+
+# bank $88 and up: tables
+888000 height_low  # sim: a height step's low word
+8880C8 height_high  # sim: its high word
+888190 slope_heights  # sim: ground height inside a cell
+888990 cup_bowl  # play: the cup's height table
+889190 turning_tile_bitmap  # play
+88A470 rail_turn_bitmap  # sim: the quarter turns
+88A670-88A6EF gauge_ground  # play: a word per gauge step, ground shot
+88A6F0-88A76F gauge_fly  # play: a word per gauge step, fly shot
+88A770-88C86F hole_layers  # play: 11 tables of 256 long pointers
+88C870 demos  # play: 24 entries, 4 title demos and 20 of DEMO PLAY
+88D8EC demo_captions  # hidden: a long pointer per demo, then pages
+98DF64-98E983 course_palettes  # play: nine ground palettes of $120 bytes

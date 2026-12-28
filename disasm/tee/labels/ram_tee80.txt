@@ -1,0 +1,206 @@
+# RAM of the prototype, as the routines in $808000-$80BFFF use it. "?" where the meaning rests on inference.
+# Format: tools/disasm.py. Names are those of the US cart where the word does the same there.
+
+# frame work and pads
+7E0000 full_restart_on  # not 0: L+R+Select+Start on pad 1 starts everything again
+7E0006 hdma_channels  # to $420C in the NMI
+7E0010 nmi_hook  # routine the NMI calls once
+7E0012 dma_queue_sent  # place in dma_queue the NMI has reached
+7E0013 dma_queue_end  # place where the next record goes
+7E0014 dma_queue_bytes  # bytes waiting
+7E0016 transfer_buffer_next  # free place in the buffer for VRAM data; the NMI swaps halves
+7E0018 transfer_buffer_half  # ? $2000 or $2800, swapped by the NMI
+7E0020 sprite_buffer_number  # which of the two sprite buffers the NMI sends
+7E004F nmi_count  # counts NMIs
+7E0051 pad_held  # both pads, two words
+7E0055 pad_repeat  # new, or held long enough to repeat; two words
+7E0059 pad_new  # two words
+7E005D pad_held_player  # the current player's copies
+7E005F pad_repeat_player  # the same
+7E0061 pad_new_player  # the same
+7E006B pad_repeat_first  # frames before a held button repeats
+7E006D pad_repeat_next  # frames between repeats
+7E006F record_on  # pad recording runs
+7E0075 record_pointer  # where the next pair goes
+7E007D playback_left  # bytes of the recording left to play; 0 = the pads
+7E007F playback_pointer  # next pair of it
+7E008F random_state  # as in the US cart
+7E0091 random_step  # the same
+7E0093 interrupt_setup  # copy of $4200
+7E0094 brightness_shown  # last value sent to $2100
+7E0095 screen_brightness  # value for $2100
+7E0097 sprite_setup  # copy of $2101
+7E0098 bg_mode  # copy of $2105
+7E0099 bg12_tiles  # copy of $210B
+7E009A bg34_tiles  # copy of $210C
+7E009B bg1_x  # scroll places, sent by nmi_send_scroll
+7E009D bg1_y  # the same
+7E009F bg2_x  # the same
+7E00A1 bg2_y  # the same
+7E00A3 bg3_x  # the same
+7E00A5 bg3_y  # the same
+7E00B3 scroll_changed  # ? set when a screen has set them
+7E00BA register_to_write  # address, 0 = none
+7E00BC register_value  # byte for it
+7E00BE palette_changed  # 1 background half, 2 sprite half
+7E00C0 sound_toggle  # bit 7 changes with each effect
+7E00C1 sound_priority  # of the effect that runs
+7E00C2 sound_time  # frames until it may be replaced
+7E00DC bonus_game_on  # 2 while the bonus hole is played
+7E00DE bonus_time_on  # ? the NMI counts $E0 down once a second
+7E00E0 bonus_seconds  # ? seconds left
+7E00E4 bonus_frames  # ? frames of the second
+7E00E6 night_on  # ground in night colours; the last hole always
+7E00E8 cup_wrong_noted  # set while the ball is in the cup that is not in use, so day and night change once ($849AA0); from the start on the last hole
+7E00EA night_landscape  # landscape in night colours
+7E0200 dma_queue  # records of 8 bytes for nmi_send_dma_queue
+7E0300 palette_copy  # 256 colours for nmi_send_palette
+7E1A30 soft_reset_on  # L+R+Select+Start goes back to the class screen
+7E1A32 reset_return_point  # for jump_to_return_point
+7E1A3B title_return_point  # for jump_to_return_point when the demo ends
+7E3F18 interpolate_from  # ? three words of the interpolation
+7E3F1A interpolate_middle  # ? the same
+7E3F1C interpolate_to  # ? the same
+7E3F1E product  # result of the multiplications, 32 bits
+7E3F20 product_high  # upper half
+7E3F22 product_top  # third word, for div_u48_u16
+7E411D unpack_buffer  # work space for pictures and colours
+
+# the hole
+7E611F landscape  # picture behind the course, negative = none
+7E6123 floor_start  # floor switch at the start of the hole
+7E6125 water_start  # water switch at the start
+7E9E0F hole_x2  # the same doubled
+7E9E1B hole_of_all  # class * 10 + hole
+7E9E1D hole_of_all_x2  # the same doubled
+7E9E23 hole_landscape  # of the layout, 0-3
+7E9E25 hole_landscape_x2  # the same doubled
+7E9E27 map_height  # pixels
+7E9E29 map_width  # pixels
+7E9E2B map_origin_x  # ? added in the step from the world to the screen
+7E9E2D map_origin_y  # ? the same
+
+# state of a shot
+7E9E33 ball_lost_in_water  # only sink_unused sets it
+7E9E35 in_cup  # the ball is in the cup
+7EC7ED shot_over  # the shot has ended
+7EC7EF rest_updates  # updates the ball has rested
+7EC7F5 no_rest  # moved by a belt or wave: do not end the shot
+7EC855 ball_set  # 0 SUPER, 1 NORMAL, 2 a third nothing picks
+7EC857 ball_set_x2  # the same doubled
+
+# the ball ($9F21-$9FC9)
+7E9F21 special_ball  # 2 until it lands, 1 after
+7E9F23 special_rolling  # the special run at one speed
+7E9F2F ball_cell_x  # column
+7E9F33 ball_cell_y  # row
+7E9F37 ball_z_whole  # whole part
+7E9F45 ball_degrees  # direction it moves in
+7E9F47 spin_on  # ? spin bends the path
+7E9F49 spin_x  # ? what it adds
+7E9F4B spin_y  # ? the same
+7E9F4D edge_crossed  # side of the cell, $FFFF none
+7E9F4F wall_hit  # $FFFF none
+7E9F57 ball_x_before  # place an update ago, 12 bytes from ball_x on
+7E9F63 cell_x  # column under the ball
+7E9F65 cell_y  # row
+7E9F69 cell_shape  # of it
+7E9F6B cell_height  # steps
+7E9F6D cell_place_x  # place inside it along x
+7E9F6F cell_place_y  # along y
+7E9F71 cell_quarter  # which of the four triangles
+7E9F73 slope_class  # 0 level
+7E9F77 ground_z_whole  # whole part
+7E9F7D cell_x_before  # the same words an update ago, from cell_x on
+7E9F7F cell_y_before  # the same
+7E9F87 cell_place_x_before  # the same
+7E9F89 cell_place_y_before  # the same
+7E9F8D slope_class_before  # the same
+7E9F8F ground_z_before  # the same
+7E9F91 ground_z_whole_before  # the same
+7E9F93 terrain_code_before  # the same
+7E9F97 friction_set  # the five constants of the ball picked
+7E9F99 bounce_along_set  # the same
+7E9F9B bounce_up_set  # the same
+7E9F9D wall_bounce_along_set  # the same
+7E9F9F wall_bounce_up_set  # the same
+7E9FA1 gravity  # added to speed_z each update
+7E9FA3 friction  # for this update
+7E9FA5 bounce_along  # the same
+7E9FA7 bounce_up  # the same
+7E9FA9 wall_bounce_along  # the same
+7E9FAB wall_bounce_up  # the same
+7E9FAD slow_speed  # below it a ball rides the belt
+7E9FAF rest_speed  # below it the ball rests
+7E9FB1 air_updates  # updates since it left the ground
+7E9FB7 track_event  # what happened in this update, a bit each
+7E9FB9 track_effect  # picture to start by its low byte, to $C1D1; $83C092 makes it at the ball's place
+7E9FBB track_sound  # sound to start, to $C3D1; $83BE2F plays effect $03nn
+7E9FBD bounce_sound_first  # sound of the next bounce
+7E9FC3 no_air_drag  # ? the update goes without wind and drag
+7E9FC5 track_flags  # to $BBD1
+
+# rings of 256 words, one an update
+7E9FD1 track_ball_x  # also work space of the picture loaders
+7EA1D1 track_cell_x  # as ball_x_whole
+7EA3D1 track_ball_y  # and so on
+7EA5D1 track_cell_y  # the same
+7EA7D1 track_ball_z  # the same
+7EA9D1 track_ball_z_whole  # the same
+7EABD1 track_speed_x  # the same
+7EADD1 track_speed_y  # the same
+7EAFD1 track_speed_z  # the same
+7EB1D1 track_ground_z  # the same
+7EB3D1 track_ground_z_whole  # the same
+7EBBD1 track_code  # track_flags, terrain_code in the high byte
+7EBDD1 track_events  # track_event
+7EC1D1 track_effects  # track_effect
+7EC3D1 track_sounds  # track_sound
+
+# kinds of cells
+7E9CFF belt_rib_hits  # bounces on belt ribs, every 20th throws the ball forward
+7E9D0D ball_in_water  # a word per player
+7E9D15 water_depth_here  # 0 land, 1 shore, 2 deep
+7E9D17 water_fall_count  # every fourth pass a ripple
+7E9D19 on_belt  # ? not the first touch of the belt
+7E9D1B slope_kind  # ? kind of slope for the jump at $80EE78: 3 on a wave
+7E9D1D wave_slope_x  # slope of the wave under the ball
+7E9D1F wave_slope_y  # the same along y
+7E9D21 wave_push_x  # what the wave adds to the speed
+7E9D23 wave_push_y  # the same
+7E9D2B off_ground_event  # ? the ball stands on something else than the ground
+7E9D2F bumper_hit_x  # ring of four, for the picture
+7E9D37 bumper_hit_y  # the same
+7E9D3F bumper_hit_place  # next place in it
+7E9D41 touching_obstacle  # so that one touch bounces once
+7E9D4B water_drip_toggle  # every other pass
+7E9D5B bowl_depth_here  # ? of the bowl under the ball
+7E9D5F floor_switched  # the floor that a switch turns on
+7E9D63 water_off  # the water switch
+7E9D67 switch_latches  # two words, cleared with the round
+7E9D79 flap_way  # 0-3, which side the plate hangs on
+7E6481 wave_first_x  # first cell of the wave, by code - $D0
+7E64BB wave_first_y  # the same
+7E64F5 wave_last_x  # last cell
+7E652F wave_last_y  # the same
+7E6571 wave_places_up  # script of the waves that run up x and down y: place, 40ths of a cell
+7E6891 wave_heights_up  # script: height 0-2 and frames
+7E6931 wave_places_down  # the same for down x and up y
+7E6C51 wave_heights_down  # the same
+7E6CF1 wave_place_up  # place in the scripts
+7E6CF3 wave_height_up  # the same
+7E6CF5 wave_place_down  # the same
+7E6CF7 wave_height_down  # the same
+7E6D01 timed_flap_step  # place in the script of plate angles
+7E6D05 lift_frame_a  # place in the four lift curves
+7E6D07 lift_frame_b  # the same
+7E6D09 lift_frame_c  # the same
+7E6D0B lift_frame_d  # the same
+7E6D0D conveyor_phase  # 0-$3FFF, how far the belt has moved
+7E6D31 conveyor_speed_x  # $0401 or -$0400
+7E6D33 conveyor_speed_y  # the same
+7E6D61 ball_caught_stage  # 0 none, then the ball held by a flap, and the kick
+7E6D67 flap_ring_z  # ring: height of the plate by pass
+7E6F67 flap_ring_z_whole  # the same
+7E7167 flap_ring_picture  # its picture
+7E7399 trap_flap_angle  # ? its angle + 1

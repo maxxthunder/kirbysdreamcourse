@@ -1,0 +1,204 @@
+# RAM of the Special Tee Shot prototype that the ball, the shot, the frame and bank $81's screens use. Format as in disasm/us/labels/ram.txt.
+7E0008 hdma_entry_way  # hdma_queue_near: how, register, table and bank for the NMI
+7E000A hdma_entry_table  # the same
+7E000C hdma_entry_bank  # the same
+7E000D hdma_entry_channel  # offset of the channel's registers, from hdma_channel_offsets
+7E000E hdma_entry_page  # $43
+7E000F hdma_entry_bit  # from quarter_bits
+7E001A sprite_next  # layout_draw_near: place in the buffer
+7E001C sprite_size_next  # layout_draw_near: place of the next byte of size bits
+7E001E sprite_count_cleared  # ? sprites_begin_near clears it
+7E001F sprite_size_bits  # layout_draw_near gathers eight bits here
+7E0022 sprite_end  # sprites_begin_near: end of the 128 sprites
+7E0024 sprite_size_end  # ? sprites_begin_near: end of the size bits
+7E002B sprite_buffers_flip  # 1 when two buffers are used
+7E0035 bg1_tiles_address  # bg1_setup
+7E0037 bg2_tiles_address  # bg2_setup
+7E0039 bg3_tiles_address  # bg3_setup
+7E003B bg4_tiles_address  # bg4_setup_unused
+7E003D bg1_map_address  # bg1_setup
+7E003F bg2_map_address  # bg2_setup
+7E0041 bg3_map_address  # bg3_setup
+7E0043 bg4_map_address  # bg4_setup_unused
+7E0045 bg1_map_size  # bg1_setup
+7E0046 bg2_map_size  # bg2_setup
+7E0047 bg3_map_size  # bg3_setup
+7E0048 bg4_map_size  # bg4_setup_unused
+7E0050 frame_count  # members_frame_near moves every fourth
+7E0085 pad_raw  # both pads as read, controller 1 last; wait_vblank_near
+7E0087 wait_routine  # call_times_near, fade_out_slow_near
+7E008B fade_routine  # called each step of a fade
+7E00A7 bg4_x  # scroll, bg4_setup_unused only
+7E00A9 bg4_y  # scroll
+7E00C3 music_fade_routine  # music_fade_wait
+7E0500 sprite_buffer_a  # $0220 bytes
+7E0720 sprite_buffer_b  # $0220 bytes
+7E0940 reveal_cut_short  # 1 when B ended reveal_from_middle
+7E0942 window_hdma_table  # reveal_from_middle, window_open
+7E0944 reveal_lines  # reveal_from_middle: lines open so far, with the bars' values
+7E0950 hdma_window_entry  # hdma_window_1_near: how, register, table, bank
+7E0952 hdma_window_address  # hdma_window_1_near, hdma_windows_both_near
+7E3002 actors_draw_place  # list before which the players' actors are drawn; $FFFF not at all
+7E3004 draw_list_0_layouts  # draw_list_0_add, drawn by draw_lists_draw
+7E3084 draw_list_0_x  # the same
+7E3104 draw_list_0_y  # the same
+7E3184 draw_list_0_end  # entries * 2
+7E3186 draw_list_1_layouts  # draw_list_1_add, drawn by draw_lists_draw
+7E3206 draw_list_1_x  # the same
+7E3286 draw_list_1_y  # the same
+7E3306 draw_list_1_end  # entries * 2
+7E3308 draw_list_2_layouts  # draw_list_2_add, drawn by draw_lists_draw
+7E3388 draw_list_2_x  # the same
+7E3408 draw_list_2_y  # the same
+7E3488 draw_list_2_end  # entries * 2
+7E348A draw_list_3_layouts  # draw_list_3_add, drawn by draw_lists_draw
+7E350A draw_list_3_x  # the same
+7E358A draw_list_3_y  # the same
+7E360A draw_list_3_end  # entries * 2
+7E360C draw_list_4_layouts  # draw_list_4_add, drawn by draw_lists_draw
+7E368C draw_list_4_x  # the same
+7E370C draw_list_4_y  # the same
+7E378C draw_list_4_end  # entries * 2
+7E378E draw_list_5_layouts  # draw_list_5_add, drawn by draw_lists_draw
+7E380E draw_list_5_x  # the same
+7E388E draw_list_5_y  # the same
+7E390E draw_list_5_end  # entries * 2
+7E3910 draw_list_6_layouts  # draw_list_6_add, drawn by draw_lists_draw
+7E3990 draw_list_6_x  # the same
+7E3A10 draw_list_6_y  # the same
+7E3A90 draw_list_6_end  # entries * 2
+7E3A92 draw_list_7_layouts  # draw_list_7_add, drawn by draw_lists_draw
+7E3B12 draw_list_7_x  # the same
+7E3B92 draw_list_7_y  # the same
+7E3C12 draw_list_7_end  # entries * 2
+7E3C14 draw_list_8_layouts  # draw_list_8_add, drawn by draw_lists_draw
+7E3C94 draw_list_8_x  # the same
+7E3D14 draw_list_8_y  # the same
+7E3D94 draw_list_8_end  # entries * 2
+7E3D96 draw_list_9_layouts  # draw_list_9_add, drawn by draw_lists_draw
+7E3E16 draw_list_9_x  # the same
+7E3E96 draw_list_9_y  # the same
+7E3F16 draw_list_9_end  # entries * 2
+7E3F1F product_shifted  # the product without its lowest byte
+7E3F21 product_shifted_high  # the same, third and fourth byte
+7E3F82 ball_run_shown  # ? ball_run sets it, $839352 clears it
+7E6BFD leftover_flag  # ? read by leftover_frame only
+7E6D35 conveyor_word_unused  # ? ball_update clears it beside conveyor_speed_x and _y; nothing in banks $80-$85 reads it by address
+7E7391 trap_flap_stage  # 0 rests, 1 goes up, 2 waits, 3 goes back; $82A51B
+7E7393 trap_flap_touched  # the flaps' handlers count it up, $82A532 then starts
+7E7395 trap_flap_let_go  # ? ends the wait of stage 2
+7E739B track_extra  # ? kept in the ring at $BFD1, set by $82A5AC
+7E739D flap_ball_caught_on  # $849091, while a flap holds the ball
+7E9D11 ball_above_water  # ? 0 while the ball is under the surface; ball_move_air then takes off drag
+7E9D25 slope_kind_before  # an update ago
+7E9D43 edge_hop_on  # ? set by $8498AC and by the slopes; slope_wait
+7E9D45 edge_wait  # ? 15 updates
+7E9D4D rail_touched  # guard_rail_bounce_diag and the others count it up
+7E9D4F rail_touched_before  # an update ago
+7E9D51 rail_hit  # guard_rail_bounce_diag and the others; for the spark
+7E9D53 rail_spark_kind  # which of the six rails; the four words go to the ring as one byte
+7E9D55 rail_spark_here  # 1 for the rail of the cell the ball is in
+7E9D57 rail_spark_part  # part of the cell crossed
+7E9D59 rail_spark_side  # side the ball came from
+7E9D5D rail_corner_last  # ? guard_rail_hit: the corner case met last time
+7E9D73 corner_kicker_hit_now  # for the track
+7E9D75 corner_kicker_corner  # which of four
+7E9D7B flap_way_x2  # trap_flap_4_way
+7E9D85 looking_ahead  # 1 while ball_run runs unseen
+7E9D9F launcher_shot  # ? track_flags bit
+7E9DA3 launcher_fired  # ? roll_launcher sets it with the shot, read by $82A6AA
+7E9DA7 launcher_gate_touched  # land_launcher clears it
+7E9DA9 launcher_note_next  # 0-3, launcher_gate_note
+7E9DAB launcher_entered_48  # pipe_48_free sets it; for the ring
+7E9DAD launcher_note_open  # the last note may be taken back, pipe_48_free
+7E9DD5 launcher_note_cell_x  # four words each from here
+7E9DDD launcher_note_cell_y  # launcher_gate_note
+7E9DE5 launcher_note_x  # ball_x then
+7E9DED launcher_note_y  # ball_y then
+7E9DF5 launcher_note_on  # 1 waits for $82A952
+7E9DFD launcher_note_which  # launcher_near then
+7E9E17 players_done  # after a hole-out: equal to two_players when all are in
+7E9E2F players_actors_gone  # players_actors_remove_near
+7E9E39 turn_music_kept  # ? turn_start then leaves the sound as it is
+7E9E8F player_1_in_water  # ball_in_water kept between turns
+7E9E9F player_1_ball_x  # fraction, then cell; set_tee_position
+7E9EA3 player_1_ball_y  # fraction
+7E9EA7 player_2_ball_x  # the same for player 2
+7E9EAB player_2_ball_y  # the same
+7E9EB9 award_word_1_cleared  # ? cleared when the last ball is lost
+7E9EBB award_word_2_cleared  # ? cleared when the ball goes out
+7E9EC1 award_under_par  # ? counted up when $EAB6 is below 0 at the end
+7E9ECF hole_kept  # hole while the bonus game runs
+7E9EF9 night_on_kept  # night_on while the bonus game runs
+7E9EFB night_landscape_kept  # night_landscape while the bonus game runs
+7E9EFD items_cells_count  # $829DF5
+7E9F25 step_glide  # 1 or 2: over a step up or down on the special roll
+7E9F27 ball_look  # $0200, $0204-$0206
+7E9F2B in_air  # 1 in the air: ball_landing, else ball_rolling
+7E9F3F last_move_x  # ball_move_air
+7E9F41 last_move_y  # the same
+7E9F43 last_move_z  # the same
+7E9F51 wall_spark_place  # for the track
+7E9F59 ball_cell_x_before  # the same
+7E9F5B ball_y_before  # the same
+7E9F5D ball_cell_y_before  # the same
+7E9F5F ball_z_before  # the same
+7E9F61 ball_z_whole_before  # the same
+7E9F67 cell  # row * width + column
+7E9F7B on_smooth_slope  # 1 on codes $38-$43
+7E9F81 cell_before  # the same
+7E9F83 cell_shape_before  # the same
+7E9F85 cell_height_before  # the same
+7E9F8B cell_quarter_before  # the same
+7E9F95 on_smooth_slope_before  # the same
+7E9FB5 track_event_last  # ball_update
+7E9FBF track_look  # ball picture due
+7E9FCB roll_distance  # roll_animation
+7E9FCD roll_picture  # 0 or 1
+7EBFD1 track_extras  # ring of track_extra
+7EC7F3 rest_slot  # where the shot ends, negative until known
+7EC819 below_ground_noted  # land_plain: sound $0323 once
+7EC85D guide_bounce  # guide_step: the wall bounce, once it has bounced
+7EC863 guide_ground_steps  # passes left on the ground
+7EC86D guide_air_steps  # passes left in the air
+7EC883 guide_in_water  # ? $80AC57: the ball is in a water cell; into track_event for the guide
+7EC88B aim_ball_x  # ball_x and on, kept by aim_keep_ball_near
+7EC88D aim_cell_x  # the same
+7EC88F aim_ball_y  # the same
+7EC891 aim_cell_y  # the same
+7EC893 aim_ball_z  # the same
+7EC895 aim_ball_z_whole  # the same
+7EC911 spin_sound_start  # $0202 or $0203, ball_run; the spin's sound until it ends
+7EC955 cup_rim  # cup_distance: on the rim
+7EC9C9 cup_popped  # land_cup: the ball jumps out of the cup's middle again
+7EC9CB cup_mark_unused  # ? goes into the ring, only ever cleared
+7EC9CD cup_depth  # bowl_depth under the ball
+7EC9CF cup_ground_z  # ground_z when it dropped in, cup_bounce
+7EC9D1 cup_ground_z_whole  # the same
+7EC9D3 cup_dropped  # for the track
+7EC9E3 cell_shapes  # a byte a cell, unpacked by $8288F8; ball_cell
+7ED1E3 cell_heights  # the same
+7ED9E3 cell_edges  # the same: walls on the four sides, wall_on_side
+7EE9E7 overview_skipped  # hole_begin: no overview, the hole was seen
+7EE9E9 overview_points_x  # five points, $8000 none
+7EE9F1 overview_last_x  # fifth of overview_points_x: code $CF
+7EE9F3 overview_points_y  # the same
+7EE9FB overview_last_y  # the same
+7EE9FD overview_count  # points found
+7EE9FF overview_done  # shown once a hole
+7EEACC sparkle_width  # title_sparkle_area
+7EEACE sparkle_x  # the same
+7EEAD0 sparkle_height  # the same
+7EEAD2 sparkle_y  # the same
+7EEAD4 title_button  # not 0 once a button was pressed: the rest is skipped
+7EEAFA members_drift_way  # members_frame_near
+7EFB90 name_editor_zoom  # Mode 7 scale
+7EFB91 name_editor_zoom_high  # high byte
+7EFB92 name_editor_zoom_shown  # name_editor_frame sends the zoom only when it changed
+7EFB94 pencil_x  # name_editor
+7EFB96 pencil_y  # name_editor
+7EFB98 name_editor_choice  # ? picture under the pencil; $C551 is END
+7EFBF4 pencil_wait  # frames a button is held, name_editor_input
+7EFBF6 name_editor_blink_wait  # name_editor_cursor_blink counts to name_editor_blink_times
+7EFBF8 name_editor_blink_place  # which picture, 0 or 1
+7EFC64 class_menu_frames  # class_menu_frame_near counts

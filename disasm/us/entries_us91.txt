@@ -1,0 +1,234 @@
+# Banks $91 to $9F: colours, pictures, hole headers. What stays unknown there has no reader.
+# Bank $98: colours sent by load_palette ($8090C8: A bytes, X address, Y first colour), load_palette_list ($8090E7) or MVN
+98C22E t 98C23B 848315  # water freezing over, step 1: 14 bytes to colour $41 (water_palette)
+98C23C t 98C249 848329  # water freezing over, step 2: 14 bytes to colour $41 (water_palette)
+98C24A t 98C257 848346  # water freezing over, step 3: 14 bytes to colour $41 (water_palette)
+98C258 t 98C265 848388  # water freezing over, step 4: 14 bytes to colour $41 (water_palette)
+98C266 t 98C273 8483A5  # water freezing over, step 5: 14 bytes to colour $41 (water_palette)
+98C274 t 98C281 8483E7  # water freezing over, step 6: 14 bytes to colour $41 (water_palette)
+98C282 t 98C28F 848404  # water freezing over, step 7: 14 bytes to colour $41 (water_palette)
+98C308 t 98C32F 80D52D  # night backdrop, course 4: 40 bytes, table $80D527 by course
+98C358 t 98C37F 80D52B  # night backdrop, course 3: 40 bytes, table $80D527 by course
+98C3A8 t 98C3CF 80D531  # night backdrop, course 6: 40 bytes, table $80D527 by course
+98C608 t 98C62F 80D535  # night backdrop, course 8: 40 bytes, table $80D527 by course
+98C690 t 98C6EF 84D05A  # course_8_tiles at night (day: $98C630): 16 sets of 6 bytes to colour 9, $84D044 counts 16 up, then back
+98C6F0 t 98C717 80D4E3  # day backdrop used when $ED5B is set: laid out as the others (40 bytes), only the first 16 are sent
+98C718 t 98C73F 80D4EB  # its night version: 40 bytes, only the first 16 are sent
+98C796 t 98C7A3 80D3B9  # colours of the ball under water, player 1: 14 bytes
+98C7A4 t 98C7B1 80D3D0  # colours of the ball under water, player 2: 14 bytes
+98C82A t 98C835 858191  # burnt colours of player 2, step 4: 12 bytes (table $858183: six steps, a pointer for each player)
+98C836 t 98C841 858195  # burnt colours of player 2, step 5
+98C842 t 98C84D 858199  # burnt colours of player 2, step 6
+98C84E t 98C859 80D3FA  # 12 bytes, only used by colours_player_other_unused, which nothing calls
+98C8DE t 98C915 85870C  # Spark, player 2: 4 steps of 14 bytes, step AND 3
+98CAA2 t 98CAAF 879D6E  # Kirby flat (animations $2B and $2E, from hurt_start_flat and hurt_start_squashed), player 1, step 1 of 5 back to his own colours: 14 bytes
+98CAB0 t 98CABD 879DE9  # Kirby flat (animations $2B and $2E, from hurt_start_flat and hurt_start_squashed), player 1, step 2 of 5 back to his own colours: 14 bytes
+98CABE t 98CACB 879DF1  # Kirby flat (animations $2B and $2E, from hurt_start_flat and hurt_start_squashed), player 1, step 3 of 5 back to his own colours: 14 bytes
+98CACC t 98CAD9 879DF9  # Kirby flat (animations $2B and $2E, from hurt_start_flat and hurt_start_squashed), player 1, step 4 of 5 back to his own colours: 14 bytes
+98CADA t 98CAE7 879E03  # Kirby flat (animations $2B and $2E, from hurt_start_flat and hurt_start_squashed), player 1, step 5 of 5 back to his own colours: 14 bytes
+98CAE8 t 98CAF5 87BC0F  # Kirby flat (animations $2B and $2E, from hurt_start_flat and hurt_start_squashed), player 2, step 1 of 5 back to his own colours: 14 bytes
+98CAF6 t 98CB03 87BC8A  # Kirby flat (animations $2B and $2E, from hurt_start_flat and hurt_start_squashed), player 2, step 2 of 5 back to his own colours: 14 bytes
+98CB04 t 98CB11 87BC92  # Kirby flat (animations $2B and $2E, from hurt_start_flat and hurt_start_squashed), player 2, step 3 of 5 back to his own colours: 14 bytes
+98CB12 t 98CB1F 87BC9A  # Kirby flat (animations $2B and $2E, from hurt_start_flat and hurt_start_squashed), player 2, step 4 of 5 back to his own colours: 14 bytes
+98CB20 t 98CB2D 87BCA4  # Kirby flat (animations $2B and $2E, from hurt_start_flat and hurt_start_squashed), player 2, step 5 of 5 back to his own colours: 14 bytes
+98CB2E t 98CB35 848AF0  # UFO, player 1: first colours, 8 bytes, read at $8489FB
+98CB36 t 98CB3D 848AF2  # UFO, player 2: first colours
+98CB3E t 98CB43 848B9F  # UFO: 3 words, steps 0 to 2
+98CB44 t 98CB49 848BA8  # UFO: 3 words, steps 0 to 2, player 2
+98CB4A t 98CB57 848BCF  # UFO: 7 words, one for each time before the 0 in $848BEC
+98CB58 t 98CB65 848BD8  # UFO: the same 7 words for player 2
+98CB66 t 98CB7D 848B55  # UFO: 3 steps of 8 bytes, counts at $848B4A
+98CB7E t 98CB95 848B57  # UFO: 3 steps of 8 bytes, player 2
+98CB96 t 98CBB5 848B51  # UFO: 4 steps of 8 bytes, counts at $848B4A
+98CBB6 t 98CBD5 848B53  # UFO: 4 steps of 8 bytes, player 2
+98CBD6 t 98CBF5 848B4D  # UFO: 4 steps of 8 bytes, counts at $848B4A
+98CBF6 t 98CC15 848B4F  # UFO: 4 steps of 8 bytes, player 2
+98CC16 t 98CC1D 848AF4  # UFO, player 1: colours loaded when its time runs out, read at $848A97
+98CC1E t 98CC25 848AF6  # UFO, player 2: colours loaded when its time runs out
+98D0CC t 98D0FB 80D4AE  # first three of four 16-byte rows picked by the medal $EC3B (0 to 3, AND #$0003 at $81C7A8), sent at $85C048
+98D406 t 98D417 83D3D9  # hole-in-one screen, colour step 1 of 9: 18 bytes; the list $83D3D9 ends with 0
+98D418 t 98D429 83D3DB  # hole-in-one screen, step 2
+98D42A t 98D43B 83D3DD  # hole-in-one screen, step 3
+98D43C t 98D44D 83D3DF  # hole-in-one screen, step 4
+98D44E t 98D45F 83D3E1  # hole-in-one screen, step 5
+98D460 t 98D471 83D3E3  # hole-in-one screen, step 6
+98D472 t 98D483 83D3E5  # hole-in-one screen, step 7
+98D484 t 98D495 83D3E7  # hole-in-one screen, step 8
+98D496 t 98D4A7 83D3E9  # hole-in-one screen, step 9
+98D552 t 98D559 8485EC  # switch colours: 8 bytes
+98D56A t 98D579 848639  # switch colours: 2 steps of 8 bytes
+98D57A t 98D589 84866E  # switch colours: 2 steps of 8 bytes
+98D58A t 98D599 84868A  # switch colours: 2 steps of 8 bytes
+98D6BA t 98D6BB 83D594  # course select, extra game: 1 colour
+98D6BC t 98D6C9 83D5A2  # course select, extra game: 7 colours
+98D6CA t 98D6CB 83D5AF  # course select, extra game: 1 colour
+98D6CC t 98D6CD 83D5B6  # course select, extra game: 1 colour
+98D6CE t 98D6CF 83D5BD  # course select, extra game: 1 colour
+98D6F8 t 98D70B 83D5C7  # course select, extra game: 20 bytes
+98D70C t 98D71F 83D5D4  # course select, extra game: 20 bytes
+98D720 t 98D747 83D7FA  # course select, extra game: 4 courses of 10 bytes
+98D748 t 98D76F 848D26  # course select, extra game: 4 courses of 10 bytes
+98D870 t 98D96F 80D57C  # the map's colours in the extra game: 256 bytes
+98DB20 t 98DBCF 838F07  # the map's cycling colours in the extra game: 8 steps of 22 bytes, offsets at $838F20
+98DBD0 t 98DBEF 838B6A  # castle flash, extra game, step 1: 32 bytes
+98DBF0 t 98DC0F 838B6F  # castle flash, extra game, step 2
+98DC10 t 98DC2F 838B74  # castle flash, extra game, step 3
+98DC30 t 98DC4F 838B79  # castle flash, extra game, step 4
+98DC50 t 98DC6F 838B7E  # castle flash, extra game, step 5
+98DC70 t 98DC8F 838B83  # castle flash, extra game, step 6
+98DC90 t 98DCAF 838B88  # castle flash, extra game, step 7
+98E9EA t 98E9F9 80DB4F  # tenth ground palette ($ED5B set), night: 16 bytes
+98E9FA t 98EA13 80DB55  # tenth ground palette, night: 26 bytes
+98EA14 t 98EA23 80DB5B  # tenth ground palette, night: 16 bytes
+98EA24 t 98EA35 80DB61  # tenth ground palette, night: 18 bytes
+98EA36 t 98EA4F 80DB67  # tenth ground palette, night: 26 bytes
+98EA50 t 98EA79 8482A5  # water with the tenth ground palette, day: 3 steps of 14 bytes
+98EA7A t 98EAA3 8482AB  # water with the tenth ground palette, night: 3 steps of 14 bytes
+98EE00 t 98EE4F 8486E7  # ball flicker: 8 sets of 10 bytes, + 10 step + 20 player 2 + 40 under water
+98EF50 t 98F04F 80D40C  # score screen in the extra game: 256 bytes
+98F150 t 98F15B 81F4D9  # second of two sets of 12 bytes for colour $41, table $81F4D7 by $EC7F (0 or 2)
+98F64A t 98F6C5 84CB6D  # power gauge ball under water: 9 steps of 14 bytes, the last ends 2 bytes into the unused green set
+98F7C4 t 98F7D5 84B589  # fight star, for player 1's ball in the cup: 18 bytes
+98F7D6 t 98F7E7 84B5FB  # fight star, player 2: 18 bytes
+98F7E8 t 98F7EB 84B598  # fight star, step 1: 4 bytes
+98F7EC t 98F7EF 84B5AE  # fight star, step 2
+98F7F0 t 98F7F3 84B5C4  # fight star, step 3
+98F7F4 t 98F7F7 84B5DA  # fight star, step 4
+98F7F8 t 98F7FB 84B60A  # fight star, player 2, step 1
+98F7FC t 98F7FF 84B620  # fight star, player 2, step 2
+98F800 t 98F803 84B636  # fight star, player 2, step 3
+98F804 t 98F807 84B64C  # fight star, player 2, step 4
+98F808 t 98F83F 83FA5B  # medal message screen: 56 bytes (the MVN at $83FA61 copies one byte more, the next table's)
+98F840 t 98F84F 848E02  # medal message: 4 steps of 2 colours, offsets $848E1E up to $0C
+98F850 t 98F859 848027  # copier_warning: 5 colours, 10 bytes (X from 8 down to 0)
+98F858 t 98F861 868027  # wrong_console_screen: 5 colours, 10 bytes; the first is the last of $98F850
+# Banks $91 to $94: pictures sent to video memory by dma_send_list ($808696), 8 bytes an entry: $00, size, source, destination
+# The size in the entry is the length; PTR is the entry's source.
+918900 t 918A1F 87DE09  # 9 tiles for Kirby animations: list $87DE06, to video $7C00, and 1 more list
+91A71B t 91A7BA 87AE04  # 5 tiles for Kirby animations: list $87AE01, to video $7C00, and 2 more lists
+91A7BB t 91A85A 87AE0C  # 5 tiles for Kirby animations: list $87AE01, to video $7D00, and 2 more lists
+91A85B t 91A8FA 87AE15  # 5 tiles for Kirby animations: list $87AE12, to video $7C00, and 2 more lists
+91A8FB t 91A99A 87AE1D  # 5 tiles for Kirby animations: list $87AE12, to video $7D00, and 2 more lists
+91AADB t 91AB7A 87AE37  # 5 tiles for Kirby animations: list $87AE34, to video $7C00, and 2 more lists
+91AB7B t 91AC1A 87AE3F  # 5 tiles for Kirby animations: list $87AE34, to video $7D00, and 2 more lists
+91AC1B t 91ACBA 87AE48  # 5 tiles for Kirby animations: list $87AE45, to video $7C00, and 2 more lists
+91ACBB t 91AD5A 87AE50  # 5 tiles for Kirby animations: list $87AE45, to video $7D00, and 2 more lists
+92ABC7 t 92AC66 86DAA7  # 5 tiles for an intro object: list $86DAA4 sent at $86C931, to video $7E00, and 2 more lists
+92AC67 t 92AD06 86DAAF  # 5 tiles for an intro object: list $86DAA4 sent at $86C931, to video $7F00, and 2 more lists
+92AD07 t 92ADA6 87AD5A  # 5 tiles for Kirby animations: list $87AD57, to video $7C00, and 2 more lists
+92ADA7 t 92AE46 87AD62  # 5 tiles for Kirby animations: list $87AD57, to video $7D00, and 2 more lists
+92C69D t 92C7BC 87ABFF  # 9 tiles for Kirby animations: list $87ABFC, to video $7C00, and 1 more list
+92C7BD t 92C8DC 87AC08  # 9 tiles for Kirby animations: list $87AC05, to video $7C00, and 1 more list
+92C8DD t 92C9FC 87AC11  # 9 tiles for Kirby animations: list $87AC0E, to video $7C00, and 1 more list
+92C9FD t 92CB1C 87AC1A  # 9 tiles for Kirby animations: list $87AC17, to video $7C00, and 1 more list
+938500 t 9385FF 80CEDD  # 8 tiles for the cup, when $6B84 is set: list $80CEDA sent at $80CEC9, to video $7E00
+938C00 t 938FFF 86C2BC  # 32 tiles for an intro object: list $86C2B9 sent at $86A037, to video $7C00
+93A9F7 t 93AB36 84AE0B  # 10 tiles for leave_rider_send_pose: list $84AE08, to video $7C00, and 3 more lists
+93F056 t 93F195 86C2AB  # 10 tiles for an intro object: list $86C298 sent at $86A0CF, to video $7C50, and 4 more lists
+93F196 t 93F2D5 86C2B3  # 10 tiles for an intro object: list $86C298 sent at $86A0CF, to video $7D50, and 4 more lists
+94A629 t 94A6A8 80CF17  # 4 tiles for the gauge, third of the lists at $80CF06: list $80CF0C, to video $6320
+94A6A9 t 94A728 80CF1F  # 4 tiles for the gauge, third of the lists at $80CF06: list $80CF0C, to video $6420
+94DB28 t 94DBE7 87AD6B  # 6 tiles for Kirby animations: list $87AD68, to video $7C00, and 2 more lists
+94DBE8 t 94DCA7 87AD73  # 6 tiles for Kirby animations: list $87AD68, to video $7D00, and 2 more lists
+94E2BB t 94E3BA 80D7FA  # 8 tiles for the turning switch, off: list $80D7F7 sent at $80D7E7, to video $3280
+94E5BB t 94E6BA 80D825  # 8 tiles for the water switch, on: list $80D822 sent at $80D809, to video $3300
+94E7BB t 94E8BA 80D81C  # 8 tiles for the water switch, off: list $80D819 sent at $80D811, to video $3300
+# The rest
+91FFE0 t 91FFE7 83AD81  # HUD, player 1: the 4 map words of a star worth five (hud_draw_star, $83ADE0 reads 8 bytes); $91FFE8 is the single star
+91FFF0 t 91FFF7 83AD9A  # HUD, player 2: the 4 map words of a star worth five
+94B329 z 94B519 83FA05  # medal message screen
+93B2B0 z 93B663 80CC34  # hole-in-one screen, unpacked by stream_hole_in_one
+9CED67 z 9CEF6B 88C2AC  # layer 9 of hole 20
+# Bank $9F: hole headers. hole_layers ($88A770, 3 bytes a hole) points to them; 28 bytes each: 12 numbers and a name. The loader copies 32.
+9FEB09 t 9FEB24 88A7E2  # header of hole 38, named MAP46
+9FEB25 t 9FEB40 88A7DF  # header of hole 37, named MAP45
+9FEB5D t 9FEB78 88A989  # header of hole 179, named MAPE3
+9FEB79 t 9FEB94 88A986  # header of hole 178, named MAPE2
+9FEB95 t 9FEBB0 88A7E5  # header of hole 39, named MAP47
+9FEBB1 t 9FEBCC 88A7CD  # header of hole 31, named MAP37
+9FEBCD t 9FEBE8 88A983  # header of hole 177, named MAPE1
+9FEC05 t 9FEC20 88A97D  # header of hole 175, named MAPD7
+9FEC21 t 9FEC3C 88A97A  # header of hole 174, named MAPD6
+9FEC3D t 9FEC58 88A977  # header of hole 173, named MAPD5
+9FEC59 t 9FEC74 88A974  # header of hole 172, named MAPD4
+9FEC75 t 9FEC90 88A971  # header of hole 171, named MAPD3
+9FECAD t 9FECC8 88A96B  # header of hole 169, named MAPD1
+9FECC9 t 9FECE4 88A7CA  # header of hole 30, named MAP36
+9FED01 t 9FED1C 88A965  # header of hole 167, named MAPC7
+9FED1D t 9FED38 88A962  # header of hole 166, named MAPC6
+9FED39 t 9FED54 88A95F  # header of hole 165, named MAPC5
+9FED55 t 9FED70 88A95C  # header of hole 164, named MAPC4
+9FED71 t 9FED8C 88A959  # header of hole 163, named MAPC3
+9FED8D t 9FEDA8 88A7C7  # header of hole 29, named MAP35
+9FEDFD t 9FEE18 88A956  # header of hole 162, named MAPC2
+9FEE19 t 9FEE34 88A7C4  # header of hole 28, named MAP34
+9FEE51 t 9FEE6C 88A953  # header of hole 161, named MAPC1
+9FEEC1 t 9FEEDC 88A7D9  # header of hole 35, named MAP43
+9FEEDD t 9FEEF8 88A7BE  # header of hole 26, named MAP32
+9FEEF9 t 9FEF14 88A7D6  # header of hole 34, named MAP42
+9FEF15 t 9FEF30 88A7EB  # header of hole 41, named MAP51
+9FEF4D t 9FEF68 88A7D3  # header of hole 33, named MAP41
+9FEF85 t 9FEFA0 88A94D  # header of hole 159, named MAPB7
+9FEFA1 t 9FEFBC 88A94A  # header of hole 158, named MAPB6
+9FEFBD t 9FEFD8 88A8F9  # header of hole 131, named MAP83
+9FEFD9 t 9FEFF4 88A947  # header of hole 157, named MAPB5
+9FEFF5 t 9FF010 88A7BB  # header of hole 25, named MAP31
+9FF011 t 9FF02C 88A944  # header of hole 156, named MAPB4
+9FF02D t 9FF048 88A905  # header of hole 135, named MAP87
+9FF049 t 9FF064 88A941  # header of hole 155, named MAPB3
+9FF065 z 9FF080 88AC41  # a layer of that hole, right behind its header
+9FF081 t 9FF09C 88A93E  # header of hole 154, named MAPB2
+9FF0B9 t 9FF0D4 88A93B  # header of hole 153, named MAPB1
+9FF0D5 t 9FF0F0 88A7B5  # header of hole 23, named MAP27
+9FF129 t 9FF144 88A7B2  # header of hole 22, named MAP26
+9FF161 t 9FF17C 88A935  # header of hole 151, named MAPA7
+9FF17D t 9FF198 88A8FC  # header of hole 132, named MAP84
+9FF199 t 9FF1B4 88A932  # header of hole 150, named MAPA6
+9FF1B5 t 9FF1D0 88A92F  # header of hole 149, named MAPA5
+9FF1D1 t 9FF1EC 88A7AF  # header of hole 21, named MAP25
+9FF1ED t 9FF208 88A92C  # header of hole 148, named MAPA4
+9FF209 t 9FF224 88A929  # header of hole 147, named MAPA3
+9FF225 t 9FF240 88A926  # header of hole 146, named MAPA2
+9FF241 t 9FF25C 88A923  # header of hole 145, named MAPA1
+9FF25D t 9FF278 88A7AC  # header of hole 20, named MAP24
+9FF295 t 9FF2B0 88A7A9  # header of hole 19, named MAP23
+9FF2CD t 9FF2E8 88A82A  # header of hole 62, named MAP76
+9FF2E9 t 9FF304 88A827  # header of hole 61, named MAP75
+9FF321 t 9FF33C 88A824  # header of hole 60, named MAP74
+9FF33D t 9FF358 88A7A3  # header of hole 17, named MAP21
+9FF375 t 9FF390 88A79D  # header of hole 15, named MAP17
+9FF391 t 9FF3AC 88A79A  # header of hole 14, named MAP16
+9FF3AD t 9FF3C8 88A821  # header of hole 59, named MAP73
+9FF3C9 t 9FF3E4 88A81E  # header of hole 58, named MAP72
+9FF401 t 9FF41C 88A81B  # header of hole 57, named MAP71
+9FF439 t 9FF454 88A815  # header of hole 55, named MAP67
+9FF455 t 9FF470 88A794  # header of hole 12, named MAP14
+9FF471 t 9FF48C 88A791  # header of hole 11, named MAP13
+9FF48D t 9FF4A8 88A91D  # header of hole 143, named MAP97
+9FF4A9 t 9FF4C4 88A91A  # header of hole 142, named MAP96
+9FF4C5 t 9FF4E0 88A917  # header of hole 141, named MAP95
+9FF4FD t 9FF518 88A78E  # header of hole 10, named MAP12
+9FF519 t 9FF534 88A80F  # header of hole 53, named MAP65
+9FF535 t 9FF550 88A914  # header of hole 140, named MAP94
+9FF551 t 9FF56C 88A8FF  # header of hole 133, named MAP85
+9FF56D t 9FF588 88A80C  # header of hole 52, named MAP64
+9FF5C1 t 9FF5DC 88A911  # header of hole 139, named MAP93
+9FF5DD t 9FF5F8 88A90E  # header of hole 138, named MAP92
+9FF5F9 t 9FF614 88A809  # header of hole 51, named MAP63
+9FF615 t 9FF630 88A785  # header of hole 7, named MAP07
+9FF631 t 9FF64C 88A782  # header of hole 6, named MAP06
+9FF64D t 9FF668 88A90B  # header of hole 137, named MAP91
+9FF669 t 9FF684 88A902  # header of hole 134, named MAP86
+9FF685 t 9FF6A0 88A806  # header of hole 50, named MAP62
+9FF6A1 t 9FF6BC 88A77F  # header of hole 5, named MAP05
+9FF6BD t 9FF6D8 88A803  # header of hole 49, named MAP61
+9FF72D t 9FF748 88A77C  # header of hole 4, named MAP04
+9FF749 t 9FF764 88A779  # header of hole 3, named MAP03
+9FF765 t 9FF780 88A7FD  # header of hole 47, named MAP57
+9FF781 t 9FF79C 88A7FA  # header of hole 46, named MAP56
+9FF7B9 t 9FF7D4 88A776  # header of hole 2, named MAP02
+9FF80D t 9FF828 88A7F1  # header of hole 43, named MAP53
+9FF845 z 9FF860 88AE48
+# Padding: zeros after the last packed block of the bank
+9AFFFF f 9AFFFF
+9FFFFE f 9FFFFF

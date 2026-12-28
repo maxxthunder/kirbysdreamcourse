@@ -1,0 +1,8 @@
+# Banks $89 to $90. Tables and pictures with a pointer are in entries_us89.txt; these are read by arithmetic or by nothing.
+89B247-89B25A sprite_digits  # LDA $89B247,X at $83B1C1, $83B1E5, $83B205, $878617 and $87862C, X = 2 x a digit of $42-$44 from number_split_digits: the layouts of 0-9
+89B25B sprite_digits_rest_unused  # ? seven more words to $89B268 (a dash high, low, both, two stars, the two sparkles at $89B389 and $89B38E); no digit reaches them, nothing names them
+8DFFE6-8DFFF9 lives_digits  # number_digit_lives, $83AB50, LDA $8DFFE6,X with X = 2 x a digit of $40-$44: 0-9 from number_split_digits, one tile a word; the HUD never passes the blank $0A
+899684 kirby_frame_8_p2_unused  # layout, 63 bytes: player 2's frame 8 with player 1's palette word; no pointer (docs/kdc_hidden.md)
+89C01B kirby_tumble_p2_unused  # ? four layouts of 48 bytes to $89C0DA: the four at $89BF5B (table $89B327) with tiles $1E0-$1E8 and palette 1; no pointer
+89D214 enemy_layout_flipped_unused  # layout, 30 bytes: $89D1F6 one pixel to the right; not in any list at $82B862
+8CB678 hud_face_1_unused  # picture 1 of the twelve $200-byte HUD faces at $8CB478; no DMA list loads it (docs/kdc_hidden.md)

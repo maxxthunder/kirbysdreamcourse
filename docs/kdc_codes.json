@@ -142,7 +142,8 @@
   "status": "new",
   "verified": "mesen",
   "note": "80F876:AD",
-  "section": "Game Genie"
+  "section": "Game Genie",
+  "find": "infinite lives"
  },
  {
   "code": "C264-4D01",
@@ -153,7 +154,8 @@
   "status": "new",
   "verified": "mesen",
   "note": "818821:AD",
-  "section": "Game Genie"
+  "section": "Game Genie",
+  "find": "infinite lives"
  },
  {
   "code": "C26D-4764 + 586D-47A4 + DD6F-4DD4 + 6D6F-4D04",
@@ -217,7 +219,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "87E8C7:EA, the fight's own life loss. With C2E5-4F64 and the official 82E2-4DD4, no life is ever lost. A separate event in the fight ($8788C2) still empties the lives. tools/tests/pr2_lives.lua",
+  "note": "87E8C7:EA, the fight's own life loss. With C2E5-4F64 and the official 82E2-4DD4, no life is ever lost. His arrival at the tee ($8788C5) still empties the lives. tools/tests/pr2_lives.lua",
   "section": "Game Genie"
  },
  {
@@ -287,7 +289,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "80BBEC; port of the official US code",
+  "note": "80BBEC:04; port of the official US code",
   "section": "Game Genie"
  },
  {
@@ -298,7 +300,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "80BBEC; port of the official US code",
+  "note": "80BBEC:06; port of the official US code",
   "section": "Game Genie"
  },
  {
@@ -309,7 +311,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "80BBEC; port of the official US code",
+  "note": "80BBEC:08; port of the official US code",
   "section": "Game Genie"
  },
  {
@@ -321,7 +323,8 @@
   "status": "new",
   "verified": "mesen",
   "note": "83AA92:BD; port of the official US code",
-  "section": "Game Genie"
+  "section": "Game Genie",
+  "find": "invincible infinite health"
  },
  {
   "code": "82C6-CD03",
@@ -354,7 +357,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "80BC9B; port of the official US code",
+  "note": "80BC9B:01; port of the official US code",
   "section": "Game Genie"
  },
  {
@@ -365,7 +368,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "80BC9B; port of the official US code",
+  "note": "80BC9B:02; port of the official US code",
   "section": "Game Genie"
  },
  {
@@ -376,7 +379,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "80BC9B; port of the official US code",
+  "note": "80BC9B:03; port of the official US code",
   "section": "Game Genie"
  },
  {
@@ -461,7 +464,8 @@
   "status": "known",
   "verified": "code",
   "note": "Official Game Genie code; the European cart has the same bytes",
-  "section": "Game Genie"
+  "section": "Game Genie",
+  "find": "invincible infinite health"
  },
  {
   "code": "82CD-4D0E",
@@ -585,7 +589,7 @@
  },
  {
   "code": "CB60-C7AC + D569-CDDC + DD69-CD0C",
-  "effect": "Every enemy gives Freeze",
+  "effect": "Every enemy gives Spark",
   "versions": [
    "US",
    "EU",
@@ -593,9 +597,9 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "828A4F:A9 828A50:07 828A51:00, the same in all three carts. From the code, enemies that normally give nothing give Freeze too",
+  "note": "828A4F:A9 828A50:07 828A51:00, the same in all three carts. From the code, enemies that normally give nothing give Spark too",
   "section": "Abilities",
-  "img": "ability_freeze.png"
+  "img": "ability_spark.png"
  },
  {
   "code": "CB60-C7AC + D669-CDDC + DD69-CD0C",
@@ -613,7 +617,7 @@
  },
  {
   "code": "CB60-C7AC + DB69-CDDC + DD69-CD0C",
-  "effect": "Every enemy gives Spark",
+  "effect": "Every enemy gives Freeze",
   "versions": [
    "US",
    "EU",
@@ -621,9 +625,9 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "828A4F:A9 828A50:09 828A51:00, the same in all three carts. From the code, enemies that normally give nothing give Spark too",
+  "note": "828A4F:A9 828A50:09 828A51:00, the same in all three carts. From the code, enemies that normally give nothing give Freeze too",
   "section": "Abilities",
-  "img": "ability_spark.png"
+  "img": "ability_freeze.png"
  },
  {
   "code": "CB60-C7AC + DC69-CDDC + DD69-CD0C",
@@ -649,7 +653,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "828A50:0B. Press A to stop it on the ability showing; left alone it stops after 5 seconds. tools/tests/roulette.lua",
+  "note": "828A4F:A9 828A50:0B 828A51:00. Press A to stop it on the ability showing; left alone it stops after 5 seconds. tools/tests/roulette.lua",
   "section": "Abilities",
   "img": "roulette.png",
   "gif": "gif/roulette.gif"
@@ -695,7 +699,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "The ROM grows to 2 MB. tools/port_mapsel.py, tools/tests/us_mapsel_port.lua",
+  "note": "The ROM grows to 2 MB. Does not mix with a patch of new holes (a shuffle, your own, or the 64 new ones). tools/port_mapsel.py, tools/tests/us_mapsel_port.lua",
   "section": "Patches",
   "img": "us_mapsel_port.png",
   "thumb": "thumbs/us_mapsel_port.png",
@@ -709,7 +713,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "The ROM grows to 2 MB. tools/port_mapsel.py --eu, tools/tests/us_mapsel_port.lua",
+  "note": "The ROM grows to 2 MB. Does not mix with a patch of new holes. tools/port_mapsel.py --eu, tools/tests/us_mapsel_port.lua",
   "section": "Patches",
   "img": "eu_mapsel_port.png",
   "patch": "kdc_debug_mapselect_eu.ips"
@@ -855,7 +859,7 @@
   ],
   "status": "new",
   "verified": "code",
-  "note": "$88F218, which nothing calls, loads the settings; Select + X held, or any value out of range, resets them all: JOY2 USE on, the rest off, FULLSHOTLEVEL $3F, TM SELECT $17",
+  "note": "$88F218, which nothing calls, loads the settings; Select + X held, or any value out of range, resets them all: JOY2 USE on, the rest off, FULLSHOTLEVEL $3F, TM SELECT $17 (that one has no range test)",
   "section": "Button codes"
  },
  {
@@ -881,7 +885,8 @@
   "status": "known",
   "verified": "mesen",
   "note": "No code is needed beyond the unlock codes, which add MAP SELECT to the title menu. Checked in Mesen on the US cart",
-  "section": "Secrets"
+  "section": "Secrets",
+  "find": "level select stage select"
  },
  {
   "code": "Reach the King Dedede fight from the course map",
@@ -960,7 +965,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "Fireball dashes at 8000 for 20 frames; Wheel holds 6000 with no friction; UFO holds 1800 on 615 frames of fuel; Hi-Jump relaunches at power 11A9; Stone and Needle stop the ball; Tornado lifts it at 3000 with gravity -32; Spark lowers friction by a sixth; Freeze leaves the physics alone. Tables $80DB6D (slope), $80DC1D (gravity), $80DC49 (friction), $80DD8B-$80DED1 (terrain ignored). Two slips: Needle in the air $82CACF writes the height to the wrong word; the UFO height test $82D257 reads $DA06 for $DA08, which made no difference on the one ledge tried. tools/tests/ab_phys.lua",
+  "note": "Fireball dashes at 8000 for 20 frames; Wheel holds 6000 with no friction; UFO holds 1800 on 615 frames of fuel; Hi-Jump relaunches at power 11A9; Stone and Needle stop the ball; Tornado lifts it at 3000 with gravity -32; Freeze lowers friction by a sixth; Spark leaves the physics alone. Tables $80DB6D (slope), $80DC1D (gravity), $80DC49 (friction), $80DD8B-$80DED1 (terrain ignored). Two slips: Needle in the air $82CACF writes the height to the wrong word; the UFO height test $82D257 reads $DA06 for $DA08, which made no difference on the one ledge tried. tools/tests/ab_phys.lua",
   "section": "How it plays"
  },
  {
@@ -1043,10 +1048,9 @@
   "status": "new",
   "verified": "mesen",
   "note": "Still bouncing after 30,000 frames (over eight minutes) on the US cart, and after 9,000 on the European and Japanese ones; no life is lost and Start does not pause. L + R + Select + Start gets out, to the title. Found with 3.5 million random shots in the simulator (tools/odd_shots.mjs), run with tools/tests/bug_endless.lua",
-  "section": "How it plays",
+  "section": "Bugs",
   "img": "endless_shot.png",
-  "gif": "gif/endless_shot.gif",
-  "fresh": 1
+  "gif": "gif/endless_shot.gif"
  },
  {
   "code": "A gold medal round on twelve courses",
@@ -1057,21 +1061,19 @@
   "status": "new",
   "verified": "mesen",
   "note": "Found by a search that runs the cart's own ability code, then each of the 16 rounds played in one go on the US cart: 12 gold, 4 silver, 242 shots. The ability in hand goes along to the next hole, which is what makes several of them possible. tools/fewest_shots.mjs, tools/gold_routes.mjs, tools/tests/route.lua",
-  "section": "How it plays",
-  "fresh": 1
+  "section": "How it plays"
  },
  {
-  "code": "The endless ride with Spark",
+  "code": "The endless ride with Freeze",
   "effect": "Extra course 8 hole 8: seven shots from the tee, no code, and Kirby rolls through the same warp forever",
   "versions": [
    "US"
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "Aim, power, side spin, top spin: 157 50 1 4 fly / 147 24 0 6 / 331 62 6 6 with B after 115 frames / 176 14 1 6 fly / 176 62 6 6 / 0 30 6 3 fly / 2 51 2 6 with B after 2. Spark is on one of the hole's own enemies. Still going after 20,000 frames in Mesen (tools/tests/route.lua). With Parasol written into RAM, extra course 6 hole 8 has one that does not end either (20,000 frames in Mesen); no enemy there gives it. In the simulator the ride repeats exactly every 576 frames. L + R + Select + Start is the way out of the first endless shot; not tried here",
-  "section": "How it plays",
-  "img": "endless_spark.png",
-  "fresh": 1
+  "note": "Aim, power, side spin, top spin: 157 50 1 4 fly / 147 24 0 6 / 331 62 6 6 with B after 115 frames / 176 14 1 6 fly / 176 62 6 6 / 0 30 6 3 fly / 2 51 2 6 with B after 2. Freeze is on one of the hole's own enemies. Still going after 20,000 frames in Mesen (tools/tests/route.lua). With Parasol written into RAM, extra course 6 hole 8 has one that does not end either (20,000 frames in Mesen); no enemy there gives it. In the simulator the ride repeats exactly every 576 frames. L + R + Select + Start is the way out of the first endless shot; not tried here",
+  "section": "Bugs",
+  "img": "endless_freeze.png"
  },
  {
   "code": "The fastest way round",
@@ -1081,9 +1083,8 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "Frames the ball moves plus 131 before each further stroke, the soonest the next one started with A mashed. On 14 holes a stroke more than the fewest is quicker. A search, so not proven least. tools/route_kinds.mjs",
-  "section": "How it plays",
-  "fresh": 1
+  "note": "Frames the ball moves plus 131 before each further stroke, the soonest the next one started with A mashed. On 13 holes a stroke more than the fewest is quicker. A search, so not proven least. tools/route_kinds.mjs",
+  "section": "How it plays"
  },
  {
   "code": "Bumping swaps abilities",
@@ -1093,9 +1094,8 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "$82C3FB. A bump takes one tomato from the player hit, most abilities two, Spark none; a player still in Needle costs a rolling plain ball two (table $82C41E). Collisions logged in Mesen (tools/tests/bug_2p.lua)",
-  "section": "How it plays",
-  "fresh": 1
+  "note": "$82C3FB. A bump takes one tomato from the player hit, most abilities two, Freeze none; a player still in Needle costs a rolling plain ball two (table $82C41E). Collisions logged in Mesen (tools/tests/bug_2p.lua)",
+  "section": "How it plays"
  },
  {
   "code": "A1A5-34B4",
@@ -1114,8 +1114,7 @@
    "cmp/p2_water_b.png",
    "As is",
    "With the code"
-  ],
-  "fresh": 1
+  ]
  },
  {
   "code": "2CA9-3424",
@@ -1126,20 +1125,18 @@
   "status": "new",
   "verified": "code",
   "note": "84CB5B:DA, the same change as the US code; not run",
-  "section": "Game Genie",
-  "fresh": 1
+  "section": "Game Genie"
  },
  {
   "code": "A freeze between two players",
-  "effect": "Roll through water and into a player you flattened with Wheel in the same shot, and by the code the game stops for good",
+  "effect": "Get hit by Kracko's lightning, then touch a player you flattened with Wheel in the same shot, and by the code the game stops for good",
   "versions": [
    "US"
   ],
   "status": "new",
   "verified": "mesen",
   "note": "The bounce table $82C728 has no entry for your state $0F against $0E, and the endless loop at $82C600 catches it. Forced by writing the two states as the balls touched; not seen in normal play. tools/tests/bug_2p.lua",
-  "section": "How it plays",
-  "fresh": 1
+  "section": "Bugs"
  },
  {
   "code": "The corner slip",
@@ -1151,8 +1148,7 @@
   "status": "new",
   "verified": "mesen",
   "note": "The height of the wrong square is read for one frame. Fly shots that climb this way: course 4 hole 2 (aim 28, power 53, side spin 3, top spin 2), course 6 hole 5 (225, 62, 6, 5), course 7 hole 6 (173, 63, 10, 6); all three matched the US cart from launch to rest",
-  "section": "How it plays",
-  "fresh": 1
+  "section": "Bugs"
  },
  {
   "code": "What a damaged save does",
@@ -1164,8 +1160,7 @@
   "status": "new",
   "verified": "mesen",
   "note": "Boot check $81C310, sum $81C4B7, run on the US cart. Moving 7 from the flags to the progress keeps the sum and opened the map at course 8; medal words of FF show as gold; ranking order and members count are put right at boot; a save of all FF or 44 starts empty. tools/tests/bug_save.lua",
-  "section": "How it plays",
-  "fresh": 1
+  "section": "Bugs"
  },
  {
   "code": "A warp on its own",
@@ -1177,8 +1172,7 @@
   "status": "new",
   "verified": "mesen",
   "note": "No hole has such a group. $82ABF6 draws random numbers for an exit that cannot exist. Built in RAM on the US cart with tools/tests/bug_warp.lua",
-  "section": "How it plays",
-  "fresh": 1
+  "section": "Bugs"
  },
  {
   "code": "Beating King Dedede and losing",
@@ -1190,8 +1184,7 @@
   "status": "new",
   "verified": "mesen",
   "note": "$87E7DA looks at the ball before Dedede's health. Run on the US cart with the health and the out flag poked in: 0 lives lost, 2 lives cost one and the next shot won. A whole fight was also won with four shots from button presses alone, 6 off each, the fewest possible. tools/tests/bug_dedede_last.lua, dedede_hits.lua",
-  "section": "How it plays",
-  "fresh": 1
+  "section": "Bugs"
  },
  {
   "code": "What hurts King Dedede",
@@ -1203,7 +1196,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "$87EEEE checks the ball against a box round him every frame; damage from height ($87EF36, table $87EF88), halved in the extra game's fight ($EAB9; run: 3 instead of 6). Ground shots did nothing; all 15 fly shots tried took 6, so four good fly shots win. The table has an 8 too, but it starts just where the box round him ends. tools/tests/sd_dd.lua, sd_ddfly.lua",
+  "note": "$87EEEE checks the ball against a box round him every frame; damage from height ($87EF36, table $87EF88), halved in the extra game's fight ($EAB9; run: 3 instead of 6). A ground shot takes no health: it pushes him back half a square and ends; all 15 fly shots tried took 6, so four good fly shots win. The table has an 8 too, but it starts just where the box round him ends. tools/tests/sd_dd.lua, sd_ddfly.lua",
   "section": "How it plays",
   "img": "dedede_hit.png"
  },
@@ -1215,10 +1208,9 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "A helper after 719 frames, Dedede 212 later: $8788C2 sets the lives to 0. The helpers only go for Kirby in the front row ($879440), but Dedede's arrival does not look at where Kirby is ($878B9B; both from the code). tools/tests/bug_wait.lua",
+  "note": "A helper after 719 frames, Dedede 212 later: $8788C5 sets the lives to 0. The helpers only go for Kirby in the front row ($879440), but Dedede's arrival does not look at where Kirby is ($878B9B; both from the code). tools/tests/bug_wait.lua",
   "section": "How it plays",
-  "img": "dedede_wait.png",
-  "fresh": 1
+  "img": "dedede_wait.png"
  },
  {
   "code": "Nobody in first place",
@@ -1229,9 +1221,8 @@
   "status": "new",
   "verified": "mesen",
   "note": "Every other damaged ranking record tried was put right at boot. tools/tests/bug_save.lua with RANK=1",
-  "section": "How it plays",
-  "img": "rank_zero.png",
-  "fresh": 1
+  "section": "Bugs",
+  "img": "rank_zero.png"
  },
  {
   "code": "A cleared course",
@@ -1247,7 +1238,7 @@
  },
  {
   "code": "Game over",
-  "effect": "The score card, then CONTINUE / GAME END: CONTINUE restarts the course with three lives, GAME END plays a star animation and leaves",
+  "effect": "The score card, then CONTINUE / GAME END: CONTINUE restarts the course with three lives (the counter shows 2), GAME END plays a star animation and leaves",
   "versions": [
    "US"
   ],
@@ -1280,6 +1271,81 @@
   "section": "How it plays"
  },
  {
+  "code": "A Gordo you can roll through",
+  "effect": "Course 2 hole 7: Kirby bumps into a Gordo on rails, and when they meet again he rolls along inside it, unhurt until he comes out. The code D3B4-34AC cuts the free ride short, it does not remove it",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "829B2B:0E. Played with the pad, only the hole was picked by hand: aim 16, power 15, straight from the tee. The word $6A22 says \"this Gordo has hit already\"; on rails a ball knocked straight off the strip never clears it, so the next touch counts as the old one ($829B2B). 156 frames inside, 20 with the code. The film is from the US cart; codes run as ROM bytes in an emulator, not typed into a Game Genie. tools/tests/show_bugs_gordo.lua",
+  "section": "Bugs",
+  "gif": "gif/show_bugs_gordo.gif",
+  "alt": "Two pictures side by side of a checkered course with a black spiky ball on a track. On both sides it bumps the pink ball away and a tomato goes. On the left, as shipped, the pink ball then rolls along inside the spiky ball for two squares and loses nothing until it comes out, when it is hit again; on the right, with the code, it is thrown off after a moment, which costs a tomato, and rolls on into an enemy.",
+  "fresh": 1
+ },
+ {
+  "code": "King Dedede arrives although you hit him",
+  "effect": "Hit him at the last moment and he takes the damage but is not pushed back. He then reaches the tee and the fight is lost, however many lives are left. With A86E-3D92 he is pushed back and you get one more shot",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "8787F1:CB. The push ($8787F0) goes through the routine for his arrival ($878B9B), which does not move him once he is in his last step before the tee ($878BC2). His arrival sets the lives to 0 ($8788C5). The code buys time, no more: he still comes, about 300 frames later. The fight was entered by writing to memory, the shots are played with the pad; seen on the US cart, on Europe only a fight was won with the code. The film stops before GAME OVER. Codes run as ROM bytes in an emulator. tools/tests/show_dedede_bugs.lua",
+  "section": "Bugs",
+  "gif": "gif/show_dedede_knock.gif",
+  "alt": "Two films side by side with the same button presses. Kirby hits King Dedede's machine right in front of the green strip with the tee. Left, as sold, the machine stays put, the strip flashes and the life counter goes from 1 to 0. Right, with the code, the machine is pushed back and Kirby stands ready to aim again.",
+  "fresh": 1
+ },
+ {
+  "code": "Knocked away with nobody near",
+  "effect": "In the King Dedede fight, a helper touches the spot where Kirby's ball lay after the shot was over. The game remembers it and hits him at the next aim, back at the tee. Four codes, all together, stop it: 993A-14F3 + 323A-1493 + 953A-1423 + 323A-17F3",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "87E9C8:55 87E9C9:ED 87E9CB:57 87E9CC:ED. The shot ends when the ball stops ($87E7D4), but the ball is only moved to the tee some 50 frames later ($87E94C), and until then $879820 takes any touch for one on a waiting Kirby. Rare. One code alone, C232-3FF2 (87E7D4:AD), does it another way: the ball knocks the helper off, but he comes back and may hit Kirby at the tee. The fight was entered by writing to memory, the shots are played with the pad; seen on the US cart, on Europe only a fight was won with the codes. Codes run as ROM bytes in an emulator. tools/tests/show_dedede_bugs.lua",
+  "section": "Bugs",
+  "gif": "gif/show_dedede_late.gif",
+  "alt": "Two films side by side with the same button presses. A small helper in front of King Dedede goes up in smoke and Kirby comes back at the tee. Left, as sold, he is thrown into the air in a ring of stars although nobody is near him, and near the end the life counter drops from 2 to 1. Right, with the bug fixed, he stands at the tee and can aim.",
+  "fresh": 1
+ },
+ {
+  "code": "Leaving a course costs the lives you won",
+  "effect": "Win lives with holes in one, pick COURSE SELECT SCREEN in the pause menu, and you are back at 2. It may be a rule and not a slip. With E0AC-4D6D you keep them",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "80C0A2:F4. Played with the pad: three holes in one on course 1 make 5 lives, the map shows 2. Finishing the course keeps them. The routine for leaving ($80C0A1) copies $D7F8 into the lives, and only a new game writes that word, always 2 ($80C05B). It stops you from making an easy hole in one and leaving, over and over. Kirby Bowl does the same ($80BC37); there is no code for it. Codes run as ROM bytes in an emulator. tools/tests/show_bugs_lives.lua",
+  "section": "Bugs",
+  "gif": "gif/show_bugs_lives.gif",
+  "alt": "Two pictures side by side. The status bar shows five lives, the pause menu opens and COURSE SELECT SCREEN is picked. On the course map the left side, as shipped, shows 02 lives and the right side, with the code, shows 05. Both then start course 1 with those numbers.",
+  "fresh": 1
+ },
+ {
+  "code": "Wheel turns back after a warp",
+  "effect": "Extra course 2 hole 6: Wheel comes out of a warp and drives straight back into the wall behind it. Three codes, all together, let him keep the direction the warp gave him: 4D2D-446C + BC2D-44AC + 2F2D-47DC",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "82D80A:20 82D80B:9A 82D80C:D1. When Wheel comes down from a short hop, $82D807 loads the speed worked out earlier ($D764/$D766), and the warp ($82AA32) does not update it: 93 degrees, 270 after the warp, 93 again one step later. Played with the pad in three strokes, only the hole was picked by hand. Codes run as ROM bytes in an emulator. tools/tests/show_bugs_wheel.lua",
+  "section": "Bugs",
+  "gif": "gif/show_bugs_wheel.gif",
+  "alt": "Two pictures side by side of the same warp plate in front of a brown wall. The pink ball appears on the plate in both. On the left, as shipped, it pops up against the wall behind the plate and stays there; on the right, with the codes, it drives out across the checkered floor to a tree.",
+  "fresh": 1
+ },
+ {
   "code": "VITAL SUPER (Japanese debug menu page 3)",
   "effect": "The one-player row for tomatoes: sets the count anywhere from 0 to 1000",
   "versions": [
@@ -1293,13 +1359,13 @@
  },
  {
   "code": "Japanese debug menu page 3",
-  "effect": "STOCK, SHOT and VITAL UPDOWN edit lives, the shot counter and tomatoes; holding Y, B, A or X makes a step 10, 100, 1000 or 10000",
+  "effect": "STOCK, SHOT and VITAL UPDOWN edit lives, the shot counter and tomatoes; holding Y, B, A or X makes a step 10, 100, 1000 or 10000 on STOCK and SHOT",
   "versions": [
    "JP"
   ],
   "status": "known",
   "verified": "mesen",
-  "note": "Lives $D7F6, shot counter $D9B4, tomatoes $D7F2. The bigger steps (table $88F563; $10, $100, $1000 on hex values) are new. tools/tests/jp_debug.lua",
+  "note": "Lives $D7F6, shot counter $D9B4, tomatoes $D7F2. The bigger steps (table $88F563) are new; TM SELECT and VITAL UPDOWN always go by 1. tools/tests/jp_debug.lua",
   "section": "Debug features",
   "img": "jp_debug3.png"
  },
@@ -1352,19 +1418,19 @@
  },
  {
   "code": "Holes 9 and 10 of each class",
-  "effect": "Placeholder names (MAP0A, MAP0B, GATAGATA, RIGHTTABLE, EE, DD, BONUS1, BONUS2) with par 0, then a black screen",
+  "effect": "The bonus stages have hole names no round shows (MAP0A, MAP0B, GATAGATA, RIGHTTABLE, EE, DD, BONUS1, BONUS2). Started like a normal hole they show the name with par 0, then a black screen",
   "versions": [
    "TEE"
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "Each class plays ten holes; names from $85D475 (offsets $85D3D3), class lists $85C793. Reached by setting the hole counter $9E0D when it is looked up (tools/tests/tee_holes.lua): \"Beginner :9 Par :0 MAP0A\"; hole 10 prints as A",
+  "note": "A class is eight holes plus two bonus stages, which a round enters by another way; names from $85D475 (offsets $85D3D3), class lists $85C793. Reached by setting the hole counter $9E0D when it is looked up (tools/tests/tee_holes.lua): \"Beginner :9 Par :0 MAP0A\"; hole 10 prints as A",
   "section": "Hidden screens",
   "img": "tee_map0a.png"
  },
  {
   "code": "Holes 9 and 10 of the other classes",
-  "effect": "The same intro with par 0 and a placeholder name, then a black screen",
+  "effect": "The other classes' bonus stages, started like a normal hole: par 0 and a placeholder name, then a black screen",
   "versions": [
    "TEE"
   ],
@@ -1472,6 +1538,116 @@
   ]
  },
  {
+  "code": "D43F-3DB2 + FCB5-44FA + D0BC-4F2A + 33BC-472A + 33B8-47FA",
+  "effect": "King Dedede curls up like a ball and turns round once: an animation the game never shows. All five codes together bring it out when he is beaten",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "87E712:02 879078:1A 8790A7:04 8790AF:EE 8790BC:EE. Eight frames, $1B-$22 of his frame table ($87EBE4), with tiles of their own ($8FE6A4) that are never unpacked. The red wreck of his machine behind the second and sixth is a side effect of forcing them, not part of the drawing. Slowed to a quarter here: in the game it lasts about half a second. What it was for is not known. The fight was entered by writing to memory. Kirby Bowl has the same pictures ($928B40), not run. Codes run as ROM bytes in an emulator. tools/tests/show_dedede_roll.lua",
+  "section": "Unused content",
+  "gif": "gif/show_dedede_roll.gif",
+  "alt": "King Dedede lands on the chequered floor, curls up like a ball and turns once round: back, side, face, other side. In two of the eight pictures the red wreck of his machine shows behind him. Then he sits on the floor. The film is slowed to a quarter of the game's speed.",
+  "more": [
+   {
+    "img": "show_dedede_roll.png",
+    "effect": "The eight unused pictures in order",
+    "alt": "Eight pictures of King Dedede curled up like a ball, in two rows, turning once round: from the back, the side, the front and the other side. In the second and the sixth the red wreck of his machine stands behind him.",
+    "wh": [
+     844,
+     420
+    ]
+   }
+  ],
+  "fresh": 1
+ },
+ {
+  "code": "F566-14FE",
+  "effect": "King Dedede leans back with his mouth wide open in his entrance, where he otherwise just stands. The picture is loaded for every fight and never shown",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "878D88:17. Frame $17 of his frame table ($87EBE4). It looks like a laugh; what it was meant for is not known. The fight was entered by writing to memory. Codes run as ROM bytes in an emulator. tools/tests/show_dedede_roll.lua",
+  "section": "Unused content",
+  "img": "show_dedede_pose.png",
+  "cmp": [
+   "cmp/show_dedede_pose_a.png",
+   "cmp/show_dedede_pose_b.png",
+   "As is",
+   "With the code"
+  ],
+  "more": [
+   {
+    "img": "gif/show_dedede_pose.gif",
+    "effect": "His entrance with the unused picture in it",
+    "alt": "King Dedede drops onto the chequered floor, looks round, then leans back with his mouth wide open and one arm up. He jumps off the top of the screen and comes down again in his big machine.",
+    "wh": [
+     160,
+     160
+    ]
+   }
+  ],
+  "fresh": 1
+ },
+ {
+  "code": "A7BE-1D6D + 6EBE-1DAD",
+  "effect": "A \"+30 sec\" sign the prototype never uses. Both codes together show it in place of \"Special!\"; try the flashing square of Beginner hole 2. No time is added",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "8091F2:C3 8091F3:8F. Sixteen packed tiles at $948FC3, the size and colours of the \"Special!\" lettering ($948766). Nothing found in the code loads them, and neither later cart has them. Extra time for the bonus stage is a guess (?). For the film the script set up hole and shot; the pair also worked from power-on on a hole reached by play. Codes run as ROM bytes in an emulator. tools/tests/show_bonus_stages.lua",
+  "section": "Unused content",
+  "gif": "gif/show_bonus_30sec.gif",
+  "alt": "The ball rolls past a golden figure onto a flashing square, the course goes dark and \"+30 sec\" lights up above the ball in white and green letters. Then the light comes back and the ball rolls on.",
+  "fresh": 1
+ },
+ {
+  "code": "5D6A-C72B",
+  "effect": "A lift, which no hole of the prototype uses, at the top of WELCOME's red steps. It springs up and throws the ball about six steps high, if the timing is right: about every second shot",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "8686CF:70. The dark notch at the top of the steps is the lift. Beside the tee instead: 5D68-C4BB (8686BA:70), or the second kind of lift there: 5968-C4BB (8686BA:75). A lift two squares long beside the tee, both codes together: 5768-C49B + 5068-C7BB (8686B9:73 8686BE:74); it takes the place of the first figure and its bowl. The same at the top of the steps, both together: 546A-C72B + 5F62-CDFB (8686CF:72 8686D0:71). Codes $70-$79 of the ground, heights at $85A975. In the films the script set the aim and the spin; it works with the pad too. Codes run as ROM bytes in an emulator. tools/tests/show_gadget_tee.lua",
+  "section": "Unused content",
+  "gif": "gif/show_gadget_lift.gif",
+  "alt": "A red ball rides the red steps of a chequered hole. The dark notch at the top of the steps rises and sinks; when the ball reaches it, it is thrown high past the potted plants and lands near a golden figure.",
+  "more": [
+   {
+    "img": "gif/show_gadget_biglift.gif",
+    "effect": "The lift two squares long, beside the tee",
+    "alt": "Beside the tee two joined blocks rise and sink, seen as dark notches in the floor. The ball rolls up to them, is thrown high into the air and comes down at the foot of the red steps.",
+    "wh": [
+     256,
+     224
+    ]
+   }
+  ],
+  "fresh": 1
+ },
+ {
+  "code": "FAB2-4728 + FABD-1D28",
+  "effect": "A flap that swallows the ball: it goes in at the top of STEPS (Beginner hole 3) and comes out far below, by the cup. No hole uses this kind. Both codes together",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "869CDF:1C 869D03:1C. Unused code $1C, one of four ($1C-$1F, one for each side of the square); each takes the ball only at that side. The flap STEPS really has ($16) never took it in 16 shots; how it has to be met is open. In the film the script set the aim and the spin; with the pad it took 4 of 4 shots. Codes run as ROM bytes in an emulator. tools/tests/show_gadget_tee.lua",
+  "section": "Unused content",
+  "gif": "gif/show_gadget_flap.gif",
+  "alt": "The ball goes up to an opening flap on a high block and vanishes. The view moves down, the ball comes out of a second flap far below and rolls on past two golden figures.",
+  "fresh": 1
+ },
+ {
   "code": "A song the prototype never asks for",
   "effect": "A short opening in the sound driver that no request was found for. It runs into the loop the hole-result tunes use",
   "versions": [
@@ -1486,18 +1662,17 @@
    "tee/over_par.mp3",
    "tee/par_or_better.mp3",
    "tee/hole_in_one.mp3"
-  ],
-  "fresh": 1
+  ]
  },
  {
-  "code": "Eight sound effects the prototype never asks for",
-  "effect": "Left in the sound driver: the code asks for the other 84 of its 92",
+  "code": "Nine sound effects the prototype never asks for",
+  "effect": "Left in the sound driver, which has 92; eight of the nine are here to listen to",
   "versions": [
    "TEE"
   ],
   "status": "new",
   "verified": "code",
-  "note": "Effects $29, $2A, $2B, $36, $47, $49, $4A and $57 of the driver's table ($1519 in APU RAM); every request in the code read (tools/tee_effects.py). Recorded in BizHawk with the number in the title's last effect request (tools/emu/record_audio.py)",
+  "note": "Effects $29, $2A, $2B, $36, $47, $49, $4A and $57 of the driver's table ($1519 in APU RAM); every request in the code read (tools/tee_effects.py). The ninth is $5C: the one line that asks for it ($84E43F) is never reached. Recorded in BizHawk with the number in the title's last effect request (tools/emu/record_audio.py)",
   "section": "Unused content",
   "audio": [
    "tee/effect_29.mp3",
@@ -1508,8 +1683,7 @@
    "tee/effect_49.mp3",
    "tee/effect_4a.mp3",
    "tee/effect_57.mp3"
-  ],
-  "fresh": 1
+  ]
  },
  {
   "code": "An older menu's lettering",
@@ -1521,8 +1695,7 @@
   "verified": "code",
   "note": "A packed block at $9299C0, 234 tiles, right after the title's tilemap. Nothing found points at it and no run unpacked it. Drawn here in its own greys, as no palette is known",
   "section": "Unused content",
-  "img": "tee_old_menu.png",
-  "fresh": 1
+  "img": "tee_old_menu.png"
  },
  {
   "code": "$EDEF",
@@ -1544,7 +1717,7 @@
   ],
   "status": "new",
   "verified": "code",
-  "note": "$88F218 (no caller) loads thirteen settings from $701B2E-$701B48; $88F356 writes them back when the menu closes. Only ANG-DIR and USER DEMO are read by the game",
+  "note": "$88F218 (no caller) loads fourteen settings from $701B2E-$701B48; $88F356 writes them back when the menu closes. Only ANG-DIR and USER DEMO are read by the game",
   "section": "Unused content"
  },
  {
@@ -1615,8 +1788,8 @@
   "section": "Unused content"
  },
  {
-  "code": "Palette flash",
-  "effect": "An uncalled routine that cycles three palettes four times, then loads a fourth",
+  "code": "A launch angle you could choose",
+  "effect": "An uncalled routine that steps the angle a shot leaves at by 30 degrees, the way L and R step the aim by 45",
   "versions": [
    "US",
    "EU",
@@ -1624,8 +1797,9 @@
   ],
   "status": "new",
   "verified": "code",
-  "note": "$85F307 (Japan $89AF3F), after the table at $85F2EE: palettes $98CB26, $98CB42, $98CB5E, then $98CB7A. Nothing starts it",
-  "section": "Unused content"
+  "note": "$81B6EC (Japan $81BFAA), the twin of $81B6C3 (L and R while aiming). $D9B6 is the launch angle in degrees: 0 on the ground, 60 for a fly shot, 65 for Hi-Jump. The routine moves it to the next multiple of 30, 60 at most (table $81B891; up from less than 15 does nothing, so it was never finished). Nothing calls it: Up and Down only switch between 0 and 60",
+  "section": "Unused content",
+  "fresh": 1
  },
  {
   "code": "Shot value helpers",
@@ -1650,7 +1824,7 @@
   ],
   "status": "new",
   "verified": "code",
-  "note": "$82E5B1 (moves $56 against a slope; no shape-table entry), $87E9F2 (all three Dedede DMAs at once), $80D67C (entry 2 of $80D622; callers pass only 0 or 1), $859E44 (script fragment), $81A40A, $80948F, $80B5CA, $83AEDA. Found with tools/orphans.py",
+  "note": "$82E5B1 (moves $56 against a slope; no shape-table entry), $87E9F2 (all three Dedede DMAs at once), $80D67C (entry 2 of $80D622; callers pass only 0 or 1), $81A40A, $80948F, $80B5CA, $83AEDA. Found with tools/orphans.py",
   "section": "Unused content"
  },
  {
@@ -1704,8 +1878,7 @@
   "status": "new",
   "verified": "code",
   "note": "$88A1C6-$88A6F3 = the prototype's $828004-$828531: 619 of its first 620 instructions are the same, only the variables' addresses differ. The prototype calls it 91 times. The US and European carts do not have it",
-  "section": "Unused content",
-  "fresh": 1
+  "section": "Unused content"
  },
  {
   "code": "A dropped Kirby pose",
@@ -1718,8 +1891,7 @@
   "status": "new",
   "verified": "code",
   "note": "Frame 8 ($899645) is in no animation and in none of the code's own tables (tools/poses.py). The layout at $899684 (Japan $8B9CC0): player 2's frame 8 byte for byte, but reading player 1's priority word. Not drawn, since it would show player 2's tiles. Kirby's from-behind animation, which the pose groups never ask for, is used by the course 3 and 5 intros (tools/tests/ps_p86.lua)",
-  "section": "Unused content",
-  "fresh": 1
+  "section": "Unused content"
  },
  {
   "code": "Title jingle BYOON",
@@ -1863,14 +2035,14 @@
   "section": "Unused content"
  },
  {
-  "code": "Holes 9 and 10 have layouts but no tee",
-  "effect": "The prototype's placeholder holes unpack to small layouts of their own; with no tee the game crashes to black",
+  "code": "Holes 9 and 10 have a tee but no cup",
+  "effect": "Started like a normal hole, a bonus stage crashes the prototype to a black screen: it has no cup. Entered as a bonus stage it works",
   "versions": [
    "TEE"
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "No tee code $4C/$CC: $82B924 reads 0, $82B945 makes $FF68, $848540 hands $8182F3 a bad pointer, DMA lists copy 64 KB over low RAM and the interrupts nest. With 82B93E forced to $4C, Beginner 9 and 10 load a tee and HUD (BEG.9 PAR0), then garbage tiles",
+  "note": "No cup code $4C-$4F: $82B924 reads 0, $82B945 makes $FF68, $848540 hands $8182F3 a bad pointer, DMA lists copy 64 KB over low RAM and the interrupts nest. With 82B93E forced to $4C, Beginner 9 and 10 load the tee and a HUD (BEG.9 PAR0), then garbage tiles",
   "section": "Unused content",
   "img": "tee_hole9_10.png"
  },
@@ -1912,7 +2084,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "Changed: walls bounce at 0.5 (US 0.65), bouncing stops when a hop is under 5 updates (US 16), a different spin, no fly-shot power table, no per-ability rows. Early in a shot the prototype plays the ball ahead with no frame wait (a look-ahead for the camera). The older WELCOME's longer roll is its layout: its step-strip cells halve the speed at each landing. tools/tests/ph_trace.lua, docs/tee.md",
+  "note": "Changed: walls bounce at 0.5 (US 0.65), bouncing stops when a hop is under 5 updates (US 16), a different spin, no fly-shot power table, no per-ability rows. Early in a shot the prototype plays the ball ahead with no frame wait (a look-ahead for the camera). The older WELCOME's longer roll is its layout: its red steps are a conveyor belt with ribs that take half the speed at each landing. tools/tests/ph_trace.lua, docs/tee.md",
   "section": "Unused content"
  },
  {
@@ -1923,7 +2095,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "83E94F:00. The row stores $C855 (NORMAL 1, SUPER 0) but the cursor can never reach it: $83E948 clears $EAFC, which it needs. Needs a SPECIAL in hand (the menu opens on hole 1). SUPER: friction 1400, along-bounce 0.30. A third set nothing picks lands flat with no hop. tools/tests/ph_c855.lua, ph_trace.lua SET=0..2",
+  "note": "83E94F:00. The row stores $C855 (NORMAL 1, SUPER 0) but the cursor can never reach it: $83E948 clears $EAFC, which it needs. It was the prize for a very good round: see C230-14D3. Needs a SPECIAL in hand (the menu opens on hole 1). SUPER: friction 1400, along-bounce 0.30. A third set nothing picks lands flat with no hop. tools/tests/ph_c855.lua, ph_trace.lua SET=0..2",
   "section": "Game Genie",
   "img": "tee_select_ball.png",
   "gif": "gif/sb_super_ball.gif"
@@ -1985,6 +2157,278 @@
   "note": "$83A044, skipped by BNE/BRA $83A077 just before it. With POKE=\"83A042:EA,83A043:EA\" (tools/tests/tee_shot.lua) the camera stopped dead once the ball slowed, where the game as shipped keeps panning",
   "section": "Unused content",
   "img": "tee_camera_check.png"
+ },
+ {
+  "code": "The bonus stages",
+  "effect": "Collect four golden figures and a bowl opens beside the last one. Roll into it: BONUS!, 60 seconds, four silver figures, and up to 6 strokes off your score",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Played from power-on with the pad only (Beginner holes 1 and 2); the films are cut. One player only. The figures count from hole to hole ($9E73); the fourth opens the bowl ($829E68). One to four figures take off 1 to 4 strokes, four and the stage's own bowl 6 ($83B329). After the stage the ball drops into the cup of the hole you left, so the bowl is also a second way to finish it. tools/tests/show_bonus_play.lua",
+  "section": "Secrets",
+  "gif": "gif/show_bonus_way_in.gif",
+  "alt": "The ball rolls into a golden figure beside the tee and a round bowl opens there. A putt drops the ball into the bowl, the screen goes black, and a purple course floating in the dark appears with BONUS! and TIME: 60.",
+  "more": [
+   {
+    "img": "gif/show_bonus_stage.gif",
+    "effect": "The stage: four silver figures, then the bowl",
+    "alt": "On a purple course floating in black, the ball collects silver figures while the clock at the top runs from 59 down to 17. A bowl then opens and the ball rolls into it.",
+    "wh": [
+     256,
+     224
+    ]
+   },
+   {
+    "img": "gif/show_bonus_points.gif",
+    "effect": "The prize: 6 strokes off",
+    "alt": "The ball lies in the bowl with 14 seconds left. A list headed BONUS POINTS! blinks its top line, four figures plus CUPIN, -6. A score card counts the 6 off the total. Then the ball drops into the cup of the hole it came from.",
+    "wh": [
+     256,
+     224
+    ]
+   },
+   {
+    "img": "show_bonus_results.png",
+    "effect": "What it is worth. The six lists were set by hand",
+    "alt": "Six copies of the BONUS POINTS! list, each with a different line lit in red: top row 0, -1, -2; bottom row -3, -4, and four figures plus CUPIN for -6.",
+    "wh": [
+     608,
+     304
+    ]
+   }
+  ],
+  "fresh": 1
+ },
+ {
+  "code": "All eight bonus stages",
+  "effect": "Two for each class, small courses floating in the dark. Odd holes lead to the first, even holes to the second",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Left to right, top then bottom: Beginner, Amateur, Pro and Master, two each. Class and hole were set by hand for the picture, so the colours may differ in real play. They are holes 9 and 10 of a class; the table $85C7F3 picks one by the hole you came from. Extra.1, 2 and 4 hold exact copies of Beginner's two. tools/tests/show_bonus_stages.lua",
+  "section": "Secrets",
+  "img": "show_bonus_stages.png",
+  "alt": "Eight small checkered courses floating in black, each with a target-shaped tee and a clock reading 59, and silver figures in seven of them. Top row: a blue one with gaps, a purple one with a glass cone, a grey slope, a black and brown slope. Bottom row: a violet slope with an arrow panel, a dark purple mound, a pink slope with four figures in a line, a dark red stepped tower.",
+  "fresh": 1
+ },
+ {
+  "code": "The cup that switches day and night",
+  "effect": "Beginner hole 4 has a second cup with a blue middle. Roll across it and the whole course turns to night; roll back over it and it is day again",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Shots played with the pad, the hole picked with DF8D-1D08. A hole can have two cups ($4C and $4D); one is drawn at random ($82B87E), the other is the switch ($83BF13 sets $00E6). The ball has to roll: one that bounced through changed nothing. By the map data 15 holes have the pair, but on hole 8, which is always night, it does nothing. tools/tests/show_wind_tee.lua",
+  "section": "Secrets",
+  "gif": "gif/show_wind_day_night.gif",
+  "alt": "The red ball rolls over a striped cup with a blue middle and the whole course turns from day to night; the middle is now yellow. A second putt over it brings the day back.",
+  "fresh": 1
+ },
+ {
+  "code": "6DAC-CDB4 + D1AC-CD24",
+  "effect": "Finishing the Master class opens the first of four extra classes, as was once meant: GO TO NEXT CLASS, and EXTRA 1 loses its stop sign. Both codes together",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "84CAA2:80 84CAA3:06. The cart counts the class as open, takes it back and jumps over the unlock ($84CA9D-$84CAA8). Only EXTRA 1 opens; finishing it opens the next one. One code does it without the ranking pages: D6AB-C7B4 (84CA9E:08). The end of the round and its scores were forced, and the SUPER ball code was on too. Codes run as ROM bytes in an emulator. tools/tests/show_wind_tee.lua",
+  "section": "Unlocks",
+  "gif": "gif/show_wind_extra_opens.gif",
+  "alt": "After the Master class the words GO TO NEXT CLASS appear, the hillside menu slides over to EXTRA 1 to EXTRA 4, and the stop sign in front of EXTRA 1 flies off. Then a small menu opens.",
+  "more": [
+   {
+    "img": "show_wind_extra_unlock.png",
+    "effect": "Top left the cart as it is, the other three with the codes",
+    "alt": "Four screens. Top: the end of the Master class at -24, first as the cart is, with nothing new, then with the words GO TO NEXT CLASS. Bottom: SELECT CLASS with EXTRA 1 open and stop signs on EXTRA 2 to 4, and the TOP 5 page of the Extra 1 class.",
+    "wh": [
+     516,
+     452
+    ]
+   }
+  ],
+  "fresh": 1
+ },
+ {
+  "code": "Wind",
+  "effect": "The prototype has wind that carries the ball while it is in the air; Dream Course dropped it. Pick it under SELECT WIND after the class. One player gets that menu only for classes already finished; 6D87-3D27 opens it in every class",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "84BF33:80. I is strength 1 to 3, II 4 to 6, III 7 to 9, and a \"?\" (0 to 9 at random) that only two players can pick; with D0AD-4D9D (84C001:04) added, Left from NO WIND picks it for one player too. Strength $9F55 and direction $9F53 are drawn for each hole ($82899B); the push is at $80E7A0. In the film strength 9 was written to memory; picked with the pad, III gave 8 and the ball drifted several squares. Codes run as ROM bytes in an emulator. tools/tests/show_wind_tee.lua",
+  "section": "How it plays",
+  "gif": "gif/show_wind_blown_off.gif",
+  "alt": "The same shot straight up from the first tee, side by side. With no wind the red ball comes down beside the tee. With wind 9 it drifts off the edge of the course and a sign reads OB.",
+  "more": [
+   {
+    "img": "show_wind_select.png",
+    "effect": "SELECT WIND on NO WIND and on III",
+    "alt": "The SELECT WIND menu twice, with NO WIND, I, II, III and a \"?\" under a stop sign. Left on NO WIND, the flag hangs down; right on III, the flag blows.",
+    "wh": [
+     516,
+     224
+    ]
+   }
+  ],
+  "fresh": 1
+ },
+ {
+  "code": "The launcher pipe",
+  "effect": "Amateur hole 3: the ball rolls into a pipe, a green cover carries it along, and it is thrown out over the water",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Unchanged cart, aim untouched; the script picked the hole and held the spin at none. The ball first bounces off the side wall. Pipe codes $46 and $4A, launcher $F7; there are three strengths and four directions. tools/tests/show_gadget_tee.lua",
+  "section": "How it plays",
+  "gif": "gif/show_gadget_launch.gif",
+  "alt": "The ball rolls off the tee into a golden track. A green cover with a mouth closes over it, carries it along to a yellow launch pad, and lets it out. The ball is thrown over the sea towards the next block.",
+  "fresh": 1
+ },
+ {
+  "code": "The wave",
+  "effect": "Beginner hole 5, BIG WAVE: a ridge travels through the floor, catches the ball and sends it back faster than it came",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Unchanged cart; the script set the aim and the spin. The ridge is the row of raised tiles with the black gap at its end (codes $D0-$D4). A wave that runs the other way ($D8-$DC) is in the cart and in no hole: for the second film 24 squares were written to memory, there is no code for it. tools/tests/show_gadget_tee.lua",
+  "section": "How it plays",
+  "gif": "gif/show_gadget_wave.gif",
+  "alt": "A row of raised tiles with a black gap at its end runs through a chequered floor. The red ball rolls onto the floor, is caught by the row and carried back, and goes down the long slope.",
+  "more": [
+   {
+    "img": "gif/show_gadget_wave_back.gif",
+    "effect": "The unused wave that runs the other way, written to memory",
+    "alt": "The same hole with the row of raised tiles moving the other way. The ball rolls onto the floor, meets the row and is pushed towards the far left edge, then comes back and lies near the row when it passes again.",
+    "wh": [
+     256,
+     224
+    ]
+   }
+  ],
+  "fresh": 1
+ },
+ {
+  "code": "The bridge switch",
+  "effect": "Amateur hole 2, SPACE SHIP: roll over a switch and a brick bridge appears between two blocks in the sea",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Switch $98 at (2,5), 15 squares of floor $9A. The tee was moved in memory for a short film; switch and bridge are the hole's own. The ball does not cross the bridge in the film. tools/tests/show_gadget_tee.lua",
+  "section": "How it plays",
+  "gif": "gif/show_gadget_floor.gif",
+  "alt": "The ball crosses a square switch, the view moves to open sea, and a yellow brick floor fades in between two blocks. The view goes back to the ball, which rolls on past the switch and back; it does not cross the bridge.",
+  "fresh": 1
+ },
+ {
+  "code": "The switch that drains the lake",
+  "effect": "Amateur hole 1, BLUE LAKE: roll over the switch at the end of the pier and the water is gone. Dream Course kept this one",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "Switch $99; the floor below is one step down. The older form of the later games' water switch (codes 5C and 5D). The tee was moved in memory for a short film; switch and lake are the hole's own. tools/tests/show_gadget_tee.lua",
+  "section": "How it plays",
+  "gif": "gif/show_gadget_water.gif",
+  "alt": "The ball rolls over a square switch at the end of a pier. The turquoise water dissolves and leaves a dry chequered floor, and the ball rolls on across it.",
+  "fresh": 1
+ },
+ {
+  "code": "696A-CDBB + 616A-CFBB",
+  "effect": "The red steps of the first hole are a conveyor belt. Both codes together turn it round, and the same shot is sent back down",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "8686C2:85 8686C6:86, codes no hole uses. The steps look the same. A rolling ball gets the belt's speed, whatever speed it had; a fast one can first bounce off the ribs. In the film the script set the aim and the spin; it works with the pad too. Codes run as ROM bytes in an emulator. tools/tests/show_gadget_tee.lua",
+  "section": "How it plays",
+  "gif": "gif/show_gadget_belt.gif",
+  "alt": "Two films side by side of the same shot. On the left the red steps carry the ball up to the plants; on the right the ball comes back down and stops at their foot.",
+  "fresh": 1
+ },
+ {
+  "code": "DF8D-1D08",
+  "effect": "A hidden hole select: R and L on the hole intro step through holes 1 to 8, and A or Start plays the one on screen",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "82BD01:01, a switch word that is 0 in this dump ($82BC70-$82BCD0). Holes not played don't count in the total, so finishing hole 8 alone finishes the class (in the test the ball was put in the cup by hand). Codes run as ROM bytes in an emulator. tools/tests/show_wind_tee.lua",
+  "section": "Game Genie",
+  "gif": "gif/show_wind_hole_select.gif",
+  "alt": "The hole intro of the Beginner class stepping from hole 1, WELCOME, through WATER HOLE, STEPS, GAP, BIG WAVE, STEPS2 and TWIN PARK to hole 8, AIR CURTAIN, each with its overview.",
+  "fresh": 1
+ },
+ {
+  "code": "DFB1-C408",
+  "effect": "The first golden figure opens the way to the bonus stage. On Beginner hole 1 it stands two squares from the tee",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "829E69:01, in the stage too. Now 5 strokes can come off as well, though the list has no line for it. More, each on its own: every shot leads to a bonus stage and the hole then counts as finished, DD29-4407 (80DC59:00); the bonus clock stands still, 6D63-1D0D (8081E1:80), or starts at 99, 178E-17AA (83B1FF:63). Every figure on a course opens its bowl while the stage still asks for four, all three together: CBB1-CF08 + D0B1-CF68 + DDB1-CFA8 (829E65:A9 04 00). Codes run as ROM bytes in an emulator, from power-on. Films: see The bonus stages",
+  "section": "Game Genie",
+  "fresh": 1
+ },
+ {
+  "code": "DD6B-34D4",
+  "effect": "Every hole at night. Holes 1 to 7 at sunset instead, all three together: DDB8-4F0F + DDB2-4FAF + DDBA-C763",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "808B98:00; sunset 8094B5:00 8094D7:00 839ACE:00. Run on holes 1 and 3. Without a code holes 6 and 7 of a round are played at sunset ($8094A3) and hole 8 at night ($808B9F). Codes run as ROM bytes in an emulator. tools/tests/show_wind_tee.lua",
+  "section": "Game Genie",
+  "img": "show_wind_evening_night.png",
+  "alt": "The first hole three times: by day with a blue sky, at sunset with a red sky and brown tiles, and at night in dark blue.",
+  "fresh": 1
+ },
+ {
+  "code": "C230-14D3",
+  "effect": "The SUPER ball, a ball that stops where it lands, was the prize for finishing a class at 11 under par or better, but the menu throws it away. With this code it comes up as SELECT BALL",
+  "versions": [
+   "TEE"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "83E948:AD. $84CA83 sets the prize ($EAFC), $83E948 clears it. One player only; it needs a SPECIAL in hand. For any class finished under par add DDA6-CDB4 (84CA82:00). Scores and the end of the round were forced. YOU GET A ($84DF9B) and SUPER BALL ($84DFAF) are two texts nothing points to; they fit this prize (?). The film puts them back into the class-finished scene: a reconstruction, not a screen of the game. Codes run as ROM bytes in an emulator. tools/tests/show_wind_tee.lua",
+  "section": "Game Genie",
+  "img": "show_wind_super_reward.png",
+  "cmp": [
+   "cmp/show_wind_super_reward_a.png",
+   "cmp/show_wind_super_reward_b.png",
+   "As is",
+   "With the code"
+  ],
+  "more": [
+   {
+    "img": "gif/show_wind_you_get.gif",
+    "effect": "Reconstruction: two lost texts put back into the class-finished scene, which normally reads YOU FINISHED",
+    "alt": "A reconstruction, not a real screen of the game: the class-finished scene at night, in front of a fairground with a roller coaster and a Ferris wheel. Letters fly in over three cartoon ball characters and read YOU GET A SUPER BALL, SCORE -24. Then the lights go down and a small figure steps into a spotlight.",
+    "wh": [
+     256,
+     224
+    ]
+   }
+  ],
+  "fresh": 1
  },
  {
   "code": "Medal editor Up/Down",
@@ -2049,7 +2493,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "The ball's per-frame physics are the US numbers (traced: same speeds, gravity and timers per frame), while the enemy scripts were sped up. UFO fuel lasts 12.3 s against 10.25 s. The abilities, practice codes, physics and tomato codes, medal messages and random numbers all run on the European cart as on the US one. tools/tests/ab_phys.lua",
+  "note": "The ball's per-frame physics are the US numbers (traced: same speeds, gravity and timers per frame), and so are the scripts of the enemies, Gordos and Kracko on the holes ($84DD34-$84F9B0, $859126-$859399, the same bytes); the waits, the dances and the Dedede fight were sped up. UFO fuel lasts 12.3 s against 10.25 s. The abilities, practice codes, physics and tomato codes, medal messages and random numbers all run on the European cart as on the US one. tools/tests/ab_phys.lua",
   "section": "Region differences",
   "gif": "gif/eu_50hz.gif"
  },
@@ -2074,7 +2518,7 @@
   ],
   "status": "new",
   "verified": "code",
-  "note": "Cleared-course waits ($80F5E5...) 30/60/60/16 become 25/50/50/13; about 260 waits in the dances from $83DFFE (steps of 5 frames become 4, 3, 4, 3); between-holes countdown $83C753/$83C78F; bank $84 scripts (x1.2 speed, x5/6 time), bank $85 and the Dedede scripts",
+  "note": "Cleared-course waits ($80F5E5...) 30/60/60/16 become 25/50/50/13; about 260 waits in the dances from $83DFFE (steps of 5 frames become 4, 3, 4, 3); between-holes countdown $83C753/$83C78F; bank $84 scripts (star rides, their trails, ability cards: x1.2 speed, x5/6 time), bank $85 and the Dedede scripts",
   "section": "Region differences"
  },
  {
@@ -2103,27 +2547,27 @@
  },
  {
   "code": "NAME ENTRY controller",
-  "effect": "Recoloured to the European pad's buttons (blue X, green Y, red A, yellow B), without the Nintendo lettering and captions",
+  "effect": "Blue X, green Y, red A and yellow B in Europe, as in Kirby Bowl: the US cart is the one recoloured, to lavender and purple. Europe also drops the small Nintendo lettering and the captions",
   "versions": [
    "US",
    "EU"
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "Ten tiles of the block at $8AF2F9 (entry 4 of $80CC81) and the eight colours at $98F1E8. tools/tests/eu_menus.lua",
+  "note": "Ten tiles of the block at $8AF2F9 (entry 4 of $80CC81) and the eight colours at $98F1E8, the same bytes as Japan's ($98B5FC; compared as data). tools/tests/eu_menus.lua",
   "section": "Region differences",
   "img": "eu_nameentry_pad.png"
  },
  {
   "code": "DEMO PLAY controller",
-  "effect": "The demo's controller picture has red A, yellow B and green Y in Europe; X stays teal",
+  "effect": "The demo's controller picture has red A, yellow B and green Y in Europe, as in Kirby Bowl; the US cart made them teal. X is teal in both",
   "versions": [
    "US",
    "EU"
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "Attribute bytes of its button sprites at $899247-$899251 (object 6, $849444), plus three dot tiles recoloured. tools/tests/eu_demo.lua",
+  "note": "Attribute bytes of its button sprites at $899247-$899251 (object 6, $849444), plus three dot tiles. Bytes and tiles are Japan's ($8B9883, $96DDEB; compared as data). tools/tests/eu_demo.lua",
   "section": "Region differences",
   "img": "eu_demo_pad.png"
  },
@@ -2179,7 +2623,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "80DB6D:E0 (Japan 80D729). The same fly shot topped at 1.64 instead of 1.01, 377 frames in the air instead of 203. Some objects and the UFO landing read the same gravity word",
+  "note": "80DB6D:E0 (Japan 80D729:E0). The same fly shot topped at 1.64 instead of 1.01, 377 frames in the air instead of 203. Some objects and the UFO landing read the same gravity word",
   "section": "Game Genie",
   "gif": "gif/low_gravity.gif"
  },
@@ -2191,7 +2635,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "80DB6D:E0 (Japan 80D729). The same fly shot topped at 1.64 instead of 1.01, 377 frames in the air instead of 203. Some objects and the UFO landing read the same gravity word",
+  "note": "80DB6D:E0 (Japan 80D729:E0). The same fly shot topped at 1.64 instead of 1.01, 377 frames in the air instead of 203. Some objects and the UFO landing read the same gravity word",
   "section": "Game Genie"
  },
  {
@@ -2203,7 +2647,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "80DB6D:80 (Japan 80D729). Top 0.69, 95 frames in the air",
+  "note": "80DB6D:80 (Japan 80D729:80). Top 0.69, 95 frames in the air",
   "section": "Game Genie"
  },
  {
@@ -2214,7 +2658,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "80DB6D:80 (Japan 80D729). Top 0.69, 95 frames in the air",
+  "note": "80DB6D:80 (Japan 80D729:80). Top 0.69, 95 frames in the air",
   "section": "Game Genie"
  },
  {
@@ -2226,7 +2670,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "80DD12:70 (Japan 80D8CE). 413 frames in the air instead of 203",
+  "note": "80DD12:70 (Japan 80D8CE:70). 413 frames in the air instead of 203",
   "section": "Game Genie"
  },
  {
@@ -2237,7 +2681,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "80DD12:70 (Japan 80D8CE). 413 frames in the air instead of 203",
+  "note": "80DD12:70 (Japan 80D8CE:70). 413 frames in the air instead of 203",
   "section": "Game Genie"
  },
  {
@@ -2249,7 +2693,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "80DD12:7F (Japan 80D8CE). Bounced for about 40 seconds on the US cart; Japan not run",
+  "note": "80DD12:7F (Japan 80D8CE:7F). Bounced for about 40 seconds on the US cart; Japan not run",
   "section": "Game Genie"
  },
  {
@@ -2260,7 +2704,7 @@
   ],
   "status": "new",
   "verified": "code",
-  "note": "80DD12:7F (Japan 80D8CE). Bounced for about 40 seconds on the US cart; Japan not run",
+  "note": "80DD12:7F (Japan 80D8CE:7F). Bounced for about 40 seconds on the US cart; Japan not run",
   "section": "Game Genie"
  },
  {
@@ -2272,7 +2716,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "80DCFD:FF (Japan 80D8B9), the minimum air time before a bounce",
+  "note": "80DCFD:FF (Japan 80D8B9:FF), the minimum air time before a bounce",
   "section": "Game Genie"
  },
  {
@@ -2283,7 +2727,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "80DCFD:FF (Japan 80D8B9), the minimum air time before a bounce",
+  "note": "80DCFD:FF (Japan 80D8B9:FF), the minimum air time before a bounce",
   "section": "Game Genie"
  },
  {
@@ -2295,7 +2739,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "818AC6:80 818B3D:80 (Japan 819384, 8193FB). Still rolling after 700 frames, so the shot never ends by itself",
+  "note": "818AC6:80 818B3D:80 (Japan 819384:80 8193FB:80). Still rolling after 700 frames, so the shot never ends by itself",
   "section": "Game Genie"
  },
  {
@@ -2306,7 +2750,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "818AC6:80 818B3D:80 (Japan 819384, 8193FB). Still rolling after 700 frames, so the shot never ends by itself",
+  "note": "818AC6:80 818B3D:80 (Japan 819384:80 8193FB:80). Still rolling after 700 frames, so the shot never ends by itself",
   "section": "Game Genie"
  },
  {
@@ -2341,7 +2785,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "80F3C1:AD (Japan 80EFCB). The ability already survives being used; only a lost life clears it. tools/tests/gg_ability.lua",
+  "note": "80F3C1:AD (Japan 80EFCB:AD). The ability already survives being used; only a lost life clears it. tools/tests/gg_ability.lua",
   "section": "Game Genie",
   "img": "gg_keep_ability.png",
   "cmp": [
@@ -2359,7 +2803,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "80F3C1:AD (Japan 80EFCB). The ability already survives being used; only a lost life clears it. tools/tests/gg_ability.lua",
+  "note": "80F3C1:AD (Japan 80EFCB:AD). The ability already survives being used; only a lost life clears it. tools/tests/gg_ability.lua",
   "section": "Game Genie",
   "img": "gg_keep_ability.png",
   "cmp": [
@@ -2378,7 +2822,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "82D4B9:AD (Japan 82D269). The fuel $D762 stopped counting on the US cart, but the UFO still came down on contact, so a longer flight was not shown; Japan not run",
+  "note": "82D4B9:AD (Japan 82D269:AD). The fuel $D762 stopped counting on the US cart, but the UFO still came down on contact, so a longer flight was not shown; Japan not run",
   "section": "Game Genie"
  },
  {
@@ -2389,7 +2833,7 @@
   ],
   "status": "new",
   "verified": "code",
-  "note": "82D4B9:AD (Japan 82D269). The fuel $D762 stopped counting on the US cart, but the UFO still came down on contact, so a longer flight was not shown; Japan not run",
+  "note": "82D4B9:AD (Japan 82D269:AD). The fuel $D762 stopped counting on the US cart, but the UFO still came down on contact, so a longer flight was not shown; Japan not run",
   "section": "Game Genie"
  },
  {
@@ -2418,7 +2862,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "84BDB3:A9 00 0X: the class cursor starts there and a new member can't move it. Only Extra.2 (D988-1FF7) was played",
+  "note": "84BDB3:A9 84BDB4:0X 84BDB5:00, 84BDB4:00 for Beginner: the class cursor starts there and a new member can't move it. Only Extra.2 (D988-1FF7, 84BDB4:05) was played",
   "section": "Game Genie",
   "img": "gg_tee_class.png"
  },
@@ -2444,7 +2888,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "Object table $82BDBC has $FFFF for them, ability $FF. Every other enemy code was hit in Mesen: 41-49 give Stone to Spark, 4F the UFO, 57 the roulette, the rest nothing. tools/tests/co_obj.lua",
+  "note": "Object table $82BDBC has $FFFF for them, ability $FF. Every other enemy code was hit in Mesen: 41-49 give Stone to Freeze, 4F the UFO, 57 the roulette, the rest nothing. tools/tests/co_obj.lua",
   "section": "Unused content",
   "img": "enemy_codes.png"
  },
@@ -2472,7 +2916,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "$88D47A-$88D53B (192 bytes) and $88D712-$88D733 in the US cart. Replayed from demo 16's start they drive Kirby out of step with the hole. tools/tests/pr_orphan_demo.lua",
+  "note": "$88D47A-$88D53B (194 bytes) and $88D712-$88D733 in the US cart. Replayed from demo 16's start they drive Kirby out of step with the hole. tools/tests/pr_orphan_demo.lua",
   "section": "Unused content",
   "img": "demo_tail.png",
   "thumb": "thumbs/demo_tail.png"
@@ -2614,8 +3058,7 @@
   "status": "new",
   "verified": "mesen",
   "note": "$81BE24 adds a win for the other player. Both run on the US cart (tools/tests/sc_giveup.lua); the draw is from the code ($80F816). Both balls dropping into the cup on one shot also ends the hole as usual (tools/tests/bug_bothcup.lua)",
-  "section": "How it plays",
-  "fresh": 1
+  "section": "How it plays"
  },
  {
   "code": "Kirby Bowl against the US cart",

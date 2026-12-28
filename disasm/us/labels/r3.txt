@@ -1,0 +1,498 @@
+# Bank $82, read from the code. Format: tools/disasm.py; words in quotes as in seed.txt. A "?" opens a note that rests on inference.
+# Directions: xp, xm, yp, ym = towards +x, -x, +y, -y on the hole's grid (aim 0, 180, 90, 270 degrees). "roll" is the
+# rolling handler of a terrain code, "land" the landing one; "Z", "N" and "C" are the flags a test returns in.
+# Ability 7 is Spark and 9 is Freeze (the cart's own demos 17 and 19 and their holes' enemies $47 and $49).
+
+# water, codes $60-$6F
+828000 roll_water  # $818451 for codes $60-$6F: rolls on ice or as Wheel and UFO, else sinks through water_entry_slow
+8280F6 land_water  # $818136 for codes $60-$6F: skip, splash or stay on top
+828228 water_skips_allowed  # from the top spin at launch $6B58: 4 or 5 off neutral gives $69DC 0, 6 gives 1, else none
+828256 water_skip  # skip by spin (speeds at $828324, counts $69DC down) or by the A or Y press in $DA76; C set if it skipped
+828324-828343 water_skip_speeds  # read by water_skip only
+828344 water_drag_roll  # takes $80DD6B / 256 off speed x and y; roll_water under water, and the aiming guide
+82836E water_drag  # takes $80DD69 / 256 off speed x, y and z; land_water below the surface, and the aiming guide
+8283AB other_ball_water_level  # water_level for the ball in X, from $D8CA and $D8DE
+8283B9 water_level  # surface height of the cell to $69CE/$69D0: its step ($61 one more) plus $57AD
+8283DD water_depth  # by code to $69CC and Z: 0 on land, 1 the shore strip, 2 water; $60, $62 and $63 hang
+828410 water_depth_64  # shore along x, water at low y
+828415 water_depth_65  # shore along y, water at high x
+82841E water_depth_66  # shore along x, water at high y
+828427 water_depth_67  # shore along y, water at low x; the four compare with 0 next, so they never answer 1
+828436 water_depth_68  # corner: water at high x and low y only
+828443 water_depth_69  # corner: water at high x and high y only
+828455 water_depth_6a  # corner: water at low x and high y only
+828462 water_depth_6b  # corner: water at low x and low y only
+82848C water_depth_61  # open water: always 2
+828493 water_depth_6c  # corner of land at low x and high y
+8284A0 water_depth_6d  # corner of land at low x and low y
+8284B2 water_depth_6e  # corner of land at high x and low y
+8284BF water_depth_6f  # corner of land at high x and high y
+8284DB water_skim  # no spin needed: x + y speed $7C0 or more and z under $980 bounces off the surface, spin halved
+828589-82858C water_skim_factors  # two words, read by water_skim with $DA76
+82858D water_entry_slow  # speeds halved at depth 1, an eighth at depth 2
+8285CB eighth_signed  # A / 8 with its sign; water_entry_slow
+8285DD make_water_entry_objects  # two objects $43 with 4 and $0C, when the ball sinks
+828604 make_splash  # object $37-$39 by the fall speed, and the ball's colours for in or out of the water
+
+# Kracko, codes $AC-$AE
+828656 roll_kracko  # $818451 for codes $AC-$AE: the lightning under it, state $0F and a tomato
+8286B9 land_kracko  # $818136 for codes $AC-$AE: body, then the lightning; Spark takes it off the hole
+8287C9 kracko_diamond  # C set: ball inside the diamond with its points $6000 off the middle; "sim" too
+82884A kracko_body_height  # C set: ball $4800 to $F000 above the ground
+82888C kracko_side_hit  # 0 came in from above or below, 1-4 the side of the diamond
+8288F1 kracko_bounce  # jumps by that side, spin cleared
+828919 kracko_bounce_top  # speed z turned round, at least $300 up and $800 along
+828944 kracko_bounce_45  # sides 1 and 3: mirror_speed at 45 degrees
+828949 kracko_bounce_135  # sides 2 and 4: mirror_speed at 135 degrees
+828963 roll_codes_4d_52  # $818451 for codes $4D-$52, enemies in the air: plain rolling, no hit test
+
+# enemies and the cup
+828ACE count_enemies_left  # enemies of $69DE whose $539C is still 2
+828AEE find_last_enemy  # the first such: its object to $69FE, its index to $6A0A
+828B0F steal_star  # a cell already taken: $539C to this player, the two counts $6A10 and $6A12 moved by one
+828B41 give_tomato_for_enemy  # object $5D and queue_tomatoes, only with the protection check passed
+828C4F drop_last_enemy  # an enemy with a height step ($5B1C) is hidden and object $5C ($8599D0) falls 5 pixels a frame in its place; waits for $6B88
+828CE8-828CEF drop_last_enemy_frames  # frames to fall, a byte per height step; read by drop_last_enemy
+828CF0 cup_appear_effect  # objects $4A, $4E, $61 (kept in $693C) and $4F at the last enemy, sound $1C
+828D5A scroll_to_cup  # scrolls the camera until the new cup is on the screen, if it is not
+828DA3 cup_screen_position  # $6B6C-$6B76 through $81A4C6 to $ECBB and $ECBD
+828E41 aim_target_nearest  # target $6B6C-$6B72 for the first aim: the nearest enemy left, or the last of the list
+828EBE distance_squared  # from the ball to $00/$02; compared by aim_target_nearest
+
+# sand, trampolines, guard rails
+828EFB land_sand  # $818136 for code $04: sand_constants once the ball is down
+828F77 land_trampoline  # $818136 for codes $20-$24, sound $1A
+828F9D roll_trampoline  # $818451 for codes $20-$24
+828FA4 trampoline_constants  # friction and bounce words $80DD7D-$80DD87, not for UFO
+828FE3 roll_guard_rail  # $818451 for codes $28-$2D
+828FF1 land_guard_rail  # $818136 for codes $28-$2D, up to $2D41 above the ground
+829019 guard_rail_hit  # the ball's side of the rail now and a pass ago; if they differ it bounces and $DA52 counts up
+82908A guard_rail_none  # no hit; also tests a ball that stayed in the cell
+829122 guard_rail_this_cell  # the rail in the ball's cell was crossed
+829128 guard_rail_last_cell  # the rail in the cell it came from was crossed
+82914A guard_rail_bounce_x  # code $28: speed x turned round
+829156 guard_rail_bounce_y  # code $29: speed y turned round
+829162 guard_rail_bounce_anti  # codes $2A and $2C: speeds swapped and both turned round
+829179 guard_rail_bounce_diag  # codes $2B and $2D: speeds swapped; then the shared end, the ball put back and object $47
+8292C2 guard_rail_side  # 0 or 1, the side of rail A the point $04/$08 is on; "sim" too
+8292DC guard_rail_side_28  # x against the middle
+8292E4 guard_rail_side_29  # y against the middle
+8292EC guard_rail_side_2a  # x + y against half a cell
+8292F8 guard_rail_side_2b  # y - x against half a cell
+82930E guard_rail_side_2c  # x + y against one and a half cells
+829324 guard_rail_side_2d  # y - x against minus half a cell
+
+# jump strips $1C and $1D, bumper post $02
+829342 land_jump_strip_y  # $818136 for code $1C, strength $80DDB7 by ability
+829356 roll_jump_strip_y  # $818451 for code $1C, strength $80DD8B by ability
+82936A jump_strip_y  # ball x $5800-$9FFF: the strip along y
+82938E land_jump_strip_x  # $818136 for code $1D
+8293A2 roll_jump_strip_x  # $818451 for code $1D
+8293B6 jump_strip_x  # ball y $5800-$9FFF: the strip along x
+8293DA jump_strip_kick  # both strips: z speed up by the height left to the strip's top and by the speed along; "sim" too
+8294D3 land_bumper_post  # $818136 for code $02: top or side
+82957C roll_bumper_post  # $818451 for code $02: side
+8295A6 bumper_post_bounce  # speed turned to the way from the post, times $80DD6D
+8295FD bumper_post_box  # C set: ball in the middle half of the cell
+82961B bumper_post_spark  # Spark takes the post off the hole (spark_clears_cell), its object told by $531C, sound $3A
+82962F bumper_post_react  # tells the post's object it was hit: $531C 2 plain, 1 with an ability
+
+# Gordos: bobbing $90-$97, standing $A2, on rails $80-$8F and $98-$A1
+8296BA bobbing_gordo_hit  # gordo_hit_box at the height gordo_heights gives; C set for a hit
+829728 gordo_min_speed  # speed x and y to $10 and $12, at least $800 together
+8297B4 gordo_bounce_land  # equal_balls_hit against a Gordo at rest, at least $800 along and $300 up
+829813 bobbing_gordo_bounce_roll  # from the side gordo_push_out; from under it equal_balls_hit
+829858 land_still_gordo  # $818136 for code $A2
+82987B roll_still_gordo  # $818451 for code $A2
+8298AE still_gordo_hit  # gordo_hit_box at the first height
+8298F8 land_rail_gordo  # $818136 for codes $80-$8F and $98-$A1
+829940 roll_rail_gordo  # $818451 for the same codes; also keeps the ball from resting on the rail ($D9C2)
+8299A6 on_rail_y  # even codes $80-$8E and $98: x $2800-$D7FF; C set on the rail
+8299B5 on_rail_x  # odd codes $81-$8F and $99: y $2800-$D7FF
+8299C4 on_rail_end_yp  # code $9E, joined at +y only: a round end in the other half
+8299CB on_rail_end_xm  # code $9F, joined at -x only
+8299D2 on_rail_end_ym  # code $A0, joined at -y only
+8299D9 on_rail_end_xp  # code $A1, joined at +x only
+8299EF on_rail_turn_xp_ym  # code $9A, joined at +x and -y
+8299FE on_rail_turn_xp_yp  # code $9B
+829A10 on_rail_turn_xm_yp  # code $9C
+829A1F on_rail_turn_xm_ym  # code $9D; the test itself, on rail_turn_bitmap, follows
+829A9D-829ABE rail_shapes  # code - $80 to the ten tests above; read by on_rail
+829ABF rail_gordos_hit  # the ball against every Gordo of the list $B6BA; C set and its object in X
+829B3B rail_gordo_speed  # speed for the knock to $10 and $12, at least $900; a ball at rest gets the Gordo's direction
+
+# conveyors $30-$3B
+829CAB-829CBE conveyor_words  # friction and bounce, push rolling +-$40 and landing +-$200, $400 the slowest speed
+829CBF roll_conveyor_ym  # $818451 for codes $30, $35 and $38
+829CFC roll_conveyor_xp  # $818451 for codes $31, $37 and $3A
+829D39 roll_conveyor_yp  # $818451 for codes $32, $34 and $39
+829D76 roll_conveyor_xm  # $818451 for codes $33, $36 and $3B
+829DB3 land_conveyor_ym  # $818136 for codes $30, $35 and $38
+829DD7 land_conveyor_xp  # $818136 for codes $31, $37 and $3A
+829DFB land_conveyor_yp  # $818136 for codes $32, $34 and $39
+829E1F land_conveyor_xm  # $818136 for codes $33, $36 and $3B
+829E43 conveyor_carry_plus  # a ball slower than $400 is set to just under it; C clear if so; "sim" too
+829E48 conveyor_carry_minus  # the same towards minus
+829E76 conveyor_touching  # C set: ball at or under the ground's height
+829E85 conveyor_ignored  # Z set for Wheel, Tornado and UFO
+829E96 conveyor_on_belt_far  # JSL form of conveyor_on_belt, for the abilities
+829E9A conveyor_on_belt  # N clear: ball in the middle half across the belt
+829EC3 conveyor_on_belt_ym  # tests x
+829ECB conveyor_on_belt_xp  # tests y
+829ED3 conveyor_on_belt_yp  # tests x
+829EDB conveyor_on_belt_xm  # tests y
+829EE3 conveyor_constants  # friction and bounce from conveyor_words
+
+# turning tiles $70-$7B (70-73 always, 74-77 with $6A2A set, 78-7B with it clear) and the switches
+829EF9 roll_turning_74  # $818451: turning_on, then as $70
+829F02 roll_turning_78  # $818451: turning_on clear, then as $70
+829F0B roll_turning_70  # $818451: turning_push_minus, factor $80DDED
+829F12 roll_turning_76  # $818451: turning_on, then as $72
+829F1B roll_turning_7a  # $818451: turning_on clear, then as $72
+829F24 roll_turning_72  # $818451: turning_push_minus, factor $80DDF1
+829F2B roll_turning_75  # $818451: turning_on, then as $71
+829F34 roll_turning_79  # $818451: turning_on clear, then as $71
+829F3D roll_turning_71  # $818451: turning_push_plus, factor $80DDED
+829F44 roll_turning_77  # $818451: turning_on, then as $73
+829F4D roll_turning_7b  # $818451: turning_on clear, then as $73
+829F56 roll_turning_73  # $818451: turning_push_plus, factor $80DDF1
+829F5D roll_turning_minus  # the shared part; not for Fireball, Wheel and UFO, half for Tornado
+829F8B roll_turning_plus  # the same the other way round
+829FD1 land_turning_74  # $818136: turning_on, then as $70
+829FDA land_turning_78  # $818136: turning_on clear, then as $70
+829FE3 land_turning_70  # $818136: factor $80DDEF, minus
+829FED land_turning_76  # $818136: turning_on, then as $72
+829FF6 land_turning_7a  # $818136: turning_on clear, then as $72
+829FFF land_turning_72  # $818136: factor $80DDF3, minus
+82A008 land_turning_75  # $818136: turning_on, then as $71
+82A011 land_turning_79  # $818136: turning_on clear, then as $71
+82A01A land_turning_71  # $818136: factor $80DDEF, plus
+82A023 land_turning_77  # $818136: turning_on, then as $73
+82A02C land_turning_7b  # $818136: turning_on clear, then as $73
+82A035 land_turning_73  # $818136: factor $80DDF3, plus
+82A03F land_turning  # the shared part: A factor, X 0 minus or $FFFF plus
+82A090 turning_tile_at  # turning_tile for the point in $BC/$BE; 0 off the round part
+82A0D9 turning_push_minus  # turning_push taken off the speed: towards smaller angles
+82A0F9 turning_push_plus  # turning_push added: towards larger angles
+82A111 turning_push  # X, Y: a push across the line from the tile's middle, by the distance and the factor A
+82A1FD turning_switch_middle  # N clear: ball in the middle half
+82A20E wake_ball_on_turning_tile  # 2P: the other ball lying on codes $74-$7B is set going again ($D842), not Stone, Needle or $10
+82A25D land_scene_switch  # $818136 for codes $58 and $59: arms $6A32, the next touch flips $6A2E
+82A2F5 roll_scene_switch  # $818451 for codes $58 and $59
+82A335 flip_scene  # flips $6A2E, which picks the second set of background map and colours (80CC69, 80D4F7, 80D82B), with a pause
+82A385 scene_switch_middle  # 0: ball x and y $4800-$B7FE; else $FFFF
+82A3A5 load_scene_colours  # colours for $6A2E, called by the script that shows the change ($84F1C0, $84F42C)
+82A3C0 start_scene_change  # object $65 at the screen's edge with $6A2E; flip_scene waits for it
+82A3E2 plain_or_spark  # Z set for ability 0 and 7; the switches use it to pick Kirby's landing pose
+82A45D flip_water  # the water switch's work: flips $69CA, frees or sinks the other ball, 20 steps of colour change
+82A538-82A53F water_colour_fade  # what $809120 fades, read by flip_water
+82A540 water_switch_middle  # C set: ball x and y $4800-$B7FF
+
+# dash tiles $18-$1B, arrows $14-$17, gentle pushes $10-$13
+82A5B1 land_dash_tile  # $818136 for codes $18-$1B: puts the ball down, then dash_tile
+82A5E6 roll_dash_tile  # $818451 for codes $18-$1B
+82A631 dash_ym  # code $18: speed y - $300, down to -$2000
+82A644 dash_yp  # code $1A: speed y + $300
+82A65A dash_xp  # code $19: speed x + $300; its limit skips the store
+82A66D dash_xm  # code $1B: speed x - $300
+82A692 dash_tile_middle  # 0: ball x and y $2800-$DFFE, and not Stone or Needle; else $FFFF
+82A6C7 land_arrow_y  # $818136 for codes $14 and $16, abilities in $80DE4D
+82A70B land_arrow_x  # $818136 for codes $15 and $17
+82A74F roll_arrow_y  # $818451 for codes $14 and $16, abilities in $80DE79
+82A783 roll_arrow_x  # $818451 for codes $15 and $17
+82A7DD land_push  # $818136 for codes $10-$13: a part of the fall speed goes along; Wheel its own numbers
+82A84B land_push_xp  # code $11
+82A855 land_push_xm  # code $13
+82A85F land_push_yp  # code $12
+82A869 land_push_ym  # code $10, then the bounce for all four
+82A88C roll_push  # $818451 for codes $10-$13, only while the ball moves
+82A8BB roll_push_xp  # code $11, half if already going that way
+82A8C9 roll_push_xm  # code $13
+82A8E2 roll_push_yp  # code $12
+82A8F0 roll_push_ym  # code $10
+82A90F push_strength  # by the angle between the ball's way and the push A; Wheel and Parasol apart
+82A95A push_strength_plain  # angle x $58 / 256, at most $70 from 23 to 156 degrees; sets the friction too
+
+# warps $B0-$B9
+82A980 land_warp  # $818136 for codes $B0-$B9: warp once a visit, not for UFO
+82A9DB roll_warp  # $818451 for codes $B0-$B9
+82AA6F warp_ball  # finds the entry in the group's list, picks the exit, moves ball and camera, objects $3F and $40
+82ABC6 warp_draw_exit  # three or four ends: random numbers through a table that leaves out the way in
+82ABE2 warp_draw_table_1  # in by the first end
+82ABE7 warp_draw_table_2  # in by the second
+82ABEC warp_draw_table_3  # in by the third
+82ABF1 warp_draw_table_4  # in by the fourth; the draw itself follows
+82AC0C-82AC4B warp_draws  # four times 16 exit numbers, read at $82ABF6
+82AC4C warp_turn_spin  # the spin of a fly shot turned with the ball; "sim" too
+82AC74 warp_middle  # 0: ball x and y $2800-$DFFF; else $FFFF
+82AC94 warp_park_object  # an object that belongs to the ball stops ($80E458) and goes on the list $6A4A, up to four
+82ACAA warp_unpark_objects  # the same objects go on again ($80E487)
+
+# tee, cup, start of a hole
+82ACBF find_tee  # first cell with code $0C, or $C3 as in the Dedede room, to $6B64-$6B6A; $FFFF if none
+82AD13 make_cup_front  # ? object $4B at the cup; drawing order 7 for the ball going in
+82AD36 roll_cup  # $818451 for code $08
+82AD8E land_cup  # $818136 for code $08: rim, dropping in ($DA4A 1), at the bottom (2) with the sound by ability
+82AEF5-82AF08 cup_sounds  # a byte per ability, read when the ball reaches the bottom
+82AF09 cup_rim_hop  # speeds times $6000: x and y kept that part, x + y gives z; falls into cup_pull
+82AF51 cup_pull  # speed towards the middle, $600 times the distance
+82AF90 make_cup_tomatoes  # ? object $5E ($84EF28) rises from the cup, a second one 30 frames apart in 2P; $5D, the one for an enemy, shares its drawing routine $84F04B; from $80F608 and $84D905
+82AFB0 aim_at_target  # degrees from the ball to $6B6C-$6B72, for the first aim
+82AFE9 cup_floor  # takes cup_bowl off the ground height; returns the depth, 0 outside the cup; "sim" too
+82B027 cup_plain_ball  # plain gravity, and Parasol or state $10 ended, as the ball drops in
+82B048 cup_visit  # first touch of the cup by this ball is told to object $693C
+82B0C1 show_hole  # place_current_ball, camera on it, fade in, the course's music
+82B103 place_current_ball  # the player's values ($80F73B) and Kirby's sprite position
+82B141 fade_out_if_shown  # $808FFE unless the screen is off
+82B271 first_shot_sign  # ? the look is not checked; only before a player's first stroke: camera to the ball, object $68, waits for $692A
+
+# making a hole's objects
+82B2EB make_hole_objects  # walks the object layer: counts the codes, fills $B4B8-$B697, then the special kinds
+82B3AF make_cell_object  # makes the object object_code_types gives and notes slot, cell, height, screen place and code
+82B42F cell_screen_position  # the cell's top corner through $81A4C6
+82B44B cell_corner_height  # shape step x $5A82, half a step more for the slopes in the table behind
+82B477-82B496 corner_heights  # a word per cell shape of layer 1, read by cell_corner_height
+82B497 make_intro_enemies  # course intro $86FCA5: enemies from a list of code, a word for $541C, x and y; a second of the same kind ends the list
+82B5BF set_up_enemies  # lists the enemies of the hole in $69DE, with ability, height step and graphics
+82B70E enemy_cell_shape  # layer 1 at the enemy's cell to $599C
+82B730 load_enemy_graphics  # once a kind ($4DDA), into the next of eight places in video memory
+82B761-82B768 enemy_tile_places  # read by load_enemy_graphics
+82B769 copy_enemy_layouts  # sprite layouts to RAM with this place's tile numbers
+82B8B6 send_enemy_graphics  # fills the DMA list for the kind and hands it to $8597BA
+82B9C7 set_up_gordos  # codes $80-$97: place, path ($84DD34 for those on rails) and the list $B6BA
+82BAA7 join_rail_cell  # one cell of join_rails: joins that a neighbour answers, back to a code
+82BADE join_rail_ym  # bit 1, the neighbour at -y
+82BAFD join_rail_xp  # bit 2, the neighbour at +x
+82BB1F join_rail_yp  # bit 4, the neighbour at +y
+82BB41 join_rail_xm  # bit 8, the neighbour at -x
+82BB60 rail_joins  # a cell's code $80-$A2 to the ways it joins, 0 if no rail
+82BBAE make_turning_tile_objects  # object $7F for each pair of codes $70-$7B the hole has
+82BBED make_turning_tile_object  # one pair; X code, Y what goes to $531C
+82BC09 set_up_krackos  # codes $AC-$AE: graphics, and each object its cell
+82BCD7 make_conveyor_or_water_object  # object $70 for codes $30-$3B, else $71 for $60-$6F; $B6FA 1 or 2
+82BD11 hole_has_codes  # C set if any code from A to X is counted in $B3B8
+82BD29 make_dash_or_warp_object  # object $73 for codes $18-$1B, else $72 for $B0-$B9
+82BD5C note_warp  # a warp's cell to the list of its group, $B6FC, $B70E, $B720 or $B732
+
+# a stroke
+82BFBC play_shot  # from the launch until both balls rest: each frame ball_update, ability, hurt states, use_ability, the two balls
+82C17C balls_at_rest  # $D842 and $D844; the two tests before it do nothing
+82C18D queue_tomatoes_down_x  # queue_tomatoes_down X times; out of bounds ($80DD5E)
+82C29E balls_touch_at_start  # sets $D746 if the balls already touch, so that does not count as a hit
+82C2F6 make_ball_hit_objects  # object $2E between the balls, four of $44 with player 1 in the water
+82C39E half_way  # X:A less $00, or plus $00 when the sign flag is set: the point between the balls
+82C481 collision_shooter  # what the ball in play does, by both abilities (collision_shooter_table)
+82C4C0 collision_shooter_none  # result 0
+82C4C1 collision_shooter_exchange  # result 1: the speed equal_balls_hit gave it
+82C4DE collision_shooter_hop  # result 2, Tornado: $400 up and $3E8 along the way it went
+82C518 collision_shooter_jump  # result 3: $A00 straight up
+82C528 collision_shooter_back  # result 4: speed turned round
+82C540 collision_shooter_dash  # result 5: speed $1F40 the new way, or turned round
+82C577 collision_shooter_wheel  # result 6: Wheel's own speed the new way, or turned round
+82C5CB collision_shooter_exchange_or_back  # result 7
+82C5D4 collision_shooter_hurt  # result 9: exchange and state $14
+82C5DE collision_shooter_none_2  # result 8
+82C5DF collision_other  # what the ball that is hit does (collision_other_table)
+82C616 collision_other_knock  # result 0: the exchanged speed and state $14
+82C640 collision_other_none  # result 1
+82C641 collision_other_quarter  # result 2: a quarter of the speed
+82C672 collision_other_slide  # result 6: the speed along only
+82C683 collision_other_state  # result 3: speed along and the hurt state of the shooter's ability
+82C698 collision_both_hurt  # result 4: both abilities end, both state $14
+82C6AE collision_other_ends  # result 5: its ability ends, then as 0
+82C6BA-82C6E5 collision_shooter_table  # by the ability or state of the ball hit, then of the shooter
+82C6E6-82C727 collision_shooter_results  # the rows of the table before
+82C728-82C753 collision_other_table  # the same for the ball hit
+82C754-82C795 collision_other_results  # its rows
+82C796 launch_objects  # four objects $28 for a ground shot with much side spin and power, object $7C, the pose
+82C808 launch_pose  # $D7D4 $0E, or $0F and $10 for a fly shot with spin 4 and 3 off neutral
+82C852 other_ball_in_water_unused  # cell_is_water for the other ball ($D8DE); no caller
+82C85F cell_is_water  # C set: codes $60-$6F with the water on
+
+# abilities
+82C920 ability_start_none  # entry 0 of ability_start_handlers, a bare RTL
+82C9B3 parasol_slow  # speed x and y times $83 / 256
+82CA72 fireball_speed  # $1F40 along the aim
+82CA95-82CAA4 fireball_pictures  # a byte per direction, read by fireball_start
+82CBEB wheel_speed  # $D776 along the ball's way to $D764 and $D766
+82CDB3-82CDBA ufo_pictures  # a byte per direction, read by ufo_start
+82CDFF plain_air  # entry 0 of ability_air_handlers: bounce_press, bounce_press_speed, and back to the plain pose
+82CE2B stone_air  # entry 1: the first landing hops or stops, sound 9 and object $1C
+82CE97 parasol_air  # entry 2: falls no faster than $1C0, steers with left and right, hands over near the ground
+82CF3B parasol_height_check  # C set: under $5A82 above the ground, plain gravity
+82CF91 fireball_air  # entry 3
+82CF99 fireball_tick  # air and ground: 20 frames of dash, then braking; a wall ends it with a hop
+82D030 needle_air  # entry 4: sticks where it lands
+82D04C tornado_air  # entry 5: lands and goes on as tornado_ground
+82D05A wheel_air  # entry 6
+82D152 wheel_landing_brake  # $C8 against its way to $D772 and $D774, for the frames after coming down
+82D17D wheel_push_tile_speed  # 5000 on to codes $10-$13, 6000 off them
+82D197 wheel_set_speed  # A to $D776 and into the ball's speed
+82D1AA spark_air  # entry 7: only the pose after a landing
+82D1B9 hi_jump_air  # entry 8: ends when its timer is 0; pose $19 near the top
+82D1FC freeze_air  # entry 9: a landing does not bounce
+82D208 ufo_air  # entry 10: keeps its height, steps, fuel, dropping
+82D388 ufo_step_down  # leaving a slope for flat ground: height put on the step, or $200 up, by slope and quarter
+82D3CD-82D404 ufo_step_table  # a byte per slope and quarter, read by ufo_step_down
+82D405 ufo_near_slope_top  # 0: over the high part of the slope and under $16A0 above it
+82D429 ufo_near_slope_04  # slope $04: quarter 2
+82D433 ufo_near_slope_05  # slope $05: quarter 3
+82D43D ufo_near_slope_06  # slope $06: quarter 0
+82D444 ufo_near_slope_07  # slope $07: quarter 1
+82D44E ufo_near_slope_08  # slope $08: quarters 2 and 3
+82D45D ufo_near_slope_09  # slope $09: quarters 0 and 3
+82D469 ufo_near_slope_0a  # slope $0A: quarters 0 and 1
+82D475 ufo_near_slope_0b  # slope $0B: quarters 1 and 2; the height test follows
+82D4A6 ufo_check_end  # burns fuel; 0 go on, 1 a wall or no fuel, 2 a guard rail, else what ufo_hit_object says
+82D4D3 ufo_bounce_off  # $600 up, then ufo_end
+82D4D9 ufo_end  # back to a plain ball
+82D4FC ufo_hit_object  # 1 for a bumper post, else state $13 and 0
+82D515 ufo_controls  # left and right turn it by 90 degrees; B returns 1, to come down
+82D568 ability_ground  # ability_frame on the ground: jumps through ability_ground_handlers
+82D588 plain_ground  # entry 0, and the end of the others
+82D591 stone_ground  # entry 1: stops at once; pose by the slope
+82D5E9 parasol_ground  # entry 2
+82D629 fireball_ground  # entry 3: sand objects, then fireball_tick
+82D643 needle_ground  # entry 4: held still but on conveyors and once on a turning tile
+82D65F tornado_ground  # entry 5: left and right give side spin $600; four times the speed for 8 frames off a wall
+82D7A8 wheel_ground  # entry 6
+82D826 spark_ground  # entry 7: a bare RTL
+82D827 hi_jump_ground  # entry 8: as plain_ground
+82D82A freeze_ground  # entry 9: at rest on its ice the ice melts and it sinks
+82D893 ufo_ground  # entry 10
+82D923 ability_ends_in_water  # ability_frame, on the first pass under water
+82D94F was_on_push_tile  # C set: codes $10-$13 a pass ago
+82D954 on_push_tile  # C set: codes $10-$13 (the gentle pushes, not the conveyors)
+82D965 was_on_conveyor_unused  # on_conveyor for the pass before; no caller
+82D96A on_conveyor  # C set: codes $30-$3B and on the belt
+82D981 was_on_turning_tile_unused  # on_turning_tile for the pass before; no caller
+82D986 on_turning_tile  # C set: codes $70-$7B
+82D997 make_sand_spray  # object $2A on running into sand, ended ($693E) on leaving it
+82D9C2 melt_ice  # clears $69DA, sound $4D if the water is on
+82D9D2 ability_change_pose  # object $15, pose 8, sound $2E and 30 frames, then pose 3
+82DA15 ability_change_parasol  # object $34 as well
+82DA24 ability_change_lean  # Stone and Needle: pose by lean_side
+82DA2A ability_change_direction  # the others: pose by the eighth of the circle
+82DA51 bounce_press  # A or Y pressed just before a bounce: $DA76 0 or 2 for 3 frames rolling or 15 in the air, then 22 locked
+82DB20 bounce_press_speed  # on a landing or a wall: speeds + $27 / 256 for A, - $19 / 256 for Y
+82DB75-82DB78 bounce_press_factors  # two words, read by bounce_press_speed
+
+# hurt states, $0C-$15
+82DB79 hurt_by_ability  # the other ball's state by the shooter's ability, $80DF29 in the air and $80DF55 on the ground
+82DBF3 hurt_start_burnt  # state $0C, from Fireball: $900 up, $680 along
+82DBFF hurt_start_shocked  # state $0F, from Spark and Kracko's lightning: $800 up, $500 along
+82DC23 hurt_start_blown  # state $0D, from Tornado: $1000 up, $3E8 along
+82DC48 hurt_start_flat  # state $0E, from Wheel: lies flat
+82DCB1 hurt_start_frozen  # state $10, from Freeze: $480 up, $340 along, then slides in the ice
+82DCF7-82DCFC frozen_ball_words  # friction and bounce while frozen, read by hurt_start_frozen
+82DCFD hurt_start_squashed  # state $11, from Stone in the air
+82DD38 hurt_start_none  # state $12, a bare RTL
+82DD39 hurt_start_spikes  # state $13: $880 up, $474 the way it went; "sim" too
+82DD93 hurt_start_knocked  # state $14: Gordos and most collisions
+82DDD3 hurt_start_iced_in  # ? state $15: in water that Freeze has frozen; held still
+82DDF1 hurt_throw  # A up, X along the way the ball goes
+82DE73 burnt_air  # states $0C and $0F in the air: landing, objects $1D and $1E, 40 frames
+82DED0 blown_air  # state $0D: ends on landing or on an object
+82DEFA flat_air  # state $0E, a bare RTL
+82DEFB frozen_air  # state $10, a bare RTL
+82DEFC squashed_air  # state $11: falls with the shooter; its STA speed_z,Y hits $D9DA for player 2
+82DF6C hurt_12_air  # state $12, a bare RTL
+82DF6D spikes_air  # state $13: ends on landing
+82DF95 knocked_air  # state $14: ends the next frame
+82DF9F iced_in_air  # ? state $15: ends when the ice has melted
+82DFC8 hurt_ground  # hurt_frame on the ground: jumps by the state
+82DFE6 burnt_ground  # states $0C and $0F: ends when the count $D784 is out
+82E00A blown_ground  # state $0D, a bare RTL
+82E00B flat_ground  # state $0E, a bare RTL
+82E00C frozen_ground  # state $10, a bare RTL
+82E00D squashed_ground  # state $11: four steps by $D77E
+82E028 squashed_wait  # step 0: the stone lies on it 90 frames, then goes $A00 up
+82E059 squashed_rise  # step 1: comes up under the stone and throws it off, $44C along
+82E0BD squashed_hold  # step 2, and the end of the others: the stroke is not over yet
+82E0C0 squashed_done  # step 3
+82E0F2 wait_and_order_balls  # A frames, both balls' drawing order each
+82E108 update_ball_draw_order  # ball X against the Gordos on rails, to $D962
+82E158-82E163 squashed_waits  # frames of each picture, read by squashed_rise
+82E164 hurt_12_ground  # state $12: ends
+82E16E spikes_ground  # state $13: ends
+82E178 knocked_ground  # state $14: ends
+82E182 iced_in_ground  # ? state $15: ends when the ice has melted
+82E1A7 hurt_ends_in_water  # hurt_frame, on the first pass under water
+82E1C6 thaw_frozen_ball  # state $10 meets $0C or $0F: pose $2D and a wait before the new state
+82E1EE out_of_tomatoes  # 1P with none left, not out of bounds: object $BE, music $8F, waits for $D798
+
+# drawing order of the ball
+82E26B ball_draw_order  # screen place X, Y against each object of $B4B8 by code: order in A
+82E4B9 draw_order_next  # the next object; most codes come straight here
+82E4D0 draw_order_post  # code $02: box 64 wide
+82E4E2 draw_order_gordo  # codes $90-$97
+82E4F4 draw_order_kracko  # codes $AC-$AE
+82E506 draw_order_parasol_enemy  # code $42: a wider box
+82E50B draw_order_enemy  # the cup $08, codes $40-$4C and $57
+82E51D draw_order_enemy_4d  # code $4D
+82E522 draw_order_enemy_50  # code $50
+82E534 draw_order_enemy_4e  # code $4E
+82E539 draw_order_enemy_51  # code $51
+82E54B draw_order_enemy_4f  # code $4F
+82E550 draw_order_enemy_52  # code $52
+82E562 draw_order_compare  # in the box: the nearer of ball and object by y - x goes in front
+82E5B1 draw_order_step_unused  # "hidden": the same but moves $56 by one; nothing points here
+82E5E5 draw_order_box  # C clear: the point $5A/$5C is in the box
+82E608 rail_gordo_draw_order  # one Gordo: box $30 x $20 and which is nearer
+82E658 rail_gordos_draw_order  # every Gordo of $B6BA; C set if one changes the order
+
+# hits, turns, copies of the ball
+82E6A0 dedede_check_unused  # tests $ED07 and returns either way; no caller
+82E6A7 gordo_push_out_keep_z_unused  # gordo_push_out with speed z kept; no caller
+82E6B4 gordo_push_out  # from the middle of the cell; "sim" too
+82E6C1 gordo_push_out_from  # A, X the offset from the Gordo: speed through the matrix at $889390 for that degree
+82ECD7 ball_back_one_pass  # position from $DA10-$DA1A
+82ECFC turn_to_side  # 0-3 = ym, xp, yp, xm: speed turned that way, the cross part dropped; "sim" too
+82ED0E turn_to_ym  # 270 degrees
+82ED13 turn_to_yp  # 90 degrees
+82ED23 turn_to_xp  # 0 degrees
+82ED28 turn_to_xm  # 180 degrees
+82ED3B turn_ball  # turn_speed on the ball's own speed, by A degrees
+82EDB5 lean_side  # 1 for a direction of 136-315 degrees, else 0
+82EDC7 cell_quarter_unused  # "hidden": top bits of y and x as a number 0-3; no caller
+82EDD8 in_cell_middle  # A, X fractions: C set if both are $4000-$BFFF
+82EE9A spark_clears_cell  # with Spark, the object's list entry and terrain code of the ball's cell are wiped; C set, slot in Y
+82EED8 make_hit_object  # object $2F at the ball with its direction
+82EEED find_code  # first cell with code A: $BC, $BE its place, A its shape; $0D finds Dedede's place
+82EF23 min_speed_xy  # X, Y made at least A together, by whole multiples; "sim" too
+82EF9B min_speed_z  # A made at least |X|; "sim" too
+82EFCF load_ball_state  # the player's words $D842-$D9B0 to the ball's working ones, before ball_update
+82F15F save_ball_state  # the working ones back
+82F2EF stop_other_ball  # speeds, air and spin of the player not in turn to 0
+82F399 keep_before_shot  # both players: keep_ball_before_shot
+82F3AC keep_ball_before_shot  # X, Y: place, aim, spin and ability to $DA7C-$DADA
+82F43D put_back_out_balls  # for each ball with the out bit in $D876: restored from the copy, the bit set again
+82F46C restore_ball_before_shot  # the copy back
+82F4FD ball_behind_ground  # ? over a cell without ground: does the course hide the ball? sets $ECDD and the layer $D96A
+82F571 find_hiding_cell  # ? layer_10 by the ball's x + y; $08 the entry, 0 for none
+82F593 search_hiding_list  # entries of 5 bytes, from x, to x, layer and cell
+
+# DEMO PLAY and MAP SELECT
+82F751-82F789 demo_play_dma  # read by demo_play_menu through dma_send_list
+82F78A demo_play_mark_seen  # A: the demo's icon, 4 x 4 cells, in its second palette
+82F7C6-82F7ED demo_play_icon_places  # a word per demo, read by demo_play_mark_seen
+82F7EE demo_caption_page  # frame_play in a DEMO PLAY demo: stops the game, shows the captions, goes on by itself or on a button
+82F8E4 clear_demo_play_save  # demos seen and cursor to 0, new check word
+82F903 map_select_screen  # title entry MAP SELECT, by JML from $83B986
+82F9E0 map_select_kind_row  # row 0: normal or extra course
+82FA0F map_select_course_row  # row 1: 0-7
+82FA41 map_select_hole_row  # row 2: 0-7
+82FA73 map_select_start_row  # row 3: A starts; then up, down, B and Start for every row
+82FAE0 map_select_draw_kind  # after a change in row 0
+82FAE5 map_select_draw_course  # after a change in row 1
+82FAEE map_select_draw_hole  # after a change in row 2
+82FAF5 map_select_redraw_row  # back to the loop at $82F9C7
+82FB35-82FB4D map_select_dma  # read by map_select_screen through dma_send_list
+82FB4E map_select_get_row  # 16 cells of row $42 of the picture to $ED69
+82FB6E-82FB75 map_select_rows  # where the four rows are, read by map_select_get_row
+82FB76 map_select_send_row_lit  # in the palette of the row picked
+82FB7B map_select_send_row  # in the plain palette
+82FBA3-82FBCE map_select_row_dma  # four pointers and their lists
+82FBCF map_select_kind_words  # 6 cells of NORMAL or EXTRA into the row
+82FBF4 map_select_digit  # A + $10, a digit's tile, into the row
+82FBFC map_select_play  # one hole on its own: play until it is cleared or the lives are gone, then back

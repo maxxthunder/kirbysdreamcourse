@@ -1,0 +1,639 @@
+# Banks $89 to $90: sprite layouts and the graphics Kirby, the ability card and the HUD load a picture at a time.
+# Format of a layout ($808D89 layout_draw): $7E and a word first if the palette comes from RAM, then five bytes a sprite: y, tile and
+# attributes, x, and a byte whose bit 7 ends the layout and whose bit 0 makes the sprite 16 x 16. From $898000 to $89F36D the bank is
+# nothing but layouts and word tables of them, end to end; so each table below ends where the next table or its first layout begins.
+# Six layouts there have no pointer and stay unknown: $899684, $89C01B-$89C0DA (four of 48 bytes) and $89D214; $89B25B-$89B268 too, seven words after the ten digits of $89B247 that nothing asks for,
+# with their five layouts at $89B3F7-$89B432.
+# Tables of layouts
+898000 t 898007 838F33  # 4 layouts for map_medal, map_new_medal; $FFFF in 1 is no frame; ends at the next table
+898012 t 898033 838013  # 17 layouts for map_camera_move, map_kirby; $FFFF in 5 is no frame; ends at the next table
+898034 t 89804D 83916C  # 13 layouts for map_burst_setup, map_star, map_trail_piece; ends at the next table
+89805E t 89806F 8385AB  # 9 layouts for map_castle, map_castle_appear; ends at the next table
+89808E t 8980A1 85A7F7  # 10 layouts for game_end_scene_kirby, game_end_scene_star; ? nothing found asks for entries 0, 7 and 9; ends at the next table
+8980BE t 8980C1 85A175  # 2 layouts for obj_continue_kirby; ? nothing found asks for entry 1 (player 2's tiles); ends at the next table
+898D05 t 898D0C 86B2C7  # 4 layouts for course_2_intro_5; ? nothing found asks for entries 2 and 3 (0 and 1 on player 2's tiles); ends at the next table
+898D0D t 898D16 86B118  # 5 layouts for course_2_intro, course_2_intro_2; ? nothing found asks for entries 2 and 3; ends at the next table
+898D17 t 898D18 869726  # 1 layout for course_1_intro, course_6_intro, course_8_intro_2; ends at the next table
+899295 t 8992F2 84B76D  # 47 layouts for course_1_intro, course_2_intro_5, course_2p3_intro, course_intro and others; ends at the next table
+8992F3 t 899350 84B775  # 47 layouts for hole_start_kirby, obj_intro_kirby_2, obj_warp_in, stand_up_or_curl; ends at the next table
+899351 t 899364 86F174  # 10 layouts for obj_intro_shadow, obj_intro_shadow_follow; ends at the next table
+899365 t 899380 86F17F  # 14 layouts for obj_intro_shadow, obj_intro_shadow_follow; ends at the next table
+899381 t 89938A 85B29D  # 5 layouts for obj_intro_parasol_fold, parasol_fold_wait_draw; ends at the next table
+89939B t 8993AA 858439  # 8 layouts; named in the table at $858437, read by $8583F4 in obj_tornado_wind and $858474 in obj_tornado_sand; ends at the next table
+8993AB t 8993BE 85851E  # 10 layouts for obj_freeze_mist; ends at the next table
+8993CB t 8993DC 84C431  # 9 layouts for star_ring_make; ends at the next table
+899411 t 899418 858358  # 4 layouts for obj_fireball_flame; ends at the layout $899419
+899475 t 899484 858001  # 8 layouts for obj_dust_burst, obj_intro_dust_burst; ends at the next table
+89949F t 8994AE 85880C  # 8 layouts; named in the table at $85880A, read by $8587A5 in obj_spark_bolts; ends at the next table
+8994B3 t 8994B6 858948  # 2 layouts; named in the table at $858946, read by $858916 in obj_spark_sparkle; ends at the next table
+8994C7 t 8994D0 85AFA9  # 5 layouts; named in the table at $85AFA9, read by $85ADA3 in obj_ufo; ends at the next table
+8994D1 t 8994DA 86A0D9  # 5 layouts for course_7_intro; also in the table at $85AFA9; ends at the next table
+8994DB t 8994F4 858E71  # 13 layouts for obj_out_splash, obj_out_splash_2, obj_splash_big_drops, obj_splash_medium and others; ends at the next table
+8994F5 t 89951E 85CE5E  # 21 layouts for obj_warp_in, obj_warp_out; ends at the next table
+89951F t 899524 858FFD  # 3 layouts for obj_wheel_water_spray, obj_wheel_water_start; ends at the next table
+899525 t 89952A 859005  # 3 layouts for obj_wheel_water_spray, obj_wheel_water_start; ends at the next table
+89952B t 899532 85E77F  # 4 layouts for obj_bubble, obj_bubble_burst, obj_bubble_stream; ends at the layout $899533
+89B269 t 89B27E 84BB39  # 11 layouts for hole_in_one_letter; ends at the next table
+89B27F t 89B2AA 84BC73  # 22 layouts for firework_piece_init, firework_rocket; ends at the next table
+89B2AB t 89B2B2 84AC40  # 4 layouts for hole_start_kirby, intro_kirby_leaves_1, intro_kirby_leaves_2, leave_rider; ends at the next table
+89B2B3 t 89B2BA 84AC48  # 4 layouts for hole_start_kirby, leave_rider, obj_intro_kirby_2_leaves; ends at the next table
+89B2BB t 89B2C2 84A888  # 4 layouts for hole_result_rider; ends at the next table
+89B323 t 89B326 84AD13  # 2 layouts for leave_rider; ends at the next table
+89B337 t 89B340 84B33F  # 5 layouts for fight_star_1, fight_star_2, fight_star_3, fight_star_4 and others; ends at the next table
+89B341 t 89B34A 86A047  # 5 layouts for course_7_intro; ends at the next table
+89B34B t 89B37A 87EAE2  # 24 layouts of King Dedede, read at $87EAF0 and by intro_dedede_draw_part; entry 0 is $FFFF, no layout; ends at the next table
+89C885 t 89C894 84D737  # 8 layouts for cup_star_2p; also in the table at $84DB64; ends at the next table
+89C8A5 t 89C8B4 84D917  # 8 layouts; named in the table at $84D915, read by $84D7CF in cup_star_rises; ends at the next table
+89C8B5 t 89C8C4 84D919  # 8 layouts; named in the table at $84D915, read by $84D7CF in cup_star_rises; ends at the next table
+89C8D5 t 89C8E4 84DAE3  # 8 layouts; named in the table at $84DADF, read by $84DABB in cup_star_hit; ends at the next table
+89C8E5 t 89C8F4 84DAE7  # 8 layouts; named in the table at $84DADF, read by $84DABB in cup_star_hit; ends at the next table
+89C905 t 89C914 84DAE5  # 8 layouts; named in the table at $84DADF, read by $84DABB in cup_star_hit; ends at the next table
+89C915 t 89C924 84DAE9  # 8 layouts; named in the table at $84DADF, read by $84DABB in cup_star_hit; ends at the next table
+89C925 t 89C978 84F0BA  # 42 layouts for scene_switch_puff, scene_switch_trail_piece, scene_switch_visitor; ends at the next table
+89C989 t 89C9B0 848ECA  # 20 layouts for rail_puff_kind_0, rail_puff_kind_1, rail_puff_kind_3_5, wall_puff; ends at the layout $89C9B1
+89CBCB t 89CBD4 84D38D  # 5 layouts; named in the table at $84D38D, read by $84D2C8 in cup_open; ends at the next table
+89CBD5 t 89CBDE 84D38F  # 5 layouts; named in the table at $84D38D, read by $84D2C8 in cup_open; ends at the next table
+89CBDF t 89CBE8 84D391  # 5 layouts; named in the table at $84D38D, read by $84D2C8 in cup_open; ends at the next table
+89CBE9 t 89CBEC 84D45A  # 2 layouts; named in the table at $84D45A, read by $84D430 in cup_marker; ends at the next table
+89CBED t 89CBF0 84D45C  # 2 layouts; named in the table at $84D45A, read by $84D430 in cup_marker; ends at the next table
+89CBF1 t 89CBF4 84D45E  # 2 layouts; named in the table at $84D45A, read by $84D430 in cup_marker; ends at the next table
+89CC05 t 89CC16 84D6CA  # 9 layouts for cup_flash_tail; ends at the next table
+89CC17 t 89CC1C 84D69C  # 3 layouts for cup_glow; ends at the next table
+89CC1D t 89CC26 869464  # 5 layouts for course_1_intro, course_2p1_intro, course_2p4_intro, course_3_intro and others; ends at the next table
+89CC77 t 89CC8E 84DD79  # 12 layouts; named in the table at $84DD55, read by $84DD40 in gordo_setup; ends at the next table
+89CC8F t 89CCA6 84DD7B  # 12 layouts; named in the table at $84DD55, read by $84DD40 in gordo_setup; ends at the next table
+89CCAF t 89CCB2 84DD65  # 2 layouts; named in the table at $84DD55, read by $84DD40 in gordo_setup; ends at the next table
+89CCB3 t 89CCB6 84DD6D  # 2 layouts; named in the table at $84DD55, read by $84DD40 in gordo_setup; ends at the next table
+89CCBD t 89CCD2 84E0E0  # 11 layouts for gordo_puff; ends at the next table
+89CCE1 t 89CCFC 84EEC2  # 14 layouts for kracko_smashed; ends at the layout $89CCFD
+89F109 t 89F14E 85C9F7  # 35 layouts for obj_dance_split; ends at the next table
+# Layouts in those tables, one line each; the last byte is the one with the end bit
+8983A2 t 8983B5 898036  # layout, 4 sprites: entry 1 of the table at $898034
+8983B6 t 8983C9 898038  # layout, 4 sprites: entry 2 of the table at $898034
+8985D7 t 8985E5 898004  # layout, 3 sprites: entry 2 of the table at $898000
+8985E6 t 8985F4 898002  # layout, 3 sprites: entry 1 of the table at $898000
+89861D t 898621 898060  # layout, 1 sprite: entry 1 of the table at $89805E
+898622 t 898626 898062  # layout, 1 sprite: entry 2 of the table at $89805E
+898627 t 89862B 898064  # layout, 1 sprite: entry 3 of the table at $89805E
+89862C t 898630 898066  # layout, 1 sprite: entry 4 of the table at $89805E
+898631 t 898635 898068  # layout, 1 sprite: entry 5 of the table at $89805E
+898636 t 89863A 89806A  # layout, 1 sprite: entry 6 of the table at $89805E
+89863B t 89863F 89806C  # layout, 1 sprite: entry 7 of the table at $89805E
+898640 t 898644 89806E  # layout, 1 sprite: entry 8 of the table at $89805E
+898762 t 898766 89808E  # layout, 1 sprite: entry 0 of the table at $89808E
+898785 t 898789 89809C  # layout, 1 sprite: entry 7 of the table at $89808E
+8987AD t 8987CA 8980A0  # layout, 6 sprites: entry 9 of the table at $89808E
+8988F0 t 89891F 8980C0  # layout, 9 sprites: entry 1 of the table at $8980BE
+8990E2 t 899102 898D05  # layout, 6 sprites: entry 0 of the table at $898D05
+899103 t 899123 898D07  # layout, 6 sprites: entry 1 of the table at $898D05
+899124 t 899144 898D09  # layout, 6 sprites: entry 2 of the table at $898D05
+899145 t 899165 898D0B  # layout, 6 sprites: entry 3 of the table at $898D05
+899180 t 899187 898D11  # layout, 1 sprite: entry 2 of the table at $898D0D
+899188 t 899194 898D13  # layout, 2 sprites: entry 3 of the table at $898D0D
+8991C0 t 8991F4 898D17  # layout, 10 sprites: entry 0 of the table at $898D17
+899419 t 89941D 899411  # layout, 1 sprite: entry 0 of the table at $899411
+89941E t 899422 899413  # layout, 1 sprite: entry 1 of the table at $899411
+899423 t 899427 899415  # layout, 1 sprite: entry 2 of the table at $899411
+899428 t 89942C 899417  # layout, 1 sprite: entry 3 of the table at $899411
+899593 t 8995B3 899299  # layout, 6 sprites: entry 2 of the table at $899295
+8995B4 t 8995D4 89929B  # layout, 6 sprites: entry 3 of the table at $899295
+8995D5 t 8995EB 89929D  # layout, 4 sprites: entry 4 of the table at $899295
+8995EC t 899602 89929F  # layout, 4 sprites: entry 5 of the table at $899295
+899645 t 899683 8992A5  # layout, 12 sprites: entry 8 of the table at $899295
+89980D t 899814 8992DB  # layout, 1 sprite: entry 35 of the table at $899295
+899815 t 89981C 8992DD  # layout, 1 sprite: entry 36 of the table at $899295
+89981D t 899824 8992DF  # layout, 1 sprite: entry 37 of the table at $899295
+899825 t 89982C 8992E1  # layout, 1 sprite: entry 38 of the table at $899295
+89982D t 899834 8992E3  # layout, 1 sprite: entry 39 of the table at $899295
+899835 t 89983C 8992E5  # layout, 1 sprite: entry 40 of the table at $899295
+89983D t 899844 8992E7  # layout, 1 sprite: entry 41 of the table at $899295
+899845 t 89984C 8992E9  # layout, 1 sprite: entry 42 of the table at $899295
+89984D t 899872 8992D9  # layout, 7 sprites: entry 34 of the table at $899295
+899993 t 8999B3 8992F7  # layout, 6 sprites: entry 2 of the table at $8992F3
+8999B4 t 8999D4 8992F9  # layout, 6 sprites: entry 3 of the table at $8992F3
+8999D5 t 8999EB 8992FB  # layout, 4 sprites: entry 4 of the table at $8992F3
+8999EC t 899A02 8992FD  # layout, 4 sprites: entry 5 of the table at $8992F3
+899A45 t 899A83 899303  # layout, 12 sprites: entry 8 of the table at $8992F3
+899A84 t 899AA4 899305  # layout, 6 sprites: entry 9 of the table at $8992F3
+899AA5 t 899AC5 899307  # layout, 6 sprites: entry 10 of the table at $8992F3
+899AC6 t 899AE6 899309  # layout, 6 sprites: entry 11 of the table at $8992F3
+899AE7 t 899B07 89930B  # layout, 6 sprites: entry 12 of the table at $8992F3
+899B4A t 899B6A 899311  # layout, 6 sprites: entry 15 of the table at $8992F3
+899B6B t 899B8B 899313  # layout, 6 sprites: entry 16 of the table at $8992F3
+899B8C t 899BAC 899315  # layout, 6 sprites: entry 17 of the table at $8992F3
+899BAD t 899BCD 899317  # layout, 6 sprites: entry 18 of the table at $8992F3
+899BCE t 899BD5 899339  # layout, 1 sprite: entry 35 of the table at $8992F3
+899BD6 t 899BDD 89933B  # layout, 1 sprite: entry 36 of the table at $8992F3
+899BDE t 899BE5 89933D  # layout, 1 sprite: entry 37 of the table at $8992F3
+899BE6 t 899BED 89933F  # layout, 1 sprite: entry 38 of the table at $8992F3
+899BEE t 899BF5 899341  # layout, 1 sprite: entry 39 of the table at $8992F3
+899BF6 t 899BFD 899343  # layout, 1 sprite: entry 40 of the table at $8992F3
+899BFE t 899C05 899345  # layout, 1 sprite: entry 41 of the table at $8992F3
+899C06 t 899C0D 899347  # layout, 1 sprite: entry 42 of the table at $8992F3
+899C0E t 899C33 899337  # layout, 7 sprites: entry 34 of the table at $8992F3
+899D8F t 899D96 89936F  # layout, 1 sprite: entry 5 of the table at $899365
+899D97 t 899D9E 899371  # layout, 1 sprite: entry 6 of the table at $899365
+899DB6 t 899DBD 899375  # layout, 1 sprite: entry 8 of the table at $899365
+899DBE t 899DC5 899377  # layout, 1 sprite: entry 9 of the table at $899365
+89A2C3 t 89A2D9 8993A5  # layout, 4 sprites: entry 5 of the table at $89939B
+89A2DA t 89A2F0 8993A7  # layout, 4 sprites: entry 6 of the table at $89939B
+89A2F1 t 89A307 8993A9  # layout, 4 sprites: entry 7 of the table at $89939B
+89A3A3 t 89A3C3 8993B5  # layout, 6 sprites: entry 5 of the table at $8993AB
+89A3C4 t 89A3E4 8993B7  # layout, 6 sprites: entry 6 of the table at $8993AB
+89A3E5 t 89A400 8993B9  # layout, 5 sprites: entry 7 of the table at $8993AB
+89A401 t 89A421 8993BB  # layout, 6 sprites: entry 8 of the table at $8993AB
+89A422 t 89A43D 8993BD  # layout, 5 sprites: entry 9 of the table at $8993AB
+89A43E t 89A442 89947B  # layout, 1 sprite: entry 3 of the table at $899475
+89A443 t 89A447 899475  # layout, 1 sprite: entry 0 of the table at $899475
+89A448 t 89A44C 89947D  # layout, 1 sprite: entry 4 of the table at $899475
+89A44D t 89A451 899477  # layout, 1 sprite: entry 1 of the table at $899475
+89A452 t 89A456 89947F  # layout, 1 sprite: entry 5 of the table at $899475
+89A457 t 89A45B 899481  # layout, 1 sprite: entry 6 of the table at $899475
+89A45C t 89A460 899479  # layout, 1 sprite: entry 2 of the table at $899475
+89A461 t 89A465 899483  # layout, 1 sprite: entry 7 of the table at $899475
+89A4BE t 89A4C5 89949F  # layout, 1 sprite: entry 0 of the table at $89949F
+89A4C6 t 89A4CD 8994A1  # layout, 1 sprite: entry 1 of the table at $89949F
+89A4CE t 89A4D5 8994A3  # layout, 1 sprite: entry 2 of the table at $89949F
+89A4D6 t 89A4DD 8994A5  # layout, 1 sprite: entry 3 of the table at $89949F
+89A4DE t 89A4E5 8994A7  # layout, 1 sprite: entry 4 of the table at $89949F
+89A4E6 t 89A4ED 8994A9  # layout, 1 sprite: entry 5 of the table at $89949F
+89A4EE t 89A4F5 8994AB  # layout, 1 sprite: entry 6 of the table at $89949F
+89A4F6 t 89A4FD 8994AD  # layout, 1 sprite: entry 7 of the table at $89949F
+89A50E t 89A515 8994B3  # layout, 1 sprite: entry 0 of the table at $8994B3
+89A516 t 89A51D 8994B5  # layout, 1 sprite: entry 1 of the table at $8994B3
+89A53C t 89A55C 8994C7  # layout, 6 sprites: entry 0 of the table at $8994C7
+89A55D t 89A57D 8994C9  # layout, 6 sprites: entry 1 of the table at $8994C7
+89A57E t 89A59E 8994CB  # layout, 6 sprites: entry 2 of the table at $8994C7
+89A59F t 89A5BF 8994CD  # layout, 6 sprites: entry 3 of the table at $8994C7
+89A5C0 t 89A5E0 8994CF  # layout, 6 sprites: entry 4 of the table at $8994C7
+89A5E1 t 89A601 8994D1  # layout, 6 sprites: entry 0 of the table at $8994D1
+89A602 t 89A622 8994D3  # layout, 6 sprites: entry 1 of the table at $8994D1
+89A623 t 89A643 8994D5  # layout, 6 sprites: entry 2 of the table at $8994D1
+89A644 t 89A664 8994D7  # layout, 6 sprites: entry 3 of the table at $8994D1
+89A665 t 89A685 8994D9  # layout, 6 sprites: entry 4 of the table at $8994D1
+89A6AE t 89A6BC 8992BB  # layout, 3 sprites: entry 19 of the table at $899295
+89A6BD t 89A6CB 8992BD  # layout, 3 sprites: entry 20 of the table at $899295
+89A6CC t 89A6DA 8992BF  # layout, 3 sprites: entry 21 of the table at $899295
+89A6DB t 89A6E9 8992C1  # layout, 3 sprites: entry 22 of the table at $899295
+89A6EA t 89A6F8 899319  # layout, 3 sprites: entry 19 of the table at $8992F3
+89A6F9 t 89A707 89931B  # layout, 3 sprites: entry 20 of the table at $8992F3
+89A708 t 89A716 89931D  # layout, 3 sprites: entry 21 of the table at $8992F3
+89A717 t 89A725 89931F  # layout, 3 sprites: entry 22 of the table at $8992F3
+89A726 t 89A746 8992C3  # layout, 6 sprites: entry 23 of the table at $899295
+89A747 t 89A767 8992C5  # layout, 6 sprites: entry 24 of the table at $899295
+89A768 t 89A78D 8992C7  # layout, 7 sprites: entry 25 of the table at $899295
+89A78E t 89A7BD 8992C9  # layout, 9 sprites: entry 26 of the table at $899295
+89A7BE t 89A7F2 8992CB  # layout, 10 sprites: entry 27 of the table at $899295
+89A7F3 t 89A822 8992CD  # layout, 9 sprites: entry 28 of the table at $899295
+89A823 t 89A848 8992CF  # layout, 7 sprites: entry 29 of the table at $899295
+89A849 t 89A896 8992D1  # layout, 15 sprites: entry 30 of the table at $899295
+89A897 t 89A8CB 8992D3  # layout, 10 sprites: entry 31 of the table at $899295
+89A8CC t 89A900 8992D5  # layout, 10 sprites: entry 32 of the table at $899295
+89A901 t 89A935 8992D7  # layout, 10 sprites: entry 33 of the table at $899295
+89A936 t 89A956 899321  # layout, 6 sprites: entry 23 of the table at $8992F3
+89A957 t 89A977 899323  # layout, 6 sprites: entry 24 of the table at $8992F3
+89A978 t 89A99D 899325  # layout, 7 sprites: entry 25 of the table at $8992F3
+89A99E t 89A9CD 899327  # layout, 9 sprites: entry 26 of the table at $8992F3
+89A9CE t 89AA02 899329  # layout, 10 sprites: entry 27 of the table at $8992F3
+89AA03 t 89AA32 89932B  # layout, 9 sprites: entry 28 of the table at $8992F3
+89AA33 t 89AA58 89932D  # layout, 7 sprites: entry 29 of the table at $8992F3
+89AA59 t 89AAA6 89932F  # layout, 15 sprites: entry 30 of the table at $8992F3
+89AAA7 t 89AADB 899331  # layout, 10 sprites: entry 31 of the table at $8992F3
+89AADC t 89AB10 899333  # layout, 10 sprites: entry 32 of the table at $8992F3
+89AB11 t 89AB45 899335  # layout, 10 sprites: entry 33 of the table at $8992F3
+89AB46 t 89AB59 8994DB  # layout, 4 sprites: entry 0 of the table at $8994DB
+89AB5A t 89AB68 8994DD  # layout, 3 sprites: entry 1 of the table at $8994DB
+89AB69 t 89AB7C 8994DF  # layout, 4 sprites: entry 2 of the table at $8994DB
+89AB7D t 89AB81 8994E1  # layout, 1 sprite: entry 3 of the table at $8994DB
+89AB82 t 89AB8B 8994E3  # layout, 2 sprites: entry 4 of the table at $8994DB
+89AB8C t 89AB95 8994E5  # layout, 2 sprites: entry 5 of the table at $8994DB
+89AB96 t 89ABA9 8994E7  # layout, 4 sprites: entry 6 of the table at $8994DB
+89ABAA t 89ABBD 8994E9  # layout, 4 sprites: entry 7 of the table at $8994DB
+89ABBE t 89ABD1 8994EB  # layout, 4 sprites: entry 8 of the table at $8994DB
+89ABD2 t 89ABE5 8994ED  # layout, 4 sprites: entry 9 of the table at $8994DB
+89ABE6 t 89ABF9 8994EF  # layout, 4 sprites: entry 10 of the table at $8994DB
+89ABFA t 89AC0D 8994F1  # layout, 4 sprites: entry 11 of the table at $8994DB
+89AC0E t 89AC21 8994F3  # layout, 4 sprites: entry 12 of the table at $8994DB
+89AD8F t 89AD9D 89950B  # layout, 3 sprites: entry 11 of the table at $8994F5
+89AD9E t 89ADC0 89950D  # layout, 7 sprites: entry 12 of the table at $8994F5
+89ADC1 t 89ADF2 89950F  # layout, 10 sprites: entry 13 of the table at $8994F5
+89ADF3 t 89AE33 899511  # layout, 13 sprites: entry 14 of the table at $8994F5
+89AE34 t 89AE8D 899513  # layout, 18 sprites: entry 15 of the table at $8994F5
+89AE8E t 89AEEC 899515  # layout, 19 sprites: entry 16 of the table at $8994F5
+89AEED t 89AF3C 899517  # layout, 16 sprites: entry 17 of the table at $8994F5
+89AF3D t 89AF78 899519  # layout, 12 sprites: entry 18 of the table at $8994F5
+89AF79 t 89AF91 89951B  # layout, 5 sprites: entry 19 of the table at $8994F5
+89AF9C t 89AFA3 89951F  # layout, 1 sprite: entry 0 of the table at $89951F
+89AFA4 t 89AFB0 899521  # layout, 2 sprites: entry 1 of the table at $89951F
+89AFB1 t 89AFC2 899523  # layout, 3 sprites: entry 2 of the table at $89951F
+89AFC3 t 89AFCA 899525  # layout, 1 sprite: entry 0 of the table at $899525
+89AFCB t 89AFD7 899527  # layout, 2 sprites: entry 1 of the table at $899525
+89AFD8 t 89AFE9 899529  # layout, 3 sprites: entry 2 of the table at $899525
+89AFEA t 89AFEE 89952B  # layout, 1 sprite: entry 0 of the table at $89952B
+89AFEF t 89AFF3 89952D  # layout, 1 sprite: entry 1 of the table at $89952B
+89AFF4 t 89AFF8 89952F  # layout, 1 sprite: entry 2 of the table at $89952B
+89AFF9 t 89AFFD 899531  # layout, 1 sprite: entry 3 of the table at $89952B
+89AFFE t 89B011 8993CB  # layout, 4 sprites: entry 0 of the table at $8993CB
+89B21F t 89B246 899389  # layout, 8 sprites: entry 4 of the table at $899381
+89B442 t 89B446 89B27B  # layout, 1 sprite: entry 9 of the table at $89B269
+89B447 t 89B45A 89B27D  # layout, 4 sprites: entry 10 of the table at $89B269
+89B45B t 89B46E 89B269  # layout, 4 sprites: entry 0 of the table at $89B269
+89B46F t 89B482 89B26B  # layout, 4 sprites: entry 1 of the table at $89B269
+89B483 t 89B487 89B26D  # layout, 1 sprite: entry 2 of the table at $89B269
+89B488 t 89B48C 89B26F  # layout, 1 sprite: entry 3 of the table at $89B269
+89B48D t 89B4A0 89B271  # layout, 4 sprites: entry 4 of the table at $89B269
+89B4A1 t 89B4A5 89B273  # layout, 1 sprite: entry 5 of the table at $89B269
+89B4A6 t 89B4B9 89B275  # layout, 4 sprites: entry 6 of the table at $89B269
+89B4BA t 89B4BE 89B277  # layout, 1 sprite: entry 7 of the table at $89B269
+89B4BF t 89B4C3 89B279  # layout, 1 sprite: entry 8 of the table at $89B269
+89B4C4 t 89B4C8 89B27F  # layout, 1 sprite: entry 0 of the table at $89B27F
+89B4C9 t 89B4CD 89B281  # layout, 1 sprite: entry 1 of the table at $89B27F
+89B4CE t 89B4E1 89B283  # layout, 4 sprites: entry 2 of the table at $89B27F
+89B4E2 t 89B4F5 89B285  # layout, 4 sprites: entry 3 of the table at $89B27F
+89B4F6 t 89B509 89B287  # layout, 4 sprites: entry 4 of the table at $89B27F
+89B50A t 89B51D 89B289  # layout, 4 sprites: entry 5 of the table at $89B27F
+89B51E t 89B522 89B28B  # layout, 1 sprite: entry 6 of the table at $89B27F
+89B523 t 89B527 89B28D  # layout, 1 sprite: entry 7 of the table at $89B27F
+89B528 t 89B52C 89B28F  # layout, 1 sprite: entry 8 of the table at $89B27F
+89B52D t 89B531 89B291  # layout, 1 sprite: entry 9 of the table at $89B27F
+89B532 t 89B536 89B293  # layout, 1 sprite: entry 10 of the table at $89B27F
+89B537 t 89B53B 89B295  # layout, 1 sprite: entry 11 of the table at $89B27F
+89B53C t 89B540 89B297  # layout, 1 sprite: entry 12 of the table at $89B27F
+89B541 t 89B545 89B299  # layout, 1 sprite: entry 13 of the table at $89B27F
+89B546 t 89B54F 89B29B  # layout, 2 sprites: entry 14 of the table at $89B27F
+89B550 t 89B554 89B29D  # layout, 1 sprite: entry 15 of the table at $89B27F
+89B555 t 89B55E 89B29F  # layout, 2 sprites: entry 16 of the table at $89B27F
+89B55F t 89B563 89B2A1  # layout, 1 sprite: entry 17 of the table at $89B27F
+89B564 t 89B56D 89B2A3  # layout, 2 sprites: entry 18 of the table at $89B27F
+89B56E t 89B572 89B2A5  # layout, 1 sprite: entry 19 of the table at $89B27F
+89B573 t 89B57C 89B2A7  # layout, 2 sprites: entry 20 of the table at $89B27F
+89B57D t 89B581 89B2A9  # layout, 1 sprite: entry 21 of the table at $89B27F
+89B582 t 89B5A7 89B2AB  # layout, 7 sprites: entry 0 of the table at $89B2AB
+89B5CE t 89B5EE 89B2AF  # layout, 6 sprites: entry 2 of the table at $89B2AB
+89B5EF t 89B614 89B2B3  # layout, 7 sprites: entry 0 of the table at $89B2B3
+89B63B t 89B65B 89B2B7  # layout, 6 sprites: entry 2 of the table at $89B2B3
+89BB71 t 89BB87 89B323  # layout, 4 sprites: entry 0 of the table at $89B323
+89BB88 t 89BB9E 89B325  # layout, 4 sprites: entry 1 of the table at $89B323
+89BEA7 t 89BEAE 89B341  # layout, 1 sprite: entry 0 of the table at $89B341
+89BEAF t 89BECF 89B343  # layout, 6 sprites: entry 1 of the table at $89B341
+89BED0 t 89BEF0 89B345  # layout, 6 sprites: entry 2 of the table at $89B341
+89BEF1 t 89BF11 89B347  # layout, 6 sprites: entry 3 of the table at $89B341
+89BF12 t 89BF32 89B349  # layout, 6 sprites: entry 4 of the table at $89B341
+89BF33 t 89BF3A 89B337  # layout, 1 sprite: entry 0 of the table at $89B337
+89BF3B t 89BF42 89B339  # layout, 1 sprite: entry 1 of the table at $89B337
+89BF43 t 89BF4A 89B33B  # layout, 1 sprite: entry 2 of the table at $89B337
+89BF4B t 89BF52 89B33D  # layout, 1 sprite: entry 3 of the table at $89B337
+89BF53 t 89BF5A 89B33F  # layout, 1 sprite: entry 4 of the table at $89B337
+89C16C t 89C1AC 89B34F  # layout, 13 sprites: entry 2 of the table at $89B34B
+89C3EC t 89C3F0 89B367  # layout, 1 sprite: entry 14 of the table at $89B34B
+89C3F6 t 89C3FA 89B36B  # layout, 1 sprite: entry 16 of the table at $89B34B
+89CAF1 t 89CB04 89C9A1  # layout, 4 sprites: entry 12 of the table at $89C989
+89CB05 t 89CB18 89C9A3  # layout, 4 sprites: entry 13 of the table at $89C989
+89CB19 t 89CB4A 89C9A5  # layout, 10 sprites: entry 14 of the table at $89C989
+89CB4B t 89CB7C 89C9A7  # layout, 10 sprites: entry 15 of the table at $89C989
+89CD1F t 89CD2B 89CC23  # layout, 2 sprites: entry 3 of the table at $89CC1D
+89D39C t 89D3C8 89CBCF  # layout, 9 sprites: entry 2 of the table at $89CBCB
+89D3DD t 89D404 89CBD1  # layout, 8 sprites: entry 3 of the table at $89CBCB
+89D405 t 89D41D 89CBD3  # layout, 5 sprites: entry 4 of the table at $89CBCB
+89D41E t 89D445 89CBEB  # layout, 8 sprites: entry 1 of the table at $89CBE9
+89D4D2 t 89D4EF 89CC1B  # layout, 6 sprites: entry 2 of the table at $89CC17
+89D527 t 89D530 89CC11  # layout, 2 sprites: entry 6 of the table at $89CC05
+89D531 t 89D53A 89CC13  # layout, 2 sprites: entry 7 of the table at $89CC05
+89D53B t 89D53F 89CC15  # layout, 1 sprite: entry 8 of the table at $89CC05
+89D568 t 89D58A 89CBED  # layout, 7 sprites: entry 0 of the table at $89CBED
+89D58B t 89D599 89CBDF  # layout, 3 sprites: entry 0 of the table at $89CBDF
+89D59A t 89D5B2 89CBE1  # layout, 5 sprites: entry 1 of the table at $89CBDF
+89D5B3 t 89D5D5 89CBF1  # layout, 7 sprites: entry 0 of the table at $89CBF1
+89D5D6 t 89D5FD 89CBD9  # layout, 8 sprites: entry 2 of the table at $89CBD5
+89D5FE t 89D625 89CBE3  # layout, 8 sprites: entry 2 of the table at $89CBDF
+89D626 t 89D666 89CBDB  # layout, 13 sprites: entry 3 of the table at $89CBD5
+89D667 t 89D6A7 89CBDD  # layout, 13 sprites: entry 4 of the table at $89CBD5
+89D6A8 t 89D70B 89CBEF  # layout, 20 sprites: entry 1 of the table at $89CBED
+89D70C t 89D74C 89CBE5  # layout, 13 sprites: entry 3 of the table at $89CBDF
+89D74D t 89D78D 89CBE7  # layout, 13 sprites: entry 4 of the table at $89CBDF
+89D78E t 89D7F1 89CBF3  # layout, 20 sprites: entry 1 of the table at $89CBF1
+89DE41 t 89DE90 89C95B  # layout, 16 sprites: entry 27 of the table at $89C925
+89E1D1 t 89E1EC 89CCAF  # layout, 5 sprites: entry 0 of the table at $89CCAF
+89E1ED t 89E208 89CCB1  # layout, 5 sprites: entry 1 of the table at $89CCAF
+89E209 t 89E224 89CCB3  # layout, 5 sprites: entry 0 of the table at $89CCB3
+89E225 t 89E240 89CCB5  # layout, 5 sprites: entry 1 of the table at $89CCB3
+89E585 t 89E5A0 89CC77  # layout, 5 sprites: entry 0 of the table at $89CC77
+89E5A1 t 89E5BC 89CC79  # layout, 5 sprites: entry 1 of the table at $89CC77
+89E5BD t 89E5D8 89CC7B  # layout, 5 sprites: entry 2 of the table at $89CC77
+89E5D9 t 89E5F4 89CC7D  # layout, 5 sprites: entry 3 of the table at $89CC77
+89E5F5 t 89E610 89CC7F  # layout, 5 sprites: entry 4 of the table at $89CC77
+89E611 t 89E62C 89CC81  # layout, 5 sprites: entry 5 of the table at $89CC77
+89E62D t 89E648 89CC83  # layout, 5 sprites: entry 6 of the table at $89CC77
+89E649 t 89E664 89CC85  # layout, 5 sprites: entry 7 of the table at $89CC77
+89E665 t 89E680 89CC87  # layout, 5 sprites: entry 8 of the table at $89CC77
+89E681 t 89E69C 89CC89  # layout, 5 sprites: entry 9 of the table at $89CC77
+89E69D t 89E6B8 89CC8B  # layout, 5 sprites: entry 10 of the table at $89CC77
+89E6B9 t 89E6D4 89CC8D  # layout, 5 sprites: entry 11 of the table at $89CC77
+89E6D5 t 89E6F0 89CC8F  # layout, 5 sprites: entry 0 of the table at $89CC8F
+89E6F1 t 89E70C 89CC91  # layout, 5 sprites: entry 1 of the table at $89CC8F
+89E70D t 89E728 89CC93  # layout, 5 sprites: entry 2 of the table at $89CC8F
+89E729 t 89E744 89CC95  # layout, 5 sprites: entry 3 of the table at $89CC8F
+89E745 t 89E760 89CC97  # layout, 5 sprites: entry 4 of the table at $89CC8F
+89E761 t 89E77C 89CC99  # layout, 5 sprites: entry 5 of the table at $89CC8F
+89E77D t 89E798 89CC9B  # layout, 5 sprites: entry 6 of the table at $89CC8F
+89E799 t 89E7B4 89CC9D  # layout, 5 sprites: entry 7 of the table at $89CC8F
+89E7B5 t 89E7D0 89CC9F  # layout, 5 sprites: entry 8 of the table at $89CC8F
+89E7D1 t 89E7EC 89CCA1  # layout, 5 sprites: entry 9 of the table at $89CC8F
+89E7ED t 89E808 89CCA3  # layout, 5 sprites: entry 10 of the table at $89CC8F
+89E809 t 89E824 89CCA5  # layout, 5 sprites: entry 11 of the table at $89CC8F
+89E9E2 t 89EA16 89CCE1  # layout, 10 sprites: entry 0 of the table at $89CCE1
+89EA17 t 89EA4B 89CCE3  # layout, 10 sprites: entry 1 of the table at $89CCE1
+89EA4C t 89EA80 89CCE5  # layout, 10 sprites: entry 2 of the table at $89CCE1
+89EA81 t 89EAB5 89CCE7  # layout, 10 sprites: entry 3 of the table at $89CCE1
+89EAB6 t 89EAF4 89CCE9  # layout, 12 sprites: entry 4 of the table at $89CCE1
+89EAF5 t 89EB33 89CCEB  # layout, 12 sprites: entry 5 of the table at $89CCE1
+89EB34 t 89EB72 89CCED  # layout, 12 sprites: entry 6 of the table at $89CCE1
+89EB73 t 89EBB1 89CCEF  # layout, 12 sprites: entry 7 of the table at $89CCE1
+89EBB2 t 89EBF0 89CCF1  # layout, 12 sprites: entry 8 of the table at $89CCE1
+89EBF1 t 89EC2F 89CCF3  # layout, 12 sprites: entry 9 of the table at $89CCE1
+89EC30 t 89EC6E 89CCF5  # layout, 12 sprites: entry 10 of the table at $89CCE1
+89EC6F t 89ECA8 89CCF7  # layout, 11 sprites: entry 11 of the table at $89CCE1
+89ECA9 t 89ECD3 89CCF9  # layout, 8 sprites: entry 12 of the table at $89CCE1
+89ECD4 t 89ECE5 89CCFB  # layout, 3 sprites: entry 13 of the table at $89CCE1
+89ECFE t 89ED05 89CCBD  # layout, 1 sprite: entry 0 of the table at $89CCBD
+89ED06 t 89ED1C 89CCBF  # layout, 4 sprites: entry 1 of the table at $89CCBD
+89ED1D t 89ED24 89CCC1  # layout, 1 sprite: entry 2 of the table at $89CCBD
+89ED25 t 89ED3B 89CCC3  # layout, 4 sprites: entry 3 of the table at $89CCBD
+89ED3C t 89ED6B 89CCC5  # layout, 9 sprites: entry 4 of the table at $89CCBD
+89ED6C t 89ED9B 89CCC7  # layout, 9 sprites: entry 5 of the table at $89CCBD
+89ED9C t 89EDDA 89CCC9  # layout, 12 sprites: entry 6 of the table at $89CCBD
+89EDDB t 89EE19 89CCCB  # layout, 12 sprites: entry 7 of the table at $89CCBD
+89EE1A t 89EE49 89CCCD  # layout, 9 sprites: entry 8 of the table at $89CCBD
+89EE4A t 89EE5B 89CCCF  # layout, 3 sprites: entry 9 of the table at $89CCBD
+89EE5C t 89EE6D 89CCD1  # layout, 3 sprites: entry 10 of the table at $89CCBD
+89EFC7 t 89EFD0 89C88B  # layout, 2 sprites: entry 3 of the table at $89C885
+89EFEF t 89F002 89C8D7  # layout, 4 sprites: entry 1 of the table at $89C8D5
+89F003 t 89F016 89C8E3  # layout, 4 sprites: entry 7 of the table at $89C8D5
+89F017 t 89F02A 89C907  # layout, 4 sprites: entry 1 of the table at $89C905
+89F02B t 89F03E 89C913  # layout, 4 sprites: entry 7 of the table at $89C905
+89F03F t 89F052 89C8A7  # layout, 4 sprites: entry 1 of the table at $89C8A5
+89F053 t 89F066 89C8B3  # layout, 4 sprites: entry 7 of the table at $89C8A5
+89F067 t 89F070 89C8D9  # layout, 2 sprites: entry 2 of the table at $89C8D5, and 1 more
+89F071 t 89F07A 89C8DB  # layout, 2 sprites: entry 3 of the table at $89C8D5, and 1 more
+89F07B t 89F084 89C8DD  # layout, 2 sprites: entry 4 of the table at $89C8D5, and 1 more
+89F085 t 89F08E 89C8DF  # layout, 2 sprites: entry 5 of the table at $89C8D5, and 1 more
+89F08F t 89F098 89C8E1  # layout, 2 sprites: entry 6 of the table at $89C8D5, and 1 more
+89F099 t 89F0A2 89C909  # layout, 2 sprites: entry 2 of the table at $89C905, and 1 more
+89F0A3 t 89F0AC 89C90B  # layout, 2 sprites: entry 3 of the table at $89C905, and 1 more
+89F0AD t 89F0B6 89C90D  # layout, 2 sprites: entry 4 of the table at $89C905, and 1 more
+89F0B7 t 89F0C0 89C90F  # layout, 2 sprites: entry 5 of the table at $89C905, and 1 more
+89F0C1 t 89F0CA 89C911  # layout, 2 sprites: entry 6 of the table at $89C905, and 1 more
+89F0CB t 89F0D4 89C8A9  # layout, 2 sprites: entry 2 of the table at $89C8A5, and 1 more
+89F0D5 t 89F0DE 89C8AB  # layout, 2 sprites: entry 3 of the table at $89C8A5, and 1 more
+89F0DF t 89F0E8 89C8AD  # layout, 2 sprites: entry 4 of the table at $89C8A5, and 1 more
+89F0E9 t 89F0F2 89C8AF  # layout, 2 sprites: entry 5 of the table at $89C8A5, and 1 more
+89F0F3 t 89F0FC 89C8B1  # layout, 2 sprites: entry 6 of the table at $89C8A5, and 1 more
+89F2AB t 89F2AF 89F109  # layout, 1 sprite: entry 0 of the table at $89F109
+89F2BF t 89F2C3 89F111  # layout, 1 sprite: entry 4 of the table at $89F109
+89F2E2 t 89F2E6 89F11F  # layout, 1 sprite: entry 11 of the table at $89F109
+89F2F6 t 89F2FA 89F127  # layout, 1 sprite: entry 15 of the table at $89F109
+89F305 t 89F309 89F12D  # layout, 1 sprite: entry 18 of the table at $89F109
+89F30F t 89F313 89F131  # layout, 1 sprite: entry 20 of the table at $89F109
+89F314 t 89F318 89F133  # layout, 1 sprite: entry 21 of the table at $89F109
+89F319 t 89F31D 89F135  # layout, 1 sprite: entry 22 of the table at $89F109
+89F328 t 89F32C 89F13B  # layout, 1 sprite: entry 25 of the table at $89F109
+89F332 t 89F336 89F13F  # layout, 1 sprite: entry 27 of the table at $89F109
+89F33C t 89F340 89F143  # layout, 1 sprite: entry 29 of the table at $89F109
+89F341 t 89F345 89F145  # layout, 1 sprite: entry 30 of the table at $89F109
+89F346 t 89F34A 89F147  # layout, 1 sprite: entry 31 of the table at $89F109
+# Layouts pointed at from the code banks, end bit as above
+8982D5 t 8982D9 81ECD6  # layout, 1 sprite: in the word table at $81ECC8, read by $81ECA8 in members_medal_draw
+8982DA t 8982DE 81ECD4  # layout, 1 sprite: in the word table at $81ECC8, read by $81ECA8 in members_medal_draw
+8982DF t 8982E3 81ECD2  # layout, 1 sprite: in the word table at $81ECC8, read by $81ECA8 in members_medal_draw
+8982E4 t 8982E8 81ECCE  # layout, 1 sprite: in the word table at $81ECC8, read by $81ECA8 in members_medal_draw
+8982E9 t 8982ED 81ECCC  # layout, 1 sprite: in the word table at $81ECC8, read by $81ECA8 in members_medal_draw
+8982EE t 8982F2 81ECCA  # layout, 1 sprite: in the word table at $81ECC8, read by $81ECA8 in members_medal_draw
+8982F3 t 89831A 81EBC5  # layout, 8 sprites, drawn by course_select_effects_frame and members_draw
+898966 t 89896F 83D234  # layout, 2 sprites: in the word table at $83D212, read by $83D1FD in scorecard_digit_draw and $84983B in shot_number_popup_digit
+898970 t 898979 83D236  # layout, 2 sprites: in the word table at $83D212, read by $83D1FD in scorecard_digit_draw and $84983B in shot_number_popup_digit
+898984 t 898988 83D244  # layout, 1 sprite: in the word table at $83D23A, read by $83D1BB in scorecard_number_draw
+898989 t 89898D 83D246  # layout, 1 sprite: in the word table at $83D23A, read by $83D1BB in scorecard_number_draw
+89898E t 898992 83D248  # layout, 1 sprite: in the word table at $83D23A, read by $83D1BB in scorecard_number_draw
+8989E3 t 8989F6 849BA1  # layout, 4 sprites, drawn by hud_cards_draw
+8989F7 t 898A0A 849D14  # layout, 4 sprites, drawn by hud_cards_draw
+898AAB t 898ABE 839470  # layout, 4 sprites, drawn by demo_menu_cursor_draw
+898EAD t 898EC0 849347  # layout, 4 sprites: in the word table at $849343, read by $849098 in shot_panel_draw
+898F39 t 898F3D 81ACDC  # layout, 1 sprite, drawn by guide_add_dot
+898F52 t 898F56 81ACF7  # layout, 1 sprite, drawn by guide_add_dot and result_screen
+898F6B t 898F74 81ADF7  # layout, 2 sprites, drawn by guide_add_marker
+89902E t 89904B 84934D  # layout, 6 sprites: in the word table at $849349, read by $848F88 in shot_panel_object
+899263 t 89926C 849493  # layout, 2 sprites, drawn by demo_controller
+899281 t 899285 8494D9  # layout, 1 sprite, drawn by demo_controller
+899286 t 89928A 8494E7  # layout, 1 sprite, drawn by demo_controller
+89B433 t 89B437 83D23A  # layout, 1 sprite: in the word table at $83D23A, read by $83D1BB in scorecard_number_draw
+89B438 t 89B43C 83D23C  # layout, 1 sprite: in the word table at $83D23A, read by $83D1BB in scorecard_number_draw
+89B43D t 89B441 83D23E  # layout, 1 sprite: in the word table at $83D23A, read by $83D1BB in scorecard_number_draw
+89C810 t 89C814 84C305  # layout, 1 sprite: in the word table at $84C305, read by $84C2EC in extra_life_banner
+89C815 t 89C819 84C307  # layout, 1 sprite: in the word table at $84C305, read by $84C2EC in extra_life_banner
+89C81A t 89C81E 84C309  # layout, 1 sprite: in the word table at $84C305, read by $84C2EC in extra_life_banner
+89C81F t 89C823 84C30B  # layout, 1 sprite: in the word table at $84C305, read by $84C2EC in extra_life_banner
+89C824 t 89C828 84C30D  # layout, 1 sprite: in the word table at $84C305, read by $84C2EC in extra_life_banner
+89C829 t 89C82D 84C30F  # layout, 1 sprite: in the word table at $84C305, read by $84C2EC in extra_life_banner
+89C82E t 89C832 84C311  # layout, 1 sprite: in the word table at $84C305, read by $84C2EC in extra_life_banner
+89D2DD t 89D2E9 85994D  # layout, 2 sprites: in the word table at $859945, read by $859909 in enemy_fly_step
+# Graphics: 4-bit tiles sent by DMA lists. A record is 8 bytes: mode, size, source with its bank, VRAM address; the pointer below is the source in it, and the
+# last byte is source + size - 1. A picture is two records: its upper and its lower tile rows. In brackets: where the list's own address is; animations are entries of kirby_animations
+8A8DC0 t 8A8E5F 87B282  # Kirby; DMA list $87B27F (its address is at $87A03B), animations $07 $19
+8A8E60 t 8A8EFF 87B28A  # Kirby; DMA list $87B27F (its address is at $87A03B), animations $07 $19
+8A8F00 t 8A8F9F 87B293  # Kirby; DMA list $87B290 (its address is at $87A061), animations $07 $19
+8A8FA0 t 8A903F 87B29B  # Kirby; DMA list $87B290 (its address is at $87A061), animations $07 $19
+8A9040 t 8A90DF 87B2A4  # Kirby; DMA list $87B2A1 (its address is at $87A087), animations $07 $19
+8A90E0 t 8A917F 87B2AC  # Kirby; DMA list $87B2A1 (its address is at $87A087), animations $07 $19
+8A9F40 t 8A9FDF 87B1B6  # Kirby; DMA list $87B1B3 (its address is at $87A03F), animations $07 $19
+8A9FE0 t 8AA07F 87B1BE  # Kirby; DMA list $87B1B3 (its address is at $87A03F), animations $07 $19
+8AA080 t 8AA11F 87B1C7  # Kirby; DMA list $87B1C4 (its address is at $87A065), animations $07 $19
+8AA120 t 8AA1BF 87B1CF  # Kirby; DMA list $87B1C4 (its address is at $87A065), animations $07 $19
+8AA1C0 t 8AA25F 87B1D8  # Kirby; DMA list $87B1D5 (its address is at $87A08B), animations $07 $19
+8AA260 t 8AA2FF 87B1E0  # Kirby; DMA list $87B1D5 (its address is at $87A08B), animations $07 $19
+8AABC0 t 8AAC5F 87AFC9  # Kirby; DMA list $87AFC6 (its address is at $879F1B), animations $06 $08 $18
+8AAC60 t 8AACFF 87AFD1  # Kirby; DMA list $87AFC6 (its address is at $879F1B), animations $06 $08 $18
+8AAD00 t 8AAD9F 87B0B7  # Kirby; DMA list $87B0B4 (its address is at $879F41), animations $06 $19
+8AADA0 t 8AAE3F 87B0BF  # Kirby; DMA list $87B0B4 (its address is at $879F41), animations $06 $19
+8AAE40 t 8AAEDF 87B0C8  # Kirby; DMA list $87B0C5 (its address is at $879F67), animations $06 $07 $19
+8AAEE0 t 8AAF7F 87B0D0  # Kirby; DMA list $87B0C5 (its address is at $879F67), animations $06 $07 $19
+8AAF80 t 8AB01F 87B0D9  # Kirby; DMA list $87B0D6 (its address is at $879F8D), animations $06 $07 $19
+8AB020 t 8AB0BF 87B0E1  # Kirby; DMA list $87B0D6 (its address is at $879F8D), animations $06 $07 $19
+8AB0C0 t 8AB15F 87B0EA  # Kirby; DMA list $87B0E7 (its address is at $87A043), animations $07 $19
+8AB160 t 8AB1FF 87B0F2  # Kirby; DMA list $87B0E7 (its address is at $87A043), animations $07 $19
+8AB200 t 8AB29F 87B0FB  # Kirby; DMA list $87B0F8 (its address is at $87A069), animations $07 $19
+8AB2A0 t 8AB33F 87B103  # Kirby; DMA list $87B0F8 (its address is at $87A069), animations $07 $19
+8AB340 t 8AB3DF 87B10C  # Kirby; DMA list $87B109 (its address is at $87A08F), animations $07 $19
+8AB3E0 t 8AB47F 87B114  # Kirby; DMA list $87B109 (its address is at $87A08F), animations $07 $19
+8B9FAB t 8BA06A 87B68F  # Kirby; DMA list $87B68C (its address is at $87A1FE), animations $08 $15
+8BA06B t 8BA12A 87B697  # Kirby; DMA list $87B68C (its address is at $87A1FE), animations $08 $15
+8BA12B t 8BA1EA 87B6A0  # Kirby; DMA list $87B69D (its address is at $87A58F), animation $15
+8BA1EB t 8BA2AA 87B6A8  # Kirby; DMA list $87B69D (its address is at $87A58F), animation $15
+8BA2AB t 8BA36A 87B66D  # Kirby; DMA list $87B66A (its address is at $87A1FC), animations $08 $15
+8BA36B t 8BA42A 87B675  # Kirby; DMA list $87B66A (its address is at $87A1FC), animations $08 $15
+8BA42B t 8BA4EA 87B67E  # Kirby; DMA list $87B67B (its address is at $87A58D), animation $15
+8BA4EB t 8BA5AA 87B686  # Kirby; DMA list $87B67B (its address is at $87A58D), animation $15
+8BA5AB t 8BA66A 87B64B  # Kirby; DMA list $87B648 (its address is at $87A1FA), animations $08 $15
+8BA66B t 8BA72A 87B653  # Kirby; DMA list $87B648 (its address is at $87A1FA), animations $08 $15
+8BA72B t 8BA7EA 87B65C  # Kirby; DMA list $87B659 (its address is at $87A58B), animation $15
+8BA7EB t 8BA8AA 87B664  # Kirby; DMA list $87B659 (its address is at $87A58B), animation $15
+8BA8AB t 8BA96A 87B629  # Kirby; DMA list $87B626 (its address is at $87A1F8), animations $08 $15
+8BA96B t 8BAA2A 87B631  # Kirby; DMA list $87B626 (its address is at $87A1F8), animations $08 $15
+8BAA2B t 8BAAEA 87B63A  # Kirby; DMA list $87B637 (its address is at $87A589), animation $15
+8BAAEB t 8BABAA 87B642  # Kirby; DMA list $87B637 (its address is at $87A589), animation $15
+8C9CD8 t 8C9D77 86DE59  # Kirby; DMA list $86DE56 (its address is at $86C7CA), animation $1A
+8C9D78 t 8C9DF7 86DE61  # Kirby; DMA list $86DE56 (its address is at $86C7CA), animation $1A
+8C9DF8 t 8C9E97 87B41A  # Kirby; DMA list $87B417 (its address is at $87A2A0), animations $08 $1A $1B
+8C9E98 t 8C9F17 87B422  # Kirby; DMA list $87B417 (its address is at $87A2A0), animations $08 $1A $1B
+8C9F18 t 8C9FB7 87B42B  # Kirby; DMA list $87B428 (its address is at $87A77D), animations $1A $1B
+8C9FB8 t 8CA037 87B433  # Kirby; DMA list $87B428 (its address is at $87A77D), animations $1A $1B
+8CA038 t 8CA0D7 87B43C  # Kirby; DMA list $87B439 (its address is at $87A757), animation $1A
+8CA0D8 t 8CA157 87B444  # Kirby; DMA list $87B439 (its address is at $87A757), animation $1A
+8CA4B8 t 8CA557 87B480  # Kirby; DMA list $87B47D (its address is at $87A29C), animations $08 $1A $1B
+8CA558 t 8CA5D7 87B488  # Kirby; DMA list $87B47D (its address is at $87A29C), animations $08 $1A $1B
+8CA5D8 t 8CA677 87B491  # Kirby; DMA list $87B48E (its address is at $87A779), animations $1A $1B
+8CA678 t 8CA6F7 87B499  # Kirby; DMA list $87B48E (its address is at $87A779), animations $1A $1B
+8CA6F8 t 8CA797 87B4A2  # Kirby; DMA list $87B49F (its address is at $87A753), animation $1A
+8CA798 t 8CA817 87B4AA  # Kirby; DMA list $87B49F (its address is at $87A753), animation $1A
+8CAB78 t 8CAC17 87B4F7  # Kirby; DMA list $87B4F4 (its address is at $87A775), animations $1A $1B
+8CAC18 t 8CAC97 87B4FF  # Kirby; DMA list $87B4F4 (its address is at $87A775), animations $1A $1B
+8CAC98 t 8CAD37 87B508  # Kirby; DMA list $87B505 (its address is at $87A74F), animation $1A
+8CAD38 t 8CADB7 87B510  # Kirby; DMA list $87B505 (its address is at $87A74F), animation $1A
+8CAFF8 t 8CB097 87B55D  # Kirby; DMA list $87B55A (its address is at $87A78D), animations $1A $1B
+8CB098 t 8CB117 87B565  # Kirby; DMA list $87B55A (its address is at $87A78D), animations $1A $1B
+8CB118 t 8CB1B7 87B56E  # Kirby; DMA list $87B56B (its address is at $87A767), animation $1A
+8CB1B8 t 8CB237 87B576  # Kirby; DMA list $87B56B (its address is at $87A767), animation $1A
+8CB238 t 8CB2D7 87B590  # Kirby; DMA list $87B58D (its address is at $87A78F), animations $1A $1B
+8CB2D8 t 8CB357 87B598  # Kirby; DMA list $87B58D (its address is at $87A78F), animations $1A $1B
+8CB358 t 8CB3F7 87B5A1  # Kirby; DMA list $87B59E (its address is at $87A769), animation $1A
+8CB3F8 t 8CB477 87B5A9  # Kirby; DMA list $87B59E (its address is at $87A769), animation $1A
+8CC478 t 8CC577 849F9C  # HUD face; DMA list $849F99 (its address is at $849E3B)
+8CC578 t 8CC677 849FA4  # HUD face; DMA list $849F99 (its address is at $849E3B)
+8CC678 t 8CC777 849FAD  # HUD face; DMA list $849FAA (its address is at $849E3F)
+8CC778 t 8CC877 849FB5  # HUD face; DMA list $849FAA (its address is at $849E3F)
+8CC878 t 8CC977 849FF1  # HUD face; DMA list $849FEE (its address is at $849E53)
+8CC978 t 8CCA77 849FF9  # HUD face; DMA list $849FEE (its address is at $849E53)
+8CCA78 t 8CCB77 84A002  # HUD face; DMA list $849FFF (its address is at $849E57)
+8CCB78 t 8CCC77 84A00A  # HUD face; DMA list $849FFF (its address is at $849E57)
+8D8000 t 8D80FF 84A67E  # ability card's countdown digits; DMA list $84A67B (its address is at $84A5AA)
+8D8100 t 8D81FF 84A686  # ability card's countdown digits; DMA list $84A67B (its address is at $84A5AA)
+8D8200 t 8D82FF 84A5E5  # ability card's countdown digits; DMA list $84A5E2 (its address is at $84A5A4)
+8D8300 t 8D83FF 84A5ED  # ability card's countdown digits; DMA list $84A5E2 (its address is at $84A5A4)
+8D8400 t 8D84FF 84A5F6  # ability card's countdown digits; DMA list $84A5F3 (its address is at $84A5A0)
+8D8500 t 8D85FF 84A5FE  # ability card's countdown digits; DMA list $84A5F3 (its address is at $84A5A0)
+8D8600 t 8D86FF 84A607  # ability card's countdown digits; DMA list $84A604 (its address is at $84A59C)
+8D8700 t 8D87FF 84A60F  # ability card's countdown digits; DMA list $84A604 (its address is at $84A59C)
+8D8800 t 8D88FF 84A618  # ability card's countdown digits; DMA list $84A615 (its address is at $84A598)
+8D8900 t 8D89FF 84A620  # ability card's countdown digits; DMA list $84A615 (its address is at $84A598)
+8D8A00 t 8D8AFF 84A629  # ability card's countdown digits; DMA list $84A626 (its address is at $84A594)
+8D8B00 t 8D8BFF 84A631  # ability card's countdown digits; DMA list $84A626 (its address is at $84A594)
+8D8C00 t 8D8CFF 84A63A  # ability card's countdown digits; DMA list $84A637 (its address is at $84A590)
+8D8D00 t 8D8DFF 84A642  # ability card's countdown digits; DMA list $84A637 (its address is at $84A590)
+8D8E00 t 8D8EFF 84A64B  # ability card's countdown digits; DMA list $84A648 (its address is at $84A58C)
+8D8F00 t 8D8FFF 84A653  # ability card's countdown digits; DMA list $84A648 (its address is at $84A58C)
+8D9000 t 8D90FF 84A65C  # ability card's countdown digits; DMA list $84A659 (its address is at $84A588)
+8D9100 t 8D91FF 84A664  # ability card's countdown digits; DMA list $84A659 (its address is at $84A588)
+8D9200 t 8D92FF 84A66D  # ability card's countdown digits; DMA list $84A66A (its address is at $84A584)
+8D9300 t 8D93FF 84A675  # ability card's countdown digits; DMA list $84A66A (its address is at $84A584)
+8DA625 t 8DA724 86DDE2  # Kirby; DMA list $86DDDF (its address is at $86D860), animations $08 $16 $17
+8DA725 t 8DA824 86DDEA  # Kirby; DMA list $86DDDF (its address is at $86D860), animations $08 $16 $17
+8DA825 t 8DA924 87AF74  # Kirby; DMA list $87AF71 (its address is at $87A639), animations $16 $17
+8DA925 t 8DAA24 87AF7C  # Kirby; DMA list $87AF71 (its address is at $87A639), animations $16 $17
+8DAA25 t 8DAB24 87AF30  # Kirby; DMA list $87AF2D (its address is at $87A631), animations $16 $17
+8DAB25 t 8DAC24 87AF38  # Kirby; DMA list $87AF2D (its address is at $87A631), animations $16 $17
+8DAC25 t 8DAD24 87AFA7  # Kirby; DMA list $87AFA4 (its address is at $87A63F), animations $16 $17
+8DAD25 t 8DAE24 87AFAF  # Kirby; DMA list $87AFA4 (its address is at $87A63F), animations $16 $17
+8DAE25 t 8DAF24 87AF63  # Kirby; DMA list $87AF60 (its address is at $87A637), animations $16 $17
+8DAF25 t 8DB024 87AF6B  # Kirby; DMA list $87AF60 (its address is at $87A637), animations $16 $17
+8DB025 t 8DB124 87AF96  # Kirby; DMA list $87AF93 (its address is at $87A63D), animations $16 $17
+8DB125 t 8DB224 87AF9E  # Kirby; DMA list $87AF93 (its address is at $87A63D), animations $16 $17
+8DB225 t 8DB324 87AF52  # Kirby; DMA list $87AF4F (its address is at $87A635), animations $16 $17
+8DB325 t 8DB424 87AF5A  # Kirby; DMA list $87AF4F (its address is at $87A635), animations $16 $17
+8DB425 t 8DB524 87AF85  # Kirby; DMA list $87AF82 (its address is at $87A63B), animations $16 $17
+8DB525 t 8DB624 87AF8D  # Kirby; DMA list $87AF82 (its address is at $87A63B), animations $16 $17
+8DB625 t 8DB724 87AF41  # Kirby; DMA list $87AF3E (its address is at $87A633), animations $16 $17
+8DB725 t 8DB824 87AF49  # Kirby; DMA list $87AF3E (its address is at $87A633), animations $16 $17
+8EB7A6 t 8EB8C5 86C21D  # Kirby; DMA list $86C21A (its address is at $869636)
+8ED111 t 8ED1B0 87B7C1  # Kirby; DMA list $87B7BE (its address is at $87AA08), animation $24
+8ED1B1 t 8ED250 87B7C9  # Kirby; DMA list $87B7BE (its address is at $87AA08), animation $24
+8ED251 t 8ED2F0 87B7D2  # Kirby; DMA list $87B7CF (its address is at $87AA39), animation $24
+8ED2F1 t 8ED390 87B7DA  # Kirby; DMA list $87B7CF (its address is at $87AA39), animation $24
+8ED611 t 8ED6B0 87B805  # Kirby; DMA list $87B802 (its address is at $87AA0A), animation $24
+8ED6B1 t 8ED750 87B80D  # Kirby; DMA list $87B802 (its address is at $87AA0A), animation $24
+8ED751 t 8ED7F0 87B816  # Kirby; DMA list $87B813 (its address is at $87AA3B), animation $24
+8ED7F1 t 8ED890 87B81E  # Kirby; DMA list $87B813 (its address is at $87AA3B), animation $24
+8EDB11 t 8EDBB0 87B849  # Kirby; DMA list $87B846 (its address is at $87AA0C), animation $24
+8EDBB1 t 8EDC50 87B851  # Kirby; DMA list $87B846 (its address is at $87AA0C), animation $24
+8EDC51 t 8EDCF0 87B85A  # Kirby; DMA list $87B857 (its address is at $87AA3D), animation $24
+8EDCF1 t 8EDD90 87B862  # Kirby; DMA list $87B857 (its address is at $87AA3D), animation $24
+8F8EB9 t 8F8F78 86DDF3  # Kirby; DMA list $86DDF0 (its address is at $86CBF5), animations $08 $14
+8F8F79 t 8F9038 86DDFB  # Kirby; DMA list $86DDF0 (its address is at $86CBF5), animations $08 $14
+8F9039 t 8F90F8 87AE97  # Kirby; DMA list $87AE94 (its address is at $87A4BC), animation $14
+8F90F9 t 8F91B8 87AE9F  # Kirby; DMA list $87AE94 (its address is at $87A4BC), animation $14
+8F91B9 t 8F9278 87AEA8  # Kirby; DMA list $87AEA5 (its address is at $87A4B4), animation $14
+8F9279 t 8F9338 87AEB0  # Kirby; DMA list $87AEA5 (its address is at $87A4B4), animation $14
+8F9339 t 8F93F8 87AEB9  # Kirby; DMA list $87AEB6 (its address is at $87A4C2), animation $14
+8F93F9 t 8F94B8 87AEC1  # Kirby; DMA list $87AEB6 (its address is at $87A4C2), animation $14
+8F94B9 t 8F9578 87AECA  # Kirby; DMA list $87AEC7 (its address is at $87A4BA), animation $14
+8F9579 t 8F9638 87AED2  # Kirby; DMA list $87AEC7 (its address is at $87A4BA), animation $14
+8F9639 t 8F96F8 87AEDB  # Kirby; DMA list $87AED8 (its address is at $87A4C0), animation $14
+8F96F9 t 8F97B8 87AEE3  # Kirby; DMA list $87AED8 (its address is at $87A4C0), animation $14
+8F97B9 t 8F9878 87AEEC  # Kirby; DMA list $87AEE9 (its address is at $87A4B8), animation $14
+8F9879 t 8F9938 87AEF4  # Kirby; DMA list $87AEE9 (its address is at $87A4B8), animation $14
+8F9939 t 8F99F8 87AEFD  # Kirby; DMA list $87AEFA (its address is at $87A4BE), animation $14
+8F99F9 t 8F9AB8 87AF05  # Kirby; DMA list $87AEFA (its address is at $87A4BE), animation $14
+8F9AB9 t 8F9B78 87AF0E  # Kirby; DMA list $87AF0B (its address is at $87A4B6), animation $14
+8F9B79 t 8F9C38 87AF16  # Kirby; DMA list $87AF0B (its address is at $87A4B6), animation $14
+8F9C39 t 8F9CF8 85B8CA  # Kirby; DMA list $85B8B7 (its address is at $85B569)
+8F9CF9 t 8F9DB8 85B8D2  # Kirby; DMA list $85B8B7 (its address is at $85B569)
+8FA3B9 t 8FA478 85B96F  # Kirby; DMA list $85B95C (its address is at $85B553)
+8FA479 t 8FA538 85B977  # Kirby; DMA list $85B95C (its address is at $85B553)
+8FB6C4 t 8FB763 85B128  # UFO; DMA list $85B125 (its address is at $85B010), animation $08
+8FB764 t 8FB7E3 85B130  # UFO; DMA list $85B125 (its address is at $85B010)
+8FB764 t 8FB803 87B8B6  # UFO; DMA list $87B89B (its address is at $87A37D), animation $08
+8FB7E4 t 8FB883 85B0D3  # UFO; DMA list $85B0D0 (its address is at $85B03A)
+8FB884 t 8FB903 85B0DB  # UFO; DMA list $85B0D0 (its address is at $85B03A)
+8FB904 t 8FB9A3 85B07E  # UFO; DMA list $85B07B (its address is at $85B012)
+8FB9A4 t 8FBA23 85B086  # UFO; DMA list $85B07B (its address is at $85B012)
+8FBA24 t 8FBAC3 85B0E4  # UFO; DMA list $85B0E1 (its address is at $85B03E)
+8FBAC4 t 8FBB43 85B0EC  # UFO; DMA list $85B0E1 (its address is at $85B03E)
+8FBB44 t 8FBBE3 85B08F  # UFO; DMA list $85B08C (its address is at $85B01A)
+8FBBE4 t 8FBC63 85B097  # UFO; DMA list $85B08C (its address is at $85B01A)
+8FBC64 t 8FBD03 85B0A0  # UFO; DMA list $85B09D (its address is at $85B01C)
+8FBD04 t 8FBD83 85B0A8  # UFO; DMA list $85B09D (its address is at $85B01C)
+8FBD84 t 8FBE23 85B0B1  # UFO; DMA list $85B0AE (its address is at $85B01E)
+8FBE24 t 8FBEA3 85B0B9  # UFO; DMA list $85B0AE (its address is at $85B01E)
+8FBEA4 t 8FBF43 85B0C2  # UFO; DMA list $85B0BF (its address is at $85B020); unused: the fourth step of $D75E 3 and 4, and ufo_animate plays 3
+8FBF44 t 8FBFC3 85B0CA  # UFO; DMA list $85B0BF (its address is at $85B020); unused: the fourth step of $D75E 3 and 4, and ufo_animate plays 3
+8FBFC4 t 8FC063 85B0F5  # UFO; DMA list $85B0F2 (its address is at $85B042)
+8FC064 t 8FC0E3 85B0FD  # UFO; DMA list $85B0F2 (its address is at $85B042)
+8FC0E4 t 8FC183 85B106  # UFO; DMA list $85B103 (its address is at $85B044)
+8FC184 t 8FC203 85B10E  # UFO; DMA list $85B103 (its address is at $85B044)
+8FC204 t 8FC2A3 85B117  # UFO; DMA list $85B114 (its address is at $85B046)
+8FC2A4 t 8FC323 85B11F  # UFO; DMA list $85B114 (its address is at $85B046)
+8FC324 t 8FC3C3 86BFB6  # Kirby; DMA list $86BFB3 (its address is at $86B2AD), animation $2C
+8FC3C4 t 8FC463 86BFBE  # Kirby; DMA list $86BFB3 (its address is at $86B2AD), animation $2C
+8FC464 t 8FC503 87AD8D  # Kirby; DMA list $87AD8A (its address is at $879D7D), animation $2C
+8FC504 t 8FC5A3 87AD95  # Kirby; DMA list $87AD8A (its address is at $879D7D), animation $2C
+8FC5A4 t 8FC643 87AD9E  # Kirby; DMA list $87AD9B (its address is at $879D81), animation $2C
+8FC644 t 8FC6E3 87ADA6  # Kirby; DMA list $87AD9B (its address is at $879D81), animation $2C
+8FC6E4 t 8FC783 87ADAF  # Kirby; DMA list $87ADAC (its address is at $879D85), animation $2C
+8FC784 t 8FC823 87ADB7  # Kirby; DMA list $87ADAC (its address is at $879D85), animation $2C
+8FC824 t 8FC903 87ADC0  # Kirby; DMA list $87ADBD (its address is at $879D8E), animation $2C
+8FC904 t 8FC9E3 87ADC8  # Kirby; DMA list $87ADBD (its address is at $879D8E), animation $2C
+8FC9E4 t 8FCA83 87ADD1  # Kirby; DMA list $87ADCE (its address is at $879DDA), animation $2D
+8FCA84 t 8FCB23 87ADD9  # Kirby; DMA list $87ADCE (its address is at $879DDA), animation $2D
+8FCB24 t 8FCC63 86BFC7  # Kirby; DMA list $86BFC4 (its address is at $86E60F), animations $2D $2F
+8FCC64 t 8FCDA3 86BFCF  # Kirby; DMA list $86BFC4 (its address is at $86E60F), animations $2D $2F
+8FCDA4 t 8FCE83 86BFD8  # Kirby; DMA list $86BFD5 (its address is at $86E61F), animations $2D $2F
+8FCE84 t 8FCF63 86BFE0  # Kirby; DMA list $86BFD5 (its address is at $86E61F), animations $2D $2F
+8FDB64 t 8FDC03 85B9E3  # Kirby; DMA list $85B9E0 (its address is at $85B6BF), animation $08
+8FDC04 t 8FDC83 85B9EB  # Kirby; DMA list $85B9E0 (its address is at $85B6BF), animation $08
+8FE584 t 8FE623 85B8A9  # Kirby; DMA list $85B8A6 (its address is at $85B3C2)
+8FE624 t 8FE6A3 85B8B1  # Kirby; DMA list $85B8A6 (its address is at $85B3C2)
+90BF4A t 90C069 87ABDB  # Kirby; DMA list $87ABD8 (its address is at $87A3E5), animations $11 $12; nothing asks for either
+90C06A t 90C189 87ABE4  # Kirby; DMA list $87ABE1 (its address is at $87A3E9), animations $11 $12; nothing asks for either
+90C18A t 90C2A9 87ABED  # Kirby; DMA list $87ABEA (its address is at $87A3ED), animations $11 $12; nothing asks for either
+90C2AA t 90C3C9 87ABF6  # Kirby; DMA list $87ABF3 (its address is at $87A3F1), animations $11 $12; nothing asks for either
+90C9CA t 90CA89 87B958  # Kirby; DMA list $87B955 (its address is at $87A50B), animation $1F
+90CA8A t 90CB49 87B960  # Kirby; DMA list $87B955 (its address is at $87A50B), animation $1F
+90F61C t 90F73B 87AC2C  # Kirby; DMA list $87AC29 (its address is at $879C9C), animations $06 $07 $0C

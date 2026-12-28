@@ -1,0 +1,84 @@
+# Special Tee Shot, RAM used by bank $82
+7E1A24 flaps_step_hook  # low word of the routine flaps_step jumps to
+7E1A26 flaps_show_hook  # the same for flaps_show
+7E1A2E match_play  # not 0: match, else stroke play
+7E3F90 camera_x  # added to every screen place
+7E3F92 camera_y  # the same
+7E3F94 camera_goal_x  # where camera_glide goes
+7E3F96 camera_goal_y  # the same
+7E612D object_code_counts  # a byte for each terrain code, how many cells have it
+7E622D object_count  # objects of the hole times two
+7E622F object_codes  # the code of each; $0100 once a pickup is taken
+7E626F object_slots  # the object of each
+7E62AF object_cell_x  # its cell
+7E62EF object_cell_y  # its cell
+7E6D3F timed_flap_angles  # filled by fill_timed_flap_angles
+7E6D5F switch_working  # 1 while a switch or panel shows its work: the flaps stand still
+7E7367 trap_flap_steps  # filled by fill_trap_flap_steps
+7E742B post_side_answer  # by post_side
+7E742D launcher_cell_x  # records of up to four launchers, two bytes each
+7E7435 launcher_cell_y  # the same
+7E743D launcher_object  # the same
+7E7485 launcher_way  # 0 y minus, 1 x minus, 2 y plus, 3 x plus; high byte the length
+7E7495 launcher_x  # cell part; the fraction is at $74A5
+7E749D launcher_y  # cell part; the fraction is at $74AD
+7E74C5 launchers_present  # 0: the hole has none
+7E9D77 flap_kinds_present  # a bit for each of codes $14-$1F
+7E9D81 launcher_near  # the launcher the ball is at, -1 for none
+7E9E19 match_hole_winner  # by match_hole_decided
+7E9E3B shots_p1  # a byte a hole
+7E9E43 shots_p2  # a byte a hole
+7E9E5B result_flags_p1  # bit 0 in the cup, bit 1 out of the hole, from $9F29
+7E9E5D result_flags_p2  # the same
+7E9E6B balls_p1  # kept between turns
+7E9E6D balls_p2  # the same
+7E9E6F specials_p1  # kept between turns
+7E9E71 specials_p2  # the same
+7E9E73 pickups_held  # figures taken, a word a player; back to 0 at the fourth in 1P
+7E9F1F bonus_pickups  # figures taken in the bonus stage
+7EC805 draw_order_side  # -1 at the start of a hole
+7EC809 ball_draw_order_now  # by ball_draw_order
+7EC80B shadow_draw_order_now  # by ball_draw_order
+7EC861 look_around  # 1 while B moves the camera
+7EC86F camera_there  # 1: camera_glide has arrived
+7EC875 shot_phase  # 1 gauge, 2 the ball moves
+7EC879 aim_changed  # the guide has to be worked out again
+7EC87B shot_power  # for launch speed
+7EC8AF aim_held  # frames Left or Right is held
+7EC937 cup_cell_x  # cell, by pick_cup
+7EC93B cup_cell_y  # cell, by pick_cup
+7EC943 cup_screen_x  # by make_cup_objects; the overview reads it
+7EC945 cup_screen_y  # the same
+7EC9D5 other_tee  # not 0: codes $07, $4E and $4F instead of $03, $4C and $4D; only $83A9F1 writes it by address, always 0
+7EE9E3 tee_x  # by find_tee
+7EE9E5 tee_y  # the same
+7EEA0B shot_number  # on this hole, one more than taken while aiming
+7EEA5D balls_left  # of the player in turn
+7EEA5F specials_left  # of the player in turn; one more from object $3A
+7EFC04 overview_x  # scroll of the overview
+7EFC06 overview_y  # the same
+7EFC84 wind_choice  # SELECT WIND: 0 none, 1-3 the numerals, 4 (2P only) changing
+7EFCE6 shade_step  # which table shade_nmi_step shows
+7E617D slab_count  # cells of code $50, the entry of object_code_counts that ball_behind_slab asks
+7E738F trap_flap_place  # place in trap_flap_steps
+7E9D6B camera_back_x  # kept by camera_to_switch_work
+7E9D6D camera_back_y  # the same
+7E9D6F dissolve_way  # 0 clears the tiles, else fills them in
+7E9D8B launcher_stage_now  # ? 0 free, 1 and 3 with the ball
+7E9D9D launcher_picture  # place in the frames of launcher_swallow and launcher_fire_frames
+7E9DA1 launcher_picture_wait  # counts up to the wait of that frame
+7EC85B look_at_guide_end  # Y held: the camera shows the guide's end
+7EC865 aim_sound_kind  # 1 a tap, 2 the held sound
+7EC8AB other_status_shown  # 2P, L or R held
+7EC8AD player_compared  # whose score match_hole_decided takes
+7EC8B3 aim_pressed  # Left or Right this frame, or a new angle
+7EC8C5 aim_sound_on  # ? aim_sounds
+7EFC00 overview_slot  # hole shown, so hole_select_new_hole loads only a new one
+7EFC12 overview_cup_x  # on the overview
+7EFC14 overview_cup_y  # the same
+7EFC18 overview_p1_x  # the same
+7EFC1A overview_p1_y  # the same
+7EFC1E overview_p2_x  # the same
+7EFC20 overview_p2_y  # the same
+7EFC3E overview_blink  # picture of the markers
+7EFC42 overview_hidden  # a mask, from overview_hidden_masks

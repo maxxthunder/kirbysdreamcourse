@@ -20,10 +20,10 @@ def convert(png):
 
 
 def main():
-    skip = lambda p: p.parent.name == "stories"   # the stories' share pictures are only for link previews
+    skip = lambda p: p.parent.name == "stories"   # tools/stories.py makes its own
     pngs = sorted(p for p in IMG.rglob("*.png") if not skip(p))
-    for webp in IMG.rglob("*.webp"):   # a picture that was removed (or is skipped) takes its copy with it
-        if skip(webp) or not webp.with_suffix(".png").exists():
+    for webp in IMG.rglob("*.webp"):   # a picture that was removed takes its copy with it
+        if not skip(webp) and webp.name != "make.webp" and not webp.with_suffix(".png").exists():   # make.webp was made without a PNG
             webp.unlink()
     with ProcessPoolExecutor() as pool:
         made = sum(pool.map(convert, pngs, chunksize=8))

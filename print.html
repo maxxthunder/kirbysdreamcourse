@@ -32,13 +32,13 @@
   /* a night sky over the course, Kirby pink for controls, warp-star gold for New */
   --bg: #17121c; --panel: #221a29; --panel-2: #2c2235; --line: #3d3048; --ink: #f6f0f4; --muted: #b0a4b8;
   --pink: #ff8fc4; --pink-soft: #3d1f31; --star: #ffd23f; --ok: #5ee08b; --bad: #ff6f6f; --cheat: #6fb4ff; --debug: #8f86a0;
-  --plate: #fff3f8; --plate-ink: #2a1222; --on-pink: #2a1222;
+  --plate: #fff3f8; --plate-ink: #2a1222; --on-pink: #2a1222; --on-star: #2a1222;
   --display: "Mochiy Pop One", system-ui, sans-serif; --body: "Zen Maru Gothic", system-ui, sans-serif;
   --mono: "M PLUS 1 Code", ui-monospace, Consolas, monospace; color-scheme: dark;
 }
 @media (prefers-color-scheme: light) {
   :root { --bg: #fbf6f2; --panel: #ffffff; --panel-2: #f3ebe8; --line: #e2d5d6; --ink: #22161e; --muted: #6e5f69;
-    --pink: #c42d77; --pink-soft: #fde4f0; --star: #b07a00; --ok: #12864a; --bad: #c62828; --cheat: #1f6fd6; --debug: #7d748a; --on-pink: #ffffff;
+    --pink: #b8286e; --pink-soft: #fde4f0; --star: #855c00; --on-star: #ffffff; --ok: #12864a; --bad: #c62828; --cheat: #1f6fd6; --debug: #7d748a; --on-pink: #ffffff;
     color-scheme: light; }
 }
 [hidden] { display: none !important; }
@@ -64,6 +64,26 @@ h3 { margin: 0; }
 button, select, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--star); outline-offset: 2px; }
+
+/* the site's menu, the same on every page (tools/menu.py) */
+#site { display: flex; gap: 8px; }
+#site a { flex: 1; text-align: center; padding: 9px 4px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  font: 800 16px/1.4 var(--body); text-decoration: none; white-space: nowrap; }
+#site a:hover { border-color: var(--pink); }
+#site a[aria-current] { border-color: var(--pink); background: var(--pink-soft); }
+@media (max-width: 600px) { #site { gap: 5px; } #site a { font-size: 14px; padding: 12px 2px; } }
+/* the front page's picture tiles: finds to start with, and stories */
+#front, #reads { display: grid; gap: 12px; }
+.finds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.find { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; color: var(--ink); text-decoration: none; display: flex; flex-direction: column; }
+.find:hover { border-color: var(--pink); }
+.find img { width: 100%; aspect-ratio: 8 / 5; object-fit: cover; background: #000; image-rendering: pixelated; }
+.find span { padding: 10px 12px 12px; display: grid; gap: 3px; font-size: 15px; line-height: 1.4; color: var(--muted); }
+.find.wide { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: center; } .find.wide img { image-rendering: auto; height: 100%; }
+.find b { font-size: 17px; line-height: 1.25; color: var(--ink); }
+.find small { color: var(--pink); font: 700 13px var(--body); }
+@media (max-width: 600px) { .finds { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .find span { padding: 8px 10px 10px; font-size: 14px; } .find b { font-size: 15px; } }
+#picker.compact > h2 { display: none; }
 
 /* cart picker: one card per cart; once one is open, a slim sticky bar that drops them down */
 #picker { display: grid; gap: 14px; }
@@ -98,19 +118,26 @@ button { cursor: pointer; }
 .gtext { display: grid; gap: 8px; min-width: 0; }
 .ghead h2 { margin: 0; }
 #ghero { height: 168px; width: auto; aspect-ratio: 8 / 7; border: 1px solid var(--line); border-radius: 8px; background: #000; }
-@media (max-width: 600px) { #ghero { height: 96px; } .ghead { padding: 12px; gap: 10px; } }
+@media (max-width: 600px) { #ghero { height: 96px; } .ghead { padding: 12px; gap: 10px; }
+  header:has(~ #picker.compact) :is(.sub, .bigs, #mascot), #glogo { display: none; } /* a cart is open: its search comes first */
+  header:has(~ #picker.compact) { padding-right: 66px; } }
 .stats { display: flex; flex-wrap: wrap; gap: 6px; }
 .storyrow { display: grid; gap: 4px; margin-top: 8px; font-weight: 700; }
 .storyrow a { color: var(--pink); }
-.storyrow a i { margin-right: 6px; }
+.storyrow i { margin-right: 6px; }
+.storyrow summary { cursor: pointer; }
+.storyrow details a { display: block; margin-top: 4px; }
 .stats span, .stats button { font: 700 13px var(--body); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 10px; }
 .stats button { background: none; color: var(--star); border-color: var(--star); }
-.stats button[aria-pressed=true] { background: var(--star); color: var(--plate-ink); }
+.stats button[aria-pressed=true] { background: var(--star); color: var(--on-star); }
 .field { display: grid; gap: 4px; font-size: 14px; color: var(--muted); font-weight: 700; }
 input[type=search] { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; color: var(--ink); width: 100%; }
 /* section jump chips */
 /* search and section chips stay under the cart bar while you scroll the cards */
 #findbar { position: sticky; top: var(--pb, 0px); z-index: 4; background: var(--bg); display: grid; gap: 8px; padding: 8px 0; margin: -8px 0; border-bottom: 1px solid var(--line); }
+#findbar > .hint:empty { margin-top: -8px; }
+@media (max-height: 480px) { #findbar { position: static; } }   /* a phone on its side, or its keyboard open: room for the cards */
+#codes { scroll-margin-top: calc(var(--pb, 0px) + var(--fb, 112px) + 8px); }
 #toc { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: thin; padding-bottom: 2px; }
 #toc a { flex: none; }
 #toc a { font: 700 14px var(--body); text-decoration: none; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; }
@@ -123,17 +150,24 @@ input[type=search] { background: var(--panel); border: 1px solid var(--line); bo
 #tools { scroll-margin-top: calc(var(--pb, 0px) + 8px); }
 .sect > h2 i { color: var(--pink); margin-right: 10px; font-size: .8em; width: 1.2em; text-align: center; }
 .code-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 10px; }
-.code-card { position: relative; min-width: 0; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 6px; align-content: start; }
+/* a long section shows six until its button is pressed */
+.sect.short .code-card:nth-child(n+7) { display: none; }
+.more { justify-self: center; background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; padding: 9px 20px; font-weight: 800; min-height: 44px; }
+.more:hover { border-color: var(--pink); }
+.code-card.here { outline: 3px solid var(--star); outline-offset: 2px; }
+.code-card { scroll-margin-top: calc(var(--stick, 64px) + 12px); position: relative; min-width: 0; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 6px; align-content: start; }
 .code-card[data-kind=pw] { border-left-color: var(--pink); }
 .code-card[data-kind=secret] { border-left-color: var(--star); }
 .code-card[data-kind=cheat] { border-left-color: var(--cheat); }
 .code-card[data-kind=debug] { border-left-color: var(--debug); }
 .code-card[data-kind=patch] { border-left-color: var(--ok); }
 .code-card h3 { font: 800 17px/1.3 var(--body); overflow-wrap: anywhere; }
-.code-card h3.gg { font: 600 21px/1.25 var(--mono); letter-spacing: .06em; }
-.code-card h3.gg span { display: inline-block; background: var(--plate); color: var(--plate-ink); border: 1px solid var(--plate-ink); border-radius: 6px; padding: 0 .35em; margin: 0 4px 4px 0; }
+.code-card .gg { font: 600 21px/1.25 var(--mono); letter-spacing: .06em; }
+.code-card .gg small { font: 700 13px var(--body); letter-spacing: 0; color: var(--muted); display: block; margin-bottom: 4px; }
+.code-card .gg span { display: inline-block; background: var(--plate); color: var(--plate-ink); border: 1px solid var(--plate-ink); border-radius: 6px; padding: 0 .35em; margin: 0 4px 4px 0; }
 .code-card p { margin: 0; overflow-wrap: anywhere; }
 .code-card .note { color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+.extra p { margin: 8px 0 4px; }
 .code-card .note summary { cursor: pointer; font-size: 13px; width: max-content; }
 .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
 .meta .ver { border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; }
@@ -153,7 +187,7 @@ input[type=search] { background: var(--panel); border: 1px solid var(--line); bo
 .cmp span { position: absolute; bottom: 6px; font: 800 11px var(--body); line-height: 1.3; padding: 2px 7px; border-radius: 999px; background: rgb(0 0 0 / .7); color: #fff; pointer-events: none; }
 .cmp .la { left: 6px; } .cmp .lb { right: 6px; }
 .badge { font: 800 11px var(--body); letter-spacing: .1em; text-transform: uppercase; border-radius: 0 0 5px 5px; padding: 3px 9px;
-  position: absolute; top: 0; right: 14px; background: var(--star); color: var(--plate-ink); }
+  position: absolute; top: 0; right: 14px; background: var(--star); color: var(--on-star); }
 .code-card:has(.badge) { padding-top: 18px; }
 .code-card:has(.badge) h3 { padding-right: 64px; }
 /* phones: the picture sits beside the text instead of filling the card (tap it for the full size) */
@@ -228,10 +262,11 @@ footer a:hover { text-decoration: underline; }
 /* fingers: tap targets of about 44 px */
 @media (max-width: 600px), (pointer: coarse) {
   .code-card .note summary { padding: 12px 0; }
-  .clip, .dl, .pbtn { min-height: 44px; }
+  .clip, .dl, .pbtn, .ttab { min-height: 44px; }
   #toc a { padding: 11px 14px; }
   .cmp .zoom { width: 44px; height: 44px; top: 2px; right: 2px; }
   .storyrow a { padding: 6px 0; }
+  .storyrow summary { padding: 10px 0; }
   .stats button { min-height: 44px; }
 }
 </style>
@@ -243,16 +278,23 @@ try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) fo
 </script>
 <style>
 main { padding-top: 10px; gap: 12px; }
-header { padding: 10px 66px 10px 16px; }
+header { padding: 10px 66px 10px 16px; min-height: 62px; display: flex; align-items: center; }
 #theme { top: 10px; right: 12px; }
 h1 { font-size: clamp(21px, 4.5vw, 30px); }
-header a { font-weight: 800; font-size: 15px; text-decoration: none; }
+/* hv>  (tools/build_page.py copies what is between these marks into make.html too) */
 #hv button:not(.btn), #h_link, #h_forget { background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; font-weight: 700; }
 #hv button:not(.btn):hover, #h_link:hover, #h_forget:hover { border-color: var(--pink); }
 #hv button[aria-pressed=true] { border-color: var(--pink); background: var(--pink-soft); }
 #hv input, #h_file { accent-color: var(--pink); }
 #hv [data-k=part], #hv [data-k=course], #hv [data-k=hole] { flex: 1 1 0; min-width: 0; max-width: 14em; padding: 8px 6px; }
 #hv [data-k=wrap] { scroll-margin-top: 8px; }
+#hv [data-k=list] { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 0; padding: 0; list-style: none; counter-reset: n; font-size: 15px; }
+#hv [data-k=list] li:not(:only-child)::before { counter-increment: n; content: counter(n) ". "; color: var(--muted); }
+#hv [data-k=list] button { padding: 3px 8px; font-weight: 500; }
+#hv [aria-current] button { border-color: var(--pink); background: var(--pink-soft); }
+#hv [data-nudge] { flex: none; padding: 4px 11px; }
+#hv .tick { white-space: nowrap; }
+#hv [data-k=rule] { font-weight: 700; }
 #hv .segs { display: flex; flex-wrap: wrap; gap: 12px 20px; }
 #hv .seg { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 #hv .seg legend { padding: 0 0 4px; font-weight: 800; }
@@ -274,16 +316,26 @@ header a { font-weight: 800; font-size: 15px; text-decoration: none; }
 #hv .tiles > div { display: grid; gap: 4px; justify-items: center; text-align: center; }
 #hv .tile.tile { display: grid; place-items: center; width: 100%; aspect-ratio: 15 / 11; padding: 0; background: var(--panel-2) no-repeat 0 0 / 400% 200%; border: 2px solid var(--line); border-radius: 8px; }
 #hv button.tile[aria-pressed=true] { background-color: var(--panel-2); box-shadow: 0 0 0 2px var(--pink); }
+@media (max-width: 360px) { #hv [data-k=part] { flex-basis: 100%; max-width: none; } }
+@media (max-width: 860px) and (min-height: 480px) {   /* the print stays in sight while you choose */
+  #hv.printing [data-k=wrap] { position: sticky !important; top: 0; z-index: 2; background: var(--panel); }
+  #hv.printing [data-k=gl] { height: 30vh !important; }
+  #hv.printing :is(input, select, button, a) { scroll-margin-top: 34vh; }
+}
+/* <hv */
 #prints { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 14px; }
 .print { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
 .print .look { border: 0; padding: 0; background: var(--panel-2); cursor: pointer; line-height: 0; }
 .print img { width: 100%; height: auto; }
 .print > div { padding: 10px 12px 12px; display: grid; gap: 8px; flex: 1; align-content: space-between; }
 .print h3 { margin: 0; font-size: 17px; }
+#prints.short .print:nth-child(n+9) { display: none; }
+#moreprints { justify-self: center; background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; padding: 9px 20px; font-weight: 800; min-height: 44px; }
+@media (max-width: 600px) { #prints { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } #prints.short .print:nth-child(n+7) { display: none; } }
 summary { cursor: pointer; font-weight: 800; }
 @media (max-width: 600px), (pointer: coarse) {
   .tool { padding: 10px; }
-  #hv button, #hv select, #hv .seg label span, #h_link, #h_forget, .print .btn { min-height: 44px; }
+  #hv button, #hv [data-nudge], #hv select, #hv .seg label span, #h_link, #h_forget, .print .btn { min-height: 44px; }
   #hv input[type=range] { height: 32px; }
   #hv summary, .tool > details > summary { padding: 9px 0; }
 }
@@ -291,11 +343,15 @@ summary { cursor: pointer; font-weight: 800; }
 </head>
 <body>
 <main>
+  <nav id="site" aria-label="Site"><a href="./">Codes</a><a href="holes.html">Play</a><a href="make.html">Make</a><a href="print.html" aria-current=page>3D print</a><a href="stories/">Stories</a><a href="./#tools">Tools</a></nav>
   <header>
     <button type="button" id="theme"></button>
-    <a href="./"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Codes and secrets</a>
     <h1>3D print the holes</h1>
   </header>
+  <section id="ready" aria-labelledby="prints_h" style="display:grid;gap:12px"><h2 id="prints_h">Ready-made prints</h2>
+    <p class="hint">Download one as it is, or press its picture to change it first. They fit nearly any printer; pick yours under <a href="#make">Make your own</a> for bigger pieces.</p>
+    <div id="prints" class="short"></div><button type="button" id="moreprints" hidden></button></section>
+  <h2 id="make">Make your own</h2>
   <div class="tool">
     <div id="hv"><p class="hint">Loading the holes&hellip;</p></div>
     <div class="row"><button type="button" id="h_link" hidden>Copy link</button></div>
@@ -305,14 +361,10 @@ summary { cursor: pointer; font-weight: 800; }
       <div class="row"><label class="field"><span>ROM</span><input type="file" id="h_file" accept=".sfc,.smc,application/octet-stream"></label>
         <button type="button" id="h_forget" hidden>Forget ROM</button></div></details>
   </div>
-  <section aria-labelledby="prints_h" style="display:grid;gap:12px"><h2 id="prints_h">Ready-made prints</h2>
-    <p class="hint">Press a picture to change it first, or Download to take it as it is. Both use the printer you picked above.</p>
-    <div id="prints"></div></section>
   <p class="hint">Any hole or whole course of Kirby's Dream Course as a file for your 3D printer, or a course of your own from the holes you like. A hole can also be a
     marble game, a keychain, a fridge magnet, a coaster or a desk tray. Pick what, how big and which printer; anything
     too big for it is cut into pieces that clip together, without glue. Everything is made in your browser.</p>
   <p class="hint">Fan research. Kirby is a trademark of Nintendo and HAL Laboratory; this site is not affiliated with them.</p>
-  <footer><a href="./"><i class="fa-solid fa-star" aria-hidden="true"></i>Codes and secrets</a><a href="holes.html"><i class="fa-solid fa-flag" aria-hidden="true"></i>Play the holes</a><a href="stories/"><i class="fa-solid fa-newspaper" aria-hidden="true"></i>Stories</a></footer>
 </main>
 <script>
 "use strict";
@@ -368,26 +420,35 @@ $("h_forget").onclick = () => romDB("readwrite", s => s.delete("rom")).then(() =
 // the viewer (docs/js/holeview.js): on the US layouts and physics tables in docs/js/holes.bin
 // (tools/hole_data.mjs), or on the ROM opened here
 let hvRom = null, hvVer = null, hvBase = null, hvLoad = null;
-// links to a hole and a shot, or the whole course: #hole=<table index>[&all][&objects=<layer>][&shot=aim,power,side,top,fly,cup][&v=us]
+// links to a hole and a shot, or the whole course: #hole=<table index>[&all][&objects=<layer>][&shot=aim,power,side,top,fly,cup or aim,power,side,top,fly/... for more strokes][&watch=easy|fast|route|gold][&v=us]
 let hv = null, hvLink = null;
 try { const q = new URLSearchParams(location.hash.slice(1)), i = +q.get("hole");
   if (q.has("hole") && Number.isInteger(i) && i >= 0 && i < 256) {
     const s = (q.get("shot") || "").split(","), n = k => Number.isFinite(+s[k]) && s[k] !== "" ? +s[k] : null;
     hvLink = { i, oi: q.has("objects") ? +q.get("objects") : i, v: q.get("v"), all: q.has("all"),
       mix: q.has("mix") ? q.get("mix").split(",").map(Number).filter((n, k, a) => Number.isInteger(n) && n >= 0 && (n < 160 || n >= 192 && n < 224) && a.indexOf(n) === k).slice(0, 18) : null,
-      shot: q.has("shot") ? { aim: n(0) ?? 0, power: n(1) ?? 30, side: n(2) ?? 6, top: n(3) ?? 6, fly: s[4] === "1", cup: n(5) } : null };
+      watch: /^(easy|fast|route|gold)$/.test(q.get("watch")) ? q.get("watch") : null,
+      strokes: /\//.test(q.get("shot")) ? q.get("shot").split("/").slice(0, 99).map(t => { const v = t.split(",").map(Number), in_ = (k, lo, hi, or) => Number.isInteger(v[k]) ? Math.min(hi, Math.max(lo, v[k])) : or; return [in_(0, 0, 359, 0), in_(1, 1, 63, 30), in_(2, 0, 12, 6), in_(3, 0, 12, 6), v[4] === 1 ? 1 : 0]; }) : null,
+      shot: q.has("shot") && !/\//.test(q.get("shot")) ? { aim: n(0) ?? 0, power: n(1) ?? 30, side: n(2) ?? 6, top: n(3) ?? 6, fly: s[4] === "1", cup: n(5) } : null };
   } } catch (e) {}
+if (PRINT && hvLink) $("ready").parentNode.insertBefore($("ready"), $("make").nextElementSibling.nextElementSibling);   // a link to one hole or course: that first, the ready-made ones after
 $("h_link").onclick = () => { const g = hv.get(), s = g.shot;
+  const own = !s && !g.all && g.strokes && g.strokes.length ? g.strokes.map(q => q.slice(0, 5).join(",")).join("/") : "", watch = g.watch;
   const url = location.href.split("#")[0] + `#hole=${g.i}` + (g.mix ? `&mix=${g.mix.join(",")}` : g.all ? "&all" : "") + (g.oi !== g.i ? `&objects=${g.oi}` : "")
-    + (s ? `&shot=${[s.aim, s.power, s.side, s.top, s.fly ? 1 : 0, s.cup ?? ""].join(",")}` : "") + `&v=${hvVer}`;
-  const done = () => msg("h_msg", (s ? "Link to this hole and its last shot copied: " : g.all ? `Link to ${g.mix ? "your" : "this"} course copied: ` : "Link to this hole copied: ") + url, true);
+    + (s ? `&shot=${[s.aim, s.power, s.side, s.top, s.fly ? 1 : 0, s.cup ?? ""].join(",")}` : watch ? `&watch=${watch}` : own ? `&shot=${own}` : "") + `&v=${hvVer}`;
+  const done = () => msg("h_msg", (s ? "Link to this hole and its last shot copied: " : watch ? "Link to this hole and the route you watched copied: " : own ? "Link to this hole and your strokes copied: " : g.all ? `Link to ${g.mix ? "your" : "this"} course copied: ` : "Link to this hole copied: ") + url, true);
   (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(done, () => msg("h_msg", "Copy this link: " + url, true)); };
-const hvFiles = () => hvLoad ||= (async () => {
-  const add = f => new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = `docs/js/${f}.js`; sc.onload = ok; sc.onerror = () => no(new Error(f + ".js did not load")); document.head.appendChild(sc); });
-  const bin = fetch("docs/js/holes.bin").then(q => { if (!q.ok) throw new Error("holes.bin: " + q.status); return q.arrayBuffer(); });
-  await Promise.all([bin, ...["ballsim", "hole3d", "aces", "routes", "routekinds", "goldroutes"].map(add)]); await add("holeview");   // the simulator and the 3D view first, so the viewer finds them
-  const b = new Uint8Array(await bin), v = new DataView(b.buffer), out = new Uint8Array(0x100000);
+// data>  (into make.html too)
+const script = f => new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = `docs/js/${f}.js`; sc.onload = ok; sc.onerror = () => no(new Error(f + ".js did not load")); document.head.appendChild(sc); });
+async function holesBin() {        // docs/js/holes.bin laid out as a ROM
+  const q = await fetch("docs/js/holes.bin"); if (!q.ok) throw new Error("holes.bin: " + q.status);
+  const b = new Uint8Array(await q.arrayBuffer()), v = new DataView(b.buffer), out = new Uint8Array(0x100000);
   for (let i = 0; i < b.length;) { const n = v.getUint16(i + 4, true); out.set(b.subarray(i + 6, i + 6 + n), v.getUint32(i, true)); i += 6 + n; }
+  return out;
+}
+// <data
+const hvFiles = () => hvLoad ||= (async () => {
+  const [out] = await Promise.all([holesBin(), ...["ballsim", "hole3d", "aces", "routes", "routekinds", "goldroutes"].map(script)]); await script("holeview");   // the simulator and the 3D view first, so the viewer finds them
   hvBase = out;
 })();
 async function hvShow() {
@@ -400,13 +461,17 @@ async function hvShow() {
   try { hv = HoleView.mount($("hv"), src, hvVer, { print: PRINT }); $("h_link").hidden = false; if (was) hv.set(was); if (PRINT) gallery(); } catch (err) { msg("h_msg", "Could not read the holes: " + err.message, false); return; }
   if (was && was.v && was.v !== hvVer) msg("h_msg", `This link was made on the ${{ us: "US", eu: "European", jp: "Japanese" }[was.v] || was.v} cart, so ${was.v === "eu" ? "the shot plays here at the US cart's speed" : "it can look different here"}. Open that ROM below to see it as it was.`, true);
 }
-function gallery() {               // the ready-made prints: each opens in the viewer above, cut for the printer picked there
+function gallery() {               // the ready-made prints: each opens in the viewer below, cut for the printer picked there
   if ($("prints").firstChild) return;
   HoleView.PRINTS.forEach(p => { const c = document.createElement("article"); c.className = "print";
-    c.innerHTML = `<button type="button" class="look" aria-label="Look at ${p.name}"><img src="docs/img/prints/${p.pic}.webp" width="640" height="440" loading="lazy" alt=""></button><div><h3>${p.name}</h3><p class="hint">${p.about}</p><button type="button" class="btn">Download</button></div>`;
-    const open = async () => { if (hvVer !== "us") { rom = romKind = null; await hvShow(); msg("h_msg", "Back to the US game, which the ready-made prints are of.", true); } hv.print(p); $("hv").scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });  };
-    c.querySelector(".look").onclick = open; c.querySelector(".btn").onclick = async () => { await open(); hv.save(); };
+    c.innerHTML = `<button type="button" class="look" aria-label="Look at ${p.name}"><img src="docs/img/prints/${p.pic}.webp" width="640" height="440" loading="lazy" alt=""></button><div><h3>${p.name}</h3><p class="hint">${p.about}</p><button type="button" class="btn" aria-label="Download ${p.name}">Download</button></div>`;
+    const open = async () => { if (hvVer !== "us") { rom = romKind = null; await hvShow(); msg("h_msg", "Back to the US game, which the ready-made prints are of.", true); } hv.print(p); };
+    const smooth = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    c.querySelector(".look").onclick = async () => { await open(); $("make").tabIndex = -1; $("make").focus({ preventScroll: true }); $("make").scrollIntoView({ block: "start", behavior: smooth }); };
+    c.querySelector(".btn").onclick = async () => { await open(); hv.save(); $("hv").querySelector("[data-k=psaved]").scrollIntoView({ block: "center", behavior: smooth }); };   // to what was saved, and how to print it
     $("prints").append(c); });
+  $("moreprints").textContent = `Show all ${HoleView.PRINTS.length}`; $("moreprints").hidden = false;
+  $("moreprints").onclick = () => { $("prints").classList.remove("short"); $("moreprints").hidden = true; };
 }
 $("theme").addEventListener("click", () => { if (hv) hv.draw(); });
 addEventListener("hashchange", () => { if (/[#&]hole=/.test(location.hash)) location.reload(); });   // another hole's link opened in this tab

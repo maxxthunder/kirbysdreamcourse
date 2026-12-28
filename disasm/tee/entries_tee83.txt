@@ -1,0 +1,4 @@
+# bank $83: code reached only from the actors' scripts or a jump table the first pass gave up on
+839718 0 0  # called by the script of animation $88, at $81D533 and $81D547
+83AC76 0 0  # JSL at $80D88E and five more, themselves reached only through the table at $80E1FA
+839C7E p 7 2  # by $C839, JMP at $839C7B; the check before it stops at 7

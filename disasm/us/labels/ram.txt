@@ -1,0 +1,120 @@
+# Work RAM and battery RAM the docs and tools had already worked out; sources as in seed.txt. Japan's are mostly 2 higher.
+# One file for every bank. A name is used where an operand gives the address in full or through the data bank;
+# direct page operands never get one.
+7E0079 random_state  # play: seeded with $0701
+7E007B random_step  # play: seeded with $0001, $6D more each call
+7E087C frame_hook  # hidden: per-frame hook
+7E3798 protection_result  # kdc: 0 when the cart passes
+7E379A shuffled_list  # hidden: written by $808EDD
+7E389E product  # sim: low word of the multiplies
+7E38A0 product_high  # sim: high word
+7E38AC camera_x  # regions
+7E38AE camera_y  # regions
+7E68F8 tomato_queue_end  # $83ABAD: index of the next free word
+7E68FA tomato_queue  # $83ABAD
+7E6980 game_over_choice  # hidden: 1 for GAME END
+7E69CA water_off  # play: flipped by the water switch
+7E6A2A turning_on  # play: the turning tiles' switch
+7E6A5A course  # kdc: being played, from 0
+7E6A5C course_x2  # kdc: doubled copy
+7E6A5E hole  # kdc: being played, from 0
+7E6A60 hole_x2  # kdc: doubled copy
+7E6A62 last_hole  # kdc: set on the course's last hole
+7E6A72 friction_index  # play: ground friction last rolled on
+7E6AD2 guide_length  # play: how many times the aiming guide's ball is stepped
+7E6ADC shot_power  # play
+7E6B52 fly_spin  # play: back to 6 for a ground shot
+7E6B90 layer_1  # tools/holes.py: first packed layer
+7E7390 layer_shape  # tools/holes.py, play: cell shapes
+7E7B90 layer_4  # tools/holes.py: fourth packed layer; sim: tested by cell quarter
+7E8390 layer_objects  # tools/holes.py: object and terrain codes
+7E8B90 hole_header  # tools/holes.py: 28 bytes, width first (the loader copies 32)
+7E8BB0 layer_7  # tools/holes.py
+7E93B0 layer_5  # tools/holes.py
+7E9BB0 layer_6  # tools/holes.py
+7EA3B2 layer_10  # tools/holes.py
+7EABB6 hole_index_x3  # tools/holes.py: set by $82B0A4
+7EB3B8 object_code_counts  # play: counted by $82B345
+7ED74A shot_over  # play: a hit on Dedede ends the shot; counted up at $87EF7D, cleared at $80C642
+7ED762 ability_timer  # kdc: UFO 615 frames, Fireball 20
+7ED780 hurt_state  # play: left by spikes, Gordos and Kracko
+7ED7BC highest_course  # kdc: open on the map
+7ED7BE picked_course  # kdc: on the map, from 0; 8 is the Dedede fight
+7ED7F0 tomatoes  # kdc
+7ED7F4 lives  # kdc: the number shown, 0 is the last life
+7ED82A shots  # kdc: starts at 1
+7ED85A player_ability  # play: ability or hurt state in use, a word per player
+7ED872 p1_in_water  # play: tools/tests/p2_water.lua
+7ED874 p2_in_water  # play: tools/tests/p2_water.lua
+7ED956 in_cup  # hidden
+7ED9B6 launch_angle  # degrees: 0 a ground shot, 60 a fly shot (aim_up_ground), 65 Hi-Jump; read by launch_velocity_of
+7ED9C4 ability_held  # kdc: 0 none, 1 Stone to 10 UFO, $0B the roulette
+7ED9C8 ability_in_use  # kdc: current player
+7ED9CA ability_uses  # kdc
+7ED9CC spin_side  # hidden: from the panel's left and right
+7ED9CE spin_top  # hidden: from the panel's up and down
+7ED9D0 spin_set  # hidden: the spin decay asks for it
+7ED9D4 speed_x  # kdc: 1/65536 of a unit a frame
+7ED9D6 speed_y  # kdc
+7ED9D8 speed_z  # kdc
+7ED9E4 edge_crossed  # sim
+7ED9E6 wall_hit  # sim
+7ED9EA wobble_count  # hidden
+7ED9EC in_air  # kdc
+7ED9EE under_water  # sim
+7ED9F0 ball_x  # sim: fraction; the whole part follows
+7ED9F4 ball_y  # sim
+7ED9F8 ball_z  # sim: fraction
+7ED9FA ball_z_whole  # sim
+7ED9FC cell  # sim: index of the cell under the ball
+7ED9FE cell_shape  # sim
+7EDA00 cell_height  # sim
+7EDA02 cell_quarter  # sim
+7EDA04 slope_class  # sim
+7EDA06 ground_z  # sim: ground height under the ball, fraction
+7EDA08 ground_z_whole  # sim
+7EDA0A terrain_code  # sim
+7EDA0C ball_before  # sim: $D9EC-$DA0B one pass earlier
+7EDA2C stored_spin  # play: turns with a warp
+7EDA38 gravity  # kdc: in force
+7EDA3A friction  # kdc: in force
+7EDA4A ball_dropped_in  # hidden: set at $82AE2B
+7EDA4C height_step  # sim
+7EDA90 lost_life  # play: the ability in hand is gone; a word per player, cleared at $80F5B7
+7EEAA9 medals_all  # kdc: six flags from here, a medal on every normal course
+7EEAAB silvers_all  # kdc
+7EEAAD golds_all  # kdc
+7EEAAF medals_all_extra  # kdc, hidden
+7EEAB1 silvers_all_extra  # kdc, hidden
+7EEAB3 golds_all_extra  # kdc
+7EEAB9 extra_game  # play: halves the damage to Dedede
+7EED2D dedede_health  # kdc: 24 at the start
+7EED2F dedede_x  # play: tools/tests/dedede.lua
+7EED33 dedede_y  # play
+7EED37 dedede_z  # play
+7EED49 dedede_damage_due  # play: taken off his health
+7EED5D demo_picked  # hidden: row x 5 + column
+7EED99 extra_course_choice  # play: the title's PLAY EXTRA COURSE
+7EEDEF angle_flag  # hidden: the Japanese ANG-DIR debug flag, left behind
+7E1018 ram_make_part  # entries.txt: copied from $80E732 by $80E67F; another object of the caller's own type, the byte after the JSR to its object_part
+7E1030 ram_animate_wait  # from $80E78D; 2 bytes: set a frame, come back in n frames
+7E105E ram_set_5F1C  # from $80E7BB; 4 bytes to $5F1C and $5F9C,Y
+7E1084 ram_set_5A1C  # from $80E7E1; 3 bytes to $5A1C and $5A9C,Y
+7E10A3 ram_set_5B1C  # from $80E800; 3 bytes to $5B1C and $5B9C,Y
+7E10C2 ram_set_5C1C  # from $80E81F; 3 bytes to $5C1C, $5D1C and $5C9C,Y
+7E10E7 ram_set_591C  # from $80E844; 4 bytes to $591C and $599C,Y
+7E1104 ram_set_5A_5B_5C  # from $80E861; 9 bytes, the three above
+7E1151 ram_clear_5A_5B_5C  # from $80E8AE; no bytes, sets them to 0
+7E116A ram_set_5A_5B  # from $80E8C7; 6 bytes
+7E119D ram_set_5A_5C  # from $80E8FA; 6 bytes
+7E11D6 ram_set_5B_5C  # from $80E933; 6 bytes
+700010 save_progress  # play: a word per file, next course 0-15, $9999 no file
+70001A save_flags  # play: a word per file
+700024 save_list_place  # play: a word per file
+70002E save_name  # play: $60 bytes a file
+70020E save_checksum  # play: a word per file
+700218 save_courses  # play: $40 bytes a file: times played, medal
+700358 save_rankings  # play: 16 courses x 25 records of 14 bytes
+701958 save_ranking_order  # play
+701B38 save_members  # play: members count
+701B3E save_demos_seen  # play: DEMO PLAY's bytes

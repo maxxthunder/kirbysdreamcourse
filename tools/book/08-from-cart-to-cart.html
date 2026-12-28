@@ -1,0 +1,261 @@
+{{title From cart to cart | Everything that changed on the way from the prototype to Japan, from Japan to America, and from America to Europe.}}
+
+<p>Put the Japanese and the American cartridge next to each other, play the same shot on both, and Kirby lands on the same square. Then look up. The logo is another one. The menu says something else. The buttons on the drawn controller have changed colour, and one of the two carts has been keeping a story from you.</p>
+
+{{fig jp_us_title.png | Four pictures: the title of Kirby Bowl on white with pink stars, the title of Kirby’s Dream Course on a checkered panel over blue, and under each the same menu in a dark oval | Two titles, one menu. Kirby Bowl left, Kirby’s Dream Course right.}}
+
+{{facts 2,408: of Kirby Bowl’s 2,668 pieces of program are the same in the US cart | 179: are only in Kirby Bowl | 5: are really new in the US cart | 62: of about 2,500 routines differ in Europe}}
+
+<h2>Which cart is this?</h2>
+<p>You do not need the label. Any of these will tell you.</p>
+
+<table>
+<thead><tr><th>Look at</th><th>Kirby Bowl</th><th>Dream Course, US</th><th>Dream Course, Europe</th></tr></thead>
+<tbody>
+<tr><td>The title</td><td>Japanese letters round a cup, ©1994</td><td>Dream Course logo, ©1994 1995</td><td>as in the US</td></tr>
+<tr><td>Leave the title alone</td><td>a story, then a demo, by turns</td><td>demos only</td><td>demos only</td></tr>
+<tr><td>The pause menu</td><td>Japanese</td><td>CONTINUE, all in capitals</td><td>Continue: the same words, not all in capitals</td></tr>
+<tr><td>Buttons of the drawn controller</td><td>red, yellow, green, blue</td><td>purple and lavender, or teal</td><td>coloured again, as in Japan</td></tr>
+<tr><td>Stars behind the members list</td><td>15 dots a second</td><td>15 dots a second</td><td>25 dots a second</td></tr>
+<tr><td>The credits</td><td>no special thanks</td><td colspan="2">a page SPECIAL THANKS: JIM WORNELL, DAN OWSEN</td></tr>
+</tbody></table>
+
+<h2>What never changed</h2>
+<p>All ten layers of every hole. The lives and tomatoes you start with. The limits for the medals and the built-in names in the rankings. The recorded demos, all 4,125 bytes of them. Every routine we could name that moves the ball, reads the ground, counts shots or hands out medals has the same code and the same numbers in Japan and in America. So Kirby Bowl is neither harder nor easier than Dream Course, and a record on one is a record on the other.</p>
+<p>That is a comparison of the data and the programs. The screens in the pictures were also looked at side by side in an emulator, and so were the results card, the stars and the ball in Europe. The rest of this chapter was read from the code and the data: the two steps away from the prototype, most of what the titles do, the repairs, and Europe’s other times.</p>
+
+<h2>Two holes that moved without moving</h2>
+<p>Two holes really are stored differently. {{go 8-2}} sits four columns further to the right in its grid on the Japanese cart. {{go 8-6}} is the same ten by five squares in both, but with a margin of empty squares round it: 44 by 12 in Japan, 12 by 8 in America.</p>
+<p>You would never know. A shot traced on 8-2 moved the same way on both carts in every single picture, and 400 random shots on each hole ended alike in our simulator, on the extra courses too.</p>
+
+{{fig jp_us_hole82.png | Three moments of course 8 hole 2, each on both carts side by side; every pair of pictures is identical | Course 8 hole 2 on both carts, picture for picture the same, although it is stored in two different ways.}}
+
+<h2>First step: the ground is dealt again</h2>
+<p>Go back one more cart. Between the prototype <em>Special Tee Shot</em> and Kirby Bowl the ball survived (<a href="01-three-games.html">chapter 1</a> tells how), but the course under it was built anew. Both games look up what the ground does in one list of 256 numbers. In the new game nearly every number means something else, and behind most of them the program was written again. This part was read from the code.</p>
+
+<table>
+<thead><tr><th>Ground</th><th>What became of it in Kirby Bowl</th></tr></thead>
+<tbody>
+<tr><td>Guard rails</td><td>kept</td></tr>
+<tr><td>Push tiles</td><td>kept, with another strength</td></tr>
+<tr><td>Turning tiles</td><td>the push is kept; the edge was a circle and is now a drawn shape; the ones that obey a switch are new</td></tr>
+<tr><td>Jump strips</td><td>the kick is three quarters the same, now with an upper limit</td></tr>
+<tr><td>The cup</td><td>the rattle on the rim and the pull are kept, the rest is new. One cup, where the prototype could have two</td></tr>
+<tr><td>Bouncy floor</td><td>written again, and livelier: the prototype’s bounce survives in one of five kinds</td></tr>
+<tr><td>Turn lanes, now arrows</td><td>the same idea, new code</td></tr>
+<tr><td>Bumper posts</td><td>written again; how you hit them is kept</td></tr>
+<tr><td>Sand, water, switches, conveyors</td><td>written again</td></tr>
+<tr><td>Round bumpers</td><td>gone, but a Gordo throws Kirby off with their bounce</td></tr>
+<tr><td>Waves, launchers and pipes, flaps, lifts, floating slabs, the low post, puddles, corner slopes</td><td>gone</td></tr>
+</tbody></table>
+
+{{box One belt, two ideas | A conveyor in the prototype is a machine with ribs. A ball that lands on it bounces off each rib, and a ball that rolls on it simply gets the belt’s speed, whatever it had. In Kirby’s games the belt is flat and gently adds to your speed, step by step. Same picture in your head, two different things under the ball.}}
+
+{{film gif/show_gadget_belt.gif | Two pictures side by side: a red ball on a checkered course with a belt of red steps leading up a hill to potted plants | The prototype’s belt, forwards and backwards. Left, as it is: the same shot is carried up to the plants. Right, turned round with two codes: it is sent back down. | 28}}
+
+{{film gif/show_gadget_water.gif | A red ball next to a pink switch on a pier; round it a dry checkered floor where the lake was | A switch that drains the lake, in the prototype. Kirby’s games have one too, but with new code behind it. For this film the tee was moved. | 50}}
+
+<h2>First step: behind the scenes</h2>
+<p>The prototype has one system for everything that is drawn. Kirby Bowl shrank it to a third and built a second one beside it, with 64 places, for the enemies, the Gordos and the things on the holes. Without that there would be nobody to bump into. This, too, was read from the code.</p>
+
+<table>
+<thead><tr><th></th><th>Special Tee Shot</th><th>Kirby Bowl and Dream Course</th></tr></thead>
+<tbody>
+<tr><td>Moving things</td><td>one system, 50 places</td><td>the old one with 16 places, a new one with 64</td></tr>
+<tr><td>The camera</td><td>knows where the shot will end and follows</td><td>most of the same routine, wrapped in a new one: start, close in, lock on</td></tr>
+<tr><td>In front</td><td>the players can come between any two of ten layers</td><td>the players are drawn first of all, or left out</td></tr>
+<tr><td>Hidden ball</td><td>pieces of wall are drawn over it</td><td>gone, another way of choosing is used</td></tr>
+<tr><td>Hole overview</td><td>a flight over it</td><td>gone</td></tr>
+<tr><td>Sound effects</td><td>one order of importance for all</td><td>each effect names the channels it needs and is compared on each</td></tr>
+<tr><td>Hole’s song</td><td>by class</td><td>by course and hole</td></tr>
+<tr><td>Demos</td><td>played back deep down, where the controller is read</td><td>played back in the main loop</td></tr>
+</tbody></table>
+
+<p>The menus kept their plan and lost their code. Both games have a list of members where you play, look at the rankings, add someone and rub someone out, and hardly a line of the old program is behind it. Ten members became five. Classes, the match play card and each member’s five best rounds made way for courses, tomatoes and medals.</p>
+
+{{box Hand work | 302 of the prototype’s routines open with the same little ritual to get a few private notes. In the finished games it is all but gone: the lines are the same, but the notes have fixed places. Somebody rewrote those openings by hand, or a tool that made them was given up. Which, we can only guess (?).}}
+
+{{curious The kept parts sit at <code>$8086C4</code> (multiply), <code>$838E13</code> (unpack) and <code>$81884B</code> (random numbers) in the prototype. The bumper’s bounce is <code>$80AD7D</code> there and the Gordo’s <code>$82E464</code> in Kirby Bowl. Its old drawing routine, which nothing calls, starts at <code>$88A1C6</code>.}}
+
+<h2>The story America never saw</h2>
+<p>Turn on Kirby Bowl, touch nothing, and after a while the title gives way to a picture book. Fifteen pages, with music of its own.</p>
+
+{{fig jp_intro_pages.png | Fifteen small pictures with Japanese lines under them: Kirby among trees by day, then his home at night under fewer and fewer stars, a lone figure looking up at the sky, King Dedede in the dark with the last star, Kirby on his way, and a black page with only text | The opening story of Kirby Bowl, page by page.}}
+
+<table>
+<thead><tr><th>Page</th><th>What it says</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>A little country on a little star. This is the peaceful “Dream Land”.</td></tr>
+<tr><td>2</td><td>Today, as always, Kirby is taking it easy, spending his days in peace.</td></tr>
+<tr><td>3</td><td>Then, one night on one such day...</td></tr>
+<tr><td>4</td><td>“Maybe tonight I’ll gaze at the stars again and have a lovely dream.”</td></tr>
+<tr><td>5</td><td>“Huh?” Something seems wrong.</td></tr>
+<tr><td>6</td><td>Usually lots of stars are twinkling brightly, but...</td></tr>
+<tr><td>7</td><td>...tonight there is only one single star out.</td></tr>
+<tr><td>8</td><td>From then on, very lonely nights went on for days and days.</td></tr>
+<tr><td>9</td><td>Worried about the missing stars, Kirby is watching the night sky again tonight.</td></tr>
+<tr><td>10</td><td>“Ah!?” Just then...</td></tr>
+<tr><td>11</td><td>“Heh heh heh! There was still one left!”</td></tr>
+<tr><td>12</td><td>He caught none other than King Dedede carrying off the last star.</td></tr>
+<tr><td>13</td><td>To bring the beautiful stars back to the night sky of Dream Land,</td></tr>
+<tr><td>14</td><td>Kirby sets off after King Dedede.</td></tr>
+<tr><td>15</td><td>His goal: the king’s castle floating in the sky. Go for it, Kirby!</td></tr>
+</tbody></table>
+
+<p>In America the title only ever goes on to a demo. But it still remembers whose turn it is: each time, it flips the switch between “story” and “demo”, looks at it, and then does the same thing either way. The story went, and the question was left behind.</p>
+<p>The music went with it. OPENING DEMO is the one tune that only Kirby Bowl has, about 77 seconds long. The other 33 are the same on every cart, byte for byte.</p>
+
+{{curious The switch is <code>$6A66</code>, and the test that no longer decides anything is at <code>$80F166</code> on the US cart. The story’s player starts at <code>$89D156</code> on the Japanese one.}}
+
+<h2>The two titles come alive</h2>
+<p>Kirby Bowl opens on its logo with a cup in it. There is a boing, the logo shakes, Kirby leaps out of the cup, and as he lands the title music starts. Press A or Start while he is in the air and he is in place at once. In America the music plays before the picture is even there, three little balls bounce about the screen, and the boing is on the cart but no request for it was found.</p>
+<p>The logo is also small on two other screens, the opening scene of a course and GAME OVER, and both had to be drawn again. So was the picture after the last fight: it had borrowed a few tiles from the Japanese title, so the American cart carries copies of the ones it needs.</p>
+
+<h2>Twenty lessons, a few hints lighter</h2>
+<p>DEMO PLAY teaches the game in twenty short films with captions. Both carts have the same twenty lists, with the same number of pages and the same timing. But here and there the English says less than the Japanese.</p>
+
+{{fig jp_us_demo_caption.png | The first lesson on both carts, with its title in a black box: Japanese on the left, Basic Rule on the right. The small controller at the top has coloured buttons on the left and teal ones on the right | Lesson 1 on both carts. Look at the controller in the corner, too.}}
+
+<table>
+<thead><tr><th>Lesson</th><th>What Japan was told</th><th>What became of it</th></tr></thead>
+<tbody>
+<tr><td>2, Scroll and Guide</td><td>The long guide shows a long way ahead, the short one what is close by. Pick the one that fits.</td><td>How to switch them, not what for</td></tr>
+<tr><td>3, Fly and Grounder</td><td>Hit it softly and Kirby flies shorter than the guide.</td><td>“he will not follow the guide”</td></tr>
+<tr><td>6, Top Spin and Back Spin</td><td>The marker sets the spin. The further from the middle, the stronger.</td><td>The marker moves up and down; in the middle there is no spin</td></tr>
+<tr><td>7</td><td>“Stone-skipping shot”</td><td>“Shot on the Water”</td></tr>
+<tr><td>8</td><td>“The hang-in-there button”</td><td>“Go for it”</td></tr>
+<tr><td>9</td><td>“Gimmicks”, the pinball word for a board’s moving parts</td><td>“Objects”</td></tr>
+<tr><td>11, Stone</td><td>On a fly shot you stop dead and drop straight down.</td><td>Left out</td></tr>
+<tr><td>12, Parasol</td><td>Unlike Stone, it stops you slowly.</td><td>The comparison is left out</td></tr>
+<tr><td>13</td><td>“Burning”</td><td>The ability is called Fireball</td></tr>
+<tr><td>16, Wheel</td><td>Even bunkers are easy.</td><td>Left out. But “Kirby can walk on water!”</td></tr>
+<tr><td>20, UFO</td><td>When the energy runs out you drop, so keep the detours short.</td><td>“If you run out of time, you’ll fall!”</td></tr>
+</tbody></table>
+
+<h2>“Keep going after all”</h2>
+<p>The pause menu has a tone of voice in Japan. The first line is not “continue” but something like “keep going after all”. In a game for two, the second line says plainly: <em>give up</em>. The American menu calls the same choice COURSE SELECT SCREEN, and does not mention that it hands the course to the other player.</p>
+
+{{fig jp_us_pause_2p.png | The pause box in a game for two on both carts: three Japanese lines on the left, CONTINUE, COURSE SELECT SCREEN and QUIT on the right | A game for two, paused. The middle line on the left means “give up”.}}
+
+<table>
+<thead><tr><th>Game</th><th>Japan says</th><th>America says</th></tr></thead>
+<tbody>
+<tr><td>One player</td><td>Keep going after all / Back to course select / Back to the title</td><td>CONTINUE / COURSE SELECT SCREEN / QUIT</td></tr>
+<tr><td>Two players</td><td>Keep going after all / Give up / Back to the title</td><td>CONTINUE / COURSE SELECT SCREEN / QUIT</td></tr>
+<tr><td>From MAP SELECT</td><td>Keep going after all / Once more from the start / Back to map select</td><td>CONTINUE / RESTART / COURSE SELECT SCREEN</td></tr>
+</tbody></table>
+
+<h2>A present that got lost</h2>
+<p>Win a medal on every course and a message comes up. Japan has six of them, one for each kind of full set, and all six say the same: congratulations, <em>a lovely present</em> is waiting, go back to the title and look at the menu. America’s six begin with “Congratulations!”, “Great job!” or “Way to go!” and send you to the menu, but nobody mentions a present.</p>
+
+{{fig medal_msgs_us.png | Six green message screens with stars, each with a few lines of English: Congratulations, Great job and Way to go, first for all courses, then for all EXTRA courses | The six American messages. Each was brought up by force: a real cleared course, with the test for the medals bent.}}
+
+<h2>The small print</h2>
+<ul>
+<li><b>The copier warning.</b> A cart that thinks it has been copied says so in Japanese and English in Japan. America’s is in English only and cites the law, “18 USC 2319”. Europe’s says “ACCORDING TO COPYRIGHT LAW.”, the same words as the English half of the Japanese one.</li>
+<li><b>The letters.</b> Where Kirby Bowl’s font has katakana, the American one has small letters, and empty boxes for most of the rest.</li>
+<li><b>What was English all along.</b> The members list, name entry, the course map, the score cards and the credits are in English on every cart, Japan’s included. Only whole sentences are in Japanese.</li>
+</ul>
+
+{{fig jp_us_copier.png | Two warning screens in white on blue with an orange frame: on the left a Japanese part above an English one, on the right English only, with the line 18 USC 2319 | The warning in Japan and in America, brought up by turning its test round.}}
+
+<h2>The buttons that turned purple</h2>
+<p>It looks as if Europe had been given coloured buttons as a treat. It is the other way round. Kirby Bowl draws its controller with red, yellow, green and blue buttons. For America they were painted lavender and purple on the name screen, and teal in DEMO PLAY. Europe simply has Japan’s colours back. (One button, X in DEMO PLAY, is teal everywhere.)</p>
+
+{{fig eu_nameentry_pad.png | The controller of the name screen twice, with a SELECT sign above: on the left purple and lavender buttons and the word Nintendo, on the right blue, green, red and yellow buttons and no words | The name screen’s controller in America (left) and in Europe (right). The missing small letters are Europe’s own idea.}}
+
+{{fig eu_demo_pad.png | Four pictures of the DEMO PLAY controller: teal buttons on the left, green, yellow and red ones on the right; below, the A button is lit white | DEMO PLAY’s controller, America left, Europe right. In the lower row A is being pressed.}}
+
+<h2>Repairs on the way to America</h2>
+<p>Someone went over Kirby Bowl’s program before it was sold again. The repairs change what is drawn and when a save is checked, never where the ball goes. We found them in the code and have not watched them at work, so what you would see is partly a guess (?).</p>
+
+<table>
+<thead><tr><th>What</th><th>Kirby Bowl</th><th>Dream Course</th></tr></thead>
+<tbody>
+<tr><td>Player 2 comes out of a warp</td><td>takes player 1’s picture until the next one is set (?)</td><td>takes his own</td></tr>
+<tr><td>Fireball inside a warp</td><td>the flame stays on the screen (?)</td><td>the flame goes too, as the other effects do</td></tr>
+<tr><td>Fireball bounces</td><td>Kirby still faces the old way (?)</td><td>he turns with the ball</td></tr>
+<tr><td>Spark’s bolts in the opening scene of a course</td><td>always scroll with the map</td><td>stay fixed to the screen there (?)</td></tr>
+<tr><td>Kirby carried by something in an opening scene</td><td>no change of layer</td><td>drawn on the other side of it (?)</td></tr>
+<tr><td>The save file</td><td>checked on the way to the title</td><td>also at a new game, before the course choice, at the start of a course and after each hole</td></tr>
+<tr><td>What the check adds up</td><td>leaves out how far you have come</td><td>counts it in</td></tr>
+</tbody></table>
+
+{{box Why the medal editor eats your file | There is a well-known button trick on the members list that opens a medal editor for file 5. On the American and European carts Up and Down in it wipe that file at the next start, and in Japan they do not. The last line of the table is the reason: those two keys change how far you have come, and only the later carts count that in when they check the file. Tried on all three carts, with the change written straight into the save.}}
+
+{{curious The extra check of the saves is at <code>$81C494</code> on the US cart. The file’s sum is made at <code>$81C4B7</code> there and at <code>$88A878</code> in Kirby Bowl. Player 2’s warp picture is at <code>$82AB89</code> on both.}}
+
+<h2>Only in Japan</h2>
+<p>179 pieces of Kirby Bowl’s program are on no later cart. Most of them come from this list:</p>
+
+<ul>
+<li>the opening story, with 18 kinds of moving picture, and its music;</li>
+<li>the title’s own show;</li>
+<li>a debug menu, and a map select with a sound test, which nothing opens. America’s cart threw out the program and kept the picture of the map select;</li>
+<li>a viewer for the pictures in the machine’s memory;</li>
+<li>FLIGHT REC., a recorder for making demos, also uncalled;</li>
+<li>the prototype’s drawing routine;</li>
+<li>{{go test-e4 | twelve test courses}}, {{go old-3-7 | older enemies for five two-player holes}}, a handful of drafts, and spare copies of courses that play just like the ones in use;</li>
+<li>a sign saying the place is closed for refurbishment, and drafts of the medal messages;</li>
+<li>frayed ends: behind nine or more blocks of the program its last few bytes stand once more, as if an older, longer build stuck out from under the new one (?).</li>
+</ul>
+<p>Chapters <a href="06-secrets.html">6</a>, <a href="07-what-was-cut.html">7</a> and <a href="10-lost-holes.html">10</a> open these drawers one by one.</p>
+
+<h2>Same cart, other shelves</h2>
+<table>
+<thead><tr><th></th><th>Kirby Bowl</th><th>Dream Course, US</th></tr></thead>
+<tbody>
+<tr><td>Size of the cartridge</td><td>10 Mbit</td><td>8 Mbit</td></tr>
+<tr><td>Empty space</td><td>130,129 bytes</td><td>22,500 bytes</td></tr>
+<tr><td>Pieces of program</td><td>2,668</td><td>2,505</td></tr>
+<tr><td>Tunes</td><td>34</td><td>33</td></tr>
+<tr><td>Captions of DEMO PLAY</td><td>3,676 bytes</td><td>4,535 bytes: English is longer</td></tr>
+</tbody></table>
+<p>Nearly everything in the machine’s memory stands a few places further on in one cart than in the other. That is why most codes for one do nothing good on the other; the program has moved as well. It is also why a save from Japan is no use in America: most of it sits sixteen bytes away from where the game looks.</p>
+
+<h2>Europe runs at fifty</h2>
+<p>A television in America shows sixty pictures a second, one in Europe fifty, and the game counts in pictures. Leave it alone and everything runs slower by a sixth. So the European cart was gone over. The music was left as it was, and the show was cut to fit it.</p>
+
+<table>
+<thead><tr><th>What</th><th>US</th><th>Europe</th></tr></thead>
+<tbody>
+<tr><td>Waits after a cleared course, in pictures</td><td>30, 60, 60, 16</td><td>25, 50, 50, 13</td></tr>
+<tr><td>Steps of the victory dances</td><td>5 pictures each</td><td>4, 3, 4, 3 ... in two loops, to stay on the beat; about 260 waits changed</td></tr>
+<tr><td>Countdown between holes</td><td>15 and 90</td><td>11 and 60</td></tr>
+<tr><td>Waits in the last fight</td><td>full length</td><td>about four fifths of it</td></tr>
+<tr><td>Flash after the last fight, and the wait there</td><td>59 and 60</td><td>49 and 50</td></tr>
+<tr><td>The ending’s sky, dots a picture</td><td>1.5</td><td>1.8</td></tr>
+<tr><td>The ending’s letters wait</td><td>7 and 29</td><td>5 and 24</td></tr>
+<tr><td>A conveyor’s sound comes again after</td><td>34</td><td>28</td></tr>
+<tr><td>The camera’s top speed, dots a picture</td><td>4</td><td>5</td></tr>
+<tr><td>Results after a course, one hole every</td><td>18</td><td>13</td></tr>
+<tr><td>Stars behind the members list move every</td><td>4th picture</td><td>2nd picture</td></tr>
+</tbody></table>
+
+<p>Several of these overshoot. Five sixths of the countdown’s 15 and 90 would be 12.5 and 75, and the waits of the last fight are a little short too. Five sixths of 18 is 15, so the European results count up about 13% faster than America’s by the clock. And the stars race along at 25 dots a second for 15. The results and the stars were measured. Whether it was meant or just rounding is open.</p>
+
+{{fig eu_card.png | The RESULT card of course 1 four times over a background of bright torn paper: after 0.9 seconds the left one shows three holes and the right one is starting on the fourth; after about 2 seconds the right one shows all eight and the left one is still at seven | The result card at the same moment by the clock, America left and Europe right: after 0.9 seconds, and after about 2.}}
+
+<h2>The ball nobody re-timed</h2>
+<p>And then there is the one thing that was forgotten, or left alone on purpose. The ball moves by the same numbers in every picture, and Europe has fewer pictures. So each European shot takes 1.2 times as long. Every ability was run on the European cart and gives the same numbers, picture for picture, as on the American one.</p>
+
+{{film gif/eu_50hz.gif | The same shot on hole 1 under two clocks that show the same time, US 60 Hz on the left and Europe 50 Hz on the right; Kirby is further along on the left | One shot, two televisions. By the clock, 2.66 seconds of it in America are 3.20 in Europe. | 40}}
+
+{{facts 12.3 s: a full tank for the UFO in Europe, 10.25 s in America | 7.9 s: a Tornado in Europe, about 6.5 s in America | 1.2 ×: the length of every shot | 0: changes to the ball’s sums}}
+
+<p>So, by the code, a European player has a little more time to press A on the bounce, and the enemies and Gordos on the holes are slowed just as much. The captions of DEMO PLAY kept America’s timing as well, down to the byte.</p>
+
+<h2>Europe’s other changes</h2>
+<ul>
+<li><b>The bouncer.</b> Each cart checks the television standard when it starts, and shows a screen saying that it was not designed for your machine if it is the wrong one. Between America and Europe that is one byte, turned round.</li>
+<li><b>The pause menu</b> is no longer all in capitals, and the copier warning names no American law.</li>
+<li><b>The controllers</b> have their colours back.</li>
+<li><b>Nothing else.</b> Of the whole European cart only about 8.6 KB are not somewhere in the American one. No hole, no tune and no other text is on one of them alone.</li>
+</ul>
+
+{{curious The television test is at <code>$80813B</code>, the camera’s limit at <code>$80BA75</code> and the stars at <code>$81EBB5</code>.}}
+
+<h2>The download</h2>
+<p>The Switch Online versions of Kirby Bowl and Dream Course are the cartridges almost to the byte. What differs is 76 short runs of colour data, and the checksum that goes with them. Colours only: no hole, no rule, no text.</p>
+
+{{box So which one should you play? | For the golf it does not matter. Kirby Bowl has the story and the better hints, if you read Japanese. The American cart has the repairs. The European one has the coloured buttons and the slow ball. The holes, the enemies and the medals are the same three times over.}}

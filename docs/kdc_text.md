@@ -137,7 +137,7 @@ it short. The European block is the US one, byte for byte: the captions were not
 | From MAP SELECT | `$83AED5` | やっぱり つづける / もう いちど さいしょから / マップセレクトに もどる | Keep going after all / Once more from the start / Back to map select | `$83B052` CONTINUE / RESTART / COURSE SELECT SCREEN |
 
 ★ The 2P menu says outright that you give up; the US COURSE SELECT SCREEN hides that picking it ends the course as a
-loss (or, for player 1, a draw: see Scoring).
+win for the other player, whichever of the two gives up (run; see [Scoring](kdc_play.md)).
 
 ![2P pause](img/jp_us_pause_2p.png) ![pause in a game from MAP SELECT](img/jp_us_pause_mapselect.png)
 

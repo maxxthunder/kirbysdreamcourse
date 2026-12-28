@@ -1,0 +1,16 @@
+# RAM that banks $83 and $84 own, from the code named in r4.txt. Format and rules as in ram.txt.
+7E68F6 tomato_queue_start  # next tomato out of tomato_queue; tomato_queue_step
+7E6992 map_scroll_x  # the course map's scroll, written by map_camera_add_offset
+7E6994 map_scroll_y  # the same, down
+7ED7BA map_object_busy  # map_wait_object waits until it is clear
+7E6A10 stars_p1  # two players: stars the first player holds; stars_swap_owners counts them
+7E6A12 stars_p2  # the second player's
+7EEA7C hud_is_open  # hud_open and hud_close
+7EEA86 menu_row  # the entry menu_place_cursor goes to
+7EEC4F map_medals  # a word per course, the extra ones 16 further on; map_show_medals
+7EECE5 title_demo_number  # which demo the title plays next; title_demo_next
+7EECF5 dice_result_p1  # order_prompt_check compares it with the next word
+7EECF7 dice_result_p2  # the second player's
+7EECFB handicap_power  # ? a word per player, 0-2: the top of the gauge; handicap_load
+7EECFF handicap_guide  # ? a word per player, 0-2: bounces the guide leaves out
+7EED03 handicap_spin  # ? a word per player, 0-2: 3, 2 or 1 frames a step of a fly shot's spin, $80DD66

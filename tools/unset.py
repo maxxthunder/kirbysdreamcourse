@@ -2,6 +2,7 @@
 instruction anywhere in the ROM (raw byte scan, traced or not) writes that address, directly or through an
 indexed store whose base is up to $40 below it.   python tools/unset.py <ver> rom.sfc"""
 import re, sys, glob, os
+if len(sys.argv) != 3: sys.exit(__doc__)
 ver, rom = sys.argv[1], open(sys.argv[2], "rb").read()
 W_ABS = {0x8D, 0x9C, 0x8E, 0x8C, 0xEE, 0xCE, 0x0C, 0x1C}
 W_IDX = {0x9D, 0x99, 0x9E}
@@ -14,7 +15,9 @@ for o in range(len(rom) - 3):
 idx.sort()
 import bisect
 tests = {}
-for f in sorted(glob.glob(os.path.join(os.path.dirname(__file__), "..", "disasm", ver, "bank_*.asm"))):
+files = sorted(glob.glob(os.path.join(os.path.dirname(__file__), "..", "disasm", ver, "bank_*.asm")))
+if not files: sys.exit(f"disasm/{ver} has no listing yet: make it with tools/disasm.py")
+for f in files:
     L = open(f).read().split("\n")
     for i, l in enumerate(L[:-1]):
         m = re.match(r"\s+(LDA|BIT) \$([0-9A-F]{4}) +; \$([0-9A-F]{6})", l)
@@ -26,3 +29,4 @@ for a in sorted(tests):
     j = bisect.bisect_right(idx, a)
     if j and a - idx[j - 1] <= 0x40: continue
     print(f"${a:04X}  tested at {' '.join(tests[a][:6])}")
+print(f"{len(tests)} addresses looked at; a listing with names hides the named ones (docs/kdc.md, Tools)", file=sys.stderr)

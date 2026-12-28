@@ -5,7 +5,8 @@
 //   fast  the least time: the frames the ball moves plus BETWEEN for each further stroke (the soonest the next one can start).
 // Prints a line a hole: index, strokes, "good ways a stroke" or frames, the route as aim:power:side:top:fly/...
 // --write puts them in docs/js/routekinds.js (window.EasyRoutes, window.FastRoutes: hole index: [[aim, power, side, top, fly, good ways], ...]),
-// keeping a route already there when it is as good or better. "check" instead of a kind plays every listed route again.
+// keeping a route already there when it is as good or better. "check" instead of a kind plays every listed route again, and says where another list
+// (holes in one, fewest shots, easy, best rounds without an ability) has a quicker one than FastRoutes; "listed" puts those in, "table" prints the notes' table.
 import fs from "fs";
 import os from "os";
 import { createRequire } from "module";
@@ -78,17 +79,37 @@ function search(rom, kind, hole, width, shots, seed, known) {
   }
   return { hole, cost: best && best.cost, route: best ? best.route : [] };
 }
+// the quickest route without an ability any list of the viewer has for a hole: [its cost, the route]
+export function quickest(rom, w, h) {
+  const sim = B.create(rom, "us", h), gold = w.GoldRoutes[h] && !w.GoldRoutes[h].s.some(s => s[6]) && w.GoldRoutes[h].s; let best = null;
+  for (const l of [w.FastRoutes[h], ...(w.HoleAces[h] || []).map(a => [a]), w.HoleRoutes[h], w.EasyRoutes[h], gold]) { if (!l) continue; let ok = true, cost = 0;
+    for (const slope of [false, true]) { sim.reset(); let e, n = -BETWEEN;    // it has to drop whatever the aiming guide left behind
+      for (const [aim, power, side, top, fly] of l) { sim.launch({ aim, power, spin: [side, top], fly: !!fly }); if (slope) { sim.ram[0x6A72] = 2; sim.ram[0xDA3A] = 0xB0; sim.ram[0xDA3B] = 7; }
+        const p = sim.run(3000); n += p.length + BETWEEN; e = p.pop().end; if (sim.events.some(q => q.moving != null) && l !== w.FastRoutes[h]) ok = false; }
+      if (e !== "cup") ok = false; if (!slope) cost = n; }
+    if ((ok || !best) && (!best || cost < best[0])) best = [cost, l.map(s => s.slice(0, 5))]; }
+  return best;
+}
+const save = win => fs.writeFileSync(at("docs/js/routekinds.js"), "// Made by tools/route_kinds.mjs: hole index: a stroke each [aim, power, side spin, top spin, fly], in EasyRoutes then how many of the 25 ways\n// up to 4 degrees and 4 power steps off (in twos) still do the stroke's job\n"
+    + Object.values({ EasyRoutes: 1, FastRoutes: 1 }).map((_, i) => { const n = ["EasyRoutes", "FastRoutes"][i]; return `window.${n} = {\n` + Object.keys(win[n]).map(h => `"${h}": ${JSON.stringify(win[n][h])}`).join(",\n") + "\n};\n"; }).join(""));
 const AROUND = []; for (let r = 4; r > 0; r--) for (let a = -2; a <= 2; a++) for (let p = -2; p <= 2; p++) if (Math.abs(a) + Math.abs(p) === r) AROUND.push([a, p]);
 
 if (!isMainThread) parentPort.on("message", a => parentPort.postMessage(search(workerData, ...a)));
 else {
   os.setPriority(os.constants.priority.PRIORITY_BELOW_NORMAL);
   const a = process.argv.slice(2), wi = a.indexOf("--write"), write = wi >= 0 && !!a.splice(wi, 1), kind = a[0], name = { easy: "EasyRoutes", fast: "FastRoutes" }[kind];
-  if (kind === "check") {          // every listed stroke again: does each route still drop, on the page's own simulator?
-    const rom = new Uint8Array(fs.readFileSync(at("roms/Kirby's Dream Course (USA).sfc"))), w = {}; let bad = 0, n = 0; new Function("window", fs.readFileSync(at("docs/js/routekinds.js"), "utf8"))(w);
+  if (["check", "listed", "table"].includes(kind)) {          // every listed stroke again: does each route still drop, on the page's own simulator?
+    const rom = new Uint8Array(fs.readFileSync(at("roms/Kirby's Dream Course (USA).sfc"))), w = {}; let bad = 0, n = 0; for (const f of ["aces", "routes", "routekinds", "goldroutes"]) new Function("window", fs.readFileSync(at(`docs/js/${f}.js`), "utf8"))(w);
     for (const l of ["EasyRoutes", "FastRoutes"]) { if (Object.keys(w[l]).length < 128) console.log(l, "has no route for", Array.from({ length: 128 }, (_, i) => i).filter(i => !w[l][i]).join(" "));
       for (const h in w[l]) { const s = B.create(rom, "us", +h); let e; for (const [aim, power, side, top, fly] of w[l][h]) { s.launch({ aim, power, spin: [side, top], fly: !!fly }); e = s.run(3000).pop().end; } n++; if (e !== "cup") { bad++; console.log(l, h, e); } } }
-    console.log(n, "routes,", bad, "miss"); process.exit(bad ? 1 : 0); }
+    const cost = Array.from({ length: 128 }, (_, h) => quickest(rom, w, h)), few = h => quickest(rom, { HoleAces: {}, GoldRoutes: {}, FastRoutes: {}, EasyRoutes: {}, HoleRoutes: { [h]: w.HoleRoutes[h] || [w.HoleAces[h][0]] } }, h)[0];
+    for (let h = 0; h < 128; h++) if (JSON.stringify(cost[h][1]) !== JSON.stringify(w.FastRoutes[h])) { console.log("hole", h, "has a quicker route in another list:", JSON.stringify(cost[h][1])); if (kind === "listed") w.FastRoutes[h] = cost[h][1]; else bad++; }
+    if (kind === "listed") save(w);
+    if (kind === "table") { const s = f => f / 60.0988, sum = l => l.reduce((a, b) => a + b, 0), all = [];
+      for (let c = 0; c < 16; c++) { const q = [0, 1, 2, 3, 4, 5, 6, 7].map(i => c * 8 + i), a = q.map(h => cost[h][0]), b = q.map(few); all.push([sum(a), sum(b)]);
+        console.log(`| ${c > 7 ? "Extra " + (c - 7) : c + 1} | ${a.map(v => s(v).toFixed(1)).join(" ")} | ${Math.round(s(sum(a)))} s | ${Math.round(s(sum(b)))} s | ${q.map(h => w.EasyRoutes[h] ? w.EasyRoutes[h].length : "–").join(" ")} |`); }
+      console.log((s(sum(all.map(a => a[0]))) / 60).toFixed(1), "minutes against", (s(sum(all.map(a => a[1]))) / 60).toFixed(1), "; more strokes than the fewest on", cost.filter((c, h) => c[1].length > (w.HoleAces[h] ? 1 : w.HoleRoutes[h].length)).length, "holes"); }
+    console.log(n, "routes,", bad, "miss or are not the quickest"); process.exit(bad ? 1 : 0); }
   if (!name) { console.log("easy or fast?"); process.exit(1); }
   const rom = new Uint8Array(fs.readFileSync(at("roms/Kirby's Dream Course (USA).sfc"))), file = at("docs/js/routekinds.js"), win = { EasyRoutes: {}, FastRoutes: {} };
   const load = (f, w = {}) => { if (fs.existsSync(f)) new Function("window", fs.readFileSync(f, "utf8"))(w); return w; };
@@ -100,6 +121,5 @@ else {
   })));
   res.sort((x, y) => x.hole - y.hole);
   for (const r of res) { console.log(r.hole, r.route.length || "none found", r.route.length ? (kind === "easy" ? r.route.map(v => v[5]).join(" ") : r.cost - BETWEEN) : "", r.route.map(v => v.join(":")).join("/")); if (r.route.length) win[name][r.hole] = r.route; }
-  if (write) load(file, win), res.forEach(r => { if (r.route.length) win[name][r.hole] = r.route; }), fs.writeFileSync(file, "// Made by tools/route_kinds.mjs: hole index: a stroke each [aim, power, side spin, top spin, fly], in EasyRoutes then how many of the 25 ways\n// up to 4 degrees and 4 power steps off (in twos) still do the stroke's job\n"
-    + Object.values({ EasyRoutes: 1, FastRoutes: 1 }).map((_, i) => { const n = ["EasyRoutes", "FastRoutes"][i]; return `window.${n} = {\n` + Object.keys(win[n]).map(h => `"${h}": ${JSON.stringify(win[n][h])}`).join(",\n") + "\n};\n"; }).join(""));
+  if (write) load(file, win), res.forEach(r => { if (r.route.length) win[name][r.hole] = r.route; }), save(win);
 }

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Europe re-timed the game, but not the ball · Kirby's Dream Course Codes and Secrets</title>
-<meta name="description" content="The European cart runs at 50 Hz, and its waits, dances and enemies were re-timed. The ball was not: every shot takes 1.2 times as long.">
+<meta name="description" content="The European cart runs at 50 Hz, and its waits, dances and last fight were re-timed. The ball was not: every shot takes 1.2 times as long.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://maxxthunder.github.io/kirbysdreamcourse/stories/eu-50hz-ball.html">
 <meta property="og:title" content="Europe re-timed the game, but not the ball">
-<meta property="og:description" content="The European cart runs at 50 Hz, and its waits, dances and enemies were re-timed. The ball was not: every shot takes 1.2 times as long.">
+<meta property="og:description" content="The European cart runs at 50 Hz, and its waits, dances and last fight were re-timed. The ball was not: every shot takes 1.2 times as long.">
 <meta property="og:image" content="https://maxxthunder.github.io/kirbysdreamcourse/docs/img/stories/eu-50hz-ball_og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://maxxthunder.github.io/kirbysdreamcourse/stories/eu-50hz-ball.html">
@@ -17,10 +17,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+1+Code:wght@600&display=swap">
-<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "IMG" || !/\.gif$/.test(i.src) || !matchMedia("(prefers-reduced-motion: reduce)").matches) return; const c = document.createElement("canvas"); c.width = i.naturalWidth; c.height = i.naturalHeight; c.getContext("2d").drawImage(i, 0, 0); try { i.src = c.toDataURL(); } catch (x) {} }, true);</script>
 <link rel="stylesheet" href="story.css">
+<style>
+/* the site's menu, the same on every page (tools/menu.py) */
+#site { display: flex; gap: 8px; }
+#site a { flex: 1; text-align: center; padding: 9px 4px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  font: 800 16px/1.4 var(--body); text-decoration: none; white-space: nowrap; }
+#site a:hover { border-color: var(--pink); }
+#site a[aria-current] { border-color: var(--pink); background: var(--pink-soft); }
+@media (max-width: 600px) { #site { gap: 5px; } #site a { font-size: 14px; padding: 12px 2px; } }
+</style>
 </head>
 <body>
+<nav id="site" aria-label="Site"><a href="../">Codes</a><a href="../holes.html">Play</a><a href="../make.html">Make</a><a href="../print.html">3D print</a><a href="../stories/" aria-current=page>Stories</a><a href="../#tools">Tools</a></nav>
 <nav><a href="../index.html#eu">← Codes: Kirby&#x27;s Dream Course (Europe)</a> · <a href="./">All stories</a></nav>
 <main>
   <p class="kicker">Story · Kirby&#x27;s Dream Course (Europe)</p>
@@ -29,10 +40,10 @@
   <p class="meta">2 min read · New finding · From the notes: <a href="../docs/kdc_regions.md">kdc_regions.md</a></p>
 
   <h2>What was re-timed</h2>
-  <p>The music banks are the same as the US cart's, so the game's own waits were shortened instead. The cleared-course waits of 30, 60, 60 and 16 frames become 25, 50, 50 and 13: exactly 5/6. About 260 waits in the course-clear dances changed, where steps of 5 frames become 4, 3, 4, 3 ... to stay on the beat. The between-holes countdown goes from 15 to 11 and 90 to 60. Object scripts in one bank got speeds ×1.2 and times ×5/6, and the King Dedede fight's waits about ×0.8.</p>
+  <p>The music banks are the same as the US cart's, so the game's own waits were shortened instead. The cleared-course waits of 30, 60, 60 and 16 frames become 25, 50, 50 and 13: exactly 5/6. About 260 waits in the course-clear dances changed, where steps of 5 frames become 4, 3, 4, 3 ... to stay on the beat. The between-holes countdown goes from 15 to 11 and 90 to 60. The star rides at the start and the end of a hole got speeds ×1.2 and times ×5/6, and the King Dedede fight's waits about ×0.8.</p>
   <p>Even the camera changed: it may move 5 pixels a frame instead of 4. 5 at 50 Hz is close to 4 at 60 Hz, which is probably why (a guess).</p>
   <h2>What wasn't</h2>
-  <p>The ball's per-frame physics are the US numbers. Run on the European cart, every ability gives the same numbers per frame as on the US one. So in real time every shot and every ability takes 1.2 times as long there, while the enemies around it were sped up.</p>
+  <p>The ball's per-frame physics are the US numbers. Run on the European cart, every ability gives the same numbers per frame as on the US one. So in real time every shot and every ability takes 1.2 times as long there. The enemies and Gordos on the holes kept their American numbers too, so they are slowed just as much.</p>
   <figure>
     <img src="../docs/img/gif/eu_50hz.gif" width="516" height="180" alt="The same shot on the US cart and the European cart side by side, with a timer on each" loading="lazy">
     <figcaption>The same shot, frame for frame, on one real-time clock: 160 frames take 2.66 s on the US cart and 3.20 s on the European one.</figcaption>
@@ -49,7 +60,7 @@
     <img src="../docs/img/eu_card.png" width="516" height="452" alt="The RESULT card on the US and European carts at the same moments" loading="lazy">
     <figcaption>The RESULT card at the same real time: 0.9 s, and about 2 s (US left).</figcaption>
   </figure>
-  <p>One more change has nothing to do with time: the controller pictures were recoloured to the European pad's coloured buttons.</p>
+  <p>The controller pictures differ too. Europe has Kirby Bowl's coloured buttons; the US cart was the one recoloured.</p>
   <figure>
     <img src="../docs/img/eu_demo_pad.png" width="516" height="260" alt="DEMO PLAY&#x27;s controller picture on the US and European carts" loading="lazy">
     <figcaption>DEMO PLAY's controller, US and Europe; below, with A pressed.</figcaption>
@@ -59,7 +70,12 @@
     <p>Cleared-course waits <code>$80F5E5</code>, <code>$80F642</code>, <code>$80F670</code>, <code>$80F6AA</code>; dances from <code>$83DFFE</code>; countdown <code>$83C753</code>/<code>$83C78F</code>; camera limit <code>$80BA75</code>, <code>$80BA7A</code>, <code>$80BAA4</code>, <code>$80BAA9</code>; RESULT count-up <code>$83CEE7</code>; stars <code>$81EBB5</code>. Ball physics run with <code>tools/tests/ab_phys.lua</code>, the card with <code>tools/tests/eu_card.lua</code>.</p>
   </details>
 
-  <p class="meta" style="border:0"><a href="./">More stories →</a></p>
+  <h2>Next story</h2>
+  <ul class="list" style="margin-top:12px">
+    <li><a href="jp-debug-menu.html"><img src="../docs/img/stories/jp-debug-menu.webp" alt="" loading="lazy"><div><small>Kirby Bowl (Japan)</small><b>Kirby Bowl&#x27;s debug menu, without a patch</b>
+      <span>The Japanese cart keeps a debug menu and a map select that nothing calls. Game Genie codes open both, and the menu&#x27;s settings were even kept in the save.</span></div></a></li>
+  </ul>
+  <p class="meta" style="border:0;margin-top:18px"><a href="./">All 17 stories →</a></p>
 </main>
 </body>
 </html>

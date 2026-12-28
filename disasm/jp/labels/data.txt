@@ -1,0 +1,62 @@
+8AA670-8AC76F hole_layers  # $82AFAE (as $82B1CA in the US cart) reads them: 11 tables of 256 long pointers
+A58000-A5F897 spare_holes_unused  # 32 more hole headers (MAP00-MAP37, $A5F347) and the packed layers of those holes, the same bytes as the ones in use; no pointer (docs/kdc_hidden.md)
+A78000-A7FFF4 spare_layers_unused  # 26 packed layers, all copies of layer 8 of holes in use; no pointer (docs/kdc_hidden.md)
+82F000-82FFFF blank_82_unused  # never written: rows of 32 bytes of $00 and of $FF in turn with some bits wrong; nothing reads it (docs/tee.md)
+83E5A0-83FFFF blank_83_unused  # never written: rows of 32 bytes of $00 and of $FF in turn with some bits wrong; nothing reads it (docs/tee.md)
+84F4E6-84FFFF blank_84_unused  # never written: rows of 32 bytes of $00 and of $FF in turn with some bits wrong; nothing reads it (docs/tee.md)
+85F260-85FFFF blank_85_unused  # never written: rows of 32 bytes of $00 and of $FF in turn with some bits wrong; nothing reads it (docs/tee.md)
+80F440-80FEFF blank_80_unused  # never written?: mostly rows of $00 and of $FF in turn, some slips and wrong bits; no reader found
+81D860-81FFFF blank_81_unused  # never written?: mostly rows of $00 and of $FF in turn, some slips and wrong bits; no reader found
+87EFE0-87FFFF blank_87_unused  # never written?: mostly rows of $00 and of $FF in turn, some slips and wrong bits; no reader found
+86FCA0-86FFFF blank_86_unused  # never written?: mostly rows of $00 and of $FF in turn, some slips and wrong bits; no reader found
+998000-99FD15 sound_samples  # its pointer at $80B90C: sent by upload_samples; blocks of length, address, bytes up to a length of 0 ($80B893)
+9A8000-9AAA07 sound_effect_data  # its pointer at $80B910: sent by upload_samples; blocks of length, address, bytes up to a length of 0 ($80B893)
+9AAA08-9AAB4D sound_sample_directory  # its pointer at $80B914: sent by upload_samples; blocks of length, address, bytes up to a length of 0 ($80B893)
+99FD16-99FEEF sound_instruments  # its pointer at $80B91A: sent by upload_samples; blocks of length, address, bytes up to a length of 0 ($80B893)
+99FEF0-99FF0D sound_note_tables  # its pointer at $80B91E: sent by upload_samples; blocks of length, address, bytes up to a length of 0 ($80B893)
+9BF0D7-9BF129 music_muon  # its pointer at $80B924: track $7E; blocks of length, address, bytes up to a length of 0 ($80B893)
+9BEFC4-9BF0D6 music_medal  # its pointer at $80B928: track $7F; blocks of length, address, bytes up to a length of 0 ($80B893)
+9CBB2A-9CD795 music_epilogue  # its pointer at $80B92C: track $80; blocks of length, address, bytes up to a length of 0 ($80B893)
+9CD796-9CD7C2 old_tail_9c  # the last 45 bytes of music_epilogue again; no pointer to it found
+9BEF4D-9BEFC3 music_byoon  # its pointer at $80B930: track $81; blocks of length, address, bytes up to a length of 0 ($80B893)
+9BAEF5-9BBC75 music_title  # its pointer at $80B934: track $82; blocks of length, address, bytes up to a length of 0 ($80B893)
+9B9D98-9BAEF4 music_opening_demo  # its pointer at $80B938: track $83; blocks of length, address, bytes up to a length of 0 ($80B893)
+9BF12A-9BF4D7 music_present_for_you  # its pointer at $80B93C: track $84; blocks of length, address, bytes up to a length of 0 ($80B893)
+9AAB4E-9AB97D music_yamayama  # its pointer at $80B940: track $85; blocks of length, address, bytes up to a length of 0 ($80B893)
+9AB97E-9AC6B7 music_ishikawa  # its pointer at $80B944: track $86; blocks of length, address, bytes up to a length of 0 ($80B893)
+9AC6B8-9AD1FC music_damedame  # its pointer at $80B948: track $87; blocks of length, address, bytes up to a length of 0 ($80B893)
+9AD1FD-9ADFBC music_sawayaka  # its pointer at $80B94C: track $88; blocks of length, address, bytes up to a length of 0 ($80B893)
+9AEE06-9AF8A0 music_nigiyaka  # its pointer at $80B950: track $89; blocks of length, address, bytes up to a length of 0 ($80B893)
+9ADFBD-9AEE05 music_normal  # its pointer at $80B954: track $8A; blocks of length, address, bytes up to a length of 0 ($80B893)
+9B8000-9B8B80 music_white  # its pointer at $80B958: track $8B; blocks of length, address, bytes up to a length of 0 ($80B893)
+9C8000-9C9166 music_saigo  # its pointer at $80B95C: track $8C; blocks of length, address, bytes up to a length of 0 ($80B893)
+9B8B81-9B9D97 music_yumeyume  # its pointer at $80B960: track $8D; blocks of length, address, bytes up to a length of 0 ($80B893)
+9AF8A1-9AFB21 music_cdance  # its pointer at $80B964: track $8E; blocks of length, address, bytes up to a length of 0 ($80B893)
+9CA8A2-9CAB16 music_continue  # its pointer at $80B968: track $8F; blocks of length, address, bytes up to a length of 0 ($80B893)
+9BE7DB-9BE8D2 music_ob  # its pointer at $80B96C: track $90; blocks of length, address, bytes up to a length of 0 ($80B893)
+9CA6FB-9CA8A1 music_ob2  # its pointer at $80B970: track $91; blocks of length, address, bytes up to a length of 0 ($80B893)
+9BCFBF-9BDD71 music_score  # its pointer at $80B974: track $92; blocks of length, address, bytes up to a length of 0 ($80B893)
+9C96C8-9C9DD4 music_next_hole  # its pointer at $80B978: track $93; blocks of length, address, bytes up to a length of 0 ($80B893)
+9C9167-9C96C7 music_eyecatch  # its pointer at $80B97C: track $94; blocks of length, address, bytes up to a length of 0 ($80B893)
+9BDD72-9BE7DA music_name  # its pointer at $80B980: track $95; blocks of length, address, bytes up to a length of 0 ($80B893)
+9BBC76-9BC298 music_course_1p  # its pointer at $80B984: track $96; blocks of length, address, bytes up to a length of 0 ($80B893)
+9BC299-9BCAD1 music_course_2p  # its pointer at $80B988: track $97; blocks of length, address, bytes up to a length of 0 ($80B893)
+9AFDED-9AFF9C music_cupin  # its pointer at $80B98C: track $98; blocks of length, address, bytes up to a length of 0 ($80B893)
+9AFB22-9AFDEC music_cupone  # its pointer at $80B990: track $99; blocks of length, address, bytes up to a length of 0 ($80B893)
+9C9DD5-9CA6FA music_game_0  # its pointer at $80B994: track $9A; blocks of length, address, bytes up to a length of 0 ($80B893)
+9BE8D3-9BEF4C music_boss_dedede  # its pointer at $80B998: track $9B; blocks of length, address, bytes up to a length of 0 ($80B893)
+9CAB17-9CB070 music_boss_kita  # its pointer at $80B99C: track $9C; blocks of length, address, bytes up to a length of 0 ($80B893)
+9CB071-9CB85D music_boss_deta  # its pointer at $80B9A0: track $9D; blocks of length, address, bytes up to a length of 0 ($80B893)
+9CB85E-9CBB29 music_boss_bkht  # its pointer at $80B9A4: track $9E; blocks of length, address, bytes up to a length of 0 ($80B893)
+9BCAD2-9BCFBE music_game_over  # its pointer at $80B9A8: track $9F; blocks of length, address, bytes up to a length of 0 ($80B893)
+84F383-84F4E5 medal_drafts_unused  # draft medal messages (docs/kdc_hidden.md); no pointer. The last eight bytes repeat the eight before them, like the old_tail tables
+8BB883-8BB896 sprite_digits  # as US $89B247, its address at $899A60: LDA US $89B247,X at US $83B1C1, US $83B1E5, US $83B205, US $878617 and US $87862C, X = 2 x a digit of $42-$44 from number_split_digits: the layouts of 0-9
+8FFF9C-8FFFFB map_panel_course_digits  # as US $94F348, its address at $83994E: read at US $839ACD-$839AF0: three rows of eight digits of two words, X = $D7C0 (0-14) x 2
+91FFB9-91FFF4 map_lives_digits  # as US $94F496, its address at $83999C: read at US $839B1B-$839B29: ten digits of three words
+94FFAE-94FFD5 wins_digits_p1  # as US $94F406, its address at $83AA0E: read at US $83AB8D and US $83AB94: ten digits of two words
+94FFD6-94FFFD wins_digits_p2  # as US $94F42E, its address at $83AA1F: read at US $83AB9E and US $83ABA5: ten digits of two words
+979367-9793DE dance_digits  # as US $94EC9A, its address at $83C3B4: read at US $83C571-$83C5AD: three rows of ten digits of two map words, X = digit (0-9, 10 is blank and skipped) x 4
+979749-9797F6 map_panel_words  # as US $94F07C, its address at $83992D: read at US $839A79 and US $839AAC: 3 x 9 words, the same for the extra game (X from $36), 3 x 11 words for picked course 8 (X from $6C)
+979877-9798EE course_select_digits  # as US $94F1AA, its address at $83D60A: read at US $83D7C7 and US $83D7CE: ten digits of two words one under the other, three sets by X = 0, $28, $50
+979AF7-979B0A lives_digits  # as US $8DFFE6, its address at $83A9D1: number_digit_lives, US $83AB50, LDA US $8DFFE6,X with X = 2 x a digit of $40-$44: 0-9 from number_split_digits, one tile a word; the HUD never passes the blank $0A
+98957E-9895E9 gauge_power_colours  # as US $98D36A, its address at $849257: read at US $849275-$849283: nine sets (step 0-8, US $849224) of 6 bytes for each player

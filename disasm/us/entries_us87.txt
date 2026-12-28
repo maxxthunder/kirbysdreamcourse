@@ -1,0 +1,220 @@
+# Banks $87 and $88: Kirby's animation scripts, King Dedede's frames, poses, heights, demos. Format: tools/disasm.py.
+# A script is a run of commands for the interpreter at $8780E9.
+# Lists that lie end to end share a line; every one of them was reached through its own pointer.
+878951 t 878958 878A40  # frames each stage of the fight lasts: read at $878A3F by dedede_stage, which stops at 3
+878969 t 878978 87872D  # how long he goes one way: read at $87872C by stage (0-3) and way (0 or 2), 8 pairs
+878979 t 878988 878749  # frames between two steps of his: read at $878748 by stage and way, 8 pairs
+878989 t 878998 878A97  # how a new enemy walks (0 straight, 1 sidestep) and its row of minion_speeds: read at $878A96 and $878A9D by stage (0-3), 4 pairs
+878999 t 8789A8 878703  # his speed along y: read at $878702 by stage and way, 8 pairs
+8789A9 t 8789C8 8787E3  # his speed when hit: read at $8787E2 by stage (0-3) and damage (0-6 by twos), 16 words
+8789C9 t 8789E8 8787EA  # how much of that speed goes each frame: read at $8787E9 with the same index, 16 words
+878B83 t 878B90 878B05  # palette by his health: read at $878B04 by health / 4; $18 at most, so seven words, then code
+879ADE t 879B43 879ADC  # player 1's animations: 51 pointers to scripts, picked by $D7D4 at $8780DA; the first script follows
+879BF3 t 879C02 879AF4  # player 1, animation $0B: script, up to its list of 3 places
+879C71 t 879C76 879C5A  # how far left or right of him each of three bubbles starts: read at $879C59 with X 4, 2, 0
+879C77 t 879C7C 879C53  # how long each of the three bubbles waits: read at $879C52 with X 4, 2, 0
+879C7D t 879CA8 879AF6  # player 1, animation $0C: script, up to the hold
+879CA9 t 879CBB 879B2E  # player 1, animation $28: script, up to the jump
+879CBC t 879CDC 879CB7  # player 1, animation $28, a branch of it: script, up to the return
+879CDD t 879D10 879B30  # player 1, animation $29: script, up to the jump
+879D11 t 879D68 879B32  # player 1, animation $2A: script, up to the jump
+879D69 t 879D6C 879B34  # player 1, animation $2B: script, up to the hold
+879D6D t 879DA3 879B36  # player 1, animation $2C: script, up to the jump
+879DA4 t 879DD3 879D9D  # player 1, animation $2C, a branch of it: script, up to the return
+879DD4 t 879E0C 879B38  # player 1, animation $2D: script, up to the hold
+879E0D t 879E16 879B3A  # player 1, animation $2E: script, up to the hold
+879E17 t 879E29 879B3C  # player 1, animation $2F: script, up to the hold
+879E2A t 879E61 879B3E  # player 1, animation $30: script, up to the hold
+879E62 0 0  # called by animation $30's script ($879E5C)
+879E75 0 0  # called by animation $30's script ($879E2A)
+879E8D 0 0  # called by animation $30's script ($879E2F)
+879EA5 t 879EB4 879E7B  # frame number by direction ($D790, 0-7: eight words), read at $879E7A, player 1 thrown off by a stone
+879EB5 t 879EC4 879E93  # frame number by direction ($D790, 0-7: eight words), read at $879E92, player 1 thrown off by a stone
+879EC5 t 879ED4 879E85  # graphics list by direction ($D790, 0-7: eight words), read at $879E84, player 1 thrown off by a stone
+879ED5 t 879EE4 879E9D  # graphics list by direction ($D790, 0-7: eight words), read at $879E9C, player 1 thrown off by a stone
+879F08 t 879F0C 879B42  # player 1, animation $32: script, up to the hold
+879F0D t 879FC8 879AEA  # player 1, animation $06: script, up to the hold
+879FC9 t 87A0A7 879AEC  # player 1, animation $07: script, up to the hold
+87A0A8 t 87A0E0 879AEE  # player 1, animation $08: script, up to its list of 11 places
+87A0E1 t 87A108 87A2F2  # player 1, animation $08, a branch of it: script, up to the hold
+87A109 t 87A136 87A0CD  # player 1, animation $08, a branch of it: script, up to the jump
+87A137 t 87A184 87A0CF  # player 1, animation $08, a branch of it: script, up to the hold
+87A185 t 87A1C0 87A15C  # player 1, animation $08, a branch of it: script, up to the return
+87A1D7 t 87A212 87A1D2  # player 1, animation $08, a branch of it: script, up to the return
+87A213 t 87A240 87A0D3  # player 1, animation $08, a branch of it: script, up to the jump
+87A27B t 87A2DD 87A273  # player 1, animation $08, a branch of it: script, up to the return
+87A2F4 t 87A32F 87A2EF  # player 1, animation $08, a branch of it: script, up to the return
+87A34B t 87A37B 87A0DD  # player 1, animation $08, a branch of it: script, up to the hold
+87A37C t 87A3A4 87A0DF  # player 1, animation $08, a branch of it: script, up to the hold
+87A3E3 t 87A3F6 879B00  # player 1, animation $11: script, up to the jump; nothing asks for this animation
+87A3F7 t 87A40A 879B02  # player 1, animation $12: script, up to the jump; nothing asks for this animation
+87A40B t 87A421 879B04  # player 1, animation $13: script, up to the hold
+87A4A4 t 87A4AC 879B06  # player 1, animation $14: script, up to its list of 2 places
+87A4AD t 87A4C9 87A4A9  # player 1, animation $14, a branch of it: script, up to the hold
+87A4CA t 87A4E6 87A4AB  # player 1, animation $14, a branch of it: script, up to the hold
+87A50A t 87A50D 879B1C  # player 1, animation $1F: script, up to the hold
+87A52D t 87A620 879B08  # player 1, animation $15: script, up to the jump
+87A621 t 87A629 879B0A  # player 1, animation $16: script, up to its list of 2 places; $17 is the same, and nothing asks for $17
+87A62A t 87A641 87A626  # player 1, animation $16, a branch of it: script, up to the hold
+87A642 t 87A659 87A628  # player 1, animation $16, a branch of it: script, up to the hold
+87A71E t 87A72D 87A714  # the picture animation $22 starts from: read at $87A713 with the direction $D75A (0-15) as a byte offset, so odd directions read the high bytes and get 0; the next script follows
+87A744 t 87A795 879B12  # player 1, animation $1A: script, up to the jump
+87A79C t 87A860 87A745  # player 1, animation $1A, a branch of it: script, up to the return
+87A8BC t 87A8EC 879B0E  # player 1, animation $18: script, up to the hold
+87A8ED t 87A9D6 879B10  # player 1, animation $19: script, up to the hold
+87A9D7 t 87AA43 879B26  # player 1, animation $24: script, up to the jump
+87AA44 t 87AA62 879B28  # player 1, animation $25: script, up to the jump
+87AA63 t 87AA63 879B2A  # player 1, animation $26: script, up to the hold
+87AA64 t 87AA74 879B2C  # player 1, animation $27: script, up to the jump
+87AA99 t 87AB27 879AE8  # player 1, animation $05: script, up to the jump
+87AB4E t 87AB5D 87AB37  # frame number by direction ($D75A,X, 0-15: sixteen bytes), read at $87AB36 with Kirby's plain picture
+87AB5E t 87AB7D 87AB46  # graphics list by direction ($D75E,X, 0-15: sixteen words), read at $87AB45
+87ABB4 t 87B987 87A3BD  # 228 graphics lists end to end, each asked for by a script or table before it (all pointers walked); $808696 stops at the $FF
+87B990 t 87B9F5 87B98E  # player 2's animations: 51 pointers to scripts, picked by $D7D6 at $8780DA; the first script follows
+87BAA5 t 87BAAF 87B9A6  # player 2, animation $0B: script, up to its list of 3 places
+87BB1E t 87BB49 87B9A8  # player 2, animation $0C: script, up to the hold
+87BB4A t 87BB5C 87B9E0  # player 2, animation $28: script, up to the jump
+87BB5D t 87BB7D 87BB58  # player 2, animation $28, a branch of it: script, up to the return
+87BB7E t 87BBB1 87B9E2  # player 2, animation $29: script, up to the jump
+87BBB2 t 87BC09 87B9E4  # player 2, animation $2A: script, up to the jump
+87BC0A t 87BC0D 87B9E6  # player 2, animation $2B: script, up to the hold
+87BC0E t 87BC44 87B9E8  # player 2, animation $2C: script, up to the jump
+87BC45 t 87BC74 87BC3E  # player 2, animation $2C, a branch of it: script, up to the return
+87BC75 t 87BCAD 87B9EA  # player 2, animation $2D: script, up to the hold
+87BCAE t 87BCB7 87B9EC  # player 2, animation $2E: script, up to the hold
+87BCB8 t 87BCCA 87B9EE  # player 2, animation $2F: script, up to the hold
+87BCCB t 87BD02 87B9F0  # player 2, animation $30: script, up to the hold
+87BD03 0 0  # the same for player 2 ($87BCFD)
+87BD16 0 0  # the same for player 2 ($87BCCB)
+87BD2E 0 0  # the same for player 2 ($87BCD0)
+87BD46 t 87BD55 87BD1C  # frame number by direction ($D792, 0-7: eight words), read at $87BD1B, player 2 thrown off by a stone
+87BD56 t 87BD65 87BD34  # frame number by direction ($D792, 0-7: eight words), read at $87BD33, player 2 thrown off by a stone
+87BD66 t 87BD75 87BD26  # graphics list by direction ($D792, 0-7: eight words), read at $87BD25, player 2 thrown off by a stone
+87BD76 t 87BD85 87BD3E  # graphics list by direction ($D792, 0-7: eight words), read at $87BD3D, player 2 thrown off by a stone
+87BDAD t 87BDB1 87B9F4  # player 2, animation $32: script, up to the hold
+87BDB2 t 87BE6D 87B99C  # player 2, animation $06: script, up to the hold
+87BE6E t 87BF4C 87B99E  # player 2, animation $07: script, up to the hold
+87BF4D t 87BF85 87B9A0  # player 2, animation $08: script, up to its list of 11 places
+87BF86 t 87BFAD 87C197  # player 2, animation $08, a branch of it: script, up to the hold
+87BFAE t 87BFDB 87BF72  # player 2, animation $08, a branch of it: script, up to the jump
+87BFDC t 87C029 87BF74  # player 2, animation $08, a branch of it: script, up to the hold
+87C02A t 87C065 87C001  # player 2, animation $08, a branch of it: script, up to the return
+87C066 t 87C07B 87BF76  # player 2, animation $08, a branch of it: script, up to the jump
+87C07C t 87C0B7 87C077  # player 2, animation $08, a branch of it: script, up to the return
+87C0B8 t 87C0E5 87BF78  # player 2, animation $08, a branch of it: script, up to the jump
+87C107 t 87C11F 87BF7C  # player 2, animation $08, a branch of it: script, up to the jump
+87C120 t 87C182 87C118  # player 2, animation $08, a branch of it: script, up to the return
+87C199 t 87C1D4 87C194  # player 2, animation $08, a branch of it: script, up to the return
+87C1D5 t 87C1EF 87BF7E  # player 2, animation $08, a branch of it: script, up to the hold
+87C1F0 t 87C220 87BF82  # player 2, animation $08, a branch of it: script, up to the hold
+87C221 t 87C249 87BF84  # player 2, animation $08, a branch of it: script, up to the hold
+87C288 t 87C29B 87B9B2  # player 2, animation $11: script, up to the jump; nothing asks for this animation
+87C29C t 87C2AF 87B9B4  # player 2, animation $12: script, up to the jump; nothing asks for this animation
+87C2B0 t 87C2C6 87B9B6  # player 2, animation $13: script, up to the hold
+87C349 t 87C351 87B9B8  # player 2, animation $14: script, up to its list of 2 places
+87C352 t 87C36E 87C34E  # player 2, animation $14, a branch of it: script, up to the hold
+87C36F t 87C38B 87C350  # player 2, animation $14, a branch of it: script, up to the hold
+87C3AF t 87C3B2 87B9CE  # player 2, animation $1F: script, up to the hold
+87C3B3 t 87C4A6 87B9BA  # player 2, animation $15: script, up to the jump
+87C4A7 t 87C4AF 87B9BC  # player 2, animation $16: script, up to its list of 2 places; $17 is the same, and nothing asks for $17
+87C4B0 t 87C4C7 87C4AC  # player 2, animation $16, a branch of it: script, up to the hold
+87C4C8 t 87C4DF 87C4AE  # player 2, animation $16, a branch of it: script, up to the hold
+87C5A4 t 87C5B9 87B9D6  # player 2, animation $23: script, up to the hold
+87C5BA t 87C60B 87B9C4  # player 2, animation $1A: script, up to the jump
+87C60C t 87C611 87B9C6  # player 2, animation $1B: script, up to the jump
+87C612 t 87C6D6 87C5BB  # player 2, animation $1A, a branch of it: script, up to the return
+87C6D7 t 87C731 87B9C8  # player 2, animation $1C: script, up to the jump
+87C732 t 87C762 87B9C0  # player 2, animation $18: script, up to the hold
+87C763 t 87C84C 87B9C2  # player 2, animation $19: script, up to the hold
+87C84D t 87C8B9 87B9D8  # player 2, animation $24: script, up to the jump
+87C8BA t 87C8D8 87B9DA  # player 2, animation $25: script, up to the jump
+87C8D9 t 87C8D9 87B9DC  # player 2, animation $26: script, up to the hold
+87C8DA t 87C8EA 87B9DE  # player 2, animation $27: script, up to the jump
+87C90F t 87C99D 87B99A  # player 2, animation $05: script, up to the jump
+87C9BB t 87C9CA 87C9A4  # frame number by direction ($D75A,X, 0-15: sixteen bytes), read at $87C9A3 with Kirby's plain picture
+87C9CB t 87C9EA 87C9B3  # graphics list by direction ($D75E,X, 0-15: sixteen words), read at $87C9B2
+87CA21 t 87D7F4 87C262  # 228 graphics lists end to end, each asked for by a script or table before it (all pointers walked); $808696 stops at the $FF
+87D7FF t 87D85A 87D7FD  # the third record ($87D7F7), animation $00: script, up to its list of 4 places
+87DB46 t 87DB50 87DB32  # pose group 0: a count (2), the layouts' bank, a shift, a pointer to its rows, then the rows (1), each a layout and as many graphics lists ($87DACA); the next group follows
+87DB51 t 87DB69 87DB38  # pose group 3: a count (4), the layouts' bank, a shift, a pointer to its rows, then the rows (2), each a layout and as many graphics lists ($87DACA); the next group follows
+87DB6A t 87DB8E 87DB44  # pose group 9: a count (3), the layouts' bank, a shift, a pointer to its rows, then the rows (4), each a layout and as many graphics lists ($87DACA); the next group follows
+87DB8F t 87DBD3 87DB34  # pose group 1: a count (3), the layouts' bank, a shift, a pointer to its rows, then the rows (8), each a layout and as many graphics lists ($87DACA); the next group follows
+87DBD4 t 87DC18 87DB3A  # pose group 4: a count (7), the layouts' bank, a shift, a pointer to its rows, then the rows (4), each a layout and as many graphics lists ($87DACA); the next group follows
+87DC19 t 87DC3D 87DB3C  # pose group 5: a count (1), the layouts' bank, a shift, a pointer to its rows, then the rows (8), each a layout and as many graphics lists ($87DACA); the next group follows
+87DC63 t 87DC97 87DB40  # pose group 7: a count (2), the layouts' bank, a shift, a pointer to its rows, then the rows (8), each a layout and as many graphics lists ($87DACA); the next group follows
+87DCDD t 87DDE1 87DB36  # pose group 2: a count (7), the layouts' bank, a shift, a pointer to its rows, then the rows (16), each a layout and as many graphics lists ($87DACA); the first list follows
+87DDE2 t 87E553 87DB4D  # 130 graphics lists end to end, each asked for by a pose row above (all walked); fight_load follows
+87EBE4 t 87EC73 87EB9D  # King Dedede's frames: read at $87EB9C by frame (under $24, tested at $87EB8A) and half (0 or 1), 72 words
+87EC74 t 87EDDF 87EBE4  # 48 frames of his end to end, each with its pointer in the table above: a count, so many graphics lists, four part numbers ($87EB86)
+87EDE0 t 87EED1 87EC75  # 26 graphics lists of his end to end, each asked for by a frame above (all walked); $808696 stops at the $FF
+888000 t 8880C7 80C412  # low word of the ground's height by height step, 100 words; the high words follow
+8880C8 t 88818F 80C41E  # high word of the same, 100 words; slope_heights follows
+888190 t 88898F 81955C  # height inside a sloping cell, 1,024 words: $8195D2 keeps the index within $07FE; cup_bowl follows
+888990 t 88918F 82B00C  # depth of the cup, 32 rows of 32 words: $82AFF5 keeps the row within $07C0, $82B003 the column within 62
+889190 t 88938F 82A0C1  # which points of a turning tile turn, a bit each: 64 rows (distance from the middle / 512) of 8 bytes, index from $82A090
+889390 t 88A46F 82E6CF  # what a Gordo does to the ball's speed: 360 entries, one a degree (direction_deg), of six words of a matrix, read at $82E6CE-$82E6F2; rail_turn_bitmap follows
+88A470 t 88A66F 829A80  # which side of a rail's quarter turn a point is on, a bit each: 64 rows of 8 bytes, index from $829A49; gauge_ground follows
+88C870 t 88C8CF 83DB25  # 24 long pointers to recorded demos: 4 of the title (read at $83DB1F-$83DB24), 20 of DEMO PLAY ($83DB33-$83DB38)
+88C8D0 t 88C92F 88C870  # title demo 1: 20 words for the variables listed at $83DA7C, one not read, then buttons and how long, over and over ($83DAD9); a time of 0 ends it, with a zero word after
+88C930 t 88CA7F 88C874  # title demo 2: as the first; a time of 0 ends it, with a zero word after
+88CA80 t 88CB37 88C878  # title demo 3: as the first; a time of 0 ends it, with a zero word after
+88CB38 t 88CC07 88C87C  # title demo 4: as the first; a time of 0 ends it, with a zero word after
+88CC08 t 88CC8F 88C880  # DEMO PLAY lesson 1: as the first; a time of 0 ends it, with a zero word after
+88CC90 t 88CD3B 88C884  # DEMO PLAY lesson 2: as the first; a time of 0 ends it, with a zero word after
+88CD3C t 88CDBB 88C888  # DEMO PLAY lesson 3: as the first; a time of 0 ends it, with a zero word after
+88CDBC t 88CE6B 88C88C  # DEMO PLAY lesson 4: as the first; a time of 0 ends it, with a zero word after
+88CE6C t 88CF63 88C890  # DEMO PLAY lesson 5: as the first; a time of 0 ends it, with a zero word after
+88CF64 t 88D0A3 88C894  # DEMO PLAY lesson 6: as the first; a time of 0 ends it, with a zero word after
+88D0A4 t 88D10B 88C898  # DEMO PLAY lesson 7: as the first; a time of 0 ends it, with a zero word after
+88D10C t 88D18B 88C89C  # DEMO PLAY lesson 8: as the first; a time of 0 ends it, with a zero word after
+88D18C t 88D1F3 88C8A0  # DEMO PLAY lesson 9: as the first; a time of 0 ends it, with a zero word after
+88D1F4 t 88D30B 88C8A4  # DEMO PLAY lesson 10: as the first; a time of 0 ends it, with a zero word after
+88D30C t 88D3A3 88C8A8  # DEMO PLAY lesson 11: as the first; a time of 0 ends it, with a zero word after
+88D3A4 t 88D423 88C8AC  # DEMO PLAY lesson 12: as the first; a time of 0 ends it, with a zero word after
+88D424 t 88D479 88C8B0  # DEMO PLAY lesson 13: as the first; a time of 0 ends it; what follows has no pointer
+88D53C t 88D5CB 88C8B4  # DEMO PLAY lesson 14: as the first; a time of 0 ends it, with a zero word after
+88D5CC t 88D653 88C8B8  # DEMO PLAY lesson 15: as the first; a time of 0 ends it, with a zero word after
+88D654 t 88D6C3 88C8BC  # DEMO PLAY lesson 16: as the first; a time of 0 ends it, with a zero word after
+88D6C4 t 88D711 88C8C0  # DEMO PLAY lesson 17: as the first; a time of 0 ends it; what follows has no pointer
+88D734 t 88D7AB 88C8C4  # DEMO PLAY lesson 18: as the first; a time of 0 ends it, with a zero word after
+88D7AC t 88D81B 88C8C8  # DEMO PLAY lesson 19: as the first; a time of 0 ends it, with a zero word after
+88D81C t 88D8EB 88C8CC  # DEMO PLAY lesson 20: as the first; a time of 0 ends it, with a zero word after
+88D8EC t 88D93B 8394CC  # 20 long pointers to the DEMO PLAY captions, read at $8394CB by the lesson picked
+88D94C t 88D95B 88D8F0  # lesson 2's caption: a wait, 6 pages, 0
+88D95C t 88D967 88D8F4  # lesson 3's caption: a wait, 4 pages, 0
+88D968 t 88D971 88D8F8  # lesson 4's caption: a wait, 3 pages, 0
+88D972 t 88D981 88D8FC  # lesson 5's caption: a wait, 6 pages, 0
+88D982 t 88D993 88D900  # lesson 6's caption: a wait, 7 pages, 0
+88D994 t 88D99B 88D904  # lesson 7's caption: a wait, 2 pages, 0
+88D99C t 88D9A3 88D908  # lesson 8's caption: a wait, 2 pages, 0
+88D9A4 t 88D9AB 88D90C  # lesson 9's caption: a wait, 2 pages, 0
+88D9AC t 88D9B3 88D910  # lesson 10's caption: a wait, 2 pages, 0
+88D9B4 t 88D9BD 88D914  # lesson 11's caption: a wait, 3 pages, 0
+88D9BE t 88D9C7 88D918  # lesson 12's caption: a wait, 3 pages, 0
+88D9C8 t 88D9CF 88D91C  # lesson 13's caption: a wait, 2 pages, 0
+88D9D0 t 88D9D9 88D920  # lesson 14's caption: a wait, 3 pages, 0
+88D9DA t 88D9E1 88D924  # lesson 15's caption: a wait, 2 pages, 0
+88D9E2 t 88D9EB 88D928  # lesson 16's caption: a wait, 3 pages, 0
+88D9EC t 88D9F3 88D92C  # lesson 17's caption: a wait, 2 pages, 0
+88D9F4 t 88D9FD 88D930  # lesson 18's caption: a wait, 3 pages, 0
+88D9FE t 88DA07 88D934  # lesson 19's caption: a wait, 3 pages, 0
+88DA08 t 88DA11 88D938  # lesson 20's caption: a wait, 3 pages, 0
+88DBB7 t 88DD2E 88D94E  # lesson 2's 6 pages end to end, each with its pointer in the list above: place, how long, text up to $FF
+88DD2F t 88DE5A 88D95E  # lesson 3's 4 pages end to end, each with its pointer in the list above: place, how long, text up to $FF
+88DE5B t 88DF07 88D96A  # lesson 4's 3 pages end to end, each with its pointer in the list above: place, how long, text up to $FF
+88DF08 t 88E0B3 88D974  # lesson 5's 6 pages end to end, each with its pointer in the list above: place, how long, text up to $FF
+88E0B4 t 88E280 88D984  # lesson 6's 7 pages end to end, each with its pointer in the list above: place, how long, text up to $FF
+88E281 t 88E2DC 88D996  # lesson 7's 2 pages end to end, each with its pointer in the list above: place, how long, text up to $FF
+88E2DD t 88E360 88D99E  # lesson 8's 2 pages end to end, each with its pointer in the list above: place, how long, text up to $FF
+88E361 t 88E3CA 88D9A6  # lesson 9's 2 pages end to end, each with its pointer in the list above: place, how long, text up to $FF
+88E3CB t 88E434 88D9AE  # lesson 10's 2 pages end to end, each with its pointer in the list above: place, how long, text up to $FF
+88E435 t 88E513 88D9B6  # lesson 11's 3 pages end to end, each with its pointer in the list above: place, how long, text up to $FF
+88E514 t 88E604 88D9C0  # lesson 12's 3 pages end to end, each with its pointer in the list above: place, how long, text up to $FF
+88E605 t 88E686 88D9CA  # lesson 13's 2 pages end to end, each with its pointer in the list above: place, how long, text up to $FF
+88E687 t 88E749 88D9D2  # lesson 14's 3 pages end to end, each with its pointer in the list above: place, how long, text up to $FF
+88E74A t 88E7BE 88D9DC  # lesson 15's 2 pages end to end, each with its pointer in the list above: place, how long, text up to $FF
+88E7BF t 88E840 88D9E4  # lesson 16's 3 pages end to end, each with its pointer in the list above: place, how long, text up to $FF
+88E841 t 88E88F 88D9EE  # lesson 17's 2 pages end to end, each with its pointer in the list above: place, how long, text up to $FF
+88E890 t 88E974 88D9F6  # lesson 18's 3 pages end to end, each with its pointer in the list above: place, how long, text up to $FF
+88E975 t 88E9E0 88DA00  # lesson 19's 3 pages end to end, each with its pointer in the list above: place, how long, text up to $FF
+88E9E1 t 88EAA2 88DA0A  # lesson 20's 3 pages end to end, each with its pointer in the list above: place, how long, text up to $FF

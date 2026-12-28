@@ -1,0 +1,44 @@
+# Tables of pointers to code and code that only a slot, or nothing, points to, in banks $80-$84; each found as the twin of
+# a line in disasm/us/entries.txt. Format: tools/disasm.py
+80E8F6 p 255 4  # object types, $00-$FE: script, list (US $80ED3A has 234); code follows at $80ECF2
+8189F4 p 256 3  # landing by terrain code (US $818136)
+818D0F p 256 3  # rolling by terrain code (US $818451)
+82E069 p 256 2  # tile codes (US $82E2B9)
+838079 p 8 2  # the map camera's curves (US $838079)
+83A987 p 5 2  # number_draw (US $83AB07)
+83A9A5 p 5 2  # number_draw (US $83AB25)
+84D1EF p 3 2  # the bumper post's per-frame routine by what hit it (US $84D20E)
+# The twelve routines copied to RAM $1018-$120E (US $80E732 on)
+80E2EE 0 0
+80E349 0 0
+80E377 0 0
+80E39D 0 0
+80E3BC 0 0
+80E3DB 0 0
+80E400 0 0
+80E41D 0 0
+80E46A 0 0
+80E483 0 0
+80E4B6 0 0
+80E4EF 0 0
+# Nothing reaches these; $808F43 first, for the reason in disasm/us/entries.txt
+808F43 1 1
+808EDF 0 0
+808F4C 0 0
+83AD5A 0 0
+# Per-frame and draw routines that only an object's slot points to
+848AFB 0 0
+848B59 0 0
+848E05 0 0
+84BC17 0 0
+84C348 0 0
+84D0E6 0 0
+848D70 0 0
+84E1F8 0 0
+# Course intros by course, measured here because the object table leads to them (US $8693B0, $86BBEA)
+8693B0 p 32 2
+86BBE3 p 32 2
+83A991 0 0
+83A9AF 0 0
+86B4AE t 86B4BE 86B490  # DMA list for dma_send_list at $86B492: two records of 8 bytes and the end mark $FF; guessed as code otherwise
+82EF9D f 82EF9F

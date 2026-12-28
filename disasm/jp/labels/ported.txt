@@ -1,0 +1,1661 @@
+# names carried over from disasm/us by matching the code
+8081A0 nmi  # same code as US 80819E
+808218 nmi_fade  # same code as US 808216
+808252 nmi_send_palette  # same code as US 808250
+8082AA nmi_send_sprites  # same code as US 8082A8
+8082D0 nmi_read_pads  # same code as US 8082CE
+808349 nmi_send_scroll  # same code as US 808347
+808388 nmi_send_dma_queue  # same code as US 808386
+8083D4 nmi_send_hdma  # same code as US 8083D2
+8083E9 hdma_start_queued  # same code as US 8083E7
+8083FE hdma_start_queued_now  # same code as US 8083FC
+80840E nmi_call_hook  # same code as US 80840C
+80841C save_return_point  # same code as US 80841A
+808440 jump_to_return_point  # same code as US 80843E
+808461 wait_vblank  # same code as US 80845F
+808465 wait_vblank_near  # same code as US 808463
+8084B3 set_brightness_unused  # same code as US 8084B1
+8084BC screen_off_wait  # same code as US 8084BA
+8084C0 screen_off_wait_near  # same code as US 8084BE
+8084D8 screen_on_wait_unused  # 100% the same code, between the same neighbours as US 8084D6
+8084DC screen_on_wait_near_unused  # same code as US 8084DA
+8084F1 set_bg_mode_unused  # same code as US 8084EF
+80850A set_sprite_setup_unused  # same code as US 808508
+80852A set_sprite_gap_unused  # same code as US 808528
+808544 bg1_setup  # same code as US 808542
+80859A bg2_setup  # same code as US 808598
+8085EE bg3_setup  # same code as US 8085EC
+808644 bg4_setup  # same code as US 808642
+808698 dma_send_list  # same code as US 808696
+8086E8 dma_queue_add  # same code as US 8086E6
+80876A transfer_buffer_take  # same code as US 808768
+80876E transfer_buffer_take_near  # same code as US 80876C
+80879B hdma_queue  # same code as US 808799
+80879F hdma_queue_near  # same code as US 80879D
+8087DF random  # same code as US 8087DD
+808825 sprites_begin  # same code as US 808823
+808862 sprites_begin_16  # same code as US 808860
+808868 sprites_finish  # same code as US 808866
+808889 sprites_hide_rest  # same code as US 808887
+808A1C sprites_add_layout_unused  # 100% the same code, between the same neighbours as US 808A1A
+808A20 sprites_add_layout_near_unused  # same code as US 808A1E
+808AE3 draw_lists_clear_unused  # same code as US 808AE1
+808B04 draw_list_add  # same code as US 808B02
+808B0B draw_list_add_c0  # same code as US 808B09
+808B24 draw_list_0_add  # same code, in the same order as US 808B22
+808B3B draw_list_1_add  # same code, in the same order as US 808B39
+808B52 draw_list_2_add  # same code, in the same order as US 808B50
+808B69 draw_list_3_add  # same code, in the same order as US 808B67
+808B80 draw_list_4_add  # same code, in the same order as US 808B7E
+808B97 draw_list_5_add  # same code, in the same order as US 808B95
+808BAE draw_list_6_add  # same code, in the same order as US 808BAC
+808BC5 draw_list_7_add  # same code, in the same order as US 808BC3
+808BDC draw_list_8_add  # same code, in the same order as US 808BDA
+808BF3 draw_list_9_add  # same code, in the same order as US 808BF1
+808C0A draw_lists_draw  # same code as US 808C08
+808D8B layout_draw  # same code as US 808D89
+808EAE write_ram_check_words  # same code as US 808EAC
+808EDA sprites_draw_players  # same code as US 808ED8
+808F5D frame_screen  # same code as US 808F5B
+808F7A frame_play  # same code as US 808F78
+808FAC frames_screen  # same code as US 808FAA
+808FB8 frames_play  # same code as US 808FB6
+808FC4 fade_in_screen  # same code as US 808FC2
+808FCA fade_in_screen_wait  # same code as US 808FC8
+808FDA fade_out_screen  # same code as US 808FD8
+808FE0 fade_out_screen_wait  # same code as US 808FDE
+808FEA fade_in_unused  # same code, in the same order as US 808FE8
+809000 fade_out_play  # same code as US 808FFE
+809010 fade_query_unused  # same code as US 80900E
+80902E screen_off_now  # same code as US 80902C
+80903C bg_setup_all  # same code as US 80903A
+809093 window_1_hdma  # same code as US 809091
+8090AB windows_hdma  # same code as US 8090A9
+8090C3 window_hdma_off  # same code as US 8090C1
+8090CA load_palette  # same code as US 8090C8
+8090E9 load_palette_list  # same code as US 8090E7
+809122 dissolve_start  # same code as US 809120
+80933E actors_init  # same code as US 80933C
+8093C5 actor_args_reset_unused  # same code as US 8093C3
+8093DF actor_make  # same code as US 8093DD
+809451 actor_restart_unused  # same code as US 80944F
+809491 actor_set_script_unused  # same code as US 80948F
+8094C9 actors_run  # same code as US 8094C7
+80954D actor_run_threads  # same code as US 80954B
+809566 script_step  # same code as US 809564
+809642 script_op_00_end  # same code as US 809640
+809653 script_op_01_loop  # same code as US 809651
+809670 script_op_24_loop_var  # same code, in the same order as US 80966E
+809677 script_op_02_loop_end  # same code as US 809675
+809699 script_op_19_goto  # same code, in the same order as US 809697
+80969D script_op_03_goto_far  # same code as US 80969B
+8096A8 script_op_1A_call  # same code as US 8096A6
+8096BF script_op_1B_return  # same code as US 8096BD
+8096D5 script_op_04_call_far  # same code as US 8096D3
+8096FA script_op_05_return_far  # same code, in the same order as US 8096F8
+809713 script_op_06_wait  # same code as US 809711
+80971F script_op_8x_frame  # same code as US 80971D
+809733 script_op_28_set_x  # same code, in the same order as US 809731
+809743 script_op_29_set_y  # same code, in the same order as US 809741
+809753 script_op_2A_set_z  # same code, in the same order as US 809751
+809763 script_op_3B_set_xyz  # same code as US 809761
+809787 script_op_Cx_speed_x  # same code, in the same order as US 809785
+8097A5 script_op_Dx_speed_y  # same code, in the same order as US 8097A3
+8097C3 script_op_Ex_speed_z  # same code, in the same order as US 8097C1
+8097E1 script_op_2E_add_speed_x  # same code, in the same order as US 8097DF
+809806 script_op_2F_add_speed_y  # same code, in the same order as US 809804
+80982B script_op_30_add_speed_z  # same code, in the same order as US 809829
+809850 script_op_31_set_layer_x  # same code, in the same order as US 80984E
+809863 script_op_32_set_layer_y  # same code, in the same order as US 809861
+809876 script_op_33_set_layer_speed_x  # same code, in the same order as US 809874
+80989A script_op_34_set_layer_speed_y  # same code, in the same order as US 809898
+8098BE script_op_35_add_layer_speed_x  # same code, in the same order as US 8098BC
+8098E9 script_op_36_add_layer_speed_y  # same code, in the same order as US 8098E7
+809914 script_op_2B_add_x  # same code, in the same order as US 809912
+809922 script_op_2C_add_y  # same code, in the same order as US 809920
+809930 script_op_2D_add_z  # same code, in the same order as US 80992E
+80993E script_op_37_add_layer_x  # same code, in the same order as US 80993C
+809952 script_op_38_add_layer_y  # same code, in the same order as US 809950
+809966 script_op_39_stop_moving  # same code as US 809964
+80997B script_op_3A_stop_layer  # same code as US 809979
+809990 script_op_3C_set_draw_list  # same code as US 80998E
+80999C script_op_Fx_call  # same code as US 80999A
+8099BC script_op_0A_if_zero  # same code as US 8099BA
+8099CA script_op_0B_if_not_zero  # same code as US 8099C8
+8099D8 script_op_10_switch  # same code as US 8099D6
+8099FD script_op_11_switch_call  # same code as US 8099FB
+809A22 script_op_0C_end_thread  # same code as US 809A20
+809A3C script_op_07_thread  # same code as US 809A3A
+809A6D script_op_13_end_next_thread  # same code, in the same order as US 809A6B
+809A76 script_op_08_routine  # same code, in the same order as US 809A74
+809A8A script_op_09_stop  # same code as US 809A88
+809A94 script_op_9x_next_frame  # same code, in the same order as US 809A92
+809A9A script_op_Ax_previous_frame  # same code, in the same order as US 809A98
+809AA0 script_op_Bx_add_frame  # same code as US 809A9E
+809AB8 script_op_18_change_byte  # same code as US 809AB6
+809ADC script_op_14_change_field  # same code as US 809ADA
+809AEC script_op_27_change_var  # same code, in the same order as US 809AEA
+809AF4 script_op_0D_change_word  # same code as US 809AF2
+809B37 script_op_0E_set_field  # same code as US 809B35
+809B56 script_op_0F  # same code, in the same order as US 809B54
+809B5C script_op_12_set_byte  # same code as US 809B5A
+809B6C script_op_15_set_word  # same code as US 809B6A
+809B79 script_op_16_leave_if_zero  # same code as US 809B77
+809B91 script_op_17_leave_if_not_zero  # same code, in the same order as US 809B8F
+809B9A script_op_1C_frames  # same code, in the same order as US 809B98
+809BAE script_op_1D_set_var  # same code as US 809BAC
+809BB8 script_op_1E_var_from_word  # same code as US 809BB6
+809BC6 script_op_1F_var_to_field  # same code as US 809BC4
+809BDE script_op_20_var_from_field  # same code, in the same order as US 809BDC
+809BF6 script_op_21_wait_field  # same code, in the same order as US 809BF4
+809C0E script_op_26_frame_from_field  # same code as US 809C0C
+809C26 script_op_22_draw_routine  # same code, in the same order as US 809C24
+809C30 script_op_23_place_routine  # same code, in the same order as US 809C2E
+809C3A script_op_25_move_routine  # same code, in the same order as US 809C38
+809C44 actor_find_free  # same code as US 809C42
+809C77 actor_free_far_unused  # 100% the same code, between the same neighbours as US 809C75
+809C7B actor_free  # same code as US 809C79
+809C97 actor_link  # same code as US 809C95
+809CB3 actor_unlink  # same code as US 809CB1
+809CCF actor_to_free_list  # same code as US 809CCD
+809CD9 actor_free_threads  # same code as US 809CD7
+809CF5 actor_before  # same code as US 809CF3
+809D0B thread_take  # same code as US 809D09
+809D1A thread_free  # same code as US 809D18
+809D27 thread_unlink  # same code as US 809D25
+809D46 thread_before  # same code as US 809D44
+809D5C thread_number_unused  # same code as US 809D5A
+809D74 thread_by_number_unused  # same code as US 809D72
+809D82 script_byte_far_unused  # same code, in the same order as US 809D80
+809D89 script_byte_unused  # same code, in the same order as US 809D87
+809D90 script_word_far_unused  # same code, in the same order as US 809D8E
+809D95 script_word_unused  # same code, in the same order as US 809D93
+809D9A actor_call_routine  # same code as US 809D98
+809D9D actor_no_routine  # same code as US 809D9B
+809DAA frame_hook_none  # 100% the same code, between the same neighbours as US 809DA8
+809DAB bg_auto_scroll_unused  # same code, in the same order as US 809DA9
+809E35 actor_move  # same code as US 809E33
+809E5E actor_place  # same code as US 809E5C
+809E81 actor_place_no_scroll_unused  # same code as US 809E7F
+809E90 actor_draw  # same code as US 809E8E
+809EBF actor_draw_now  # same code as US 809EBD
+809F1A decompress  # same code as US 809F18
+80A034 stream_to_vram  # same code as US 80A032
+80A146 stream_unpack_200  # same code as US 80A144
+80A150 stream_unpack  # same code as US 80A14E
+80A17C stream_unpack_object  # 100% the same code, between the same neighbours as US 80A17A
+80A1FF decompress_piece_start_unused  # same code as US 80A1FD
+80A208 decompress_piece  # same code as US 80A206
+80A344 mul_s16_u8  # same code as US 80A342
+80A369 mul_s16_u16  # same code as US 80A367
+80A37A mul_s16  # same code as US 80A378
+80A3E3 square_u8_unused  # same code as US 80A3E1
+80A3E4 mul_u8  # same code as US 80A3E2
+80A3F7 mul_u16  # same code as US 80A3F5
+80A455 mul_u16_u8  # same code as US 80A453
+80A483 div_u16_u8  # 100% the same code, between the same neighbours as US 80A481
+80A487 div_u16_u8_near  # same code as US 80A485
+80A4A6 shift_right_signed_unused  # 100% the same code, between the same neighbours as US 80A4A4
+80A4B5 cosine_deg  # same code as US 80A4B3
+80A4BC sine_deg  # same code as US 80A4BA
+80A4C3 direction_deg  # same code as US 80A4C1
+80A548 div_to_256ths  # same code as US 80A546
+80A596 fixed_to_8_8  # same code as US 80A594
+80AC07 upload_sound_driver  # same code as US 80AA28
+80B68B play_music  # same code as US 80B4AC
+80B6D0 music_start  # same code as US 80B4F1
+80B700 music_load  # same code as US 80B521
+80B721 play_sound  # same code as US 80B542
+80B783 sound_beats_channel  # same code as US 80B5A4
+80B790 sound_take_channel  # same code as US 80B5B1
+80B7A9 sound_stop_effects_unused  # same code as US 80B5CA
+80B7B5 sound_stop  # same code as US 80B5D6
+80B7D0 music_volume_full  # same code as US 80B5F1
+80B7D3 music_volume_set  # same code as US 80B5F4
+80B7DF music_volume_change  # same code as US 80B600
+80B7FF music_volume_fade  # same code as US 80B620
+80B830 upload_samples  # same code as US 80B651
+80B87A upload_music  # same code as US 80B69B
+80B893 apu_send_blocks  # same code as US 80B6B4
+80B8D0 apu_end_upload  # same code as US 80B6F1
+80B8E9 apu_begin_upload  # same code as US 80B70A
+80BB26 boot_seed_random  # same code as US 80BF90
+80BB69 soft_reset_seed_random  # same code as US 80BFD3
+80BBBB screen_reset  # same code as US 80C025
+80BBCC new_game  # same code as US 80C036
+80BC37 course_quit_reset  # same code as US 80C0A1
+80BC5B course_begin  # same code as US 80C0C5
+80BCC2 set_first_player  # same code as US 80C12C
+80BCE0 set_players  # same code as US 80C14A
+80BCF5 hole_begin  # same code as US 80C15F
+80BCFE hole_reset  # same code as US 80C168
+80BE66 frame_flags_clear  # same code as US 80C2D0
+80BE8B set_last_hole  # same code as US 80C2F5
+80BE9D load_hole_graphics  # same code as US 80C307
+80BED8 place_players  # same code as US 80C342
+80BEF1 make_player_actors  # same code as US 80C35B
+80BF61 place_on_tee  # same code as US 80C3CB
+80BFEF hole_objects_begin  # same code as US 80C459
+80C026 start_hole_view  # same code as US 80C490
+80C082 make_backdrop_object  # same code as US 80C4EC
+80C08D delete_backdrop_object  # same code, in the same order as US 80C4F7
+80C095 count_shot  # same code as US 80C4FF
+80C0A4 shot_begin  # same code as US 80C50E
+80C187 aim_begin  # same code as US 80C5F1
+80C1A7 stroke_begin  # same code as US 80C611
+80C21E reset_ball_constants  # same code as US 80C688
+80C2B4 change_turn  # same code as US 80C71E
+80C2F0 turn_begin  # same code as US 80C75A
+80C330 low_tomatoes_wait  # same code as US 80C79A
+80C3A4 refill_tomatoes_2p  # same code as US 80C80E
+80C3D6 check_ability_value  # same code as US 80C840
+80C43E camera_to_player  # same code as US 80C8A8
+80C456 player_frames_reset  # same code as US 80C8C0
+80C46F ball_from_player  # same code as US 80C8D9
+80C498 aim_at_cup  # same code as US 80C902
+80C4EE player_palette_reset  # same code as US 80C958
+80C4FD play_hole_music  # same code as US 80C967
+80C5D3 windows_hud  # same code as US 80CA3D
+80C5F0 windows_clear_both  # same code as US 80CA5A
+80C606 windows_clear_1  # same code as US 80CA70
+80C632 decompress_7f0000  # same code as US 80CA9C
+80C635 decompress_7f  # same code as US 80CA9F
+80C63F decompress_and_send  # same code as US 80CAA9
+80C652 screen_setup  # same code as US 80CABC
+80C78F load_by_stream  # same code as US 80CBF9
+80C817 load_background  # same code as US 80CC81
+80C8F1 load_map_background  # same code as US 80CD5B
+80C91F load_text_tiles  # same code as US 80CD89
+80C9DB load_sprites  # same code as US 80CE45
+80CA8A sprites_gauge  # same code as US 80CEF4
+80CBB4 sprites_who_holed  # same code as US 80D01E
+80CC7D sprites_opening_step  # same code as US 80D0E7
+80CDDC sprites_7c90_unused  # same code, in the same order as US 80D246
+80CE94 load_colours  # as US 80D2FE with one number more, $1E: colours_opening
+80D1D4 load_card_map  # same code as US 80D618
+80D264 load_backdrop  # same code as US 80D6A8
+80D29E load_backdrop_tiles  # same code as US 80D6E2
+80D2CE load_backdrop_other  # 100% the same code, between the same neighbours as US 80D712
+80D371 load_switch_tiles  # same code as US 80D7B5
+80D3E7 load_ground_colours  # same code as US 80D82B
+80DB3D objects_init  # same code as US 80DF81
+80DB76 make_object  # same code as US 80DFBA
+80DBCF object_list_0_add  # same code as US 80E013
+80DBDE object_list_1_add  # same code as US 80E022
+80DBED object_list_2_add  # same code as US 80E031
+80DBFC object_list_3_add  # same code as US 80E040
+80DC0B object_list_4_add  # same code as US 80E04F
+80DC1A object_delete_number_unused  # same code as US 80E05E
+80DC1C object_delete  # same code as US 80E060
+80DC4A object_list_0_drop  # same code, in the same order as US 80E08E
+80DC54 object_list_1_drop  # same code, in the same order as US 80E098
+80DC5E object_list_2_drop  # same code, in the same order as US 80E0A2
+80DC68 object_list_3_drop  # same code, in the same order as US 80E0AC
+80DC72 object_list_4_drop  # same code, in the same order as US 80E0B6
+80DC7C objects_run  # same code as US 80E0C0
+80DCBC object_list_0_collect  # same code as US 80E100
+80DCD0 object_list_1_collect  # same code as US 80E114
+80DCE4 object_list_2_collect  # same code as US 80E128
+80DCF8 object_list_3_collect  # same code as US 80E13C
+80DD0C object_list_4_collect  # same code as US 80E150
+80DFF0 object_call  # same code as US 80E434
+80DFF3 object_frame_and_wait_unused  # same code as US 80E437
+80E001 object_wait  # same code as US 80E445
+80E014 object_suspend  # same code as US 80E458
+80E027 objects_suspend  # same code as US 80E46B
+80E043 object_resume  # same code as US 80E487
+80E056 objects_resume  # same code as US 80E49A
+80E072 make_object_map_y  # same code as US 80E4B6
+80E0AE make_object_2  # same code as US 80E4F2
+80E0E2 make_object_screen  # same code as US 80E526
+80E116 object_draw  # same code as US 80E55A
+80E15E object_draw_screen  # same code as US 80E5A2
+80E19E object_move  # same code as US 80E5E2
+80E1C7 draw_layout_map  # same code as US 80E60B
+80E1F1 draw_layout_screen  # same code as US 80E635
+80E210 object_find_type  # same code as US 80E654
+80E223 objects_delete_type  # same code as US 80E667
+80E23B copy_ram_routines  # same code as US 80E67F
+80E2CC object_clear_path  # same code as US 80E710
+80E306 object_make_part_a  # same code as US 80E74A
+80E538 object_path  # same code as US 80E97C
+80E5E2 polar_to_xy  # same code as US 80EA26
+80E632 mul_u16_middle  # same code as US 80EA76
+80ECF2 game_main  # as US 80F0E2, but the title left alone also plays opening_story, every other time ($80ED78)
+80ED0F title_restart  # same code as US 80F0FF
+80ED30 title_loop  # same code as US 80F120
+80ED81 demo_play  # same code as US 80F16B
+80EDF9 course_choose  # 97% the same code, called from the same place as US 80F1E7
+80EE60 hole_start  # same code as US 80F256
+80EE82 stroke_loop  # same code as US 80F278
+80EEBD stroke_2p  # same code as US 80F2B3
+80EF19 stroke_play  # same code as US 80F30F
+80EFDE stroke_after_2p  # same code as US 80F3D4
+80F060 game_over  # same code as US 80F456
+80F096 hole_cleared  # as US 80F48C without its call of save_check_files
+80F10F course_cleared  # same code as US 80F509
+80F161 players_order_at_cup  # same code as US 80F55B
+80F1A0 players_put_back  # same code as US 80F59A
+80F1B5 player_put_back  # same code as US 80F5AF
+80F1EB hole_cleared_awards  # same code as US 80F5E5
+80F2C4 nmi_hook_map_scroll  # same code as US 80F92F
+818000 protection_check  # same code as US 818000
+81801C camera_update  # same code as US 80B943
+8180A7 camera_close_in  # same code as US 80B9CE
+81810E camera_on_ball  # same code as US 80BA35
+81812E camera_follow  # same code as US 80BA55
+81818D camera_look_ahead  # same code as US 80BAB4
+818264 map_draw_all  # same code as US 80BB8B
+818283 map_column_number_far_unused  # 100% the same code, between the same neighbours as US 80BBAA
+818287 map_column_number  # same code as US 80BBAE
+81829C map_row_number  # same code as US 80BBC3
+8182B1 map_draw_row  # same code as US 80BBD8
+818460 map_draw_column  # same code as US 80BD87
+8185CB map_draw_scrolled  # same code as US 80BEF2
+818626 camera_to_scroll  # same code as US 80BF4D
+818669 load_player_name  # same code, in the same order as US 80F6BE
+8186A9 load_mode_name  # same code as US 80F6FE
+8186E6 shot_from_player  # same code as US 80F73B
+81874A save_shot_unused  # same code as US 80F79F
+81879C swap_players  # same code as US 80F7F1
+8187C1 two_player_winner  # same code as US 80F816
+8187DB lose_tomatoes  # same code as US 80F830
+818807 lose_life_no_tomatoes  # same code as US 80F85C
+818870 lose_life  # same code as US 80F8C5
+818885 refill_tomatoes  # same code as US 80F8DA
+8188A4 check_tomatoes_gone  # same code as US 80F8F9
+8188B1 check_tomatoes_gone_player  # same code as US 80F906
+8188DA ball_update  # same code as US 81801C
+8189D9 ball_landing  # same code as US 81811B
+818CF4 ball_rolling  # same code as US 818436
+81900F copy_ball_block  # same code as US 818751
+819070 ball_step_back  # same code as US 8187B2
+819088 ball_cell_back  # same code as US 8187CA
+8190B9 ball_water_check  # same code as US 8187FB
+8190C3 ball_move_air  # same code as US 818805
+81916D ball_air_hit  # same code as US 8188AF
+8191B7 land_code_0  # same code as US 8188F9
+8191C3 land_plain  # same code as US 818905
+8191E9 ball_land  # same code as US 81892B
+81925D ball_gravity  # same code as US 81899F
+819268 ball_fell_out  # same code as US 8189AA
+819280 ball_move_ground  # same code as US 8189C2
+8192C1 ball_roll_hit  # same code as US 818A03
+819305 roll_code_0  # same code as US 818A47
+819314 roll_plain  # same code as US 818A56
+819436 ball_leave_ground_before  # same code as US 818B78
+819439 ball_leave_ground  # same code as US 818B7B
+81949F friction_part_unused  # same code as US 818BE1
+819506 hit_stop_step  # same code as US 818C48
+819537 hit_stop_landing  # same code as US 818C79
+819553 hit_stop_wait  # same code as US 818C95
+8195A0 landing_adds_spin  # same code as US 818CE2
+8195D5 ground_side_spin  # same code as US 818D17
+8195DF side_spin_turn  # same code as US 818D21
+819610 spin_decay_off  # same code as US 818D52
+819611 spin_decay_unused  # same code as US 818D53
+819669 matrix_speed_far  # same code as US 818DAB
+81966D matrix_speed  # same code as US 818DAF
+819719 ball_direction_keep_unused  # same code as US 818E5B
+81971E ball_direction  # same code as US 818E60
+8198BF walls_and_edges  # same code as US 819001
+819B1C edge_height_difference  # same code as US 81925E
+819B44 corner_side_test  # same code as US 819286
+819B6A wall_on_side  # same code as US 8192AC
+819C4E bounce_off_wall  # same code as US 819390
+819C63 wobble_unused  # same code as US 8193A5
+819C8F bounce_off_step  # same code as US 8193D1
+819CA8 step_edge_y_low  # same code, in the same order as US 8193EA
+819CB0 step_edge_x_high  # same code, in the same order as US 8193F2
+819CB8 step_edge_y_high  # same code, in the same order as US 8193FA
+819CC0 step_edge_x_low  # same code as US 819402
+819D02 bounce  # same code as US 819444
+819D37 ball_cell  # same code as US 819479
+819E01 ground_falls_x  # same code, in the same order as US 819543
+819E09 ground_falls_y  # same code as US 81954B
+819E1D ground_height_store  # same code as US 81955F
+819E53 ground_corner_hang  # 100% the same code, between the same neighbours as US 819595
+819E55 ground_corner_flat  # same code as US 819597
+819E58 ground_corner_x_y  # same code, in the same order as US 81959A
+819E61 ground_corner_y  # same code as US 8195A3
+819E6D ground_corner_x  # same code as US 8195AF
+819E79 ground_corner_far  # same code as US 8195BB
+819F1F point_cell  # same code as US 819661
+819FB9 point_falls_x  # same code, in the same order as US 8196FB
+819FC0 point_falls_y  # same code as US 819702
+819FD3 point_height_store  # same code as US 819715
+81A006 point_corner_hang  # 100% the same code, between the same neighbours as US 819748
+81A008 point_corner_flat  # same code as US 81974A
+81A00B point_corner_x_y  # same code, in the same order as US 81974D
+81A012 point_corner_y  # same code as US 819754
+81A01D point_corner_x  # same code as US 81975F
+81A028 point_corner_far  # same code as US 81976A
+81A051 mul_high_s  # same code as US 819793
+81A067 mul_high_u  # same code as US 8197A9
+81A0C9 slope_leave_test  # same code as US 81980B
+81A109 slope_leave_y_down  # same code, in the same order as US 81984B
+81A13B slope_leave_x_up  # same code, in the same order as US 81987D
+81A16D slope_leave_y_up  # same code, in the same order as US 8198AF
+81A19F slope_leave_x_down  # same code, in the same order as US 8198E1
+81A20D slope_leave_scan  # same code as US 81994F
+81A41F landing_spin_objects  # same code as US 819B61
+81A493 spin_off_neutral  # same code as US 819BD5
+81A4A3 ball_sound  # same code as US 819BE5
+81A881 ball_draw_both  # same code as US 819FC3
+81A948 draw_player_extra_first  # same code as US 81A08A
+81A953 draw_player_extra_last  # same code as US 81A095
+81A95E draw_player_extra  # same code as US 81A0A0
+81A985 player_draw_order  # same code as US 81A0C7
+81A9DF ball_sprite_update  # same code as US 81A121
+81AAFC ball_shadow_update  # same code as US 81A23E
+81AB65 shot_phase_hook_unused  # same code, in the same order as US 81A2A7
+81AB79 shot_phase_hook  # same code, in the same order as US 81A2BB
+81AB8D ball_place_load  # same code as US 81A2CF
+81ABBC ball_wall_spark  # same code as US 81A2FE
+81ACC4 ball_wall_spark_far  # same code as US 81A406
+81ACC8 sprite_setup_unused  # same code as US 81A40A
+81ACEE ball_screen_keep  # same code as US 81A430
+81AD07 ball_screen_copy  # same code as US 81A449
+81AD20 shadow_screen_keep  # same code as US 81A462
+81AD2D ball_to_screen  # same code as US 81A46F
+81AD50 shadow_to_screen  # same code as US 81A492
+81AD84 ball_world_to_screen  # same code as US 81A4C6
+81AE8B shot_end_test  # same code as US 81A5CD
+81AED7 aim_loop  # same code as US 81A619
+81B0D3 aim_loop_dedede  # same code as US 81A815
+81B214 guide_refresh  # same code as US 81A956
+81B22E guide_rebuild  # same code as US 81A970
+81B24D guide_tick  # same code as US 81A98F
+81B276 guide_build  # same code as US 81A9B8
+81B302 guide_run_ground  # same code as US 81AA44
+81B358 guide_ground_edge_y_up  # same code, in the same order as US 81AA9A
+81B35B guide_ground_edge_y  # 100% the same code, between the same neighbours as US 81AA9D
+81B360 guide_ground_edge_x_up  # same code, in the same order as US 81AAA2
+81B388 guide_ground_bounced  # same code, in the same order as US 81AACA
+81B38B guide_ground_dot  # same code, in the same order as US 81AACD
+81B3AF guide_run_long  # same code as US 81AAF1
+81B3FF guide_long_edge_y_up  # same code, in the same order as US 81AB41
+81B462 guide_long_bounced  # same code, in the same order as US 81ABA4
+81B465 guide_long_dot  # same code, in the same order as US 81ABA7
+81B489 guide_run_fly  # same code as US 81ABCB
+81B4CD guide_fly_landed  # same code as US 81AC0F
+81B4DC guide_fly_bounced  # same code as US 81AC1E
+81B4DF guide_fly_dot  # same code as US 81AC21
+81B4FB guide_over_void  # same code as US 81AC3D
+81B551 guide_add_dot  # same code as US 81AC93
+81B655 guide_add_marker  # same code as US 81AD97
+81B6F4 guide_draw_markers  # same code as US 81AE36
+81B76D guide_draw_dots  # same code as US 81AEAF
+81B840 aiming_guide  # same code as US 81AF82
+81B97C guide_left_ground_unused  # same code as US 81B0BE
+81BAB0 guide_roll  # same code as US 81B1F2
+81BCC4 guide_leave_ground_before  # same code as US 81B406
+81BCC7 guide_leave_ground  # same code as US 81B409
+81BE13 aim_input  # same code as US 81B555
+81BED5 aim_up_long  # same code, in the same order as US 81B617
+81BEEC aim_up_ground  # same code as US 81B62E
+81BF1A aim_up_fly  # 100% the same code, between the same neighbours as US 81B65C
+81BF1F aim_input_down  # same code as US 81B661
+81BF3D aim_down_ground  # same code, in the same order as US 81B67F
+81BF54 aim_down_long  # same code, in the same order as US 81B696
+81BF62 aim_down_fly  # same code as US 81B6A4
+81BF81 aim_next_45  # same code as US 81B6C3
+81BFAA loft_step_unused  # same code, in the same order as US 81B6EC
+81C1A9 look_set_limits  # same code as US 81B8EB
+81C1C6 look_draw_arrows  # same code as US 81B908
+81C260 look_move_camera  # same code as US 81B9A2
+81C2C9 launch_velocity  # same code as US 81BA0B
+81C2CC launch_velocity_of  # same code as US 81BA0E
+81C321 launch_axis  # same code as US 81BA63
+81C348 camera_glide  # same code as US 81BA8A
+81C3B1 aim_keep_ball  # same code as US 81BAF3
+81C3D6 aim_return_ball  # same code as US 81BB18
+81C3FB ball_on_ground  # same code as US 81BB3D
+81C408 aim_facing  # same code as US 81BB4A
+81C420 guide_priority  # same code as US 81BB62
+81C483 watch_ball  # same code as US 81BBC5
+81C55E player_set_facing  # same code as US 81BCA0
+81C574 aim_show_scores  # same code as US 81BCB6
+81C66B pause_menu_input  # same code as US 81BDAD
+81C726 pause_menu_mark  # same code as US 81BE68
+81C738 shot_panel_make  # same code as US 81BE7A
+81C9BE shot_panel_remove  # same code as US 81C100
+81C9EC gauge_spin_input  # same code as US 81C12E
+81CA85 gauge_spin_repeat  # same code as US 81C1C7
+81CA93 launch_power_gauge  # same code as US 81C2E6
+81CA96 launch_power  # same code as US 81C2E9
+81CBBD launch_spin  # same code as US 81C1D5
+81CCCE hole_index  # same code as US 82B0A4
+81CCEB show_hole  # same code as US 82B0C1
+81CD2D place_current_ball  # same code as US 82B103
+81CD6B fade_out_if_shown  # same code as US 82B141
+81CD75 load_layers_5_to_7  # same code as US 82B14B
+81CDF4 load_hole  # same code as US 82B1CA
+81CE9B first_shot_sign  # same code as US 82B271
+81CF15 load_ball_state  # same code as US 82EFCF
+81D0A5 save_ball_state  # same code as US 82F15F
+81D235 stop_other_ball  # same code as US 82F2EF
+81D248 clear_shot_unused  # same code as US 82F302
+81D2DF keep_before_shot  # same code as US 82F399
+81D2F2 keep_ball_before_shot  # same code as US 82F3AC
+81D383 put_back_out_balls  # same code as US 82F43D
+81D3B2 restore_ball_before_shot  # same code as US 82F46C
+81D4A8 demo_playback_stop  # same code as US 83DAA6
+81D4AC demo_playback_read  # same code as US 83DAAA
+81D512 title_demo_next  # same code as US 83DB10
+81D52F demo_play_start_picked  # same code as US 83DB2D
+828000 roll_water  # same code, in the same order as US 828000
+8280F6 land_water  # same code, in the same order as US 8280F6
+828228 water_skips_allowed  # same code as US 828228
+828256 water_skip  # same code as US 828256
+828344 water_drag_roll  # same code as US 828344
+82836E water_drag  # same code as US 82836E
+8283AB other_ball_water_level  # same code as US 8283AB
+8283B9 water_level  # same code as US 8283B9
+8283DD water_depth  # same code as US 8283DD
+828415 water_depth_65  # same code, in the same order as US 828415
+82841E water_depth_66  # same code, in the same order as US 82841E
+828427 water_depth_67  # same code as US 828427
+828436 water_depth_68  # same code, in the same order as US 828436
+828443 water_depth_69  # same code, in the same order as US 828443
+828455 water_depth_6a  # same code, in the same order as US 828455
+828462 water_depth_6b  # same code as US 828462
+82848C water_depth_61  # same code, in the same order as US 82848C
+828493 water_depth_6c  # same code, in the same order as US 828493
+8284A0 water_depth_6d  # same code, in the same order as US 8284A0
+8284B2 water_depth_6e  # same code, in the same order as US 8284B2
+8284BF water_depth_6f  # same code as US 8284BF
+8284DB water_skim  # same code as US 8284DB
+82858D water_entry_slow  # same code as US 82858D
+8285CB eighth_signed  # same code as US 8285CB
+8285DD make_water_entry_objects  # same code as US 8285DD
+828604 make_splash  # same code as US 828604
+828967 roll_enemy  # same code as US 828967
+828990 enemy_hit_test  # same code as US 828990
+828A2E enemy_hit  # same code as US 828A2E
+828ACE count_enemies_left  # same code as US 828ACE
+828AEE find_last_enemy  # same code as US 828AEE
+828B0F steal_star  # same code as US 828B0F
+828B41 give_tomato_for_enemy  # same code as US 828B41
+828B5C place_cup  # same code as US 828B5C
+828C4F drop_last_enemy  # same code as US 828C4F
+828CF0 cup_appear_effect  # same code as US 828CF0
+828D5A scroll_to_cup  # same code as US 828D5A
+828DA3 cup_screen_position  # same code as US 828DA3
+828DD2 ability_roulette  # same code as US 828DD2
+828E41 aim_target_nearest  # same code as US 828E41
+828EBE distance_squared  # same code as US 828EBE
+828EFB land_sand  # same code as US 828EFB
+828F30 roll_sand  # same code as US 828F30
+828F4E sand_constants  # same code as US 828F4E
+828F77 land_trampoline  # same code as US 828F77
+828FA4 trampoline_constants  # same code as US 828FA4
+828FE3 roll_guard_rail  # same code, in the same order as US 828FE3
+828FF1 land_guard_rail  # same code as US 828FF1
+829019 guard_rail_hit  # same code as US 829019
+82908A guard_rail_none  # same code, in the same order as US 82908A
+829122 guard_rail_this_cell  # same code, in the same order as US 829122
+829128 guard_rail_last_cell  # same code as US 829128
+82914A guard_rail_bounce_x  # same code as US 82914A
+829156 guard_rail_bounce_y  # same code as US 829156
+829162 guard_rail_bounce_anti  # same code as US 829162
+829179 guard_rail_bounce_diag  # same code as US 829179
+8292C2 guard_rail_side  # same code as US 8292C2
+8292DC guard_rail_side_28  # same code, in the same order as US 8292DC
+8292E4 guard_rail_side_29  # same code, in the same order as US 8292E4
+8292EC guard_rail_side_2a  # same code as US 8292EC
+8292F8 guard_rail_side_2b  # same code as US 8292F8
+82930E guard_rail_side_2c  # same code as US 82930E
+829324 guard_rail_side_2d  # same code as US 829324
+829342 land_jump_strip_y  # same code, in the same order as US 829342
+829356 roll_jump_strip_y  # same code, in the same order as US 829356
+82936A jump_strip_y  # same code as US 82936A
+82938E land_jump_strip_x  # same code, in the same order as US 82938E
+8293A2 roll_jump_strip_x  # same code, in the same order as US 8293A2
+8293B6 jump_strip_x  # same code as US 8293B6
+8293DA jump_strip_kick  # same code as US 8293DA
+8294D3 land_bumper_post  # same code as US 8294D3
+82957C roll_bumper_post  # same code as US 82957C
+8295A6 bumper_post_bounce  # same code as US 8295A6
+8295FD bumper_post_box  # same code as US 8295FD
+82961B bumper_post_spark  # same code as US 82961B
+82962F bumper_post_react  # same code as US 82962F
+829653 land_bobbing_gordo  # same code as US 829653
+8296BA bobbing_gordo_hit  # same code as US 8296BA
+829728 gordo_min_speed  # same code as US 829728
+8297B4 gordo_bounce_land  # same code as US 8297B4
+829813 bobbing_gordo_bounce_roll  # same code as US 829813
+829858 land_still_gordo  # same code as US 829858
+82987B roll_still_gordo  # same code as US 82987B
+8298AE still_gordo_hit  # same code as US 8298AE
+8298F8 land_rail_gordo  # same code as US 8298F8
+829940 roll_rail_gordo  # same code as US 829940
+82997E on_rail  # same code as US 82997E
+8299A6 on_rail_y  # same code as US 8299A6
+8299B5 on_rail_x  # same code as US 8299B5
+8299C4 on_rail_end_yp  # same code, in the same order as US 8299C4
+8299CB on_rail_end_xm  # same code, in the same order as US 8299CB
+8299D2 on_rail_end_ym  # same code, in the same order as US 8299D2
+8299D9 on_rail_end_xp  # same code, in the same order as US 8299D9
+8299EF on_rail_turn_xp_ym  # same code as US 8299EF
+8299FE on_rail_turn_xp_yp  # same code as US 8299FE
+829A10 on_rail_turn_xm_yp  # same code as US 829A10
+829A1F on_rail_turn_xm_ym  # same code as US 829A1F
+829ABF rail_gordos_hit  # same code as US 829ABF
+829B3B rail_gordo_speed  # same code as US 829B3B
+829C8D gordo_hurt  # same code as US 829C8D
+829DB3 land_conveyor_ym  # same code, in the same order as US 829DB3
+829DD7 land_conveyor_xp  # same code, in the same order as US 829DD7
+829DFB land_conveyor_yp  # same code, in the same order as US 829DFB
+829E1F land_conveyor_xm  # same code, in the same order as US 829E1F
+829E48 conveyor_carry_minus  # same code as US 829E48
+829E76 conveyor_touching  # same code as US 829E76
+829E85 conveyor_ignored  # same code as US 829E85
+829E96 conveyor_on_belt_far  # same code as US 829E96
+829E9A conveyor_on_belt  # same code as US 829E9A
+829EC3 conveyor_on_belt_ym  # same code, in the same order as US 829EC3
+829ECB conveyor_on_belt_xp  # same code, in the same order as US 829ECB
+829ED3 conveyor_on_belt_yp  # same code, in the same order as US 829ED3
+829EDB conveyor_on_belt_xm  # same code, in the same order as US 829EDB
+829EE3 conveyor_constants  # same code as US 829EE3
+829EF9 roll_turning_74  # same code, in the same order as US 829EF9
+829F02 roll_turning_78  # same code, in the same order as US 829F02
+829F0B roll_turning_70  # 100% the same code, between the same neighbours as US 829F0B
+829F12 roll_turning_76  # same code, in the same order as US 829F12
+829F1B roll_turning_7a  # same code, in the same order as US 829F1B
+829F24 roll_turning_72  # 100% the same code, between the same neighbours as US 829F24
+829F2B roll_turning_75  # same code, in the same order as US 829F2B
+829F34 roll_turning_79  # same code, in the same order as US 829F34
+829F3D roll_turning_71  # 100% the same code, between the same neighbours as US 829F3D
+829F44 roll_turning_77  # same code, in the same order as US 829F44
+829F4D roll_turning_7b  # same code, in the same order as US 829F4D
+829F56 roll_turning_73  # 100% the same code, between the same neighbours as US 829F56
+829F5D roll_turning_minus  # same code as US 829F5D
+829F8B roll_turning_plus  # same code as US 829F8B
+829FD1 land_turning_74  # same code, in the same order as US 829FD1
+829FDA land_turning_78  # same code, in the same order as US 829FDA
+829FE3 land_turning_70  # same code, in the same order as US 829FE3
+829FED land_turning_76  # same code, in the same order as US 829FED
+829FF6 land_turning_7a  # same code, in the same order as US 829FF6
+829FFF land_turning_72  # same code, in the same order as US 829FFF
+82A008 land_turning_75  # same code, in the same order as US 82A008
+82A011 land_turning_79  # same code, in the same order as US 82A011
+82A01A land_turning_71  # same code, in the same order as US 82A01A
+82A023 land_turning_77  # same code, in the same order as US 82A023
+82A02C land_turning_7b  # same code, in the same order as US 82A02C
+82A035 land_turning_73  # same code, in the same order as US 82A035
+82A03F land_turning  # same code as US 82A03F
+82A086 turning_tile  # same code as US 82A086
+82A0D9 turning_push_minus  # same code as US 82A0D9
+82A0F9 turning_push_plus  # same code as US 82A0F9
+82A111 turning_push  # same code as US 82A111
+82A3A5 load_scene_colours  # same code as US 82A3A5
+82A3E2 plain_or_spark  # same code, in the same order as US 82A3E2
+82A55E land_spikes  # same code as US 82A55E
+82A5B1 land_dash_tile  # same code as US 82A5B1
+82A5E6 roll_dash_tile  # same code as US 82A5E6
+82A631 dash_ym  # same code as US 82A631
+82A644 dash_yp  # same code as US 82A644
+82A65A dash_xp  # same code as US 82A65A
+82A66D dash_xm  # same code as US 82A66D
+82A692 dash_tile_middle  # same code as US 82A692
+82A6C7 land_arrow_y  # same code as US 82A6C7
+82A70B land_arrow_x  # same code as US 82A70B
+82A74F roll_arrow_y  # same code as US 82A74F
+82A783 roll_arrow_x  # same code as US 82A783
+82A7B7 arrow_turn  # same code as US 82A7B7
+82A7DD land_push  # same code as US 82A7DD
+82A84B land_push_xp  # same code, in the same order as US 82A84B
+82A855 land_push_xm  # same code, in the same order as US 82A855
+82A85F land_push_yp  # same code, in the same order as US 82A85F
+82A869 land_push_ym  # same code as US 82A869
+82A88C roll_push  # same code, in the same order as US 82A88C
+82A8BB roll_push_xp  # same code as US 82A8BB
+82A8C9 roll_push_xm  # same code as US 82A8C9
+82A8E2 roll_push_yp  # same code as US 82A8E2
+82A8F0 roll_push_ym  # same code as US 82A8F0
+82A90F push_strength  # same code as US 82A90F
+82A95A push_strength_plain  # same code as US 82A95A
+82A980 land_warp  # same code as US 82A980
+82A9DB roll_warp  # same code as US 82A9DB
+82AA02 warp  # same code as US 82AA02
+82AA6F warp_ball  # as US 82AA6F, but $82AB89 reads player 1's $D960 for either player where the US cart has $D95E,X
+82ABC6 warp_draw_exit  # same code as US 82ABC6
+82ABF1 warp_draw_table_4  # same code as US 82ABF1
+82AC4C warp_turn_spin  # same code as US 82AC4C
+82AC74 warp_middle  # same code as US 82AC74
+82AC94 warp_park_object  # same code as US 82AC94
+82ACAA warp_unpark_objects  # same code as US 82ACAA
+82ACBF find_tee  # same code as US 82ACBF
+82AD13 make_cup_front  # same code as US 82AD13
+82AD36 roll_cup  # same code as US 82AD36
+82AD8E land_cup  # same code, in the same order as US 82AD8E
+82AF09 cup_rim_hop  # same code as US 82AF09
+82AF51 cup_pull  # same code as US 82AF51
+82AF90 make_cup_tomatoes  # same code as US 82AF90
+82AFB0 aim_at_target  # same code as US 82AFB0
+82AFE9 cup_floor  # same code as US 82AFE9
+82B027 cup_plain_ball  # same code as US 82B027
+82B048 cup_visit  # same code as US 82B048
+82B0A4 make_hole_objects  # same code as US 82B2EB
+82B168 make_cell_object  # same code as US 82B3AF
+82B1E8 cell_screen_position  # same code as US 82B42F
+82B204 cell_corner_height  # same code as US 82B44B
+82B250 make_intro_enemies  # same code as US 82B497
+82B378 set_up_enemies  # same code as US 82B5BF
+82B4C7 enemy_cell_shape  # same code as US 82B70E
+82B4E9 load_enemy_graphics  # same code as US 82B730
+82B522 copy_enemy_layouts  # same code as US 82B769
+82B66F send_enemy_graphics  # same code as US 82B8B6
+82B780 set_up_gordos  # same code as US 82B9C7
+82B840 join_rails  # same code as US 82BA87
+82B860 join_rail_cell  # same code as US 82BAA7
+82B897 join_rail_ym  # same code as US 82BADE
+82B8B6 join_rail_xp  # same code as US 82BAFD
+82B8D8 join_rail_yp  # same code as US 82BB1F
+82B8FA join_rail_xm  # same code as US 82BB41
+82B919 rail_joins  # same code as US 82BB60
+82B967 make_turning_tile_objects  # same code as US 82BBAE
+82B9A6 make_turning_tile_object  # same code as US 82BBED
+82B9C2 set_up_krackos  # same code as US 82BC09
+82BA12 read_switch_counts  # same code as US 82BC59
+82BA90 make_conveyor_or_water_object  # same code as US 82BCD7
+82BACA hole_has_codes  # same code as US 82BD11
+82BAE2 make_dash_or_warp_object  # same code as US 82BD29
+82BB15 note_warp  # same code as US 82BD5C
+82BD75 play_shot  # same code as US 82BFBC
+82BF35 balls_at_rest  # same code as US 82C17C
+82BF46 queue_tomatoes_down_x  # same code as US 82C18D
+82BF52 balls_collide  # same code as US 82C199
+82C057 balls_touch_at_start  # same code as US 82C29E
+82C0AF make_ball_hit_objects  # same code as US 82C2F6
+82C157 half_way  # same code as US 82C39E
+82C16B collision_tomatoes  # same code as US 82C3B2
+82C1B4 swap_abilities  # same code as US 82C3FB
+82C23A collision_shooter  # same code as US 82C481
+82C27A collision_shooter_exchange  # same code as US 82C4C1
+82C297 collision_shooter_hop  # same code as US 82C4DE
+82C2D1 collision_shooter_jump  # same code as US 82C518
+82C2E1 collision_shooter_back  # same code, in the same order as US 82C528
+82C2F9 collision_shooter_dash  # same code as US 82C540
+82C330 collision_shooter_wheel  # same code as US 82C577
+82C384 collision_shooter_exchange_or_back  # same code, in the same order as US 82C5CB
+82C38D collision_shooter_hurt  # same code, in the same order as US 82C5D4
+82C397 collision_shooter_none_2  # 100% the same code, between the same neighbours as US 82C5DE
+82C398 collision_other  # same code as US 82C5DF
+82C3CF collision_other_knock  # same code as US 82C616
+82C3F9 collision_other_none  # 100% the same code, between the same neighbours as US 82C640
+82C3FA collision_other_quarter  # same code as US 82C641
+82C42B collision_other_slide  # same code as US 82C672
+82C43C collision_other_state  # same code as US 82C683
+82C451 collision_both_hurt  # same code as US 82C698
+82C467 collision_other_ends  # same code, in the same order as US 82C6AE
+82C54F launch_objects  # same code as US 82C796
+82C5C1 launch_pose  # same code as US 82C808
+82C60B other_ball_in_water_unused  # same code as US 82C852
+82C618 cell_is_water  # same code as US 82C85F
+82C62E use_ability  # same code as US 82C875
+82C6DA stone_start  # same code as US 82C921
+82C76C parasol_slow  # same code as US 82C9B3
+82C82B fireball_speed  # same code as US 82CA72
+82C85E needle_start  # same code as US 82CAA5
+82C930 wheel_start  # same code as US 82CB77
+82C9A4 wheel_speed  # same code as US 82CBEB
+82CA67 freeze_start  # same code as US 82CCAE
+82CB74 ability_frame  # same code as US 82CDBB
+82CBB8 plain_air  # same code as US 82CDFF
+82CBE4 stone_air  # same code, in the same order as US 82CE2B
+82CC50 parasol_air  # same code as US 82CE97
+82CCF4 parasol_height_check  # same code as US 82CF3B
+82CD4A fireball_air  # 100% the same code, between the same neighbours as US 82CF91
+82CD52 fireball_tick  # as US 82CF99 without its three instructions at $82CFC1, which copy $D9DE to $D75E,X
+82CDE0 needle_air  # same code, in the same order as US 82D030
+82CDFC tornado_air  # same code as US 82D04C
+82CF02 wheel_landing_brake  # same code as US 82D152
+82CF2D wheel_push_tile_speed  # same code as US 82D17D
+82CF47 wheel_set_speed  # same code as US 82D197
+82CF5A spark_air  # same code as US 82D1AA
+82CFAC freeze_air  # same code as US 82D1FC
+82D138 ufo_step_down  # same code as US 82D388
+82D1B5 ufo_near_slope_top  # same code as US 82D405
+82D1D9 ufo_near_slope_04  # same code, in the same order as US 82D429
+82D1E3 ufo_near_slope_05  # same code, in the same order as US 82D433
+82D1ED ufo_near_slope_06  # same code, in the same order as US 82D43D
+82D1F4 ufo_near_slope_07  # same code, in the same order as US 82D444
+82D1FE ufo_near_slope_08  # same code as US 82D44E
+82D20D ufo_near_slope_09  # same code as US 82D45D
+82D219 ufo_near_slope_0a  # same code as US 82D469
+82D225 ufo_near_slope_0b  # same code as US 82D475
+82D256 ufo_check_end  # same code as US 82D4A6
+82D283 ufo_bounce_off  # same code as US 82D4D3
+82D289 ufo_end  # same code as US 82D4D9
+82D2AC ufo_hit_object  # same code as US 82D4FC
+82D2C5 ufo_controls  # same code as US 82D515
+82D318 ability_ground  # same code as US 82D568
+82D338 plain_ground  # same code as US 82D588
+82D341 stone_ground  # same code as US 82D591
+82D399 parasol_ground  # same code as US 82D5E9
+82D3F3 needle_ground  # same code as US 82D643
+82D40F tornado_ground  # same code as US 82D65F
+82D5DA freeze_ground  # same code as US 82D82A
+82D6D3 ability_ends_in_water  # same code as US 82D923
+82D6FF was_on_push_tile  # same code as US 82D94F
+82D704 on_push_tile  # same code as US 82D954
+82D71A on_conveyor  # same code as US 82D96A
+82D736 on_turning_tile  # same code as US 82D986
+82D747 make_sand_spray  # same code as US 82D997
+82D772 melt_ice  # same code as US 82D9C2
+82D782 ability_change_pose  # same code as US 82D9D2
+82D7DA ability_change_direction  # same code as US 82DA2A
+82D801 bounce_press  # same code as US 82DA51
+82D8D0 bounce_press_speed  # same code as US 82DB20
+82D929 hurt_by_ability  # same code as US 82DB79
+82D94A apply_hurt  # same code as US 82DB9A
+82D9A3 hurt_start_burnt  # same code as US 82DBF3
+82D9AF hurt_start_shocked  # same code as US 82DBFF
+82D9D3 hurt_start_blown  # same code as US 82DC23
+82D9F8 hurt_start_flat  # same code as US 82DC48
+82DA61 hurt_start_frozen  # same code as US 82DCB1
+82DAAD hurt_start_squashed  # same code as US 82DCFD
+82DAE8 hurt_start_none  # 100% the same code, between the same neighbours as US 82DD38
+82DAE9 hurt_start_spikes  # same code as US 82DD39
+82DB43 hurt_start_knocked  # same code as US 82DD93
+82DB83 hurt_start_iced_in  # same code as US 82DDD3
+82DBA1 hurt_throw  # same code as US 82DDF1
+82DBE2 hurt_frame  # same code as US 82DE32
+82DC23 burnt_air  # same code, in the same order as US 82DE73
+82DC80 blown_air  # same code, in the same order as US 82DED0
+82DCAC squashed_air  # same code as US 82DEFC
+82DD1C hurt_12_air  # 100% the same code, between the same neighbours as US 82DF6C
+82DD1D spikes_air  # same code as US 82DF6D
+82DD45 knocked_air  # same code, in the same order as US 82DF95
+82DD4F iced_in_air  # same code as US 82DF9F
+82DD78 hurt_ground  # same code as US 82DFC8
+82DD96 burnt_ground  # same code, in the same order as US 82DFE6
+82DDBD squashed_ground  # same code, in the same order as US 82E00D
+82DDD8 squashed_wait  # same code, in the same order as US 82E028
+82DE09 squashed_rise  # same code, in the same order as US 82E059
+82DE6D squashed_hold  # same code as US 82E0BD
+82DE70 squashed_done  # 100% the same code, between the same neighbours as US 82E0C0
+82DEA2 wait_and_order_balls  # same code as US 82E0F2
+82DEB8 update_ball_draw_order  # same code as US 82E108
+82DF14 hurt_12_ground  # same code, in the same order as US 82E164
+82DF1E spikes_ground  # same code, in the same order as US 82E16E
+82DF28 knocked_ground  # same code, in the same order as US 82E178
+82DF32 iced_in_ground  # same code as US 82E182
+82DF57 hurt_ends_in_water  # same code as US 82E1A7
+82DF76 thaw_frozen_ball  # same code as US 82E1C6
+82DF9E out_of_tomatoes  # same code as US 82E1EE
+82E01B ball_draw_order  # same code as US 82E26B
+82E269 draw_order_next  # same code as US 82E4B9
+82E280 draw_order_post  # same code as US 82E4D0
+82E292 draw_order_gordo  # same code as US 82E4E2
+82E2A4 draw_order_kracko  # same code as US 82E4F4
+82E2B6 draw_order_parasol_enemy  # 100% the same code, between the same neighbours as US 82E506
+82E2BB draw_order_enemy  # same code as US 82E50B
+82E2CD draw_order_enemy_4d  # 100% the same code, between the same neighbours as US 82E51D
+82E2D2 draw_order_enemy_50  # same code, in the same order as US 82E522
+82E2E4 draw_order_enemy_4e  # 100% the same code, between the same neighbours as US 82E534
+82E2E9 draw_order_enemy_51  # same code as US 82E539
+82E2FB draw_order_enemy_4f  # 100% the same code, between the same neighbours as US 82E54B
+82E300 draw_order_enemy_52  # same code, in the same order as US 82E550
+82E312 draw_order_compare  # same code as US 82E562
+82E361 draw_order_step_unused  # same code as US 82E5B1
+82E395 draw_order_box  # same code as US 82E5E5
+82E3B8 rail_gordo_draw_order  # same code as US 82E608
+82E408 rail_gordos_draw_order  # same code as US 82E658
+82E450 dedede_check_unused  # same code, in the same order as US 82E6A0
+82E457 gordo_push_out_keep_z_unused  # same code as US 82E6A7
+82E464 gordo_push_out  # same code as US 82E6B4
+82E471 gordo_push_out_from  # same code as US 82E6C1
+82E4B1 gordo_hit_box  # same code as US 82E701
+82E560 equal_balls_hit  # same code as US 82E7B0
+82EA87 ball_back_one_pass  # same code as US 82ECD7
+82EAAC turn_to_side  # same code as US 82ECFC
+82EAC3 turn_to_yp  # same code as US 82ED13
+82EAD3 turn_to_xp  # 100% the same code, between the same neighbours as US 82ED23
+82EAD8 turn_to_xm  # same code as US 82ED28
+82EAEB turn_ball  # same code as US 82ED3B
+82EAFC turn_speed  # same code as US 82ED4C
+82EB65 lean_side  # same code as US 82EDB5
+82EB77 cell_quarter_unused  # same code as US 82EDC7
+82EB88 in_cell_middle  # same code as US 82EDD8
+82EB99 mirror_speed  # same code as US 82EDE9
+82EC4A spark_clears_cell  # same code as US 82EE9A
+82EC88 make_hit_object  # same code as US 82EED8
+82EC9D find_code  # same code as US 82EEED
+82ECD3 min_speed_xy  # same code as US 82EF23
+82ED4B min_speed_z  # same code as US 82EF9B
+82ED7F ball_behind_ground  # same code as US 82F4FD
+82EDF3 find_hiding_cell  # same code as US 82F571
+82EE15 search_hiding_list  # same code as US 82F593
+8382A9 map_kirby_fly_to_course  # same code as US 8382A9
+8383D0 map_kirby_arrive  # same code, in the same order as US 8383D0
+838402 map_kirby_first_visit  # same code as US 838402
+8384B4 map_kirby_castle_opens  # 100% the same code, between the same neighbours as US 8384B4
+8384D2 map_kirby_fly_to_castle  # same code, in the same order as US 8384D2
+8385D8 map_castle_flicker  # same code, in the same order as US 8385D8
+8389E5 map_castle_puff  # same code, in the same order as US 8389E5
+838A29 map_castle_spark_1  # same code, in the same order as US 838A29
+838A79 map_castle_spark_2  # same code, in the same order as US 838A79
+838AC9 map_castle_spark_3  # same code, in the same order as US 838AC9
+838B19 map_castle_spark_4  # same code, in the same order as US 838B19
+838B69 castle_palette_base  # same code as US 838B69
+838B82 castle_palette_flash_5  # same code as US 838B82
+838B87 castle_palette_last  # same code as US 838B87
+838BA8 map_castle  # same code as US 838BA8
+838C2B map_kirby_path_1  # same code as US 838C2B
+838C6B map_kirby_path_2  # same code, in the same order as US 838C6B
+838CF7 map_kirby_path_3  # same code, in the same order as US 838CF7
+838D8A map_kirby_path_5  # same code as US 838D8A
+838DED map_kirby_path_6  # same code as US 838DED
+838E21 map_kirby_idle  # same code as US 838E21
+838E6B map_kirby_shadow  # same code as US 838E6B
+838E9E map_kirby_shadow_frame  # same code, in the same order as US 838E9E
+838EA5 map_background_swap  # same code as US 838EA5
+838EE3 map_palette_cycle  # same code as US 838EE3
+839002 map_reveal_puff  # same code as US 839002
+839023 map_reveal_puff_1  # same code as US 839023
+839077 map_reveal_puff_2  # same code as US 839077
+8390BE map_reveal_puff_3  # same code as US 8390BE
+839105 map_reveal_puff_4  # same code as US 839105
+83920F map_burst_setup  # same code as US 83920F
+83923F map_take_off_burst  # same code, in the same order as US 83923F
+839278 map_enter_burst  # same code, in the same order as US 839278
+8392FE map_trail_piece  # same code as US 8392FE
+83932E map_trail_as_star  # same code, in the same order as US 83932E
+839338 map_screen_effect  # same code as US 839338
+8393A0 map_trail_backwards  # same code as US 8393A0
+8393E0 map_trail_reverse_speed  # same code as US 8393E0
+839409 bring_ball_back  # same code as US 839589
+8394BE ball_set_draw_priority  # same code as US 83963E
+8394D3 load_player_position  # same code as US 839653
+8394FD map_screen_setup  # same code as US 83967D
+839676 map_show_medals  # same code as US 8397F6
+8396B5 map_first_visit  # same code as US 839835
+839704 map_castle_check  # same code as US 839884
+83973C map_open_new_course  # same code as US 8398BC
+839784 map_kirby_enters  # same code as US 839904
+8398C8 map_panel_load  # same code as US 839A48
+8398DC map_draw_panel  # same code as US 839A5C
+839996 map_draw_lives_digit  # same code as US 839B16
+8399C3 map_draw_open_courses  # same code as US 839B43
+839A72 map_reveal_course  # same code as US 839BF2
+839CB0 map_uncover_course  # same code as US 839E30
+839D25 map_copy_patch  # same code as US 839EA5
+839D65 map_clear_patch  # same code as US 839EE5
+83A0AF map_unpack_course_tiles  # same code as US 83A22F
+83A0E8 map_draw_all_rows  # same code as US 83A268
+83A13D map_set_tile_xy  # same code as US 83A2BD
+83A14F map_scroll_update  # same code as US 83A2CF
+83A270 map_dma_lists_init  # same code as US 83A3F0
+83A2D6 map_column_buffer  # same code as US 83A456
+83A2EF map_column_buffer_2_unused  # same code as US 83A46F
+83A301 map_row_buffer  # same code as US 83A481
+83A31A map_row_buffer_2  # same code as US 83A49A
+83A32C map_column_address  # same code as US 83A4AC
+83A35C map_column_tiles  # same code as US 83A4DC
+83A3A0 map_row_address  # same code as US 83A520
+83A3E4 map_row_tiles  # same code as US 83A564
+83A424 map_tile_address  # same code as US 83A5A4
+83A463 map_dma_entry_init  # same code as US 83A5E3
+83A47D map_split_tile_xy  # same code as US 83A5FD
+83A4AA map_tile_address_cached  # same code as US 83A62A
+83A4BD map_frame  # same code as US 83A63D
+83A4E1 map_wait_frames  # same code as US 83A661
+83A4EC map_wait_object  # same code as US 83A66C
+83A4F8 map_sky_scroll_init  # same code as US 83A678
+83A536 fight_sky_scroll_init  # same code as US 83A6B6
+83A54F map_sky_scroll_reset  # same code as US 83A6CF
+83A596 map_sky_scroll_update  # same code as US 83A716
+83A885 hud_init  # same code as US 83AA05
+83A8D7 number_split_digits  # same code as US 83AA57
+83A91A number_blank_zeros  # same code as US 83AA9A
+83A939 number_draw  # same code as US 83AAB9
+83A9CE number_digit_lives  # same code as US 83AB4E
+83A9D8 number_digit_shot  # same code as US 83AB58
+83A9EA number_digit_hole  # same code as US 83AB6A
+83AA0B number_digit_wins_p1  # same code, in the same order as US 83AB8B
+83AA1C number_digit_wins_p2  # same code, in the same order as US 83AB9C
+83AA2D queue_tomatoes  # same code as US 83ABAD
+83AA45 queue_tomatoes_down  # same code as US 83ABC5
+83AA5D tomatoes_take_queued  # same code as US 83ABDD
+83AA6C tomatoes_add_one  # same code as US 83ABEC
+83AB8A hud_draw_numbers  # same code as US 83AD0A
+83ABF1 hud_draw_stars  # same code as US 83AD71
+83AC2E hud_draw_star_row  # same code as US 83ADAE
+83AC60 hud_draw_star  # same code as US 83ADE0
+83ACD1 hud_copy_edges  # same code as US 83AE51
+83AD00 hud_redraw  # same code as US 83AE80
+83AD08 hud_draw_tomatoes  # same code as US 83AE88
+83AD0C hud_send_stars  # same code as US 83AE8C
+83AD6B hud_open  # same code as US 83AEEB
+83ADC4 hud_open_for_tomatoes  # same code as US 83AF44
+83AE02 hud_close  # same code as US 83AF82
+83AE16 hud_hide  # same code as US 83AF96
+83AE27 pause_menu_open  # same code as US 83AFA7
+83AE5C pause_menu_send  # same code as US 83AFDC
+83AF38 count_up_stars_2p  # same code as US 83B0B1
+83AFB1 hud_faces_play  # same code as US 83B12A
+83B007 hud_wait_frame  # same code as US 83B180
+83B017 number_readout_unused  # same code as US 83B190
+83B028 number_readout_right_unused  # same code as US 83B1A1
+83B039 number_readout_draw_unused  # same code as US 83B1B2
+83B09B spin_panel_input  # same code as US 83B214
+83B1AD text_box_restore  # same code as US 83B326
+83B1C4 text_box_open  # same code as US 83B33D
+83B28D text_print  # same code as US 83B406
+83B2D3 text_newline  # same code as US 83B44C
+83B311 text_set_palette  # same code as US 83B48A
+83B323 text_end  # 100% the same code, between the same neighbours as US 83B49C
+83B324 text_tile_offset  # same code as US 83B49D
+83B343 boot_logo_screen  # same code as US 83B4BC
+83B3DE title_screen  # 88% the same code, called from the same place as US 83B557
+83B60C title_one_player  # 100% the same code, between the same neighbours as US 83B7D8
+83B908 menu_clear_text  # same code as US 83BACC
+83B913 menu_print  # same code as US 83BAD7
+83B980 menu_run  # same code as US 83BB44
+83B986 menu_draw  # same code as US 83BB4A
+83B9AF menu_op_position  # same code as US 83BB73
+83B9C3 menu_op_item  # same code as US 83BB87
+83B9FD menu_op_text  # same code as US 83BBC1
+83BA8D menu_place_cursor  # same code as US 83BC51
+83BD40 dance_from_menu  # same code as US 83BEFE
+83BD99 dance_screen  # same code as US 83BF57
+83BEF8 dance_load_names  # same code as US 83C0B6
+83C132 dance_stage_shake  # same code as US 83C2F0
+83C1C7 dance_lights_frame  # same code as US 83C385
+83C2A0 dance_lights_send  # same code as US 83C45E
+83C38C dance_draw_number  # same code as US 83C54A
+83C3A8 dance_draw_digit  # same code as US 83C566
+83C400 dance_draw_results  # same code as US 83C5BE
+83C41B dance_draw_result_word  # same code as US 83C5D9
+83C479 dance_scoreboard  # same code as US 83C637
+83C52B dance_digit_sparkles  # same code as US 83C6E9
+83C55D dance_digit_sparkle  # 100% the same code, between the same neighbours as US 83C71B
+83C587 hole_clear_leave  # same code as US 83C745
+83C5C9 course_clear_leave  # same code as US 83C787
+83C611 leave_setup  # same code as US 83C7CF
+83C65F leave_make_objects  # same code as US 83C81D
+83C6B6 leave_camera_rise  # same code as US 83C874
+83C6E2 camera_to_cup  # same code as US 83C8A0
+83C71F scorecard_setup  # same code as US 83C8DD
+83C7FC scorecard_draw_record  # same code as US 83C9BA
+83C841 result_screen  # same code as US 83C9FF
+83C930 result_card_slide_in  # same code as US 83CAEE
+83C98A scorecard_load  # same code as US 83CB48
+83C9CA scorecard_course_name  # same code as US 83CB88
+83CAF5 ranking_card_load  # same code as US 83CCB3
+83CC54 result_card  # same code as US 83CE12
+83CD3B scorecard_add_hole  # same code, in the same order as US 83CEF9
+83CDF8 scorecard_draw_holes  # same code as US 83CFB6
+83CE39 scorecard_draw_holes_1p  # same code as US 83CFF7
+83CE70 scorecard_draw_holes_2p  # same code as US 83D02E
+83CEC3 scorecard_put_number  # same code as US 83D081
+83CFB9 scorecard_number_draw  # same code as US 83D177
+83D031 scorecard_digit_draw  # same code as US 83D1EF
+83D0D8 scorecard_sparkle_draw  # same code as US 83D296
+83D0ED hole_in_one_show  # same code as US 83D2AB
+83D22F hole_result_screen  # 100% the same code, between the same neighbours as US 83D3ED
+83D2FE hole_result_make_player  # 100% the same code, between the same neighbours as US 83D4BC
+83D338 store_hole_score  # same code as US 83D4F6
+83D35A course_select  # same code as US 83D518
+83D53C course_select_new_win  # same code as US 83D6FA
+83D5A3 course_select_load_text  # 100% the same code, between the same neighbours as US 83D761
+83D5B0 course_select_draw_wins  # same code as US 83D76E
+83D5F4 course_select_two_digits  # same code as US 83D7B2
+83D601 course_select_digit  # same code as US 83D7BF
+83D623 course_select_flash  # same code, in the same order as US 83D7E1
+83D62A course_select_highlight  # same code as US 83D7E8
+83D641 course_select_colour_course  # same code as US 83D7FF
+83D698 game_over_screen  # same code as US 83D856
+83D6CF game_over_load  # same code as US 83D88D
+83D70E game_over_title  # same code as US 83D8CC
+83D786 game_over_scorecard  # same code as US 83D944
+83D7ED game_over_menu  # same code as US 83D9AB
+83D9E9 course_intro_title  # same code, in the same order as US 86FDFB
+83DA2F course_intro_title_word  # same code as US 86FE41
+83DD2C order_dice_roll  # same code as US 83DCCA
+83DD84 handicap_draw_all  # 100% the same code, between the same neighbours as US 83DD22
+83DDB0 handicap_draw_row  # same code as US 83DD4E
+83DDBE handicap_dim_row  # 100% the same code, between the same neighbours as US 83DD5C
+83DDC4 handicap_menu  # same code as US 83DD62
+83DE72 handicap_change  # same code as US 83DE10
+83DEAA handicap_draw_value  # same code as US 83DE48
+83DF19 handicap_move_cursor  # same code as US 83DEB7
+83DF52 handicap_colour_label  # same code as US 83DEF0
+83DF70 handicap_colour_row  # same code as US 83DF0E
+83DF97 handicap_colour_tiles  # same code as US 83DF35
+83DFCC order_wait_frames  # same code as US 83DF6A
+83DFD9 order_frame  # same code as US 83DF77
+83E00C handicap_clear  # same code as US 83DFAA
+83E022 handicap_load  # same code as US 83DFC0
+83E060 map_select_screen  # same code as US 82F903
+83E13D map_select_kind_row  # same code, in the same order as US 82F9E0
+83E16C map_select_course_row  # same code, in the same order as US 82FA0F
+83E19E map_select_hole_row  # same code, in the same order as US 82FA41
+83E1D0 map_select_start_row  # same code, in the same order as US 82FA73
+83E23D map_select_draw_kind  # same code as US 82FAE0
+83E242 map_select_draw_course  # same code, in the same order as US 82FAE5
+83E24B map_select_draw_hole  # same code as US 82FAEE
+83E252 map_select_redraw_row  # 100% the same code, between the same neighbours as US 82FAF5
+83E2AB map_select_get_row  # same code as US 82FB4E
+83E2D3 map_select_send_row_lit  # same code as US 82FB76
+83E2D8 map_select_send_row  # same code as US 82FB7B
+83E32C map_select_kind_words  # same code as US 82FBCF
+83E351 map_select_digit  # same code as US 82FBF4
+83E359 map_select_play  # same code as US 82FBFC
+848060 boot_logo_fade  # same code as US 848060
+848152 cup_palette_step  # same code as US 848152
+848160 hole_palette_pulse  # same code as US 848160
+8481B7 hole_palette_pulse_2  # same code as US 8481B7
+8481F0 jump_strip_palette  # same code as US 8481F0
+848240 jump_strip_palette_way  # same code as US 848240
+848258 warp_palette  # same code as US 848258
+848293 water_palette  # 100% the same code, between the same neighbours as US 848293
+848533 water_palette_frame  # same code as US 848533
+84855C water_palette_send  # same code as US 84855C
+848749 ball_palette_flicker_end  # same code as US 848749
+8487D4 conveyor_sound  # same code as US 8487D4
+848825 jump_strip_sound  # same code as US 848825
+848853 tired_sound  # same code as US 848853
+848882 tired_sound_check  # same code as US 848882
+848891 ball_spin_sound  # same code as US 848891
+84891A ball_spin_sound_check  # same code as US 84891A
+8489B4 ball_spin_sound_air  # same code as US 8489B4
+848D18 course_select_effects_frame  # same code as US 848D37
+848E0C map_select_palette_pulse  # same code as US 848E2B
+848E4E map_select_palette_send  # same code as US 848E6D
+848E76 rail_puff  # same code as US 848E95
+84905A shot_panel_draw  # same code as US 849079
+84910F shot_panel_tomatoes  # same code as US 84912E
+84923D gauge_palette  # same code as US 84925C
+849407 demo_controller_object  # 100% the same code, between the same neighbours as US 849426
+8494D4 demo_controller_part  # same code as US 8494F3
+8495CA order_die_roll_frame  # same code as US 8495E9
+8495E5 order_die_draw  # same code as US 849604
+8496FA order_dice_tick_sound  # same code as US 849719
+8497CC shot_number_popup_rise  # same code as US 8497EB
+8497E7 shot_number_popup_step  # same code as US 849806
+8497FE shot_number_popup_draw  # same code as US 84981D
+849818 shot_number_popup_digit  # same code as US 849837
+8498CD hud_cards_frame  # same code as US 8498EC
+8498FC tomato_queue_open  # same code as US 84991B
+84990D tomato_queue_wait  # same code as US 84992C
+849916 tomato_queue_step  # same code as US 849935
+84994E tomato_queue_close  # same code as US 84996D
+849979 hud_turn_palette  # same code as US 849998
+8499DB hud_cards_draw  # same code as US 8499FA
+849D20 hud_card_changed_p1  # same code, in the same order as US 849D3F
+849D4C hud_card_changed_p2  # same code, in the same order as US 849D6B
+84A260 hud_face  # same code as US 84A27F
+84A2C8 hud_face_still  # same code as US 84A2E7
+84A2DF hud_face_change  # same code as US 84A2FE
+84A319 hud_face_back_and_forth  # same code as US 84A338
+84A384 ability_swap_show  # same code as US 84A3A3
+84A892 object_follow_parent  # same code as US 84A8B1
+84A8AB leave_star  # 100% the same code, between the same neighbours as US 84A8CA
+84A8C4 leave_star_fly  # same code, in the same order as US 84A8E3
+84ADA1 leave_rider_send_pose  # same code as US 84ADC0
+84AE50 star_trail  # same code as US 84AE6F
+84AEA6 star_trail_loop  # same code as US 84AEC5
+84AF02 trail_make_piece  # same code as US 84AF21
+84AF9D smoke_piece_fall  # same code as US 84AFBC
+84AFCA smoke_piece_bounce  # same code as US 84AFE9
+84B00B smoke_piece_drop  # same code as US 84B02A
+84B09D smoke_piece_where  # same code as US 84B0BC
+84B34C fight_star_burst  # same code as US 84B36B
+84B559 fight_star_palette  # same code, in the same order as US 84B578
+84B811 hole_start_gravity  # same code as US 84B830
+84B825 hole_start_trail  # 100% the same code, between the same neighbours as US 84B844
+84B999 object_copy_parent_xy  # same code, in the same order as US 84B9B8
+84B9A9 hole_start_star_breaks  # same code, in the same order as US 84B9C8
+84BA76 hole_start_star_glow  # 100% the same code, between the same neighbours as US 84BA95
+84BACE hole_start_flash  # same code as US 84BAED
+84BAFD hole_start_flash_send  # same code as US 84BB1C
+84BB19 hole_in_one_letter  # 100% the same code, between the same neighbours as US 84BB38
+84C3C2 star_ring  # same code as US 84C3E1
+84C82D tired_kirby_frame  # same code as US 84C84C
+84C86D waiting_kirby  # 100% the same code, between the same neighbours as US 84C88C
+84C8E2 waiting_kirby_check  # same code as US 84C901
+84CAA8 stand_up_or_curl_frame  # same code as US 84CAC7
+84CBB0 gauge_ball_colours_frame  # same code as US 84CBCF
+84CD0B course_tile_animation  # same code, in the same order as US 84CD2A
+84CD33 course_1_tiles  # same code as US 84CD52
+84CE64 course_4_tiles_none  # 100% the same code, between the same neighbours as US 84CE83
+84CE79 course_3_7_tiles  # same code as US 84CE98
+84CECA course_2_5_tiles  # 100% the same code, between the same neighbours as US 84CEE9
+84CF43 course_2_5_tiles_frame  # same code as US 84CF62
+84CFAE course_6_tiles  # same code as US 84CFCD
+84D07E course_8_tiles_frame  # same code as US 84D09D
+84D142 bumper_post  # 100% the same code, between the same neighbours as US 84D161
+84D40C cup_marker  # same code as US 84D42B
+84D663 cup_flash_rise  # same code as US 84D682
+84D6F8 cup_star_2p  # same code as US 84D717
+84D7AB cup_star_rises  # same code as US 84D7CA
+84D8CC cup_star_taken  # same code as US 84D8EB
+84D8FC cup_star_make_twin  # same code as US 84D91B
+84D9E5 cup_star_spin_down  # same code as US 84DA04
+84DA29 cup_star_hit  # same code as US 84DA48
+84DD15 gordo_setup  # same code as US 84DD34
+84DF10 gordo_moving_draw  # same code as US 84DF2F
+84DF56 gordo_moving_frame  # same code as US 84DF75
+84DF7F gordo_move_y_minus  # same code as US 84DF9E
+84DF95 gordo_move_x_plus  # same code as US 84DFB4
+84DFAB gordo_move_y_plus  # same code as US 84DFCA
+84DFC1 gordo_move_x_minus  # same code as US 84DFE0
+84EF09 medal_message  # same code as US 83F985
+84EF6E medal_message_screen  # same code as US 83F9EA
+8583BD scene_switch_visitor_pose  # same code as US 84F2E5
+858401 scene_switch_visitor_1  # 100% the same code, between the same neighbours as US 84F329
+858694 scene_switch_trail  # same code as US 84F5BC
+8586C6 scene_switch_visitor_slow  # same code as US 84F5EE
+8586E2 scene_switch_flash  # same code as US 84F60A
+858EDB tornado_wind_watch  # same code, in the same order as US 85843B
+858F7D tornado_sand_step  # same code as US 8584DD
+85901C freeze_mist_watch  # same code, in the same order as US 85857C
+85909A hi_jump_puff_place  # same code as US 8585FA
+8591D9 spark_colours_watch  # same code as US 858739
+8591F1 spark_colours_step  # same code as US 858751
+8592AE spark_bolts_watch  # same code as US 85880E
+8592DF spark_bolts_draw  # draw, at the ball: US 85883F without its test of $ECE9
+859383 spark_sparkles_watch  # same code, in the same order as US 8588EC
+8593A4 obj_spark_sparkle  # same code as US 85890D
+8594BC sand_spray_watch  # same code as US 858A25
+8594E1 obj_sand_spray_grain  # same code as US 858A4A
+8595EB sand_landing_burst_place  # same code as US 858B54
+85979E obj_balls_hit_start  # same code, in the same order as US 858D07
+8597D1 obj_enemy_hit_start  # same code, in the same order as US 858D3A
+85988C hit_star_place  # same code as US 858DF5
+859B1B wheel_water_watch  # same code as US 859084
+859B44 obj_enemy_colour_cycle  # 100% the same code, between the same neighbours as US 8590AD
+859B6C enemy_colour_cycle_step  # same code, in the same order as US 8590D5
+859C37 enemy_main  # same code as US 8591A0
+859DA6 enemy_animation_hold  # same code, in the same order as US 85930F
+859DC1 enemy_animate_40  # 100% the same code, between the same neighbours as US 85932A
+85A1EA enemy_draw  # same code as US 859753
+85A251 enemy_dma_pair  # same code as US 8597BA
+85A273 enemy_knocked_away  # 100% the same code, between the same neighbours as US 8597DC
+85A3E8 enemy_fly_turn  # same code as US 859951
+85A421 enemy_fly_turn_quarter_0  # same code as US 85998A
+85A430 enemy_fly_turn_quarter_1  # same code as US 859999
+85A43F enemy_fly_turn_quarter_2  # same code as US 8599A8
+85A450 enemy_fly_turn_quarter_3  # same code as US 8599B9
+85A4DA last_enemy_blink  # same code as US 859A43
+85A4FF obj_game_over_colours  # 100% the same code, between the same neighbours as US 859A68
+85A543 game_over_colours_1  # same code as US 859AAC
+85A588 game_over_colours_2  # same code as US 859AF1
+85A5EB game_over_timer_tick  # same code as US 859B54
+85A5FE game_over_objects  # same code as US 859B67
+85A6A9 falling_star_speed  # same code as US 859C12
+85A6D0 obj_falling_star_trail  # same code as US 859C39
+85A7FA continue_choice_colours  # same code as US 859D63
+85AACC continue_scroll  # same code as US 85A035
+85AB0B continue_after_choice  # same code as US 85A074
+85AB2B continue_input  # same code as US 85A094
+85AB6B obj_sleep_z_maker  # same code, in the same order as US 85A0D4
+85AB77 sleep_z_make  # same code as US 85A0E0
+85AC7C continue_objects_watch  # same code, in the same order as US 85A1E5
+85ACBC obj_continue_scene  # same code as US 85A225
+85AD0B continue_kirby_draw  # same code as US 85A274
+85AD2C continue_scene_kirby  # 100% the same code, between the same neighbours as US 85A295
+85AEEC continue_kirby_pose  # same code as US 85A455
+85AEFF continue_star_follow  # same code as US 85A468
+85B560 continue_debris_1  # same code, in the same order as US 85AAC9
+85B8FA ufo_cup_sound  # same code as US 85AE63
+85B98C ufo_animate  # same code as US 85AEF5
+85BA0F ufo_draw  # same code as US 85AF78
+85BD73 parasol_fold_draw  # same code as US 85B2DC
+85BD93 obj_parasol  # same code as US 85B2FC
+85BE0C parasol_float_frame  # same code, in the same order as US 85B375
+85BE73 parasol_float_draw  # same code as US 85B3DC
+85BF12 parasol_out_turn  # same code as US 85B47B
+85BF91 parasol_roll_frame  # same code, in the same order as US 85B4FA
+85BF9A parasol_roll_step  # same code as US 85B503
+85C0FE parasol_landed_frame  # same code, in the same order as US 85B667
+85C107 parasol_landed_pose  # same code as US 85B670
+85C158 parasol_landed_offset  # same code as US 85B6C1
+85C241 parasol_place  # same code as US 85B7AA
+85C28F parasol_kirby_frame  # same code as US 85B7F8
+85C703 dance_rise_draw  # same code as US 85BC6C
+85C872 obj_dance_star  # 100% the same code, between the same neighbours as US 85BDDB
+85C8C1 obj_dance_p1  # same code, in the same order as US 85BE2A
+85C98D dance_p1_opening  # same code, in the same order as US 85BEF6
+85C995 dance_p1_draw  # 100% the same code, between the same neighbours as US 85BEFE
+85C9AC dance_p1_draw_steps  # same code as US 85BF15
+85C9C1 dance_p1_lose  # 100% the same code, between the same neighbours as US 85BF2A
+85C9CB obj_dance_p2  # same code, in the same order as US 85BF34
+85CA81 dance_p2_opening  # same code, in the same order as US 85BFEA
+85CA89 dance_p2_draw  # 100% the same code, between the same neighbours as US 85BFF2
+85CAA0 dance_p2_draw_steps  # same code as US 85C009
+85CAB5 dance_p2_lose  # 100% the same code, between the same neighbours as US 85C01E
+85CBE9 medal_turning  # same code as US 85C152
+85CD91 dance_finish  # same code, in the same order as US 85C2FA
+85CE7E dance_left_finish  # same code, in the same order as US 85C3E7
+85CF6A dance_right_finish  # same code, in the same order as US 85C4D3
+85D1BE dance_p1_shadow  # same code, in the same order as US 85C727
+85D262 dance_shadow_finish  # same code, in the same order as US 85C7CB
+85D322 dance_left_shadow_finish  # same code, in the same order as US 85C88B
+85D3E2 dance_right_shadow_finish  # same code, in the same order as US 85C94B
+85D5C8 dance_split_left  # same code as US 85CB31
+85D62B dance_split_right  # same code as US 85CB94
+85D68E dance_split_spark_1  # same code, in the same order as US 85CBF7
+85D6D8 dance_split_spark_2  # same code, in the same order as US 85CC41
+85D722 dance_split_spark_3  # same code, in the same order as US 85CC8B
+85D76C dance_split_spark_4  # same code, in the same order as US 85CCD5
+85D7B6 dance_make_copy  # same code as US 85CD1F
+85D7CF dance_pose  # same code as US 85CD38
+85D7FB dance_follow_parent  # same code, in the same order as US 85CD64
+85D80B dance_copy_place  # same code as US 85CD74
+85D81E dance_draw  # same code as US 85CD87
+85D840 dance_shadow_draw  # same code as US 85CDA9
+85D85B dance_pose_facing  # same code as US 85CDC4
+85D868 dance_pose_2_last  # same code as US 85CDD1
+85D86B dance_pose_2  # same code as US 85CDD4
+85D873 dance_pose_4  # same code, in the same order as US 85CDDC
+85D87B dance_pose_1  # same code as US 85CDE4
+85D883 dance_pose_3_first  # same code as US 85CDEC
+85D886 dance_pose_3  # same code, in the same order as US 85CDEF
+85D88E dance_pose_5  # same code as US 85CDF7
+85D896 dance_pose_6  # same code as US 85CDFF
+85D89E dance_pose_8  # same code as US 85CE07
+85D8A6 dance_pose_9  # same code, in the same order as US 85CE0F
+85D8AE dance_open_a  # same code, in the same order as US 83DFFE
+85D9E2 dance_open_b  # same code, in the same order as US 83E132
+85DA89 dance_open_b_left  # same code, in the same order as US 83E1D9
+85DB5D dance_open_b_right  # same code, in the same order as US 83E2AD
+85DC31 dance_open_c  # same code, in the same order as US 83E381
+85DD3A dance_open_c_left  # same code, in the same order as US 83E48A
+85DE3E dance_open_c_right  # same code as US 83E58E
+85DF48 dance_shadow_open_a  # same code, in the same order as US 83E698
+85DF94 dance_shadow_open_b  # same code as US 83E6E4
+85DFA8 dance_shadow_open_b_left  # same code, in the same order as US 83E6F8
+85DFF4 dance_shadow_open_b_right  # same code, in the same order as US 83E744
+85E040 dance_shadow_open_c  # same code, in the same order as US 83E790
+85E070 dance_shadow_open_c_left  # same code, in the same order as US 83E7C0
+85E0A0 dance_shadow_open_c_right  # same code, in the same order as US 83E7F0
+85E0D0 dance_finish_a  # same code, in the same order as US 83E820
+85E1CD dance_finish_b  # same code as US 83E91D
+85E2F3 dance_finish_c  # same code as US 83EA43
+85E457 dance_finish_d  # same code as US 83EBA7
+85E4F3 dance_finish_d_first  # same code, in the same order as US 83EC43
+85E646 dance_finish_d_second  # same code as US 83ED96
+85E6DE dance_shadow_finish_a  # same code, in the same order as US 83EE2E
+85E747 dance_shadow_finish_b  # same code, in the same order as US 83EE97
+85E794 dance_shadow_finish_c  # same code, in the same order as US 83EEE4
+868000 wrong_console_screen  # same code as US 868000
+868046 obj_intro_enemy  # 100% the same code, between the same neighbours as US 868046
+8681D4 intro_enemy_descend  # same code, in the same order as US 8681D4
+8682B2 obj_intro_scroll  # same code as US 8682B2
+86884A intro_tree_draw  # same code as US 86884A
+868C1D intro_walker_path_2  # same code as US 868C1D
+868DF2 intro_trio_part_step  # same code as US 868DF2
+869A95 course_4_intro_3  # same code as US 869A95
+869AAB course_4_intro_4  # same code as US 869AAB
+869D0C course_4_intro_8  # same code as US 869D0C
+869D2E course_4_intro_9  # same code as US 869D2E
+869D44 course_4_intro_10  # same code as US 869D44
+86B172 course_2_intro_3  # same code as US 86B172
+86B53C course_6_intro  # 100% the same code, between the same neighbours as US 86B543
+86BBD2 obj_intro_kirby_leaves  # same code as US 86BBD9
+86D9E0 intro_p2_colours  # same code as US 86D9E7
+86F1F0 course_2p3_intro_shadow  # same code, in the same order as US 86F1F7
+86F3F8 course_2p4_intro_shadow  # same code, in the same order as US 86F3FF
+86F53E course_2p2_intro_shadow  # same code, in the same order as US 86F545
+86F68C course_2p1_intro_shadow  # same code, in the same order as US 86F693
+86F8AC obj_intro_shadow_follow  # 100% the same code, between the same neighbours as US 86F8B3
+86F937 course_3_intro_shadow  # same code as US 86F93E
+86F9C8 course_6_intro_shadow  # 100% the same code, between the same neighbours as US 86F9CF
+86FABE course_2_intro_shadow  # same code as US 86FAC5
+86FC79 intro_shadow_follow_step  # same code as US 86FC80
+878000 protection_check_2  # same code as US 878000
+87803B kirby_anim_clear  # same code as US 87803B
+87804C kirby_anim_start  # same code as US 87804C
+878085 kirby_anim_stop_number  # same code as US 878085
+878087 kirby_anim_stop  # same code as US 878087
+87808E kirby_anim_frame  # same code as US 87808E
+8780E9 kirby_animation_step  # same code as US 8780E9
+87814E kirby_op_dma_frame_wait  # same code as US 87814E
+878179 kirby_op_jump  # same code as US 878179
+878185 kirby_op_jump_by  # same code as US 878185
+8781A0 kirby_op_call_code  # same code as US 8781A0
+8781B0 kirby_op_call_return  # 100% the same code, between the same neighbours as US 8781B0
+8781B3 kirby_op_store  # same code as US 8781B3
+8781C6 kirby_op_dma  # same code as US 8781C6
+8781D3 kirby_op_frame  # same code as US 8781D3
+8781E5 kirby_op_wait  # same code, in the same order as US 8781E5
+8781F9 kirby_op_dma_frame  # same code as US 8781F9
+878215 kirby_op_dma_wait  # same code as US 878215
+878221 kirby_op_frame_wait  # same code as US 878221
+878232 kirby_op_dma_frame_wait_set  # same code as US 878232
+878259 kirby_op_colours_by  # same code as US 878259
+878296 kirby_op_colours_by_wait  # same code as US 878296
+8782E4 kirby_op_colours  # same code, in the same order as US 8782E4
+878304 kirby_op_dma_colours  # same code as US 878304
+878310 kirby_op_colours_wait  # same code, in the same order as US 878310
+878330 kirby_op_hook  # same code as US 878330
+87833E kirby_op_no_hook  # same code, in the same order as US 87833E
+878346 kirby_op_dma_by  # same code as US 878346
+878371 kirby_op_dma_by_wait  # same code as US 878371
+8783AB kirby_op_frame_by  # same code as US 8783AB
+8783DA kirby_op_store_by  # same code as US 8783DA
+87840A kirby_op_gosub  # same code as US 87840A
+87841D kirby_op_gosub_by  # same code as US 87841D
+878447 kirby_op_return  # same code, in the same order as US 878447
+878451 kirby_op_inc  # same code as US 878451
+878461 kirby_op_dec  # same code as US 878461
+878471 kirby_op_inc_wait  # same code as US 878471
+878492 kirby_op_dec_wait  # same code as US 878492
+8784B3 kirby_op_and  # same code as US 8784B3
+8784C8 kirby_op_or  # same code as US 8784C8
+8784DD kirby_op_eor  # same code as US 8784DD
+8784F2 kirby_op_add  # same code as US 8784F2
+878508 kirby_op_sub  # same code as US 878508
+878522 kirby_op_wait_var  # same code as US 878522
+87853C kirby_op_wait_by  # same code as US 87853C
+87856B kirby_op_sound  # same code, in the same order as US 87856B
+878579 kirby_op_music  # same code, in the same order as US 878579
+878587 kirby_op_hold  # same code, in the same order as US 878587
+878592 kirby_op_loop  # same code, in the same order as US 878592
+8785A6 kirby_op_loop_end  # same code as US 8785A6
+8785B5 kirby_op_end  # same code, in the same order as US 8785B5
+8785BD obj_out_carrier  # same code as US 85EA4F
+8786B9 out_carrier_animate_1  # same code as US 85EB4B
+878788 obj_out_carrier_part  # 100% the same code, between the same neighbours as US 85EC1A
+8787F9 out_carrier_part_animate  # same code as US 85EC8B
+878B57 out_kirby_fall_1  # same code as US 85EFE9
+878B6B out_kirby_fall_2  # same code as US 85EFFD
+878B7F out_kirby_pose  # same code as US 85F011
+878CAD out_dizzy_stars_follow  # same code as US 85F13F
+878CD7 out_spot_in_cup  # same code as US 85F169
+878CF5 out_follow_parent  # same code as US 85F187
+878D15 out_kirby_draw  # same code as US 85F1A7
+878D40 out_draw  # same code as US 85F1D2
+878D5E out_spot_terrain  # same code as US 85F1F0
+878DB0 p1_ball_depth  # same code, in the same order as US 879A32
+878E03 p2_ball_depth  # same code, in the same order as US 879A85
+878F03 p1_stop_check  # same code, in the same order as US 879B85
+879EA6 kirby_plain_frame  # same code as US 87AB28
+87B0B6 p2_stop_check  # same code, in the same order as US 87BA37
+87D07F kirby_pose_send  # same code as US 87DA00
+87D08B kirby_pose_build  # same code as US 87DA0C
+87D149 pose_lookup  # same code as US 87DACA
+87DBD3 demo_play_menu  # same code as US 82F5BA
+87DDA3 demo_play_mark_seen  # same code as US 82F78A
+87DE07 demo_caption_page  # same code as US 82F7EE
+87DEC8 demo_play_check_word  # same code as US 82F8AF
+87DEFD clear_demo_play_save  # same code as US 82F8E4
+87ED78 ending  # same code as US 84FB26
+888116 obj_dash_dust  # same code as US 85CF2D
+888137 dash_dust_make  # same code as US 85CF4E
+88815D dash_dust_check_0  # same code, in the same order as US 85CF74
+888164 dash_dust_check_1  # same code, in the same order as US 85CF7B
+88816B dash_dust_check_2  # same code, in the same order as US 85CF82
+888172 dash_dust_check_3  # same code, in the same order as US 85CF89
+8881CA obj_dash_dust_piece  # same code as US 85CFE1
+8881FB dash_dust_dir_0  # same code, in the same order as US 85D012
+88830A dash_dust_dir_1  # same code, in the same order as US 85D121
+888425 dash_dust_dir_2  # same code, in the same order as US 85D23C
+888536 dash_dust_dir_3  # same code, in the same order as US 85D34D
+88863B dash_dust_dir_4  # same code, in the same order as US 85D452
+88874A dash_dust_dir_5  # same code, in the same order as US 85D561
+888854 dash_dust_dir_6  # same code, in the same order as US 85D66B
+888954 dash_dust_dir_7  # same code, in the same order as US 85D76B
+888A54 dash_dust_dir_8  # same code, in the same order as US 85D86B
+888B63 dash_dust_dir_9  # same code, in the same order as US 85D97A
+888C68 dash_dust_dir_a  # same code, in the same order as US 85DA7F
+888D6D dash_dust_dir_b  # same code, in the same order as US 85DB84
+888E6D dash_dust_dir_c  # same code, in the same order as US 85DC84
+888F72 dash_dust_dir_d  # same code, in the same order as US 85DD89
+889077 dash_dust_dir_e  # same code, in the same order as US 85DE8E
+88917C dash_dust_dir_f  # same code, in the same order as US 85DF93
+889277 obj_lost_life  # same code as US 85E08E
+88940D lost_life_flight  # same code as US 85E224
+889A1F bubble_stream_watch  # same code as US 85E836
+88A083 demo_menu_cursor_draw  # 100% the same code, between the same neighbours as US 839446
+88A0E1 demo_caption_player  # same code as US 8394A4
+88A1B3 demo_caption_close  # same code as US 839576
+88A6F4 save_boot_check  # same code as US 81C310
+88A74D save_count_members  # same code as US 81C369
+88A81A save_clear_shared  # same code as US 81C436
+88A85F save_write_checksums  # same code as US 81C47B
+88A878 file_checksum  # 96% the same code, called from the same place as US 81C4B7
+88A8E5 save_count_play  # same code as US 81C52D
+88A91A save_erase_file  # same code as US 81C562
+88A992 save_renumber_files  # same code as US 81C5DA
+88AA13 save_course_result  # same code as US 81C65B
+88AB2D medal_for_total  # same code as US 81C775
+88AB4B medal_saved  # same code as US 81C793
+88AB67 unlock_flags_all  # same code as US 81C7AF
+88AB9D unlock_flags_member  # same code as US 81C7E5
+88ABA0 set_unlock_flags  # same code as US 81C7E8
+88AC0C members_sound_choose  # same code as US 81C854
+88AC11 members_sound_ok  # same code as US 81C859
+88AC16 members_sound_back  # same code as US 81C85E
+88AC1B members_sound_move  # same code as US 81C863
+88AC20 members_sound_refused  # same code as US 81C868
+88AC25 namepic_sound_open  # same code as US 81C86D
+88AC2A namepic_sound_clear  # same code as US 81C872
+88AC2F namepic_sound_stamp  # same code as US 81C877
+88AC34 namepic_sound_draw  # same code as US 81C87C
+88AC39 namepic_sound_erase  # same code as US 81C881
+88AC3E namepic_sound_shift  # same code as US 81C886
+88AC43 rank_sound_page  # same code as US 81C88B
+88AC48 members_play_sound  # 100% the same code, between the same neighbours as US 81C890
+88AC4D rank_all_courses  # same code as US 81C895
+88AC60 rank_eight_courses  # same code as US 81C8A8
+88AC7E rank_records  # same code as US 81C8C6
+88AD19 rank_course  # same code as US 81C961
+88B2EF namepic_load_all  # same code as US 81CF37
+88B320 namepic_make  # same code as US 81CF68
+88B332 namepic_pointers  # same code as US 81CF7A
+88B38E stamps_load  # same code as US 81CFD6
+88B44C stamp_add_background  # same code as US 81D094
+88B7C7 stamp_put  # same code as US 81D40F
+88B862 stamp_shift_rows  # same code as US 81D4AA
+88B894 stamp_shift_columns  # same code as US 81D4DC
+88B8F0 tiles_to_4_colours  # same code as US 81D538
+88B912 picture_to_tiles  # same code as US 81D55A
+88BB66 namepic_save  # same code as US 81D7AE
+88BB7A picture_from_tiles  # same code as US 81D7C2
+88BBA2 namepic_double  # same code as US 81D7EA
+88BBAC picture_double  # same code as US 81D7F4
+88BC9B namepic_window  # same code as US 81D8E3
+88BD07 namepic_window_move  # same code as US 81D94F
+88BD51 namepic_object  # 100% the same code, between the same neighbours as US 81D999
+88BDB9 namepic_colour_cycles  # same code as US 81DA01
+88BFD8 namepic_update  # same code as US 81DC20
+88C03A namepic_make_blank  # same code as US 81DC82
+88C06A namepic_shift_input  # same code as US 81DCB2
+88C0EF namepic_shift  # same code as US 81DD37
+88C13D namepic_shift_row  # same code as US 81DD85
+88C1D7 namepic_shift_column  # same code as US 81DE1F
+88C1EF namepic_column_up  # same code, in the same order as US 81DE37
+88C26E namepic_shift_column_down  # same code as US 81DEB6
+88C27F namepic_column_down  # same code as US 81DEC7
+88C2FE namepic_plot  # same code as US 81DF46
+88C391 namepic_cursor  # same code as US 81DFD9
+88C499 namepic_editor  # same code as US 81E0E1
+88C519 namepic_press_a  # same code as US 81E161
+88C52E namepic_a_ok  # same code as US 81E176
+88C551 namepic_a_wipe  # same code as US 81E199
+88C57B namepic_a_none  # 100% the same code, between the same neighbours as US 81E1C3
+88C57D namepic_a_picture  # same code as US 81E1C5
+88C5A5 namepic_press_b  # same code as US 81E1ED
+88C61D namepic_b_invert  # same code as US 81E265
+88C62B namepic_b_none  # 100% the same code, between the same neighbours as US 81E273
+88C62D namepic_b_picture  # same code as US 81E275
+88C650 namepic_invert  # same code as US 81E298
+88C6B8 namepic_wheel  # same code as US 81E300
+88CDEE members_object  # 100% the same code, between the same neighbours as US 81EA36
+88CF33 medal_editor_gate  # same code as US 81EB7B
+88CF69 members_draw  # same code as US 81EBB1
+88D05B members_medal_draw  # same code as US 81ECA3
+88D100 members_setup  # same code as US 81ED48
+88D19E members_blend_on  # same code as US 81EDE6
+88D1C7 members_blend_off  # same code as US 81EE0F
+88D1EA members_send_map  # same code as US 81EE32
+88D290 members_map_ranking  # same code, in the same order as US 81EED8
+88D2D7 members_map_ranking_empty  # same code, in the same order as US 81EF1F
+88D343 members_scroll_y_down  # same code as US 81EF8B
+88D34B members_scroll_y_up  # same code as US 81EF93
+88D353 members_scroll_x_down  # same code as US 81EF9B
+88D35B members_scroll_x_up  # same code as US 81EFA3
+88D398 members_map_address  # same code as US 81EFE0
+88D3B1 members_box_lit  # same code as US 81EFF9
+88D3F5 members_box_plain  # same code as US 81F03D
+88D439 members_draw_number_blanks  # same code as US 81F081
+88D443 members_draw_number  # same code as US 81F08B
+88D464 members_draw_digit  # same code as US 81F0AC
+88D488 members_draw_name  # same code as US 81F0D0
+88D4CA members_draw_progress  # same code as US 81F112
+88D529 rank_draw_title  # same code as US 81F171
+88D5CB members_draw_files  # same code as US 81F213
+88D61B members_draw_file  # same code as US 81F263
+88D660 members_remove_medals  # same code as US 81F2A8
+88D66C members_remove_medals_3  # same code as US 81F2B4
+88D67B members_remove_object  # same code as US 81F2C3
+88D690 members_play  # same code, in the same order as US 81F2D8
+88D744 members_erase  # same code, in the same order as US 81F38C
+88D7D8 members_erase_ask  # 100% the same code, between the same neighbours as US 81F420
+88D893 rank_drop_erased  # same code as US 81F4DB
+88D8FF members_pick_file  # same code as US 81F547
+88DA05 rank_cursor_record  # same code as US 81F64D
+88DA11 rank_record_pointer  # same code as US 81F659
+88DA6E members_ranking  # same code as US 81F6B6
+88DB24 rank_line_up  # same code as US 81F76C
+88DB50 rank_line_down  # same code as US 81F798
+88DB98 rank_show_page_middle  # same code as US 81F7E0
+88DBA4 rank_show_page  # same code as US 81F7EC
+88DBB4 rank_draw_page  # same code as US 81F7FC
+88DC33 rank_draw_line  # same code as US 81F87B
+88DCE3 rank_show_card  # same code as US 81F92B
+88DE01 members_new  # same code, in the same order as US 81FA49
+88DE88 members_menu_input  # same code as US 81FAD0
+88DEEC members_show_menu  # same code as US 81FB34
+88DEF2 members_menu_colours  # same code as US 81FB3A
+88DF3C map_load_progress  # same code as US 81FB84
+88DF8D map_load_medals  # same code as US 81FBD5
+88DFAD members_screen  # same code as US 81FBF5
+88DFCB members_menu_loop  # same code as US 81FC13
+88DFE3 members_done  # same code as US 81FC2B
+88DFFD score_screen  # same code as US 81FC45
+89AD11 fight_ball_depth  # same code as US 8798C9
+89AE26 fight_is_behind  # same code as US 8799DE
+89AE5F fight_won_text_draw  # same code as US 85F227
+89AE71 obj_fight_won_flash  # same code as US 85F239
+89AF06 fight_won_flash_step  # same code as US 85F2CE
+89C575 fight_load  # same code as US 87E554
+89C6AE fight_start  # same code as US 87E68D
+89C73A fight_entrance  # same code as US 87E719
+89C788 dedede_fight  # same code as US 87E767
+89C8E5 fight_life_loss  # same code as US 87E8C4
+89C8EF fight_lost_life_scene  # same code as US 87E8CE
+89C939 fight_warp_in  # same code as US 87E918
+89C96D fight_warp_to_start  # same code as US 87E94C
+89CA13 dedede_queue_dma_unused  # same code as US 87E9F2
+89CA32 queue_dma  # same code as US 87EA11
+89CB69 dedede_load_graphics  # same code as US 87EB48
+89CF0F dedede_hit_test  # same code as US 87EEEE
+89CFB9 in_dedede_box  # same code as US 87EF98
+89D041 fight_won_screen  # 92% the same code, called from the same place as US 87F020

@@ -1,0 +1,8 @@
+809B18 script_change_and  # first entry of script_changes
+82C615 collision_other_rts_unused  # RTS after the last word of the jump table at $82C604; nothing jumps to it
+82CDFE ability_air_rtl_unused  # RTL after ability_air_handlers; nothing jumps to it
+82DBF2 hurt_start_rtl_unused  # RTL after the jump table at $82DBDB; nothing jumps to it
+82DE72 hurt_air_rtl_unused  # RTL after the jump table at $82DE5B; nothing jumps to it
+83AEC2 hud_copy_and_send_stars_unused  # hidden: hud_copy_edges and hud_send_stars in one, sending the star rows of a two-player round straight away; no caller
+80FFB0-80FFFF cart_header  # maker and game code, title, map mode, sizes, checksum and the vectors, laid out for the cartridge and the CPU; the game itself reads none of it
+85A7E4 game_end_scene_set_5  # ? set 5 of obj_continue_scene (the sixth word of $85A236): one more piece of the game over scene, its frames from $808E

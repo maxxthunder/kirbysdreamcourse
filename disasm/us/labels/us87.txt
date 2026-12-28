@@ -1,0 +1,38 @@
+# Banks $87 and $88: what the scripts call that the emulator never ran, and tables without a name. Format: tools/disasm.py.
+878951 fight_stage_times  # frames a stage lasts, read at $878A3F
+878969 dedede_way_times  # read at $8786CA and $87872C
+878979 dedede_step_times  # read at $8786D1 and $878748
+878989 minion_kinds  # how a new enemy walks and its row of speeds, read at $878A96
+878999 dedede_speeds  # read at $878702
+8789A9 dedede_knock_speeds  # read at $8787E2
+8789C9 dedede_knock_brakes  # read at $8787E9
+878B83 dedede_health_palettes  # read at $878B04
+879ADE p1_animations  # 51 scripts; its pointer is the third word of kirby_animations
+879C71 bubble_offsets  # read at $879C59 and $87BB06
+879C77 bubble_waits  # read at $879C52 and $87BAFF
+879E62 p1_thrown_end  # called at the end of animation $30 (he throws the stone off): sets $D842, frame 0 and animation 9
+879E75 p1_thrown_look_1  # called by animation $30: frame and graphics for the direction $D790
+879E8D p1_thrown_look_2  # the same with the second pair of tables, 6 frames later
+879EA5 p1_thrown_frames_1  # read by p1_thrown_look_1
+879EB5 p1_thrown_frames_2  # read by p1_thrown_look_2
+879EC5 p1_thrown_lists_1  # read by p1_thrown_look_1
+879ED5 p1_thrown_lists_2  # read by p1_thrown_look_2
+87A71E next_facing  # read by p1_next_facing and p2_next_facing
+87AB4E p1_plain_frames  # read by kirby_plain_frame
+87AB5E p1_plain_lists  # read by kirby_plain_frame
+87ABAB ball_smallest_list_p1_unused  # DMA list, 9 bytes: $92CE7D to video $7C00; no pointer to it; the log marks its first byte as read only because the end mark before it is read as a word (?)
+87B98A p2_kirby_animations  # the record of player 2, started at $80C4E4
+87B990 p2_animations  # 51 scripts, as p1_animations
+87BD03 p2_thrown_end  # as p1_thrown_end, with $D844
+87BD16 p2_thrown_look_1  # as p1_thrown_look_1, with $D792
+87BD2E p2_thrown_look_2  # as p1_thrown_look_2, with $D792
+87BD46 p2_thrown_frames_1  # read by p2_thrown_look_1
+87BD56 p2_thrown_frames_2  # read by p2_thrown_look_2
+87BD66 p2_thrown_lists_1  # read by p2_thrown_look_1
+87BD76 p2_thrown_lists_2  # read by p2_thrown_look_2
+87C9BB p2_plain_frames  # read by the player 2 half of kirby_plain_frame
+87C9CB p2_plain_lists  # read by the player 2 half of kirby_plain_frame
+87CA18 ball_smallest_list_p2_unused  # the same to $7E00 for player 2; no pointer to it
+87DDE2 pose_lists  # 130 graphics lists, one after another, asked for by the pose groups
+87EBE4 dedede_frames  # 36 frames of two halves, read by dedede_set_frame
+889390 gordo_matrices  # six words a degree, read by gordo_push_out_from
