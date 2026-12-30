@@ -3,6 +3,11 @@ roms/
 res/
 disasm/**/*.asm
 
+# the games' music: recorded from your own ROM, never published
+docs/audio/kirbybowl/
+docs/audio/tee/*.mp3
+!docs/audio/tee/effect_*.mp3
+
 __pycache__/
 .claude/
 

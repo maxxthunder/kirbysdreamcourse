@@ -305,8 +305,8 @@ The Japanese cart has 34 tracks, the others 33
 (Japan `$80B924`, 34 entries; US `$80B745`, 33), and all 33 shared upload streams match byte for byte, as do the driver
 and sample uploads (Japan `$80B908`, US `$80B729`); only their places in the ROM moved. OPENING DEMO is requested by the
 intro story (`$89D237`) and plays once: its order list ends without a jump back, and the last note comes about 77 s in.
-Recorded from the Japanese intro in BizHawk with the intro's own sound effects stubbed (`docs/audio/kirbybowl/opening_demo.mp3`,
-the first 60 s); in Mesen the song in APU RAM matched its ROM data.
+Recorded from the Japanese intro in BizHawk with the intro's own sound effects stubbed (`tools/emu/record_audio.py`,
+from your own ROM); in Mesen the song in APU RAM matched its ROM data.
 
 Track names in the Japanese sound test, by number: `7E` MUON, `7F` MEDAL, `80` EPILOGUE, `81` BYOON, `82` TITLE,
 `83` OPENING DEMO, `84` PRESENT FOR YOU, `85` YAMAYAMA, `86` ISHIKAWA, `87` DAMEDAME, `88` SAWAYAKA, `89` NIGIYAKA,

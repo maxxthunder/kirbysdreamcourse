@@ -79,7 +79,7 @@ Codes as data: [docs/kdc_codes.json](docs/kdc_codes.json).
   King Dedede doesn't either (only his minions' order); a safe "counter random" code (a constant hangs the 2P dice).
 - ★ **A Kirby sprite layout nothing points to.** (Kirby seen from behind, which the dances never ask for, turned out to
   be the course 3 and 5 intros.)
-- ★ **OPENING DEMO** (Japan only) as a clip; the other 33 tracks are byte for byte the same. The medal messages and
+- ★ **OPENING DEMO** is Japan's only extra track; the other 33 tracks are byte for byte the same. The medal messages and
   the long draft shown on screen.
 - ★ **Patches for Kirby Bowl:** the old 2P enemy layouts (`kirbybowl_old2p.ips`) and a working FLIGHT REC. demo
   recorder (`kirbybowl_flightrec.ips`).

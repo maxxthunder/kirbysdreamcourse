@@ -1520,22 +1520,8 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "Song blocks 1-14 of the loader $8480B4 (table $8480C9); 8 = 11 and 9 = 13. Each clip boots with block N in place of the title's block 1, the title's demo countdown and effects NOPed, recorded in BizHawk (tools/emu/record_audio.py). Which screen asks for each is in docs/tee.md",
-  "section": "Secrets",
-  "audio": [
-   "tee/song_01.mp3",
-   "tee/song_02.mp3",
-   "tee/song_03.mp3",
-   "tee/song_04.mp3",
-   "tee/song_05.mp3",
-   "tee/song_06.mp3",
-   "tee/song_07.mp3",
-   "tee/song_08.mp3",
-   "tee/song_09.mp3",
-   "tee/song_10.mp3",
-   "tee/song_12.mp3",
-   "tee/song_14.mp3"
-  ]
+  "note": "Song blocks 1-14 of the loader $8480B4 (table $8480C9); 8 = 11 and 9 = 13. Heard by booting with block N in place of the title's block 1, the title's demo countdown and effects NOPed, recorded in BizHawk (tools/emu/record_audio.py). Which screen asks for each is in docs/tee.md",
+  "section": "Secrets"
  },
  {
   "code": "D43F-3DB2 + FCB5-44FA + D0BC-4F2A + 33BC-472A + 33B8-47FA",
@@ -1655,14 +1641,8 @@
   ],
   "status": "new",
   "verified": "code",
-  "note": "Entry 7 (8 is the same) of the driver's own song table ($0440 in APU RAM, $9AA5EA in the ROM); no request in the code asks for it. The other clips are its three sisters, which the hole's result picks: over par, par to two under, better still. Recorded in BizHawk with each song's pointer put in the entry the title starts (tools/emu/record_audio.py)",
-  "section": "Unused content",
-  "audio": [
-   "tee/unheard_song.mp3",
-   "tee/over_par.mp3",
-   "tee/par_or_better.mp3",
-   "tee/hole_in_one.mp3"
-  ]
+  "note": "Entry 7 (8 is the same) of the driver's own song table ($0440 in APU RAM, $9AA5EA in the ROM); no request in the code asks for it. It has three sisters, which the hole's result picks: over par, par to two under, better still. Heard in BizHawk with each song's pointer put in the entry the title starts (tools/emu/record_audio.py)",
+  "section": "Unused content"
  },
  {
   "code": "Nine sound effects the prototype never asks for",
@@ -2478,11 +2458,8 @@
   ],
   "status": "new",
   "verified": "code",
-  "note": "Plays once under the Japanese intro story ($89D237), no loop, about 77 s. The other 33 tracks are byte for byte the same, and so are the sound driver and samples (each track's upload stream from the pointer tables JP $80B924, US $80B745 compared). Clip: the first 60 s, recorded from the Japanese intro in BizHawk with its sound effects stubbed (tools/emu/record_audio.py). Japanese sound test names run 7E MUON to 9F GAME OVER",
-  "section": "Region differences",
-  "audio": [
-   "kirbybowl/opening_demo.mp3"
-  ]
+  "note": "Plays once under the Japanese intro story ($89D237), no loop, about 77 s. The other 33 tracks are byte for byte the same, and so are the sound driver and samples (each track's upload stream from the pointer tables JP $80B924, US $80B745 compared). tools/emu/record_audio.py records it from your own ROM. Japanese sound test names run 7E MUON to 9F GAME OVER",
+  "section": "Region differences"
  },
  {
   "code": "The ball was not re-timed for 50 Hz",

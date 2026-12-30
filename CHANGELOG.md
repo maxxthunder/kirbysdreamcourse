@@ -3,6 +3,7 @@
 Changes to the Kirby's Dream Course codes page and research notes.
 
 ## Unreleased
+- The recordings of the games' music are no longer on the site; the unused sound effects and the BYOON jingle stay. `tools/emu/record_audio.py` records the music from your own ROM.
 - The fonts, icons and flags are part of the site (`docs/fonts/`, `tools/fonts.py`): the pages load nothing from other sites, and look the same offline.
 - A licence (MIT) for our own code and text, a Report a mistake link on the pages, and a README that starts with what the site is. Links to the notes open them on GitHub.
 - Easier to play: a tap or click on the hole aims there, on an enemy straight at it. The Play page shows Aim, Power, Fly and Shoot; the shots to watch, practice, spin and the view

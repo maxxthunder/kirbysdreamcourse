@@ -12,6 +12,7 @@ SCRATCH = scratch folder (patched ROMs, WAVs, BizHawk config copy). Each clip ru
   BYOON and the title; only the effect routine $80B721 is stubbed (LDA #$FFFF; RTL), as the story ends with effects.
   The body logs each change of the current track ($1004); the clip
   starts at the first sound after $1004 = $83 and runs to the song's last sound (it plays once), cut at 60 s.
+The music (every song and OPENING DEMO) is for your own ears: .gitignore keeps it out of the repo and the site.
 Prints peak / RMS (dBFS) of each trimmed clip.
 """
 import array, json, math, os, subprocess, sys, time, wave

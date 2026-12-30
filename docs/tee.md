@@ -395,8 +395,8 @@ nearly all flat fill, and one of its 29 sound samples (`$E0D3` in APU RAM, Dream
 
 **★ Who asks for each song block.** A request uploads the block; the screen then starts it with `$10` on APU port 0.
 Logged in Mesen (`tools/tests/pr_tee_music.lua`) for the title, the attract demo, sign-in and a Beginner hole, the
-rest read from the code. Block 0 uploads the sound driver (`$9A8000`) and falls into block 1. Clips of the 12
-distinct songs are in `docs/audio/tee/song_NN.mp3`, recorded in BizHawk (`tools/emu/record_audio.py`: each boots with
+rest read from the code. Block 0 uploads the sound driver (`$9A8000`) and falls into block 1. The 12
+distinct songs can be recorded in BizHawk from your own ROM (`tools/emu/record_audio.py`: each boots with
 block N in place of block 1 and the title's demo countdown and effects NOPed).
 
 | Block | Requested by |
@@ -414,8 +414,7 @@ block N in place of block 1 and the title's demo countdown and effects NOPed).
 Entry 16 is where each song block above goes, 9 is the logo's jingle, and 1, 2, 3 and 7 are short openings that all run into the same
 loop, which is entry 4. Three of them are the tunes for how a hole went (`$83D670`, from the code): 3 (`$E8D1`) for a hole in one or three
 or more under par, 2 (`$EB5A`) for par to two under, 1 (`$EA54`) for over par. No request in the code asks for 7 (`$EC32`; 8 is the same).
-Clips: `unheard_song`, `over_par`, `par_or_better` and `hole_in_one` in `docs/audio/tee/`, recorded in BizHawk with the song's pointer put in entry 16 for the title to start
-(`tools/emu/record_audio.py`).
+`tools/emu/record_audio.py` records all four from your own ROM (`unheard_song`, `over_par`, `par_or_better`, `hole_in_one`), in BizHawk with the song's pointer put in entry 16 for the title to start.
 
 **★ Nine sound effects never asked for.** The driver has 92 effects (`$1519` in APU RAM), started by `$8085E5` or `$8085B1` with `$03nn`.
 The code asks for all but `$29`, `$2A`, `$2B`, `$36`, `$47`, `$49`, `$4A` and `$57` (`tools/tee_effects.py`; from the code), and the one instruction that asks for `$5C` is never reached (`$84E43F`, a slip above). Clips of the eight:
