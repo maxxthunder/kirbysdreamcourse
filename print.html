@@ -21,12 +21,8 @@
 <link rel="canonical" href="https://maxxthunder.github.io/kirbysdreamcourse/print.html">
 <link rel="apple-touch-icon" href="docs/img/icon-192.png">
 <link rel="icon" type="image/png" href="docs/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+1+Code:wght@600&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/css/flag-icons.min.css" integrity="sha384-aQuvIWWIbpu/mSqULLDiUveyYiPoJzPKAWjUmGJ+Elm+N/LJhzfZqsutsfw870JS" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/fontawesome.min.css" integrity="sha384-5t0634b3BeTSoxIIgd8lhUy22xY2BGs89gw0vReAMGcfJXXfA7fblIRGVkRFWRDL" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/solid.min.css" integrity="sha384-+CMpNM/Tv3YfWmU43LPsvXlIdOUnxSooWv5fY/Tkap65JU4QTLBHp8nMrEkIEb3u" crossorigin="anonymous">
+<link rel="stylesheet" href="docs/fonts/fonts.css">
+<link rel="stylesheet" href="docs/fonts/icons.css">
 <style>
 :root {
   /* a night sky over the course, Kirby pink for controls, warp-star gold for New */
@@ -76,6 +72,7 @@ button { cursor: pointer; }
 #front, #reads { display: grid; gap: 12px; }
 .finds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .find { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; color: var(--ink); text-decoration: none; display: flex; flex-direction: column; }
+#start .hold { bottom: auto; top: 6px; }
 .find:hover { border-color: var(--pink); }
 .find img { width: 100%; aspect-ratio: 8 / 5; object-fit: cover; background: #000; image-rendering: pixelated; }
 .find span { padding: 10px 12px 12px; display: grid; gap: 3px; font-size: 15px; line-height: 1.4; color: var(--muted); }
@@ -146,14 +143,15 @@ input[type=search] { background: var(--panel); border: 1px solid var(--line); bo
 
 /* codes and findings */
 .vi { font-size: 14px; width: 1.25em; text-align: center; color: var(--muted); flex: none; }
-.sect { display: grid; gap: 10px; scroll-margin-top: calc(var(--stick, 64px) + 8px); }
+.sect { scroll-margin-top: calc(var(--stick, 64px) + 8px); }
 #tools { scroll-margin-top: calc(var(--pb, 0px) + 8px); }
-.sect > h2 i { color: var(--pink); margin-right: 10px; font-size: .8em; width: 1.2em; text-align: center; }
+.sect > summary { cursor: pointer; padding: 10px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.sect > summary:hover { border-color: var(--pink); }
+.sect > summary h2 { display: inline; }
+.sect > summary h2 span { color: var(--muted); font: 700 15px var(--body); margin-left: 8px; }
+.sect[open] > summary { margin-bottom: 10px; }
+.sect h2 i { color: var(--pink); margin-right: 10px; font-size: .8em; width: 1.2em; text-align: center; }
 .code-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 10px; }
-/* a long section shows six until its button is pressed */
-.sect.short .code-card:nth-child(n+7) { display: none; }
-.more { justify-self: center; background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; padding: 9px 20px; font-weight: 800; min-height: 44px; }
-.more:hover { border-color: var(--pink); }
 .code-card.here { outline: 3px solid var(--star); outline-offset: 2px; }
 .code-card { scroll-margin-top: calc(var(--stick, 64px) + 12px); position: relative; min-width: 0; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 6px; align-content: start; }
 .code-card[data-kind=pw] { border-left-color: var(--pink); }
@@ -192,19 +190,19 @@ input[type=search] { background: var(--panel); border: 1px solid var(--line); bo
 .code-card:has(.badge) h3 { padding-right: 64px; }
 /* phones: the picture sits beside the text instead of filling the card (tap it for the full size) */
 @media (max-width: 600px) {
-  .code-card:has(> .thumb, > .cmp) { grid-template-columns: minmax(0, 1fr) 40%; column-gap: 10px; }
-  .code-card:has(> .thumb, > .cmp) > * { grid-column: 1; }
-  .code-card > .thumb, .code-card > .cmp { grid-column: 2; grid-row: 1 / span 3; align-self: start; }
-  .code-card:has(> .thumb, > .cmp) h3 { padding-right: 0; }
+  .code-card:has(> .thumb, > .cmp, > .filmbox) { grid-template-columns: minmax(0, 1fr) 40%; column-gap: 10px; }
+  .code-card:has(> .thumb, > .cmp, > .filmbox) > * { grid-column: 1; }
+  .code-card > .thumb, .code-card > .cmp, .code-card > .filmbox { grid-column: 2; grid-row: 1 / span 3; align-self: start; }
+  .code-card:has(> .thumb, > .cmp, > .filmbox) h3 { padding-right: 0; }
   .code-card .note[open] { grid-column: 1 / -1; }
 }
 .empty { color: var(--muted); }
 #shot { padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink); max-width: 96vw; max-height: 94vh; }
 #shot::backdrop { background: rgb(0 0 0 / .8); }
 #shot figure { margin: 0; display: grid; gap: 8px; padding: 12px; }
-#shot_box > img { display: block; max-width: calc(96vw - 26px); max-height: calc(94vh - 130px); width: auto; height: auto; image-rendering: pixelated; justify-self: center; }
+#shot_box img:not(.cmp img) { display: block; max-width: calc(96vw - 26px); max-height: calc(94vh - 130px); width: auto; height: auto; image-rendering: pixelated; justify-self: center; }
 #shot .cmp { max-width: min(calc(96vw - 26px), calc((94vh - 130px) * 8 / 7), 896px); width: 100vw; justify-self: center; }
-#shot_box { display: grid; }
+#shot_box { display: grid; } #shot_box .filmbox { justify-self: center; }
 .shotnav { display: flex; justify-content: center; align-items: center; gap: 14px; font-weight: 700; color: var(--muted); }
 .cmp .zoom { position: absolute; top: 6px; right: 6px; width: 28px; height: 28px; border-radius: 50%; border: 0; background: rgb(0 0 0 / .7); color: #fff; z-index: 1; line-height: 1; }
 #shot figcaption { font-weight: 700; text-align: center; padding-right: 36px; }
@@ -212,7 +210,7 @@ input[type=search] { background: var(--panel); border: 1px solid var(--line); bo
 details.about { color: var(--muted); font-size: 15px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
 details.about summary { cursor: pointer; color: var(--ink); font-weight: 800; }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; }
-footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 14px; color: var(--muted); flex-wrap: wrap; }
+footer { display: flex; justify-content: space-between; padding-right: 64px; /* clear of #totop */ align-items: center; gap: 16px; font-size: 14px; color: var(--muted); flex-wrap: wrap; }
 footer a { text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
 footer a:hover { text-decoration: underline; }
 /* tools: save editor, IPS patcher, Game Genie */
@@ -295,6 +293,8 @@ h1 { font-size: clamp(21px, 4.5vw, 30px); }
 #hv [data-nudge] { flex: none; padding: 4px 11px; }
 #hv .tick { white-space: nowrap; }
 #hv [data-k=rule] { font-weight: 700; }
+#hv .guide { gap: 8px; margin-top: 8px; padding: 10px 14px; border: 1px solid var(--pink); border-radius: 10px; background: var(--pink-soft); }
+#hv .guide ol { margin: 0; padding-left: 1.3em; }
 #hv .segs { display: flex; flex-wrap: wrap; gap: 12px 20px; }
 #hv .seg { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 #hv .seg legend { padding: 0 0 4px; font-weight: 800; }
@@ -364,7 +364,7 @@ summary { cursor: pointer; font-weight: 800; }
   <p class="hint">Any hole or whole course of Kirby's Dream Course as a file for your 3D printer, or a course of your own from the holes you like. A hole can also be a
     marble game, a keychain, a fridge magnet, a coaster or a desk tray. Pick what, how big and which printer; anything
     too big for it is cut into pieces that clip together, without glue. Everything is made in your browser.</p>
-  <p class="hint">Fan research. Kirby is a trademark of Nintendo and HAL Laboratory; this site is not affiliated with them.</p>
+  <p class="hint">Fan research. Kirby is a trademark of Nintendo and HAL Laboratory; this site is not affiliated with them. <a href="https://github.com/maxxthunder/kirbysdreamcourse/issues">Report a mistake</a>.</p>
 </main>
 <script>
 "use strict";

@@ -14,11 +14,8 @@
 <link rel="canonical" href="https://maxxthunder.github.io/kirbysdreamcourse/stories/bugs-of-1995.html">
 <meta name="theme-color" content="#17121c">
 <link rel="icon" type="image/png" href="../docs/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+1+Code:wght@600&display=swap">
-<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}
-document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "IMG" || !/\.gif$/.test(i.src) || !matchMedia("(prefers-reduced-motion: reduce)").matches) return; const c = document.createElement("canvas"); c.width = i.naturalWidth; c.height = i.naturalHeight; c.getContext("2d").drawImage(i, 0, 0); try { i.src = c.toDataURL(); } catch (x) {} }, true);</script>
+<link rel="stylesheet" href="../docs/fonts/fonts.css">
+<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <link rel="stylesheet" href="story.css">
 <style>
 /* the site's menu, the same on every page (tools/menu.py) */
@@ -29,6 +26,7 @@ document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "
 #site a[aria-current] { border-color: var(--pink); background: var(--pink-soft); }
 @media (max-width: 600px) { #site { gap: 5px; } #site a { font-size: 14px; padding: 12px 2px; } }
 </style>
+<script src="../docs/js/films.js"></script>
 </head>
 <body>
 <nav id="site" aria-label="Site"><a href="../">Codes</a><a href="../holes.html">Play</a><a href="../make.html">Make</a><a href="../print.html">3D print</a><a href="../stories/" aria-current=page>Stories</a><a href="../#tools">Tools</a></nav>
@@ -37,36 +35,36 @@ document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "
   <p class="kicker">Story · Kirby&#x27;s Dream Course (USA)</p>
   <h1>It wasn&#x27;t you: four bugs from 1995</h1>
   <p class="lede">If Kirby's Dream Course ever seemed unfair to you, or oddly kind, you may have been right. Here are four slips in the game, each one brought about with button presses once the hole or the fight was set up.</p>
-  <p class="meta">2 min read · New finding · From the notes: <a href="../docs/kdc_play.md">kdc_play.md</a></p>
+  <p class="meta">2 min read · New finding · From the notes: <a href="https://github.com/maxxthunder/kirbysdreamcourse/blob/main/docs/kdc_play.md">kdc_play.md</a></p>
 
   <h2>The Gordo that forgets to hurt</h2>
   <p>Course 2, hole 7. A Gordo on its rail knocks Kirby aside and takes a tomato. Kirby runs into it again, and this time he rolls right along inside it for about two squares, unhurt. Only when he comes out does it hit him again.</p>
   <p>The Gordo remembers that it has hit him, so that one touch counts once. Knocked off the rail like this, Kirby never makes it forget.</p>
   <figure>
-    <img src="../docs/img/gif/show_bugs_gordo.gif" width="516" height="206" alt="Two pictures side by side of a checkered course with a black spiky ball on a track. On both sides it bumps the pink ball away and a tomato goes. On the left, as shipped, the pink ball then rolls along inside the spiky ball for two squares and loses nothing until it comes out, when it is hit again; on the right, with the code, it is thrown off after a moment, which costs a tomato, and rolls on into an enemy." loading="lazy">
+    <div class="filmbox"><img src="../docs/img/gif/show_bugs_gordo.webp" width="516" height="206" alt="Two pictures side by side of a checkered course with a black spiky ball on a track. On both sides it bumps the pink ball away and a tomato goes. On the left, as shipped, the pink ball then rolls along inside the spiky ball for two squares and loses nothing until it comes out, when it is hit again; on the right, with the code, it is thrown off after a moment, which costs a tomato, and rolls on into an enemy." loading="lazy"><button type="button" class="hold" hidden></button></div>
     <figcaption>Left as shipped. Right with <code>D3B4-34AC</code>, which cuts the free ride to about a third of a second.</figcaption>
   </figure>
   <h2>Wheel takes the warp, then the wall</h2>
   <p>Extra course 2, hole 6. Wheel drives into a warp, comes out the other side facing the right way, and at once turns back and rams the wall behind him. He was in a short hop, and on landing the game gives him back the direction he had before the warp.</p>
   <figure>
-    <img src="../docs/img/gif/show_bugs_wheel.gif" width="516" height="202" alt="Two pictures side by side of the same warp plate in front of a brown wall. On the left, as shipped, the pink ball pops up against the wall behind the plate and stays there; on the right, with the codes, it drives out across the checkered floor to a tree." loading="lazy">
+    <div class="filmbox"><img src="../docs/img/gif/show_bugs_wheel.webp" width="516" height="202" alt="Two pictures side by side of the same warp plate in front of a brown wall. On the left, as shipped, the pink ball pops up against the wall behind the plate and stays there; on the right, with the codes, it drives out across the checkered floor to a tree." loading="lazy"><button type="button" class="hold" hidden></button></div>
     <figcaption>Left as shipped; right with three codes he keeps the warp's direction.</figcaption>
   </figure>
   <h2>Hit by nobody</h2>
   <p>In the King Dedede fight, Kirby stands at the tee, nobody near him, and is thrown into the air. The hit is an old one: a helper touched the spot where the ball lay after the last shot was over. The game kept that touch and pays it out when you next aim. It is rare.</p>
   <figure>
-    <img src="../docs/img/gif/show_dedede_late.gif" width="516" height="238" alt="Two films side by side with the same button presses. Left, as sold, Kirby is thrown into the air in a ring of stars although nobody is near him, and near the end the life counter drops from 2 to 1. Right, with the bug fixed, he stands at the tee and can aim." loading="lazy">
+    <div class="filmbox"><img src="../docs/img/gif/show_dedede_late.webp" width="516" height="238" alt="Two films side by side with the same button presses. Left, as sold, Kirby is thrown into the air in a ring of stars although nobody is near him, and near the end the life counter drops from 2 to 1. Right, with the bug fixed, he stands at the tee and can aim." loading="lazy"><button type="button" class="hold" hidden></button></div>
     <figcaption>The same buttons twice, on the US cart. Right: with four codes, all together, that cancel the late hit.</figcaption>
   </figure>
   <h2>The king who won't budge</h2>
   <p>A hit from the air pushes King Dedede back. But hit him in his very last step before the tee and he takes the damage and stays where he is. A second or so later he arrives, and that ends the fight, however many lives you have left.</p>
   <figure>
-    <img src="../docs/img/gif/show_dedede_knock.gif" width="516" height="238" alt="Two films side by side with the same button presses. Kirby hits King Dedede&#x27;s machine right in front of the green strip with the tee. Left, as sold, the machine stays put and the life counter goes from 1 to 0. Right, with the code, the machine is pushed back and Kirby stands ready to aim again." loading="lazy">
+    <div class="filmbox"><img src="../docs/img/gif/show_dedede_knock.webp" width="516" height="238" alt="Two films side by side with the same button presses. Kirby hits King Dedede&#x27;s machine right in front of the green strip with the tee. Left, as sold, the machine stays put and the life counter goes from 1 to 0. Right, with the code, the machine is pushed back and Kirby stands ready to aim again." loading="lazy"><button type="button" class="hold" hidden></button></div>
     <figcaption>Left as sold, on the US cart. With <code>A86E-3D92</code> he is pushed back; that buys one more shot, no more.</figcaption>
   </figure>
   <div class="try">
     <h3>Try it</h3>
-    <p>Gordo: <code>D3B4-34AC</code>. Wheel, all three: <code>4D2D-446C</code> <code>BC2D-44AC</code> <code>2F2D-47DC</code>. Late hit, all four: <code>993A-14F3</code> <code>323A-1493</code> <code>953A-1423</code> <code>323A-17F3</code>. King Dedede: <code>A86E-3D92</code>. Tried in an emulator, not with a real Game Genie. Fifteen more slips are in the <a href="../docs/kdc_play.md">notes</a>.</p>
+    <p>Gordo: <code>D3B4-34AC</code>. Wheel, all three: <code>4D2D-446C</code> <code>BC2D-44AC</code> <code>2F2D-47DC</code>. Late hit, all four: <code>993A-14F3</code> <code>323A-1493</code> <code>953A-1423</code> <code>323A-17F3</code>. King Dedede: <code>A86E-3D92</code>. Tried in an emulator, not with a real Game Genie. Fifteen more slips are in the <a href="https://github.com/maxxthunder/kirbysdreamcourse/blob/main/docs/kdc_play.md">notes</a>.</p>
   </div>
   <details>
     <summary>Where it is</summary>
@@ -78,7 +76,7 @@ document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "
     <li><a href="dedede-unseen.html"><img src="../docs/img/stories/dedede-unseen.webp" alt="" loading="lazy"><div><small>Kirby&#x27;s Dream Course (USA)</small><b>The laugh King Dedede never got to have</b>
       <span>King Dedede has a pose that is loaded for every fight and never shown, and a whole spin that is not even loaded. Game Genie codes bring both out.</span></div></a></li>
   </ul>
-  <p class="meta" style="border:0;margin-top:18px"><a href="./">All 17 stories →</a></p>
+  <p class="meta" style="border:0;margin-top:18px"><a href="./">All 17 stories →</a> · <a href="https://github.com/maxxthunder/kirbysdreamcourse/issues">Report a mistake</a></p>
 </main>
 </body>
 </html>

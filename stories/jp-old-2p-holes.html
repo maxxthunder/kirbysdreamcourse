@@ -14,11 +14,8 @@
 <link rel="canonical" href="https://maxxthunder.github.io/kirbysdreamcourse/stories/jp-old-2p-holes.html">
 <meta name="theme-color" content="#17121c">
 <link rel="icon" type="image/png" href="../docs/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+1+Code:wght@600&display=swap">
-<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}
-document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "IMG" || !/\.gif$/.test(i.src) || !matchMedia("(prefers-reduced-motion: reduce)").matches) return; const c = document.createElement("canvas"); c.width = i.naturalWidth; c.height = i.naturalHeight; c.getContext("2d").drawImage(i, 0, 0); try { i.src = c.toDataURL(); } catch (x) {} }, true);</script>
+<link rel="stylesheet" href="../docs/fonts/fonts.css">
+<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <link rel="stylesheet" href="story.css">
 <style>
 /* the site's menu, the same on every page (tools/menu.py) */
@@ -37,20 +34,20 @@ document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "
   <p class="kicker">Story · Kirby Bowl (Japan)</p>
   <h1>Five 2P holes with their old enemies</h1>
   <p class="lede">Kirby Bowl has hole slots that only its debug map select can reach. Five of them hold older enemy layouts for two-player holes that are still in the game.</p>
-  <p class="meta">2 min read · New finding · From the notes: <a href="../docs/kdc_play.md">kdc_play.md</a></p>
+  <p class="meta">2 min read · New finding · From the notes: <a href="https://github.com/maxxthunder/kirbysdreamcourse/blob/main/docs/kdc_play.md">kdc_play.md</a></p>
 
   <h2>Same holes, other enemies</h2>
   <p>Each hole is stored as packed layers: shape, objects, height, edges and so on. The slots past the real courses hold spare object layers, and five of them fit a current 2P hole exactly. They agree on its rails, rotating tiles and tee, but place other enemies. Loaded in place of the real ones in an emulator, each hole plays.</p>
   <p>On MAPA6 (2P course 3, hole 7) there are Gordos on rails instead of the UFO, and always-turning tiles 70 and 71 instead of tiles 74 and 75. MAPB3 (course 4, hole 4) uses a Gordo code that no reachable hole uses, on a rail row. MAPA2 (course 3, hole 3) has other enemies and no Kracko. MAPB1 and MAP83 place their enemies differently.</p>
   <figure>
-    <img src="../docs/img/jp_old2p_a6.png" width="960" height="336" alt="Hole MAPA6 as it is, and with its old object layer" loading="lazy">
+    <img src="../docs/img/jp_old2p_a6.webp" width="960" height="336" alt="Hole MAPA6 as it is, and with its old object layer" loading="lazy">
     <figcaption>MAPA6 as it is (top) and with its old object layer (bottom), across the hole.</figcaption>
   </figure>
   <p>The other ten spare layers fit no current hole's size: layouts of holes whose ground is gone, read from the data only. The US and European carts have none of this; their spare slots repeat King Dedede's room or hold a lone tee. Kirby Bowl has one more that may be an older draft (?), of 2P course 1, hole 7: a Gordo on a loop of rail round the tee, and no trees.</p>
   <h2>Playing them</h2>
   <p><code>kirbybowl_old2p.ips</code> points the five holes' object layers at the old ones, 10 bytes in all, so a normal 2P game plays them. The 2P extra holes keep theirs, since each old layer is much closer to the normal hole's. All five were played with the patched cart, and the copy-protection result stayed 0.</p>
   <figure>
-    <img src="../docs/img/jp_old2p_patch.png" width="768" height="224" alt="MAPA6, MAPB3 and MAPA2 in a two-player game with the patch" loading="lazy">
+    <img src="../docs/img/jp_old2p_patch.webp" width="768" height="224" alt="MAPA6, MAPB3 and MAPA2 in a two-player game with the patch" loading="lazy">
     <figcaption>MAPA6, MAPB3 and MAPA2 in a 2P game with the patch.</figcaption>
   </figure>
   <details>
@@ -63,7 +60,7 @@ document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "
     <li><a href="jp-medal-draft.html"><img src="../docs/img/stories/jp-medal-draft.webp" alt="" loading="lazy"><div><small>Kirby Bowl (Japan)</small><b>The medal message that was rewritten</b>
       <span>Behind Kirby Bowl&#x27;s medal messages sit drafts with no pointer, one of them a longer message about EXTRA and MAP SELECT, and a menu title saying the place is closed for refurbishment.</span></div></a></li>
   </ul>
-  <p class="meta" style="border:0;margin-top:18px"><a href="./">All 17 stories →</a></p>
+  <p class="meta" style="border:0;margin-top:18px"><a href="./">All 17 stories →</a> · <a href="https://github.com/maxxthunder/kirbysdreamcourse/issues">Report a mistake</a></p>
 </main>
 </body>
 </html>

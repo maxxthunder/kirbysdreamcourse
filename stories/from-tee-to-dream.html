@@ -14,11 +14,8 @@
 <link rel="canonical" href="https://maxxthunder.github.io/kirbysdreamcourse/stories/from-tee-to-dream.html">
 <meta name="theme-color" content="#17121c">
 <link rel="icon" type="image/png" href="../docs/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+1+Code:wght@600&display=swap">
-<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}
-document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "IMG" || !/\.gif$/.test(i.src) || !matchMedia("(prefers-reduced-motion: reduce)").matches) return; const c = document.createElement("canvas"); c.width = i.naturalWidth; c.height = i.naturalHeight; c.getContext("2d").drawImage(i, 0, 0); try { i.src = c.toDataURL(); } catch (x) {} }, true);</script>
+<link rel="stylesheet" href="../docs/fonts/fonts.css">
+<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <link rel="stylesheet" href="story.css">
 <style>
 /* the site's menu, the same on every page (tools/menu.py) */
@@ -29,6 +26,7 @@ document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "
 #site a[aria-current] { border-color: var(--pink); background: var(--pink-soft); }
 @media (max-width: 600px) { #site { gap: 5px; } #site a { font-size: 14px; padding: 12px 2px; } }
 </style>
+<script src="../docs/js/films.js"></script>
 </head>
 <body>
 <nav id="site" aria-label="Site"><a href="../">Codes</a><a href="../holes.html">Play</a><a href="../make.html">Make</a><a href="../print.html">3D print</a><a href="../stories/" aria-current=page>Stories</a><a href="../#tools">Tools</a></nav>
@@ -37,10 +35,10 @@ document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "
   <p class="kicker">Story · Special Tee Shot (prototype)</p>
   <h1>From Tee Shot to Dream Course: what survived</h1>
   <p class="lede">In 1992 it was Special Tee Shot, a golf game with a red ball. In 1994 it was Kirby Bowl, and in 1995 Kirby's Dream Course. We laid the three programs side by side to see what lived through it.</p>
-  <p class="meta">2 min read · New finding, read from the code · From the notes: <a href="../docs/kdc_versions.md">kdc_versions.md</a></p>
+  <p class="meta">2 min read · New finding, read from the code · From the notes: <a href="https://github.com/maxxthunder/kirbysdreamcourse/blob/main/docs/kdc_versions.md">kdc_versions.md</a></p>
 
   <figure>
-    <img src="../docs/img/tee_title.png" class="x2" width="256" height="224" alt="The title screen of Special Tee Shot: the logo over a checkered course at night, with ©1992 Nintendo" loading="lazy">
+    <img src="../docs/img/tee_title.webp" class="x2" width="256" height="224" alt="The title screen of Special Tee Shot: the logo over a checkered course at night, with ©1992 Nintendo" loading="lazy">
     <figcaption>Special Tee Shot's title.</figcaption>
   </figure>
   <div class="facts">
@@ -56,19 +54,19 @@ document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "
   <p>Some old parts got new jobs. The prototype has round bumpers. Dream Course has none, but when a Gordo knocks Kirby away, that is the old bumper's bounce: 30 of its 31 instructions are the same.</p>
   <p>Other ideas were kept and built anew, like the switch that drains the water.</p>
   <figure>
-    <img src="../docs/img/gif/show_gadget_water.gif" class="x2" width="256" height="224" alt="The ball rolls over a square switch at the end of a pier. The turquoise water dissolves and leaves a dry chequered floor, and the ball rolls on across it." loading="lazy">
+    <div class="filmbox"><img src="../docs/img/gif/show_gadget_water.webp" class="x2" width="256" height="224" alt="The ball rolls over a square switch at the end of a pier. The turquoise water dissolves and leaves a dry chequered floor, and the ball rolls on across it." loading="lazy"><button type="button" class="hold" hidden></button></div>
     <figcaption>The water switch in 1992, on BLUE LAKE. The tee was moved for a short film.</figcaption>
   </figure>
   <p>And much was dropped: the <a href="tee-wind.html">wind</a>, the <a href="tee-bonus-stage.html">bonus stage</a>, waves, lifts, flaps, and pipes that launch the ball over the sea.</p>
   <figure>
-    <img src="../docs/img/gif/show_gadget_launch.gif" class="x2" width="256" height="224" alt="The ball rolls off the tee into a golden track. A green cover with a mouth closes over it, carries it along to a yellow launch pad, and lets it out. The ball is thrown over the sea towards the next block." loading="lazy">
+    <div class="filmbox"><img src="../docs/img/gif/show_gadget_launch.webp" class="x2" width="256" height="224" alt="The ball rolls off the tee into a golden track. A green cover with a mouth closes over it, carries it along to a yellow launch pad, and lets it out. The ball is thrown over the sea towards the next block." loading="lazy"><button type="button" class="hold" hidden></button></div>
     <figcaption>A launcher on Amateur hole 3. Nothing like it is in the later games.</figcaption>
   </figure>
   <h2>Leftovers on the way</h2>
   <p>Kirby Bowl still carries the prototype's routine for drawing text and menus, fitted to its own memory, and never calls it. By Dream Course it is gone.</p>
   <p>The step from Japan to the US left a mark as well. Kirby Bowl's title takes turns between a story and a demo. In the US cart the story was cut out, but the game still keeps track of whose turn it is.</p>
   <figure>
-    <img src="../docs/img/jp_us_title.png" width="514" height="450" alt="Four screens: the title and the title menu of Kirby Bowl on the left, of Kirby&#x27;s Dream Course on the right" loading="lazy">
+    <img src="../docs/img/jp_us_title.webp" width="514" height="450" alt="Four screens: the title and the title menu of Kirby Bowl on the left, of Kirby&#x27;s Dream Course on the right" loading="lazy">
     <figcaption>Kirby Bowl (left) and Kirby's Dream Course: the title, and its menu.</figcaption>
   </figure>
   <p>Between those two the rules and the ball are the same: no difference was found.</p>
@@ -82,7 +80,7 @@ document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "
     <li><a href="bugs-of-1995.html"><img src="../docs/img/stories/bugs-of-1995.webp" alt="" loading="lazy"><div><small>Kirby&#x27;s Dream Course (USA)</small><b>It wasn&#x27;t you: four bugs from 1995</b>
       <span>A Gordo you can roll through, a warp that throws Wheel at the wall, a hit from nobody, and a King Dedede who shrugs off a hit. Four slips in the US cart, filmed.</span></div></a></li>
   </ul>
-  <p class="meta" style="border:0;margin-top:18px"><a href="./">All 17 stories →</a></p>
+  <p class="meta" style="border:0;margin-top:18px"><a href="./">All 17 stories →</a> · <a href="https://github.com/maxxthunder/kirbysdreamcourse/issues">Report a mistake</a></p>
 </main>
 </body>
 </html>

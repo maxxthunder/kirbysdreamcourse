@@ -14,11 +14,8 @@
 <link rel="canonical" href="https://maxxthunder.github.io/kirbysdreamcourse/stories/eu-50hz-ball.html">
 <meta name="theme-color" content="#17121c">
 <link rel="icon" type="image/png" href="../docs/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+1+Code:wght@600&display=swap">
-<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}
-document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "IMG" || !/\.gif$/.test(i.src) || !matchMedia("(prefers-reduced-motion: reduce)").matches) return; const c = document.createElement("canvas"); c.width = i.naturalWidth; c.height = i.naturalHeight; c.getContext("2d").drawImage(i, 0, 0); try { i.src = c.toDataURL(); } catch (x) {} }, true);</script>
+<link rel="stylesheet" href="../docs/fonts/fonts.css">
+<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <link rel="stylesheet" href="story.css">
 <style>
 /* the site's menu, the same on every page (tools/menu.py) */
@@ -29,6 +26,7 @@ document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "
 #site a[aria-current] { border-color: var(--pink); background: var(--pink-soft); }
 @media (max-width: 600px) { #site { gap: 5px; } #site a { font-size: 14px; padding: 12px 2px; } }
 </style>
+<script src="../docs/js/films.js"></script>
 </head>
 <body>
 <nav id="site" aria-label="Site"><a href="../">Codes</a><a href="../holes.html">Play</a><a href="../make.html">Make</a><a href="../print.html">3D print</a><a href="../stories/" aria-current=page>Stories</a><a href="../#tools">Tools</a></nav>
@@ -37,7 +35,7 @@ document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "
   <p class="kicker">Story · Kirby&#x27;s Dream Course (Europe)</p>
   <h1>Europe re-timed the game, but not the ball</h1>
   <p class="lede">The European cart runs at 50 Hz, not 60. It was re-timed for that in hundreds of places, but not the ball itself.</p>
-  <p class="meta">2 min read · New finding · From the notes: <a href="../docs/kdc_regions.md">kdc_regions.md</a></p>
+  <p class="meta">2 min read · New finding · From the notes: <a href="https://github.com/maxxthunder/kirbysdreamcourse/blob/main/docs/kdc_regions.md">kdc_regions.md</a></p>
 
   <h2>What was re-timed</h2>
   <p>The music banks are the same as the US cart's, so the game's own waits were shortened instead. The cleared-course waits of 30, 60, 60 and 16 frames become 25, 50, 50 and 13: exactly 5/6. About 260 waits in the course-clear dances changed, where steps of 5 frames become 4, 3, 4, 3 ... to stay on the beat. The between-holes countdown goes from 15 to 11 and 90 to 60. The star rides at the start and the end of a hole got speeds ×1.2 and times ×5/6, and the King Dedede fight's waits about ×0.8.</p>
@@ -45,7 +43,7 @@ document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "
   <h2>What wasn't</h2>
   <p>The ball's per-frame physics are the US numbers. Run on the European cart, every ability gives the same numbers per frame as on the US one. So in real time every shot and every ability takes 1.2 times as long there. The enemies and Gordos on the holes kept their American numbers too, so they are slowed just as much.</p>
   <figure>
-    <img src="../docs/img/gif/eu_50hz.gif" width="516" height="180" alt="The same shot on the US cart and the European cart side by side, with a timer on each" loading="lazy">
+    <div class="filmbox"><img src="../docs/img/gif/eu_50hz.webp" width="516" height="180" alt="The same shot on the US cart and the European cart side by side, with a timer on each" loading="lazy"><button type="button" class="hold" hidden></button></div>
     <figcaption>The same shot, frame for frame, on one real-time clock: 160 frames take 2.66 s on the US cart and 3.20 s on the European one.</figcaption>
   </figure>
   <div class="facts">
@@ -57,12 +55,12 @@ document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "
   <h2>Two that don't match</h2>
   <p>Some changes overshoot. On the course RESULT card each hole's score appears after 18 frames in the US cart and 13 in Europe; 5/6 would be 15, so the European count-up runs about 13% faster. And the star background of the members list scrolls 15 pixels a second in the US cart and 25 in Europe. Keeping the speed would need a step every 3.3 frames, so that one is faster on purpose, or a rounding choice.</p>
   <figure>
-    <img src="../docs/img/eu_card.png" width="516" height="452" alt="The RESULT card on the US and European carts at the same moments" loading="lazy">
+    <img src="../docs/img/eu_card.webp" width="516" height="452" alt="The RESULT card on the US and European carts at the same moments" loading="lazy">
     <figcaption>The RESULT card at the same real time: 0.9 s, and about 2 s (US left).</figcaption>
   </figure>
   <p>The controller pictures differ too. Europe has Kirby Bowl's coloured buttons; the US cart was the one recoloured.</p>
   <figure>
-    <img src="../docs/img/eu_demo_pad.png" width="516" height="260" alt="DEMO PLAY&#x27;s controller picture on the US and European carts" loading="lazy">
+    <img src="../docs/img/eu_demo_pad.webp" width="516" height="260" alt="DEMO PLAY&#x27;s controller picture on the US and European carts" loading="lazy">
     <figcaption>DEMO PLAY's controller, US and Europe; below, with A pressed.</figcaption>
   </figure>
   <details>
@@ -75,7 +73,7 @@ document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "
     <li><a href="jp-debug-menu.html"><img src="../docs/img/stories/jp-debug-menu.webp" alt="" loading="lazy"><div><small>Kirby Bowl (Japan)</small><b>Kirby Bowl&#x27;s debug menu, without a patch</b>
       <span>The Japanese cart keeps a debug menu and a map select that nothing calls. Game Genie codes open both, and the menu&#x27;s settings were even kept in the save.</span></div></a></li>
   </ul>
-  <p class="meta" style="border:0;margin-top:18px"><a href="./">All 17 stories →</a></p>
+  <p class="meta" style="border:0;margin-top:18px"><a href="./">All 17 stories →</a> · <a href="https://github.com/maxxthunder/kirbysdreamcourse/issues">Report a mistake</a></p>
 </main>
 </body>
 </html>

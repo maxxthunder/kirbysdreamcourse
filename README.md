@@ -1,8 +1,27 @@
-# Kirby's Dream Course / Kirby Bowl: codes and secrets
+# Kirby's Dream Course: codes, secrets and every hole in 3D
 
-Read from the code of the US, European and Japanese Super NES carts and tested in Mesen 2.
-Full notes: [docs/kdc.md](docs/kdc.md) (codes, with links to the other parts: how it plays, debug and unused content,
-Kirby Bowl's text in English, region differences, the programs compared cart against cart). Codes as data: [docs/kdc_codes.json](docs/kdc_codes.json).
+A fan site about Kirby's Dream Course (Super NES, 1995), its Japanese original Kirby Bowl and the Special Tee Shot prototype.
+
+**[Open the site](https://maxxthunder.github.io/kirbysdreamcourse/)**
+
+[![Play the holes in 3D: the eight holes of course 1](docs/og/holes.jpg)](https://maxxthunder.github.io/kirbysdreamcourse/holes.html)
+
+- **[Play the holes](https://maxxthunder.github.io/kirbysdreamcourse/holes.html)** in 3D in your browser, with the game's own ball physics. No ROM needed.
+- **[Make your own holes](https://maxxthunder.github.io/kirbysdreamcourse/make.html)**, share them with a link, shuffle the whole game, or play 64 new holes.
+- **[3D print](https://maxxthunder.github.io/kirbysdreamcourse/print.html)** any hole or whole course, in one colour or many.
+- **[Codes and secrets](https://maxxthunder.github.io/kirbysdreamcourse/)**: debug menus, unused content, bugs and region differences, one card each with pictures. Also a save editor, a patcher and a Game Genie converter.
+- **[Stories](https://maxxthunder.github.io/kirbysdreamcourse/stories/)**: seventeen short ones about what we found.
+- **[The book](https://maxxthunder.github.io/kirbysdreamcourse/book/)**: an illustrated guide to all three games with every hole in it, also as a PDF to print.
+
+Found a mistake? [Tell us here](https://github.com/maxxthunder/kirbysdreamcourse/issues).
+
+This is a fan project. Kirby is a trademark of Nintendo and HAL Laboratory; this project is not affiliated with them. No ROMs are included.
+
+## What we found
+
+★ marks our own finds: not published before, as far as we know. Everything was read from the code of the US, European and Japanese carts, and most of it
+was tested in the Mesen 2 emulator. Full notes: [docs/kdc.md](docs/kdc.md) (codes, with links to the other parts) and [docs/tee.md](docs/tee.md) (the prototype).
+Codes as data: [docs/kdc_codes.json](docs/kdc_codes.json).
 
 - ★ **Soft reset:** hold L + R + Select + Start during play (all three carts).
 - ★ **Unlock everything:** `6DAD-4761` `6DA7-4FA1` (map select, sound room, dance select, extra courses) and
@@ -84,7 +103,14 @@ ends and the spin; the older WELCOME rolls further because of its layout. ★ A 
 reachable with `DD30-17A3` and meant as the reward for a class at 11 under par or better (`C230-14D3`), and a 120-update look-ahead behind every shot. ★ Bonus stages
 reached by ordinary play, wind, a hidden hole select (`DF8D-1D08`), evening and night with a cup that switches them, and a code that opens the extra classes after Master (`6DAC-CDB4` + `D1AC-CD24`). None of its 80 holes made it into Dream Course.
 
-The book: `book/`, an illustrated guide to all three games with every hole in it, as web pages and as one PDF to print (`tools/book.py`). Hole viewer: `holes.html`, every hole in 3D with the game's own ball physics. Your own holes: `make.html`, draw one, play it, share it, put it on the cart, shuffle the whole game, or play 64 new holes (`patches/kdc_new_courses.ips`, from `courses/`). 3D prints: `print.html`, any hole or course, or a course of your own, as a file for a 3D printer. Stories: `stories/`, seventeen short ones with pictures. Codes page: `index.html`, one card per code or finding for each cart (US, Europe, Japan, prototype) with screenshots, a search box and patch downloads, plus a save editor, an IPS patcher and a Game Genie converter that
-run in the browser (works offline and installs as an app; built by `python tools/build_codes.py` then `python tools/build_page.py`; `node tools/check_page.mjs` checks it).
+## Build it yourself
 
-ROMs are not included: put them in `roms/`. Tools are described at the end of the notes.
+- The pages are made by `python tools/build_codes.py`, `python tools/stories.py`, `python tools/build_page.py` and `python tools/book.py`. Edit the templates in `tools/`, not the pages.
+- `node tools/check_page.mjs` checks the codes page. [The list of checks](.github/workflows/checks.yml) that need no ROM runs on every push.
+- The tools that read the games want your own ROMs in `roms/`. They are described at the end of the notes.
+- The 64 new holes are in `courses/`, the patches in `patches/`, the names for the three programs in `disasm/`.
+
+## Licence
+
+The code and the text written for this project are under the [MIT licence](LICENSE). That does not cover the games: Kirby, the screenshots, films, music, hole data
+and other content from the carts belong to their owners. The fonts and icons keep [their own licences](docs/fonts/LICENSES.txt).

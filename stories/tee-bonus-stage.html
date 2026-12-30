@@ -14,11 +14,8 @@
 <link rel="canonical" href="https://maxxthunder.github.io/kirbysdreamcourse/stories/tee-bonus-stage.html">
 <meta name="theme-color" content="#17121c">
 <link rel="icon" type="image/png" href="../docs/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+1+Code:wght@600&display=swap">
-<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}
-document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "IMG" || !/\.gif$/.test(i.src) || !matchMedia("(prefers-reduced-motion: reduce)").matches) return; const c = document.createElement("canvas"); c.width = i.naturalWidth; c.height = i.naturalHeight; c.getContext("2d").drawImage(i, 0, 0); try { i.src = c.toDataURL(); } catch (x) {} }, true);</script>
+<link rel="stylesheet" href="../docs/fonts/fonts.css">
+<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <link rel="stylesheet" href="story.css">
 <style>
 /* the site's menu, the same on every page (tools/menu.py) */
@@ -29,6 +26,7 @@ document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "
 #site a[aria-current] { border-color: var(--pink); background: var(--pink-soft); }
 @media (max-width: 600px) { #site { gap: 5px; } #site a { font-size: 14px; padding: 12px 2px; } }
 </style>
+<script src="../docs/js/films.js"></script>
 </head>
 <body>
 <nav id="site" aria-label="Site"><a href="../">Codes</a><a href="../holes.html">Play</a><a href="../make.html">Make</a><a href="../print.html">3D print</a><a href="../stories/" aria-current=page>Stories</a><a href="../#tools">Tools</a></nav>
@@ -37,29 +35,29 @@ document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "
   <p class="kicker">Story · Special Tee Shot (prototype)</p>
   <h1>The bonus stage Kirby never got</h1>
   <p class="lede">On the first holes of Special Tee Shot stand little golden figures. Roll through four of them and a round bowl opens in the floor. Putt the ball into it and the screen goes black.</p>
-  <p class="meta">2 min read · New finding · From the notes: <a href="../docs/tee.md">tee.md</a></p>
+  <p class="meta">2 min read · New finding · From the notes: <a href="https://github.com/maxxthunder/kirbysdreamcourse/blob/main/docs/tee.md">tee.md</a></p>
 
   <figure>
-    <img src="../docs/img/gif/show_bonus_way_in.gif" class="x2" width="256" height="224" alt="The ball rolls into a golden figure beside the tee and a round bowl opens there. A putt drops the ball into the bowl, the screen goes black, and a purple course floating in the dark appears with BONUS! and TIME: 60." loading="lazy">
+    <div class="filmbox"><img src="../docs/img/gif/show_bonus_way_in.webp" class="x2" width="256" height="224" alt="The ball rolls into a golden figure beside the tee and a round bowl opens there. A putt drops the ball into the bowl, the screen goes black, and a purple course floating in the dark appears with BONUS! and TIME: 60." loading="lazy"><button type="button" class="hold" hidden></button></div>
     <figcaption>The fourth figure opens the bowl. No codes: played from power-on. The film is cut between the shots.</figcaption>
   </figure>
   <h2>Sixty seconds</h2>
   <p>You land on a small course floating in black. Four silver figures stand on it, and the clock runs down from 60, even while you aim. Take all four and a second bowl opens.</p>
   <p>Each figure takes a stroke off your score. All four and the bowl take off six. Then the ball drops into the cup of the hole you came from, and that hole is done too: in our run it counted as an eagle.</p>
   <figure>
-    <img src="../docs/img/gif/show_bonus_stage.gif" class="x2" width="256" height="224" alt="On a purple course floating in black, the ball collects silver figures while the clock at the top runs from 59 down to 17. A bowl then opens and the ball rolls into it." loading="lazy">
+    <div class="filmbox"><img src="../docs/img/gif/show_bonus_stage.webp" class="x2" width="256" height="224" alt="On a purple course floating in black, the ball collects silver figures while the clock at the top runs from 59 down to 17. A bowl then opens and the ball rolls into it." loading="lazy"><button type="button" class="hold" hidden></button></div>
     <figcaption>Four silver figures, then the bowl. The film is cut, so the clock jumps.</figcaption>
   </figure>
   <h2>Eight of them</h2>
   <p>Each of the four classes has two: odd holes lead to one, even holes to the other. In the cart they are holes 9 and 10 of a class that plays only eight. Forced to start as a normal hole they end in a black screen: they have a tee but no cup.</p>
   <figure>
-    <img src="../docs/img/show_bonus_stages.png" width="1036" height="452" alt="Eight small checkered courses floating in black, each with a target-shaped tee and a clock reading 59, and silver figures in seven of them" loading="lazy">
+    <img src="../docs/img/show_bonus_stages.webp" width="1036" height="452" alt="Eight small checkered courses floating in black, each with a target-shaped tee and a clock reading 59, and silver figures in seven of them" loading="lazy">
     <figcaption>Top: Beginner and Amateur. Bottom: Pro and Master. Class and hole were set by hand, so the colours may differ in real play.</figcaption>
   </figure>
   <h2>Thirty seconds more?</h2>
   <p>The cart also holds a sign that reads <b>+30 sec</b>, in the lettering of the "Special!" that pops up over the ball. Nothing we found loads it. Extra time for the bonus stage is our guess. Two codes put it on screen, but add no time.</p>
   <figure>
-    <img src="../docs/img/gif/show_bonus_30sec.gif" class="x2" width="256" height="224" alt="The ball rolls past a golden figure onto a flashing square, the course goes dark and &quot;+30 sec&quot; lights up above the ball in white and green letters" loading="lazy">
+    <div class="filmbox"><img src="../docs/img/gif/show_bonus_30sec.webp" class="x2" width="256" height="224" alt="The ball rolls past a golden figure onto a flashing square, the course goes dark and &quot;+30 sec&quot; lights up above the ball in white and green letters" loading="lazy"><button type="button" class="hold" hidden></button></div>
     <figcaption>The unused sign, shown with two codes in place of "Special!".</figcaption>
   </figure>
   <p>Kirby Bowl and Kirby's Dream Course have no bonus stage, no bowl and no clock like this one.</p>
@@ -77,7 +75,7 @@ document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "
     <li><a href="tee-super-ball.html"><img src="../docs/img/stories/tee-super-ball.webp" alt="" loading="lazy"><div><small>Special Tee Shot (prototype)</small><b>The SUPER ball nobody could pick</b>
       <span>Special Tee Shot&#x27;s shot menu has a second row, SELECT BALL, that the cursor can never reach. One Game Genie code opens it, and SUPER is a ball that stops where it lands.</span></div></a></li>
   </ul>
-  <p class="meta" style="border:0;margin-top:18px"><a href="./">All 17 stories →</a></p>
+  <p class="meta" style="border:0;margin-top:18px"><a href="./">All 17 stories →</a> · <a href="https://github.com/maxxthunder/kirbysdreamcourse/issues">Report a mistake</a></p>
 </main>
 </body>
 </html>

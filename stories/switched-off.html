@@ -14,11 +14,8 @@
 <link rel="canonical" href="https://maxxthunder.github.io/kirbysdreamcourse/stories/switched-off.html">
 <meta name="theme-color" content="#17121c">
 <link rel="icon" type="image/png" href="../docs/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+1+Code:wght@600&display=swap">
-<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}
-document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "IMG" || !/\.gif$/.test(i.src) || !matchMedia("(prefers-reduced-motion: reduce)").matches) return; const c = document.createElement("canvas"); c.width = i.naturalWidth; c.height = i.naturalHeight; c.getContext("2d").drawImage(i, 0, 0); try { i.src = c.toDataURL(); } catch (x) {} }, true);</script>
+<link rel="stylesheet" href="../docs/fonts/fonts.css">
+<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <link rel="stylesheet" href="story.css">
 <style>
 /* the site's menu, the same on every page (tools/menu.py) */
@@ -29,6 +26,7 @@ document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "
 #site a[aria-current] { border-color: var(--pink); background: var(--pink-soft); }
 @media (max-width: 600px) { #site { gap: 5px; } #site a { font-size: 14px; padding: 12px 2px; } }
 </style>
+<script src="../docs/js/films.js"></script>
 </head>
 <body>
 <nav id="site" aria-label="Site"><a href="../">Codes</a><a href="../holes.html">Play</a><a href="../make.html">Make</a><a href="../print.html">3D print</a><a href="../stories/" aria-current=page>Stories</a><a href="../#tools">Tools</a></nav>
@@ -37,20 +35,20 @@ document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "
   <p class="kicker">Story · Kirby&#x27;s Dream Course (USA)</p>
   <h1>Switched off by one byte: the wobble and the spin decay</h1>
   <p class="lede">Two pieces of the ball's physics are in the cart, and nothing reaches them. Both look switched off the same way: the call that should reach each one lands one byte short, on a bare return.</p>
-  <p class="meta">2 min read · New finding · From the notes: <a href="../docs/kdc_hidden.md">kdc_hidden.md</a></p>
+  <p class="meta">2 min read · New finding · From the notes: <a href="https://github.com/maxxthunder/kirbysdreamcourse/blob/main/docs/kdc_hidden.md">kdc_hidden.md</a></p>
 
   <h2>The wobble</h2>
   <p>One routine adds a random amount, between −<code>$7F</code> and +<code>$80</code>, to two values that look like the ball's speed. The stub just above it, also uncalled, jumps to the lone return one byte before it. Pointing that stub at the routine, and calling the stub from the rolling ball's per-frame code, gives the ball a random push every frame from the 16th of a shot on.</p>
   <p>The shot that stops after about 190 frames unchanged kept Kirby drifting at random, never stopping, for the 400 frames watched: the shot never ends. It needs a new stub, so it cannot be a Game Genie code, but <code>kdc_wobble.ips</code> makes the changes.</p>
   <figure>
-    <img src="../docs/img/gif/wobble.gif" class="x2" width="256" height="224" alt="Animation: Kirby drifting at random after a shot with the wobble patch" loading="lazy">
+    <div class="filmbox"><img src="../docs/img/gif/wobble.webp" class="x2" width="256" height="224" alt="Animation: Kirby drifting at random after a shot with the wobble patch" loading="lazy"><button type="button" class="hold" hidden></button></div>
     <figcaption>The wobble wired back in: Kirby drifts and never stops.</figcaption>
   </figure>
   <h2>The spin decay</h2>
   <p>The second routine is for a curving ground shot. It runs the spin down toward 0 each call and clears it once it is small, so a curve would wear off. Its two callers both call the return one byte before it.</p>
   <p>Switched back on, it does something unexpected: the curve is gone after one frame and the ball rolls straight. On a ground shot the spin panel leaves the value it runs down at 0, so the routine clears the curve at once. With that value poked to something else, it drained over about 145 frames while the ball kept curving, then the ball went straight: the curve was meant to wear off.</p>
   <figure>
-    <img src="../docs/img/spin_decay.png" width="768" height="448" alt="Two runs of a curved ground shot, without and with the spin decay" loading="lazy">
+    <img src="../docs/img/spin_decay.webp" width="768" height="448" alt="Two runs of a curved ground shot, without and with the spin decay" loading="lazy">
     <figcaption>A curved ground shot (top), and the same shot with the spin decay on (bottom).</figcaption>
   </figure>
   <p>The prototype it came from, Special Tee Shot, does run its spin down, by 1 each update. In Dream Course the velocity is turned each frame instead, and the decay is switched off.</p>
@@ -64,7 +62,7 @@ document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "
     <li><a href="random-numbers.html"><img src="../docs/img/stories/random-numbers.webp" alt="" loading="lazy"><div><small>Kirby&#x27;s Dream Course (USA)</small><b>Where Dream Course rolls the dice</b>
       <span>One routine makes every random number, seeded the same way each time. The roulette and King Dedede use none; his minions do.</span></div></a></li>
   </ul>
-  <p class="meta" style="border:0;margin-top:18px"><a href="./">All 17 stories →</a></p>
+  <p class="meta" style="border:0;margin-top:18px"><a href="./">All 17 stories →</a> · <a href="https://github.com/maxxthunder/kirbysdreamcourse/issues">Report a mistake</a></p>
 </main>
 </body>
 </html>

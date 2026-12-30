@@ -26,7 +26,9 @@ CART = {"us": "Kirby's Dream Course (USA)", "eu": "Kirby's Dream Course (Europe)
 def fig(src, alt, cap):
     w, h = Image.open(IMG / src).size
     big = ' class="x2"' if w <= 300 else ""   # a single SNES screen is drawn at twice its size
-    return (f'  <figure>\n    <img src="../docs/img/{src}"{big} width="{w}" height="{h}" alt="{html.escape(alt)}" loading="lazy">\n'
+    img = f'<img src="../docs/img/{Path(src).with_suffix(".webp").as_posix()}"{big} width="{w}" height="{h}" alt="{html.escape(alt)}" loading="lazy">'   # tools/webp.py
+    if src.endswith(".gif"): img = f'<div class="filmbox">{img}<button type="button" class="hold" hidden></button></div>'
+    return (f'  <figure>\n    {img}\n'
             f'    <figcaption>{cap}</figcaption>\n  </figure>')
 
 
@@ -716,11 +718,8 @@ HEAD = """<!doctype html>
 <link rel="canonical" href="{url}">
 <meta name="theme-color" content="#17121c">
 <link rel="icon" type="image/png" href="../docs/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+1+Code:wght@600&display=swap">
-<script>try {{ const t = JSON.parse(localStorage.getItem("kdc") || "{{}}").theme; if (t) document.documentElement.dataset.theme = t; }} catch (e) {{}}
-document.addEventListener("load", e => {{ const i = e.target; if (i.tagName !== "IMG" || !/\\.gif$/.test(i.src) || !matchMedia("(prefers-reduced-motion: reduce)").matches) return; const c = document.createElement("canvas"); c.width = i.naturalWidth; c.height = i.naturalHeight; c.getContext("2d").drawImage(i, 0, 0); try {{ i.src = c.toDataURL(); }} catch (x) {{}} }}, true);</script>
+<link rel="stylesheet" href="../docs/fonts/fonts.css">
+<script>try {{ const t = JSON.parse(localStorage.getItem("kdc") || "{{}}").theme; if (t) document.documentElement.dataset.theme = t; }} catch (e) {{}}</script>
 <link rel="stylesheet" href="story.css">
 <style>
 """ + menu.CSS.replace("{", "{{").replace("}", "}}") + """</style>
@@ -753,7 +752,7 @@ def page(s):
         f'  <p class="meta">{max(1, round(n / 200))} min read · {s["status"]} · From the notes: '
         f'<a href="../docs/{s["notes"]}">{s["notes"]}</a></p>\n\n{body}\n\n'
         f'  <h2>Next story</h2>\n  <ul class="list" style="margin-top:12px">\n{item(STORIES[(STORIES.index(s) + 1) % len(STORIES)])}\n  </ul>\n'
-        f'  <p class="meta" style="border:0;margin-top:18px"><a href="./">All {len(STORIES)} stories →</a></p>\n</main>\n</body>\n</html>\n')
+        f'  <p class="meta" style="border:0;margin-top:18px"><a href="./">All {len(STORIES)} stories →</a> · {menu.REPORT}</p>\n</main>\n</body>\n</html>\n')
 
 
 def index():
@@ -767,7 +766,7 @@ def index():
         'was found, and how to see it yourself.</p>\n'
         '  <ul class="list">\n    <li><a href="../book/"><img src="../book/img/cover.webp" alt=""><div><small>All of it in one place</small><b>The book</b>\n'
         '      <span>Every hole with a picture, every find, everything that was cut, and what changed from cart to cart. To read here, or as a PDF to print.</span></div></a></li>\n  </ul>\n'
-        f'  <ul class="list">\n{items}\n  </ul>\n</main>\n</body>\n</html>\n')
+        f'  <ul class="list">\n{items}\n  </ul>\n  <p class="meta" style="border:0;margin-top:18px">{menu.REPORT}</p>\n</main>\n</body>\n</html>\n')
 
 
 FONT = "C:/Windows/Fonts/arialbd.ttf"
@@ -824,7 +823,7 @@ def og(s):
 
 def write(path, text):
     with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(text)
+        f.write(menu.notes(text))
 
 
 def main():
@@ -832,6 +831,7 @@ def main():
     listing = []
     for s in STORIES:
         n, text = page(s)
+        if "filmbox" in text: text = text.replace("</head>", '<script src="../docs/js/films.js"></script>\n</head>', 1)
         write(OUT / f"{s['slug']}.html", text)
         o = og(s)
         listing.append({"file": f"{s['slug']}.html", "title": s["title"], "summary": s["summary"],

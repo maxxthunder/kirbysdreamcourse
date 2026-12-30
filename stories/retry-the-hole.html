@@ -14,11 +14,8 @@
 <link rel="canonical" href="https://maxxthunder.github.io/kirbysdreamcourse/stories/retry-the-hole.html">
 <meta name="theme-color" content="#17121c">
 <link rel="icon" type="image/png" href="../docs/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+1+Code:wght@600&display=swap">
-<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}
-document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "IMG" || !/\.gif$/.test(i.src) || !matchMedia("(prefers-reduced-motion: reduce)").matches) return; const c = document.createElement("canvas"); c.width = i.naturalWidth; c.height = i.naturalHeight; c.getContext("2d").drawImage(i, 0, 0); try { i.src = c.toDataURL(); } catch (x) {} }, true);</script>
+<link rel="stylesheet" href="../docs/fonts/fonts.css">
+<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <link rel="stylesheet" href="story.css">
 <style>
 /* the site's menu, the same on every page (tools/menu.py) */
@@ -29,6 +26,7 @@ document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "
 #site a[aria-current] { border-color: var(--pink); background: var(--pink-soft); }
 @media (max-width: 600px) { #site { gap: 5px; } #site a { font-size: 14px; padding: 12px 2px; } }
 </style>
+<script src="../docs/js/films.js"></script>
 </head>
 <body>
 <nav id="site" aria-label="Site"><a href="../">Codes</a><a href="../holes.html">Play</a><a href="../make.html">Make</a><a href="../print.html">3D print</a><a href="../stories/" aria-current=page>Stories</a><a href="../#tools">Tools</a></nav>
@@ -37,19 +35,19 @@ document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "
   <p class="kicker">Story · Kirby&#x27;s Dream Course (USA)</p>
   <h1>Practice a hole without losing a life</h1>
   <p class="lede">Fluffed a shot? The one-player pause menu offers CONTINUE, COURSE SELECT SCREEN and QUIT. Four codes make COURSE SELECT SCREEN put you straight back on the tee of the same hole.</p>
-  <p class="meta">1 min read · New codes · From the notes: <a href="../docs/kdc.md">kdc.md</a></p>
+  <p class="meta">1 min read · New codes · From the notes: <a href="https://github.com/maxxthunder/kirbysdreamcourse/blob/main/docs/kdc.md">kdc.md</a></p>
 
   <h2>Retry the hole</h2>
   <p>With the four codes, the option's return skips the lives reset and the course map, and goes to the start of the course instead, on the hole you were playing. You are back on the tee, on shot 1, with the enemies reset. Lives and tomatoes stay as they were, and earlier holes keep their scores. The course's play count in the save goes up with each retry.</p>
   <figure>
-    <img src="../docs/img/gif/retry_hole.gif" class="x2" width="256" height="224" alt="Animation: pausing, picking COURSE SELECT SCREEN and landing on the tee of the same hole" loading="lazy">
+    <div class="filmbox"><img src="../docs/img/gif/retry_hole.webp" class="x2" width="256" height="224" alt="Animation: pausing, picking COURSE SELECT SCREEN and landing on the tee of the same hole" loading="lazy"><button type="button" class="hold" hidden></button></div>
     <figcaption>Pause, COURSE SELECT SCREEN, and back on the tee of hole 3.</figcaption>
   </figure>
   <h2>Never lose a life</h2>
   <p>Three more codes stop every life loss in the game: when the tomatoes run out, out of bounds (an official code), and the King Dedede fight's own life loss. If King Dedede himself reaches the tee, that still empties the lives and ends the fight.</p>
   <p>The seven together make a practice mode, and there is a patch for it. Run with all seven, the retry went back to hole 3, and when the last tomato ran out the lives stayed at 5 and the tomatoes refilled.</p>
   <figure>
-    <img src="../docs/img/retry_hole.png" width="516" height="224" alt="The pause menu, and the tee of hole 3 after a retry" loading="lazy">
+    <img src="../docs/img/retry_hole.webp" width="516" height="224" alt="The pause menu, and the tee of hole 3 after a retry" loading="lazy">
     <figcaption>The pause menu, and back on the tee of hole 3.</figcaption>
   </figure>
   <p>If you only want to pick a hole, no code is needed: once unlocked, MAP SELECT on the title offers COURSE NUMBER and HOLE NUMBER.</p>
@@ -67,7 +65,7 @@ document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "
     <li><a href="tee-wind.html"><img src="../docs/img/stories/tee-wind.webp" alt="" loading="lazy"><div><small>Special Tee Shot (prototype)</small><b>Before Kirby, there was weather</b>
       <span>Special Tee Shot has wind that blows the ball off the course, evenings, nights, and a cup that switches day and night. A hidden hole select lets you see it all.</span></div></a></li>
   </ul>
-  <p class="meta" style="border:0;margin-top:18px"><a href="./">All 17 stories →</a></p>
+  <p class="meta" style="border:0;margin-top:18px"><a href="./">All 17 stories →</a> · <a href="https://github.com/maxxthunder/kirbysdreamcourse/issues">Report a mistake</a></p>
 </main>
 </body>
 </html>

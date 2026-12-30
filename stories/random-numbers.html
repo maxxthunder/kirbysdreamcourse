@@ -14,11 +14,8 @@
 <link rel="canonical" href="https://maxxthunder.github.io/kirbysdreamcourse/stories/random-numbers.html">
 <meta name="theme-color" content="#17121c">
 <link rel="icon" type="image/png" href="../docs/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+1+Code:wght@600&display=swap">
-<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}
-document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "IMG" || !/\.gif$/.test(i.src) || !matchMedia("(prefers-reduced-motion: reduce)").matches) return; const c = document.createElement("canvas"); c.width = i.naturalWidth; c.height = i.naturalHeight; c.getContext("2d").drawImage(i, 0, 0); try { i.src = c.toDataURL(); } catch (x) {} }, true);</script>
+<link rel="stylesheet" href="../docs/fonts/fonts.css">
+<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <link rel="stylesheet" href="story.css">
 <style>
 /* the site's menu, the same on every page (tools/menu.py) */
@@ -37,7 +34,7 @@ document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "
   <p class="kicker">Story · Kirby&#x27;s Dream Course (USA)</p>
   <h1>Where Dream Course rolls the dice</h1>
   <p class="lede">Kirby's Dream Course makes every random number in one small routine. It starts from the same seed every time and only moves when something asks it to.</p>
-  <p class="meta">2 min read · New finding · From the notes: <a href="../docs/kdc_play.md">kdc_play.md</a></p>
+  <p class="meta">2 min read · New finding · From the notes: <a href="https://github.com/maxxthunder/kirbysdreamcourse/blob/main/docs/kdc_play.md">kdc_play.md</a></p>
 
   <h2>One routine, one seed</h2>
   <p>Power-on and the soft reset both seed it the same way, so the first values are always <code>00 70 44 F0 F3 77 FA DC</code>. No frame counter or input stirs it; in a played one-player game most frames had no call at all. Each demo stores its own random state with the recording, which is how the demos replay exactly.</p>
@@ -46,7 +43,7 @@ document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "
   <p>The ability roulette uses no random numbers. It counts from the ability it started on, one step every 3 frames, so the result is fixed by the frame you press A.</p>
   <p>King Dedede himself uses none either. Replaying the fight from one savestate, his path was the same every time. A changed random state brought the right-hand minion out first instead of the left.</p>
   <figure>
-    <img src="../docs/img/rng_dedede.png" width="516" height="224" alt="The same moment of the King Dedede fight with two random states" loading="lazy">
+    <img src="../docs/img/rng_dedede.webp" width="516" height="224" alt="The same moment of the King Dedede fight with two random states" loading="lazy">
     <figcaption>The same moment of the fight with a different random state: left minion, right minion.</figcaption>
   </figure>
   <h2>Taking the dice away</h2>
@@ -65,7 +62,7 @@ document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "
     <li><a href="jp-old-2p-holes.html"><img src="../docs/img/stories/jp-old-2p-holes.webp" alt="" loading="lazy"><div><small>Kirby Bowl (Japan)</small><b>Five 2P holes with their old enemies</b>
       <span>Kirby Bowl keeps older enemy layouts for five two-player holes, in slots only the debug map select reaches. A patch puts them back in play.</span></div></a></li>
   </ul>
-  <p class="meta" style="border:0;margin-top:18px"><a href="./">All 17 stories →</a></p>
+  <p class="meta" style="border:0;margin-top:18px"><a href="./">All 17 stories →</a> · <a href="https://github.com/maxxthunder/kirbysdreamcourse/issues">Report a mistake</a></p>
 </main>
 </body>
 </html>

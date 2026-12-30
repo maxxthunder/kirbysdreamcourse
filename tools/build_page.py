@@ -34,9 +34,9 @@ stories = (ROOT / "stories" / "stories.json").read_text(encoding="utf-8")  # pyt
 page = (ROOT / "tools" / "page_template.html").read_text(encoding="utf-8").replace("/*MENU_CSS*/\n", menu.CSS)
 html = page.replace("  <!--MENU-->\n", "  " + menu.menu("Codes")).replace("/*DATA*/null", js).replace("/*PEAKS*/null", peaks.replace("</", "<\\/")).replace("/*STORIES*/null", stories.replace("</", "<\\/"))
 with open(ROOT / "index.html", "w", encoding="utf-8", newline="\n") as f:
-    f.write(html)
-head = page[page.index('<link rel="preconnect"'):page.index("</head>")]   # fonts, icons, styles, the theme before the first paint
-head = re.sub(r"<script>const toHole = .*?</script>\n", "", head)
+    f.write(menu.notes(html))
+head = page[page.index('<link rel="stylesheet"'):page.index("</head>")]   # fonts, icons, styles, the theme before the first paint
+head = re.sub(r'<script src="docs/js/films.js"></script>\n|<script>const toHole = .*?</script>\n', "", head)   # only the codes page has films
 shared = "".join(re.findall(r"// shared>.*?\n(.*?)// <shared\n", page, re.S))
 hv = (ROOT / "tools" / "holes_template.html").read_text(encoding="utf-8")
 holes = hv.replace("<!--HEAD-->\n", head).replace("/*SHARED*/\n", shared)
@@ -46,7 +46,7 @@ for mark, text in [("<!--HEAD-->\n", head), ("/*SHARED*/\n", shared), ("  <!--ME
     assert make.count(mark) == 1, mark
     make = make.replace(mark, text)
 with open(ROOT / "make.html", "w", encoding="utf-8", newline="\n") as f:
-    f.write(make)
+    f.write(menu.notes(make))
 PRINT = [("Play the holes in 3D · Kirby's Dream Course Codes", "3D print the holes · Kirby's Dream Course Codes"),
     ("Every hole of Kirby's Dream Course in 3D, in the browser, with the game's own ball physics: take shots, play a round, watch the best shots found, save a video or 3D print a hole.",
      "3D print any hole or whole course of Kirby's Dream Course: pick a size and your printer, in one colour or many. Large prints come in pieces that clip together."),
@@ -68,5 +68,5 @@ for name, here, swaps in ("holes.html", "Play", [("<!--GALLERY-->\n", "")]), ("p
         assert a in out, a
         out = out.replace(a, b)
     with open(ROOT / name, "w", encoding="utf-8", newline="\n") as f:
-        f.write(out)
+        f.write(menu.notes(out))
 print("index.html: %d codes; holes.html, print.html, make.html" % len(codes))

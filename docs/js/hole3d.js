@@ -649,11 +649,11 @@ function view(cv, over) {
   function project(p) {            // a point's place on the canvas in CSS pixels, null behind the camera
     const V = last.V, c = [0, 1, 3].map(k => V[k] * p[0] + V[4 + k] * p[1] + V[8 + k] * p[2] + V[12 + k]); return c[2] > 0 ? [(c[0] / c[2] + 1) / 2 * cv.clientWidth, (1 - c[1] / c[2]) / 2 * cv.clientHeight] : null;
   }
-  function cellAt(px, py) {        // the cell under a CSS pixel, [x, y] or null
+  function cellAt(px, py) {        // the cell under a CSS pixel and the point in it, [x, y, across, up] or null
     if (!last || !mesh) return null; const { eye, r, u, b, tan, asp } = last, a = (px / cv.clientWidth * 2 - 1) * tan * asp, c = (1 - py / cv.clientHeight * 2) * tan, d = [0, 1, 2].map(k => r[k] * a + u[k] * c - b[k]);
     let best = 1e9, hit = null;
     for (const [[p, q, s], x, y] of mesh.pick) { const e = sub(q, p), f = sub(s, p), h = cross3(d, f), det = dot(e, h); if (Math.abs(det) < 1e-9) continue;
-      const w = sub(eye, p), v = dot(w, h) / det; if (v < 0 || v > 1) continue; const g = cross3(w, e), v2 = dot(d, g) / det; if (v2 < 0 || v + v2 > 1) continue; const t = dot(f, g) / det; if (t > 0 && t < best) { best = t; hit = [x, y]; } }
+      const w = sub(eye, p), v = dot(w, h) / det; if (v < 0 || v > 1) continue; const g = cross3(w, e), v2 = dot(d, g) / det; if (v2 < 0 || v + v2 > 1) continue; const t = dot(f, g) / det; if (t > 0 && t < best) { best = t; hit = [x, y, eye[0] + d[0] * t, eye[1] + d[1] * t]; } }
     return hit;
   }
   const orbit = (dx, dy) => { cam.yaw -= dx * 0.008; cam.pitch = Math.min(Math.PI / 2, Math.max(0.09, cam.pitch + dy * 0.008)); };

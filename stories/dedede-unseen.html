@@ -14,11 +14,8 @@
 <link rel="canonical" href="https://maxxthunder.github.io/kirbysdreamcourse/stories/dedede-unseen.html">
 <meta name="theme-color" content="#17121c">
 <link rel="icon" type="image/png" href="../docs/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+1+Code:wght@600&display=swap">
-<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}
-document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "IMG" || !/\.gif$/.test(i.src) || !matchMedia("(prefers-reduced-motion: reduce)").matches) return; const c = document.createElement("canvas"); c.width = i.naturalWidth; c.height = i.naturalHeight; c.getContext("2d").drawImage(i, 0, 0); try { i.src = c.toDataURL(); } catch (x) {} }, true);</script>
+<link rel="stylesheet" href="../docs/fonts/fonts.css">
+<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <link rel="stylesheet" href="story.css">
 <style>
 /* the site's menu, the same on every page (tools/menu.py) */
@@ -29,6 +26,7 @@ document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "
 #site a[aria-current] { border-color: var(--pink); background: var(--pink-soft); }
 @media (max-width: 600px) { #site { gap: 5px; } #site a { font-size: 14px; padding: 12px 2px; } }
 </style>
+<script src="../docs/js/films.js"></script>
 </head>
 <body>
 <nav id="site" aria-label="Site"><a href="../">Codes</a><a href="../holes.html">Play</a><a href="../make.html">Make</a><a href="../print.html">3D print</a><a href="../stories/" aria-current=page>Stories</a><a href="../#tools">Tools</a></nav>
@@ -37,23 +35,23 @@ document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "
   <p class="kicker">Story · Kirby&#x27;s Dream Course (USA)</p>
   <h1>The laugh King Dedede never got to have</h1>
   <p class="lede">Before the last fight King Dedede drops in, looks round, raises a hand and jumps up to fetch his machine. All that time another picture of him sits ready in memory: leaning back, mouth wide open, one arm in the air.</p>
-  <p class="meta">2 min read · New finding · From the notes: <a href="../docs/kdc_hidden.md">kdc_hidden.md</a></p>
+  <p class="meta">2 min read · New finding · From the notes: <a href="https://github.com/maxxthunder/kirbysdreamcourse/blob/main/docs/kdc_hidden.md">kdc_hidden.md</a></p>
 
   <figure>
-    <img src="../docs/img/show_dedede_pose.png" width="516" height="256" alt="The same moment of King Dedede&#x27;s entrance twice. Left, he stands with one hand raised. Right, he leans back, mouth wide open, one arm up." loading="lazy">
+    <img src="../docs/img/show_dedede_pose.webp" width="516" height="256" alt="The same moment of King Dedede&#x27;s entrance twice. Left, he stands with one hand raised. Right, he leans back, mouth wide open, one arm up." loading="lazy">
     <figcaption>Left as the game is; right with <code>F566-14FE</code>.</figcaption>
   </figure>
   <h2>The laugh</h2>
   <p>It looks like a laugh, though nobody can say what it was drawn for. Its picture is unpacked for every fight, and no part of the game asks for it. One code puts it into his entrance, where he otherwise just stands for a moment.</p>
   <figure>
-    <img src="../docs/img/gif/show_dedede_pose.gif" class="x2" width="160" height="160" alt="King Dedede drops onto the chequered floor, looks round, then leans back with his mouth wide open and one arm up. He jumps off the top of the screen and comes down again in his big machine." loading="lazy">
+    <div class="filmbox"><img src="../docs/img/gif/show_dedede_pose.webp" class="x2" width="160" height="160" alt="King Dedede drops onto the chequered floor, looks round, then leans back with his mouth wide open and one arm up. He jumps off the top of the screen and comes down again in his big machine." loading="lazy"><button type="button" class="hold" hidden></button></div>
     <figcaption>His entrance with the unused pose in it.</figcaption>
   </figure>
   <h2>The spin</h2>
   <p>The other one is hidden deeper. Eight pictures show him curled up like a ball, turning once round: back, side, face, other side. They are packed away on their own, and the game never even unpacks them.</p>
   <p>Five codes together play them when he is beaten and thrown out of his machine. There he normally sits on the floor and shakes his head. With the codes he spins instead, for about half a second, and the ending goes on as usual.</p>
   <figure>
-    <img src="../docs/img/gif/show_dedede_roll.gif" class="x2" width="232" height="232" alt="King Dedede lands on the chequered floor, curls up like a ball and turns once round: back, side, face, other side. In two of the eight pictures the red wreck of his machine shows behind him. Then he sits on the floor." loading="lazy">
+    <div class="filmbox"><img src="../docs/img/gif/show_dedede_roll.webp" class="x2" width="232" height="232" alt="King Dedede lands on the chequered floor, curls up like a ball and turns once round: back, side, face, other side. In two of the eight pictures the red wreck of his machine shows behind him. Then he sits on the floor." loading="lazy"><button type="button" class="hold" hidden></button></div>
     <figcaption>The spin, slowed to a quarter. The red machine that flashes up behind him comes from forcing the pictures; it is not part of the drawing.</figcaption>
   </figure>
   <p>What the spin was for is not known either.</p>
@@ -73,7 +71,7 @@ document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "
     <li><a href="gold-rounds.html"><img src="../docs/img/stories/gold-rounds.webp" alt="" loading="lazy"><div><small>Kirby&#x27;s Dream Course (USA)</small><b>Ten enemies, one shot, and a ride that never ends</b>
       <span>We let the cart&#x27;s own ball physics play millions of shots. Out came gold medal rounds shot by shot, a ten-enemy hole in one, and a warp Kirby never gets out of.</span></div></a></li>
   </ul>
-  <p class="meta" style="border:0;margin-top:18px"><a href="./">All 17 stories →</a></p>
+  <p class="meta" style="border:0;margin-top:18px"><a href="./">All 17 stories →</a> · <a href="https://github.com/maxxthunder/kirbysdreamcourse/issues">Report a mistake</a></p>
 </main>
 </body>
 </html>

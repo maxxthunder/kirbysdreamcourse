@@ -28,7 +28,7 @@ SUB = "Every hole, every find, everything cut: Kirby’s Dream Course, Kirby Bow
 FAN = "A fan-made book. Not made or approved by Nintendo or HAL Laboratory."
 IMPRINT = (f"<p><strong>{FAN}</strong> Kirby, Kirby’s Dream Course, Kirby Bowl and Special Tee Shot, their characters and their graphics belong to their owners. "
            "The screenshots and films are here to show what the text describes. The pictures of the holes were drawn by this site’s own hole viewer, and nothing of the game’s graphics is in them.</p>\n"
-           f'<p>The book is free. The newest version, the notes behind it and the tools that read the carts are at <a href="{stories.BASE}">{stories.BASE.split("//")[1].rstrip("/")}</a>.</p>')
+           f'<p>The book is free. The newest version, the notes behind it and the tools that read the carts are at <a href="{stories.BASE}">{stories.BASE.split("//")[1].rstrip("/")}</a>. {menu.REPORT}.</p>')
 HOLES = {h["key"]: h for h in json.loads((SRC / "holes.json").read_text(encoding="utf-8"))}
 LINES = json.loads((SRC / "hole_lines.json").read_text(encoding="utf-8"))
 NOTES = (ROOT / "docs/kdc_play.md").read_text(encoding="utf-8")
@@ -48,7 +48,7 @@ def size(p):
 
 # ---------- the pictures: where each output finds them ----------
 def web_src(p):   # the lossless WebP copy, where there is one
-    return "../" + (p.with_suffix(".webp") if p.suffix == ".png" and p.with_suffix(".webp").exists() else p).relative_to(ROOT).as_posix()
+    return "../" + (p.with_suffix(".webp") if p.suffix in (".png", ".gif") and p.with_suffix(".webp").exists() else p).relative_to(ROOT).as_posix()
 
 
 def print_src(p):   # a PDF holds a JPEG as it is but unpacks a WebP, so the drawn holes go in as JPEGs
@@ -241,7 +241,7 @@ def print_page(pages, numbers):
     body = "\n".join(f'<section class="chapter" id="{p.id}"><p class="kicker">Chapter {p.number}</p><h1>{p.title}</h1><p class="lede">{p.about}</p>{p.body}</section>' for p in pages)
     return (f'<!doctype html>\n<html lang="en" data-theme="light"><head><meta charset="utf-8"><title>{TITLE}</title><style>{css}</style></head><body class="paper">'
             f'<section class="front"><p class="kicker">A fan-made book</p><h1>{TITLE}</h1><p class="lede">{SUB}.</p><img src="{print_src(OUT / "img/cover.webp")}" alt="Course 5, hole 7 in 3D"><p class="fan">{FAN}</p></section>'
-            f'<section class="inside"><h1>Contents</h1>{contents(pages, numbers)}</section>' + re.sub(r'(?<=[\s])href="([^"]*)"', link, body) + "</body></html>")
+            f'<section class="inside"><h1>Contents</h1>{contents(pages, numbers)}</section>' + re.sub(r'(?<=[\s])href="([^"]*)"', link, menu.notes(body)) + "</body></html>")
 
 
 def pdf(files):

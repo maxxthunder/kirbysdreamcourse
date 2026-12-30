@@ -14,11 +14,8 @@
 <link rel="canonical" href="https://maxxthunder.github.io/kirbysdreamcourse/stories/tee-super-ball.html">
 <meta name="theme-color" content="#17121c">
 <link rel="icon" type="image/png" href="../docs/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+1+Code:wght@600&display=swap">
-<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}
-document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "IMG" || !/\.gif$/.test(i.src) || !matchMedia("(prefers-reduced-motion: reduce)").matches) return; const c = document.createElement("canvas"); c.width = i.naturalWidth; c.height = i.naturalHeight; c.getContext("2d").drawImage(i, 0, 0); try { i.src = c.toDataURL(); } catch (x) {} }, true);</script>
+<link rel="stylesheet" href="../docs/fonts/fonts.css">
+<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <link rel="stylesheet" href="story.css">
 <style>
 /* the site's menu, the same on every page (tools/menu.py) */
@@ -29,6 +26,7 @@ document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "
 #site a[aria-current] { border-color: var(--pink); background: var(--pink-soft); }
 @media (max-width: 600px) { #site { gap: 5px; } #site a { font-size: 14px; padding: 12px 2px; } }
 </style>
+<script src="../docs/js/films.js"></script>
 </head>
 <body>
 <nav id="site" aria-label="Site"><a href="../">Codes</a><a href="../holes.html">Play</a><a href="../make.html">Make</a><a href="../print.html">3D print</a><a href="../stories/" aria-current=page>Stories</a><a href="../#tools">Tools</a></nav>
@@ -37,7 +35,7 @@ document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "
   <p class="kicker">Story · Special Tee Shot (prototype)</p>
   <h1>The SUPER ball nobody could pick</h1>
   <p class="lede">Special Tee Shot, the 1992 golf game Kirby's Dream Course was built from, has a small menu before some shots. It has two rows. Only one of them ever shows.</p>
-  <p class="meta">2 min read · New finding · From the notes: <a href="../docs/tee.md">tee.md</a></p>
+  <p class="meta">2 min read · New finding · From the notes: <a href="https://github.com/maxxthunder/kirbysdreamcourse/blob/main/docs/tee.md">tee.md</a></p>
 
   <div class="facts">
     <div class="fact"><b>2</b><small>rows in the shot menu</small></div>
@@ -50,13 +48,13 @@ document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "
   <p>The cursor starts on a row chosen by a flag, and can only go back up to the ball row when that flag is set. But the menu clears the flag first, so the row never shows.</p>
   <p>The flag was meant to be won. One player who finishes a class at 11 under par or better gets it, and the menu throws it away: <a href="tee-prizes.html">two prizes the game takes back</a>.</p>
   <figure>
-    <img src="../docs/img/tee_select_ball.png" width="776" height="224" alt="Three shot menus: none, SELECT BALL with the code, then SELECT SHOT" loading="lazy">
+    <img src="../docs/img/tee_select_ball.webp" width="776" height="224" alt="Three shot menus: none, SELECT BALL with the code, then SELECT SHOT" loading="lazy">
     <figcaption>The shot menu: as it is (none while aiming), with <code>83E94F:00</code> (SELECT BALL), then SELECT SHOT.</figcaption>
   </figure>
   <h2>Opening it</h2>
   <p>Game Genie <code>DD30-17A3</code> makes the menu open on SELECT BALL. You still need a SPECIAL in hand. In an emulator one press of Down chose SUPER and the SUPER set was loaded.</p>
   <figure>
-    <img src="../docs/img/gif/sb_super_ball.gif" class="x2" width="256" height="224" alt="Animation: the menu opening on SELECT BALL, SUPER picked, then the shot" loading="lazy">
+    <div class="filmbox"><img src="../docs/img/gif/sb_super_ball.webp" class="x2" width="256" height="224" alt="Animation: the menu opening on SELECT BALL, SUPER picked, then the shot" loading="lazy"><button type="button" class="hold" hidden></button></div>
     <figcaption>SELECT BALL, Down to SUPER, then the shot.</figcaption>
   </figure>
   <h2>What SUPER does</h2>
@@ -73,7 +71,7 @@ document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "
     <li><a href="eu-50hz-ball.html"><img src="../docs/img/stories/eu-50hz-ball.webp" alt="" loading="lazy"><div><small>Kirby&#x27;s Dream Course (Europe)</small><b>Europe re-timed the game, but not the ball</b>
       <span>The European cart runs at 50 Hz, and its waits, dances and last fight were re-timed. The ball was not: every shot takes 1.2 times as long.</span></div></a></li>
   </ul>
-  <p class="meta" style="border:0;margin-top:18px"><a href="./">All 17 stories →</a></p>
+  <p class="meta" style="border:0;margin-top:18px"><a href="./">All 17 stories →</a> · <a href="https://github.com/maxxthunder/kirbysdreamcourse/issues">Report a mistake</a></p>
 </main>
 </body>
 </html>

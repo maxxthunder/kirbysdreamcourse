@@ -29,6 +29,7 @@ p { margin: 0 0 16px; }
 figure { margin: 26px -18px; background: var(--plate); padding: 14px 18px 10px; }
 figure img { display: block; max-width: 100%; height: auto; image-rendering: pixelated; border-radius: 4px; margin: 0 auto; }
 figure img.x2 { width: 512px; }
+figure .filmbox { width: fit-content; margin: 0 auto; }
 figcaption { color: var(--muted); font-size: 15px; margin-top: 8px; }
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 22px 0; }
 .fact { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }

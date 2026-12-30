@@ -3,6 +3,18 @@
 Changes to the Kirby's Dream Course codes page and research notes.
 
 ## Unreleased
+- The fonts, icons and flags are part of the site (`docs/fonts/`, `tools/fonts.py`): the pages load nothing from other sites, and look the same offline.
+- A licence (MIT) for our own code and text, a Report a mistake link on the pages, and a README that starts with what the site is. Links to the notes open them on GitHub.
+- Easier to play: a tap or click on the hole aims there, on an enemy straight at it. The Play page shows Aim, Power, Fly and Shoot; the shots to watch, practice, spin and the view
+  are under More, and Next hole takes Shoot's place once the ball is in the cup. On a first visit three short steps say how it goes, and Show me plays an easy route for the hole.
+  A right click or the mouse over a square still tells its codes.
+- The game lists on the codes page start with their sections closed; a tap opens one. The US list is about 3 phone screens long instead of 27.
+- Fix: Back, Forward or a link to another cart opens it at its top; before, the page stayed as far down as it was.
+- Fix: the button back to the top no longer covers the version number at the end of the codes page.
+- Every film has a pause button, on the codes page, in the picture viewer and in the stories; it stops on its first picture. For those who asked for less motion
+  the films wait for that button. The pages load the films as lossless animated WebP, 6.6 MB in all instead of 15.9 (`tools/webp.py`, `docs/js/films.js`).
+- Fix: Back with a picture open on the codes page closes the picture too.
+- Fix: after one visit to the front page Play, Make and 3D print work offline; before, the pages were kept without their scripts.
 - The Play page opens in a round, on the hole that is picked: every stroke goes on from where the ball lies, and Next hole follows the cup.
   Practice shots has the single shots from the tee; the listed shots and links to a shot play as before. `make.html`: on a touch screen
   a swipe on the board moves the page and a tap draws; a switch lets a swipe draw.

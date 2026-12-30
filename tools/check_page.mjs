@@ -22,6 +22,11 @@ for (const [name, h] of Object.entries({ html, holes, print, make })) for (const
 
 for (const f of readdirSync(at('docs/js')).filter(f => f.endsWith('.js'))) readFileSync(at('docs/js/' + f), 'utf8').split('\n').forEach((l, i) => assert.ok(!/\s\/\/ .*\$\("\w+"\)\./.test(l), `docs/js/${f}:${i + 1}: code after a comment on the same line never runs`));
 
+// the offline copy (sw.js) starts with every script and data file of the pages, and with nothing that isn't there (one missing file and none of it is kept)
+{ const core = new Function(readFileSync(at('sw.js'), 'utf8').match(/const CORE = [\s\S]*?\];/)[0] + ' return CORE;')();
+  for (const f of core) assert.ok(existsSync(at(f)), `sw.js: ${f} isn't there`);
+  for (const f of readdirSync(at('docs/js'))) assert.ok(core.includes('docs/js/' + f), `sw.js does not keep docs/js/${f} for offline use`); }
+
 // a fake page: every element is a plain object; innerHTML is kept as text so the rendered cards can be read back
 const els = {};
 const el = id => els[id] ??= { id, innerHTML: '', textContent: '', value: '', hidden: false, className: '', style: {}, dataset: {},
@@ -70,6 +75,9 @@ assert.ok(html.includes('class="find wide" href="make.html"'), 'Start here has n
 for (const p of ['holes.html', 'print.html', 'make.html']) { const t = readFileSync(at(p), 'utf8'), m = t.match(/<nav id="site"[\s\S]*?<\/nav>/)[0], og = t.match(/property="og:image" content="[^"]*?(docs\/og\/[^"]+)"/)[1];   // the menu, the share picture and the map of the site know each page
   assert.equal(m.replace(' aria-current=page', ''), html.match(/<nav id="site"[\s\S]*?<\/nav>/)[0].replace(' aria-current=page', ''), p + ': another menu'); assert.ok(m.includes(`href="${p}" aria-current=page`), p + ': not marked in the menu');
   assert.ok(existsSync(at(og)), p + ': no share picture ' + og); assert.ok(readFileSync(at('sitemap.xml'), 'utf8').includes('/' + p + '<') && readFileSync(at('sw.js'), 'utf8').includes(`"${p}"`), p + ' is not in sitemap.xml or sw.js'); for (const [, f] of t.matchAll(/<script src="([^"]+)"/g)) assert.ok(existsSync(at(f)), p + ': missing ' + f); }
+for (const p of ['index.html', 'holes.html', 'print.html', 'make.html', 'stories/index.html', 'book/index.html', 'book/09-bugs.html', 'docs/fonts/fonts.css', 'docs/fonts/icons.css', 'stories/story.css', 'book/book.css'])
+  assert.ok(!/(?:<(?:link rel="(?:stylesheet|preconnect|icon)"|script|img)[^>]*(?:href|src)="?|url\()https?:/.test(readFileSync(at(p), 'utf8')), p + ' loads something from another site');
+for (const [, f] of readFileSync(at('docs/fonts/icons.css'), 'utf8').matchAll(/url\(([^)]+)\)/g)) assert.ok(existsSync(at('docs/fonts/' + f)), 'missing docs/fonts/' + f);
 for (const f of ['docs/img/kirby.png', 'manifest.webmanifest', 'sw.js', 'CHANGELOG.md']) assert.ok(existsSync(at(f)), 'missing ' + f);
 
 // ---- every cart renders, with cards in sections that have headings and a contents link each ----
@@ -77,16 +85,16 @@ for (const v of Object.keys(P.CARTS)) {
   P.pick(v, false);
   const cards = (els.codes.innerHTML.match(/class="code-card"/g) || []).length;
   assert.equal(cards, P.DATA.filter(e => e.versions.includes(v)).length, v + ': card count');
-  const sects = [...els.codes.innerHTML.matchAll(/<section class="sect(?: short)?" id="([^"]+)"/g)].map(m => m[1]);
+  const sects = [...els.codes.innerHTML.matchAll(/<details class="sect" id="([^"]+)"/g)].map(m => m[1]);
   const toc = [...els.toc.innerHTML.matchAll(/href="#([^"]+)"/g)].map(m => m[1]);
   assert.deepEqual(toc, sects, v + ': contents links match the sections');
-  assert.equal((els.codes.innerHTML.match(/class="sect short"/g) || []).length, (els.codes.innerHTML.match(/class="more"/g) || []).length, v + ': a Show all button on every shortened section');
+  assert.ok(!/<details class="sect"[^>]* open>/.test(els.codes.innerHTML), v + ': the sections start closed');
   assert.ok(sects.length >= 4 && !/<div class="code-list"><\/div>/.test(els.codes.innerHTML), v + ': empty section');
   assert.ok(!/undefined|NaN|\[object /.test(els.codes.innerHTML), v + ': undefined in a card');
 }
 // the search narrows and can come up empty
 P.pick('US', false); els.filter.value = 'wobble'; P.render();
-assert.ok((els.codes.innerHTML.match(/class="code-card"/g) || []).length >= 1 && els.nohit.hidden && !els.codes.innerHTML.includes('sect short'), 'search finds the wobble, and shows every match');
+assert.ok((els.codes.innerHTML.match(/class="code-card"/g) || []).length >= 1 && els.nohit.hidden && !/<details class="sect"(?![^>]* open>)/.test(els.codes.innerHTML), 'search finds the wobble, and opens every section with a match');
 for (const w of ['cheat', 'infinite lives', 'level select', 'invincible']) { els.filter.value = w; P.render(); assert.ok(els.nohit.hidden, 'the search finds nothing for ' + w); assert.match(els.found.textContent, /^\d+ cards? match/); }
 els.filter.value = 'zzqx'; P.render(); assert.equal(els.nohit.hidden, false, 'empty search shows the note');
 els.filter.value = '';

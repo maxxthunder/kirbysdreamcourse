@@ -21,12 +21,8 @@
 <link rel="canonical" href="https://maxxthunder.github.io/kirbysdreamcourse/">
 <link rel="apple-touch-icon" href="docs/img/icon-192.png">
 <link rel="icon" type="image/png" href="docs/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+1+Code:wght@600&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/css/flag-icons.min.css" integrity="sha384-aQuvIWWIbpu/mSqULLDiUveyYiPoJzPKAWjUmGJ+Elm+N/LJhzfZqsutsfw870JS" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/fontawesome.min.css" integrity="sha384-5t0634b3BeTSoxIIgd8lhUy22xY2BGs89gw0vReAMGcfJXXfA7fblIRGVkRFWRDL" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/solid.min.css" integrity="sha384-+CMpNM/Tv3YfWmU43LPsvXlIdOUnxSooWv5fY/Tkap65JU4QTLBHp8nMrEkIEb3u" crossorigin="anonymous">
+<link rel="stylesheet" href="docs/fonts/fonts.css">
+<link rel="stylesheet" href="docs/fonts/icons.css">
 <style>
 :root {
   /* a night sky over the course, Kirby pink for controls, warp-star gold for New */
@@ -76,6 +72,7 @@ button { cursor: pointer; }
 #front, #reads { display: grid; gap: 12px; }
 .finds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .find { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; color: var(--ink); text-decoration: none; display: flex; flex-direction: column; }
+#start .hold { bottom: auto; top: 6px; }
 .find:hover { border-color: var(--pink); }
 .find img { width: 100%; aspect-ratio: 8 / 5; object-fit: cover; background: #000; image-rendering: pixelated; }
 .find span { padding: 10px 12px 12px; display: grid; gap: 3px; font-size: 15px; line-height: 1.4; color: var(--muted); }
@@ -146,14 +143,15 @@ input[type=search] { background: var(--panel); border: 1px solid var(--line); bo
 
 /* codes and findings */
 .vi { font-size: 14px; width: 1.25em; text-align: center; color: var(--muted); flex: none; }
-.sect { display: grid; gap: 10px; scroll-margin-top: calc(var(--stick, 64px) + 8px); }
+.sect { scroll-margin-top: calc(var(--stick, 64px) + 8px); }
 #tools { scroll-margin-top: calc(var(--pb, 0px) + 8px); }
-.sect > h2 i { color: var(--pink); margin-right: 10px; font-size: .8em; width: 1.2em; text-align: center; }
+.sect > summary { cursor: pointer; padding: 10px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.sect > summary:hover { border-color: var(--pink); }
+.sect > summary h2 { display: inline; }
+.sect > summary h2 span { color: var(--muted); font: 700 15px var(--body); margin-left: 8px; }
+.sect[open] > summary { margin-bottom: 10px; }
+.sect h2 i { color: var(--pink); margin-right: 10px; font-size: .8em; width: 1.2em; text-align: center; }
 .code-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 10px; }
-/* a long section shows six until its button is pressed */
-.sect.short .code-card:nth-child(n+7) { display: none; }
-.more { justify-self: center; background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; padding: 9px 20px; font-weight: 800; min-height: 44px; }
-.more:hover { border-color: var(--pink); }
 .code-card.here { outline: 3px solid var(--star); outline-offset: 2px; }
 .code-card { scroll-margin-top: calc(var(--stick, 64px) + 12px); position: relative; min-width: 0; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 6px; align-content: start; }
 .code-card[data-kind=pw] { border-left-color: var(--pink); }
@@ -192,19 +190,19 @@ input[type=search] { background: var(--panel); border: 1px solid var(--line); bo
 .code-card:has(.badge) h3 { padding-right: 64px; }
 /* phones: the picture sits beside the text instead of filling the card (tap it for the full size) */
 @media (max-width: 600px) {
-  .code-card:has(> .thumb, > .cmp) { grid-template-columns: minmax(0, 1fr) 40%; column-gap: 10px; }
-  .code-card:has(> .thumb, > .cmp) > * { grid-column: 1; }
-  .code-card > .thumb, .code-card > .cmp { grid-column: 2; grid-row: 1 / span 3; align-self: start; }
-  .code-card:has(> .thumb, > .cmp) h3 { padding-right: 0; }
+  .code-card:has(> .thumb, > .cmp, > .filmbox) { grid-template-columns: minmax(0, 1fr) 40%; column-gap: 10px; }
+  .code-card:has(> .thumb, > .cmp, > .filmbox) > * { grid-column: 1; }
+  .code-card > .thumb, .code-card > .cmp, .code-card > .filmbox { grid-column: 2; grid-row: 1 / span 3; align-self: start; }
+  .code-card:has(> .thumb, > .cmp, > .filmbox) h3 { padding-right: 0; }
   .code-card .note[open] { grid-column: 1 / -1; }
 }
 .empty { color: var(--muted); }
 #shot { padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink); max-width: 96vw; max-height: 94vh; }
 #shot::backdrop { background: rgb(0 0 0 / .8); }
 #shot figure { margin: 0; display: grid; gap: 8px; padding: 12px; }
-#shot_box > img { display: block; max-width: calc(96vw - 26px); max-height: calc(94vh - 130px); width: auto; height: auto; image-rendering: pixelated; justify-self: center; }
+#shot_box img:not(.cmp img) { display: block; max-width: calc(96vw - 26px); max-height: calc(94vh - 130px); width: auto; height: auto; image-rendering: pixelated; justify-self: center; }
 #shot .cmp { max-width: min(calc(96vw - 26px), calc((94vh - 130px) * 8 / 7), 896px); width: 100vw; justify-self: center; }
-#shot_box { display: grid; }
+#shot_box { display: grid; } #shot_box .filmbox { justify-self: center; }
 .shotnav { display: flex; justify-content: center; align-items: center; gap: 14px; font-weight: 700; color: var(--muted); }
 .cmp .zoom { position: absolute; top: 6px; right: 6px; width: 28px; height: 28px; border-radius: 50%; border: 0; background: rgb(0 0 0 / .7); color: #fff; z-index: 1; line-height: 1; }
 #shot figcaption { font-weight: 700; text-align: center; padding-right: 36px; }
@@ -212,7 +210,7 @@ input[type=search] { background: var(--panel); border: 1px solid var(--line); bo
 details.about { color: var(--muted); font-size: 15px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
 details.about summary { cursor: pointer; color: var(--ink); font-weight: 800; }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; }
-footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 14px; color: var(--muted); flex-wrap: wrap; }
+footer { display: flex; justify-content: space-between; padding-right: 64px; /* clear of #totop */ align-items: center; gap: 16px; font-size: 14px; color: var(--muted); flex-wrap: wrap; }
 footer a { text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
 footer a:hover { text-decoration: underline; }
 /* tools: save editor, IPS patcher, Game Genie */
@@ -270,6 +268,7 @@ footer a:hover { text-decoration: underline; }
   .stats button { min-height: 44px; }
 }
 </style>
+<script src="docs/js/films.js"></script>
 <script>const toHole = () => { if (/[#&]hole=/.test(location.hash)) location.replace("holes.html" + location.hash); }; toHole();   // links from when the viewer was on this page</script>
 <script>
 // the light theme's prefers-color-scheme rules; a saved choice forces them on or off before the first paint
@@ -313,7 +312,7 @@ try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) fo
     <p class="hint" id="found" role="status"></p>
     <nav id="toc" aria-label="Sections"></nav></div>
     <p class="hint">Codes with a dash, like C2E5-4F64, are for the Game Genie: type them into one, or into the cheat window of an emulator. More on codes in <a href="book/06-secrets.html#ch-06-open-everything-at-once">the book</a>.</p>
-    <div id="codes" style="display:grid;gap:22px"></div>
+    <div id="codes" style="display:grid;grid-template-columns:minmax(0,1fr);gap:10px"></div>
     <p class="empty" id="nohit" hidden>Nothing on this cart matches.</p>
   </div>
 
@@ -368,12 +367,12 @@ try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) fo
     <summary>Where these come from</summary>
     <p>Each cart was disassembled and its code read; the codes and most findings were then run in an emulator (Mesen 2),
       often with test scripts that drive the game. A magnifying glass marks our own finds, not published before as far as we know; ★ New marks what the latest update added.</p>
-    <p>Addresses, method and more screenshots are in the research notes: <a href="docs/kdc.md">docs/kdc.md</a> (the retail carts: codes, then <a href="docs/kdc_play.md">how it plays</a>, <a href="docs/kdc_hidden.md">debug and unused content</a>, <a href="docs/kdc_text.md">Kirby Bowl's text</a>, <a href="docs/kdc_regions.md">region differences</a> and <a href="docs/kdc_versions.md">the three programs compared</a>) and
-      <a href="docs/tee.md">docs/tee.md</a> (the prototype). With the names in the project's <code>disasm/</code> folder, its tools write out the programs of three carts from your own ROM and build them again byte for byte; the IPS patches are on the cards and in the cart's Patches section.</p>
+    <p>Addresses, method and more screenshots are in the research notes: <a href="https://github.com/maxxthunder/kirbysdreamcourse/blob/main/docs/kdc.md">docs/kdc.md</a> (the retail carts: codes, then <a href="https://github.com/maxxthunder/kirbysdreamcourse/blob/main/docs/kdc_play.md">how it plays</a>, <a href="https://github.com/maxxthunder/kirbysdreamcourse/blob/main/docs/kdc_hidden.md">debug and unused content</a>, <a href="https://github.com/maxxthunder/kirbysdreamcourse/blob/main/docs/kdc_text.md">Kirby Bowl's text</a>, <a href="https://github.com/maxxthunder/kirbysdreamcourse/blob/main/docs/kdc_regions.md">region differences</a> and <a href="https://github.com/maxxthunder/kirbysdreamcourse/blob/main/docs/kdc_versions.md">the three programs compared</a>) and
+      <a href="https://github.com/maxxthunder/kirbysdreamcourse/blob/main/docs/tee.md">docs/tee.md</a> (the prototype). With the names in the project's <code>disasm/</code> folder, its tools write out the programs of three carts from your own ROM and build them again byte for byte; the IPS patches are on the cards and in the cart's Patches section.</p>
     <p class="hint legend" id="legend"></p>
   </details>
-  <p class="hint">Fan research. Kirby is a trademark of Nintendo and HAL Laboratory; this site is not affiliated with them.</p>
-  <footer><a href="README.md"><i class="fa-solid fa-book" aria-hidden="true"></i>README</a><a href="CHANGELOG.md">v0.12.0</a></footer>
+  <p class="hint">Fan research. Kirby is a trademark of Nintendo and HAL Laboratory; this site is not affiliated with them. <a href="https://github.com/maxxthunder/kirbysdreamcourse/issues">Report a mistake</a>.</p>
+  <footer><a href="https://github.com/maxxthunder/kirbysdreamcourse/blob/main/README.md"><i class="fa-solid fa-book" aria-hidden="true"></i>README</a><a href="https://github.com/maxxthunder/kirbysdreamcourse/blob/main/CHANGELOG.md">v0.12.0</a></footer>
 </main>
 <dialog id="shot" aria-label="Picture viewer"><figure><div id="shot_box"></div><figcaption id="shot_cap"></figcaption>
   <div class="shotnav"><button type="button" class="btn" id="shot_prev"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i> Prev</button>
@@ -432,8 +431,7 @@ applyTheme();
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
 // <shared
 
-document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "IMG" || !/\.gif$/.test(i.src) || !matchMedia("(prefers-reduced-motion: reduce)").matches) return; const c = document.createElement("canvas"); c.width = i.naturalWidth; c.height = i.naturalHeight; c.getContext("2d").drawImage(i, 0, 0); try { i.src = c.toDataURL(); } catch (x) {} }, true);   // asked for less motion: a GIF stays on its first picture
-let cart = null, onlyNew = false, shown = new Set();   // shown: the long sections opened with their button
+let cart = null, onlyNew = false, shown = new Set();   // shown: the sections opened by hand
 const forCart = v => DATA.filter(e => e.versions.includes(v));
 const STORIES = [
  {
@@ -576,9 +574,10 @@ const STORIES = [
 ;   // stories/stories.json (python tools/stories.py)
 const secName = s => s === "Debug" ? "Debug features" : s;
 
-// pictures load as lossless WebP (tools/webp.py); a browser or a picture without one falls back to the PNG
-const webp = f => f.replace(/\.png$/, ".webp");
-document.addEventListener("error", e => { const t = e.target; if (t.tagName === "IMG" && /\.webp$/.test(t.src)) t.src = t.src.replace(/\.webp$/, ".png"); }, true);
+// pictures load as lossless WebP (tools/webp.py); a browser or a picture without one falls back to the PNG or GIF
+const webp = f => f.replace(/\.(png|gif)$/, ".webp"), HOLD = `<button type="button" class="hold" hidden></button>`;   // HOLD: a film's pause button (docs/js/films.js)
+const boxed = (f, h) => /\.gif$/.test(f) ? `<div class="filmbox">${h}${HOLD}</div>` : h;
+document.addEventListener("error", e => { const t = e.target; if (t.tagName === "IMG" && /\.webp$/.test(t.src)) t.src = t.src.replace(/\.webp$/, t.src.includes("/gif/") ? ".gif" : ".png"); }, true);
 const TITLE = document.title;
 
 // ---------- cart picker ----------
@@ -595,8 +594,8 @@ const START = [
   ["TEE", "Four extra classes", "The golf game before Kirby", "Dream Course grew out of this 1992 prototype. What came through, and what was dropped.", "stories/from-tee-to-dream.html"],
 ];
 const startCard = ([v, code]) => DATA.find(e => e.versions.includes(v) && e.code === code);
-const tile = (href, img, small, b, text) => `<a class="find" href="${href}"><img src="docs/img/${esc(img)}" alt="" loading="lazy"><span><small>${esc(small)}</small><b>${esc(b)}</b>${esc(text)}</span></a>`;
-$("start").innerHTML = START.map((s, i) => { const e = startCard(s); return tile(s[4] || "#start-" + (i + 1), webp(e.gif || e.thumb || e.img), CARTS[s[0]].name, s[2], s[3]); }).join("");
+const tile = (href, img, small, b, text) => boxed(img, `<a class="find" href="${href}"><img src="docs/img/${esc(webp(img))}" alt="" loading="lazy"><span><small>${esc(small)}</small><b>${esc(b)}</b>${esc(text)}</span></a>`);
+$("start").innerHTML = START.map((s, i) => { const e = startCard(s); return tile(s[4] || "#start-" + (i + 1), e.gif || e.thumb || e.img, CARTS[s[0]].name, s[2], s[3]); }).join("");
 $("tiles").innerHTML = STORIES.slice(0, 6).map(x => tile("stories/" + x.file, x.pic, CARTS[x.cart.toUpperCase()].name, x.title, "")).join("");
 $("allstories").textContent = `All ${STORIES.length} stories`;
 function show(e) {   // open the section a card is in, and go to it
@@ -642,7 +641,7 @@ const cmpHTML = e => `<div class="cmp"><img src="docs/img/${esc(webp(e.cmp[1]))}
 let shots = [], shotSet = shots, shotAt = 0;   // the pictures on show, in page order, for the viewer's Prev / Next
 const thumb = e => { if (!e.cmp && !e.img && !e.gif) return ""; const i = shots.push(e) - 1;
   return e.cmp ? cmpHTML(e) + `<button type="button" class="zoom" data-i="${i}" aria-label="Open larger"><i class="fa-solid fa-expand" aria-hidden="true"></i></button></div>`
-  : `<button type="button" class="thumb" data-i="${i}"><img src="docs/img/${esc(webp(e.gif || e.thumb || e.img))}" width="${e.wh[0]}" height="${e.wh[1]}" alt="${esc(e.alt || e.effect)}" loading="lazy"></button>`; };
+  : boxed(e.gif || e.img, `<button type="button" class="thumb" data-i="${i}"><img src="docs/img/${esc(webp(e.gif || e.thumb || e.img))}" width="${e.wh[0]}" height="${e.wh[1]}" alt="${esc(e.alt || e.effect)}" loading="lazy"></button>`); };
 // further pictures of a card, folded away (loading="lazy": fetched only once opened)
 const extras = e => e.more ? `<details class="note extra"><summary>${e.more.length > 1 ? e.more.length + " more pictures" : "One more picture"}</summary>${e.more.map(x => `<p>${esc(x.effect)}</p>` + thumb(x)).join("")}</details>` : "";
 // recordings (docs/audio/<path>.mp3), one button each, labelled by file name
@@ -673,30 +672,28 @@ function render() {
   const names = [...new Set([...ORDER, ...list.map(e => secName(e.section))])].filter(s => list.some(e => secName(e.section) === s));
   const id = s => "s-" + s.toLowerCase().replace(/[^a-z]+/g, "-");
   $("toc").innerHTML = names.map(s => `<a href="#${id(s)}">${esc(s)}<span>${list.filter(e => secName(e.section) === s).length}</span></a>`).join("");
-  const all = q.length || onlyNew, pic = e => e.gif || e.img || e.cmp;   // a search shows every match; else a long section shows six, those with a picture first
-  const cut = s => { const l = list.filter(e => secName(e.section) === s); if (all || l.length < 9) return [l, false];
-    const top = l.filter(pic).concat(l.filter(e => !pic(e))).slice(0, 6); return [top.concat(l.filter(e => !top.includes(e))), !shown.has(s)]; };
-  $("codes").innerHTML = names.map(s => { const [l, short] = cut(s); return `<section class="sect${short ? " short" : ""}" id="${id(s)}"><h2>${SECT_ICON[s] ? `<i class="fa-solid ${SECT_ICON[s]}" aria-hidden="true"></i>` : ""}${esc(s)}</h2>
-    <div class="code-list">${l.map(card).join("")}</div>${short ? `<button type="button" class="more" data-s="${esc(s)}">Show all ${l.length}</button>` : ""}</section>`; }).join("");
+  const all = q.length || onlyNew;   // a search opens every section with a match
+  $("codes").innerHTML = names.map(s => { const l = list.filter(e => secName(e.section) === s); return `<details class="sect" id="${id(s)}" data-s="${esc(s)}"${all || shown.has(s) ? " open" : ""}><summary><h2>${SECT_ICON[s] ? `<i class="fa-solid ${SECT_ICON[s]}" aria-hidden="true"></i>` : ""}${esc(s)}<span>${l.length}</span></h2></summary>
+    <div class="code-list">${l.map(card).join("")}</div></details>`; }).join("");
   $("nohit").hidden = list.length > 0; $("found").textContent = !q.length ? "" : list.length ? `${list.length} card${list.length > 1 ? "s match" : " matches"}` : "Nothing on this cart matches";
 }
 $("filter").oninput = () => { render(); stick();
   if ($("codes").getBoundingClientRect().top < $("findbar").getBoundingClientRect().bottom) $("codes").scrollIntoView({ block: "start" }); };   // searched from far down: up to the matches
 $("gstats").onclick = e => { const b = e.target.closest("#fresh"); if (!b) return; onlyNew = !onlyNew; b.setAttribute("aria-pressed", onlyNew); render(); };
-$("toc").onclick = e => { const a = e.target.closest("a"); if (!a) return; e.preventDefault(); const s = document.querySelector(a.getAttribute("href")), t = s.querySelector("h2");
-  t.tabIndex = -1; t.focus({ preventScroll: true }); s.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
+$("toc").onclick = e => { const a = e.target.closest("a"); if (!a) return; e.preventDefault(); const s = document.querySelector(a.getAttribute("href")), t = s.querySelector("summary");
+  s.open = true; shown.add(s.dataset.s); t.focus({ preventScroll: true }); s.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
 
 // ---------- screenshots ----------
 $("codes").onclick = e => {
-  const m = e.target.closest(".more");
-  if (m) { shown.add(m.dataset.s); const s = m.parentNode; s.classList.remove("short"); m.remove(); const next = s.querySelectorAll(".code-card")[6]; next.tabIndex = -1; next.focus({ preventScroll: true }); return; }
+  const m = e.target.closest(".sect > summary");
+  if (m) { const s = m.parentNode; shown[s.open ? "delete" : "add"](s.dataset.s); return; }   // the browser opens or closes it after this
   const c = e.target.closest(".clip");
   if (c) { if (playAll) setPlayAll(false); const again = playing === c; stopClip(); if (!again) { player.src = c.dataset.src; player.play().catch(() => {}); playing = c; c.setAttribute("aria-pressed", "true"); c.querySelector("i").className = "fa-solid fa-stop"; } return; }
   const b = e.target.closest(".thumb, .zoom"); if (!b) return;
   shotSet = shots; showShot(+b.dataset.i); $("shot").showModal(); $("shot_next").focus(); };   // so the arrow keys page, not the slider
 function showShot(i) {
   shotAt = (i + shotSet.length) % shotSet.length; const e = shotSet[shotAt];
-  $("shot_box").innerHTML = e.cmp ? cmpHTML(e) + "</div>" : `<img src="docs/img/${esc(webp(e.gif || e.img))}" alt="${esc(e.alt || e.effect)}">`;
+  $("shot_box").innerHTML = e.cmp ? cmpHTML(e) + "</div>" : boxed(e.gif || e.img, `<img src="docs/img/${esc(webp(e.gif || e.img))}" alt="${esc(e.alt || e.effect)}">`);
   $("shot_cap").textContent = e.effect; $("shot_n").textContent = `${shotAt + 1} of ${shotSet.length}`;
 }
 $("shot_prev").onclick = () => showShot(shotAt - 1);
@@ -922,7 +919,7 @@ function follow(v) {
 const h = location.hash.slice(1).toUpperCase();
 follow(h);
 if (h === "TOOLS") $("tools").scrollIntoView();
-addEventListener("hashchange", () => { toHole(); const v = location.hash.slice(1).toUpperCase(); if (!follow(v) && !v && cart) home(frontY); });   // a link opened in this tab
+addEventListener("hashchange", () => { $("shot").close(); toHole(); const v = location.hash.slice(1).toUpperCase(); if (follow(v)) { if (CARTS[v]) $("game").scrollIntoView({ block: "start" }); } else if (!v && cart) home(frontY); });   // a link opened in this tab, Back or Forward: another cart starts at its top
 </script>
 </body>
 </html>

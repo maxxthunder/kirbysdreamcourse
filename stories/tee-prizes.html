@@ -14,11 +14,8 @@
 <link rel="canonical" href="https://maxxthunder.github.io/kirbysdreamcourse/stories/tee-prizes.html">
 <meta name="theme-color" content="#17121c">
 <link rel="icon" type="image/png" href="../docs/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+1+Code:wght@600&display=swap">
-<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}
-document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "IMG" || !/\.gif$/.test(i.src) || !matchMedia("(prefers-reduced-motion: reduce)").matches) return; const c = document.createElement("canvas"); c.width = i.naturalWidth; c.height = i.naturalHeight; c.getContext("2d").drawImage(i, 0, 0); try { i.src = c.toDataURL(); } catch (x) {} }, true);</script>
+<link rel="stylesheet" href="../docs/fonts/fonts.css">
+<script>try { const t = JSON.parse(localStorage.getItem("kdc") || "{}").theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <link rel="stylesheet" href="story.css">
 <style>
 /* the site's menu, the same on every page (tools/menu.py) */
@@ -29,6 +26,7 @@ document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "
 #site a[aria-current] { border-color: var(--pink); background: var(--pink-soft); }
 @media (max-width: 600px) { #site { gap: 5px; } #site a { font-size: 14px; padding: 12px 2px; } }
 </style>
+<script src="../docs/js/films.js"></script>
 </head>
 <body>
 <nav id="site" aria-label="Site"><a href="../">Codes</a><a href="../holes.html">Play</a><a href="../make.html">Make</a><a href="../print.html">3D print</a><a href="../stories/" aria-current=page>Stories</a><a href="../#tools">Tools</a></nav>
@@ -37,23 +35,23 @@ document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "
   <p class="kicker">Story · Special Tee Shot (prototype)</p>
   <h1>Two prizes the game takes back</h1>
   <p class="lede">Finish the Master class in Special Tee Shot and no new class opens. Finish a class far under par and nobody says a word about it. Both times the game had a prize ready, and took it back.</p>
-  <p class="meta">2 min read · New finding · From the notes: <a href="../docs/tee.md">tee.md</a></p>
+  <p class="meta">2 min read · New finding · From the notes: <a href="https://github.com/maxxthunder/kirbysdreamcourse/blob/main/docs/tee.md">tee.md</a></p>
 
   <h2>Prize one: the SUPER ball</h2>
   <p>Finish a class alone at 11 under par or better and the cart makes a note of it. That note should open a hidden row in the shot menu: SELECT BALL, with a SUPER ball that <a href="tee-super-ball.html">stops where it lands</a>. But the menu wipes the note before it looks. Change that one step and the prize is there.</p>
   <figure>
-    <img src="../docs/img/show_wind_super_reward.png" width="516" height="224" alt="The shot menu on the first tee of the Amateur class, twice. Left, as the cart is, it reads SELECT SHOT with NORMAL lit. Right, with the code, it reads SELECT BALL with SUPER lit." loading="lazy">
+    <img src="../docs/img/show_wind_super_reward.webp" width="516" height="224" alt="The shot menu on the first tee of the Amateur class, twice. Left, as the cart is, it reads SELECT SHOT with NORMAL lit. Right, with the code, it reads SELECT BALL with SUPER lit." loading="lazy">
     <figcaption>After a Beginner class at 23 under: left as the cart is, right with <code>C230-14D3</code>. The scores were written in by a script.</figcaption>
   </figure>
   <p>The words for it may be there too. Two texts in the lettering of the class-finished scene are never shown: YOU GET A, and SUPER BALL. That they belong to this prize is a guess.</p>
   <figure>
-    <img src="../docs/img/gif/show_wind_you_get.gif" class="x2" width="256" height="224" alt="A reconstruction: the class-finished scene at night, in front of a fairground with a roller coaster and a Ferris wheel. Letters fly in over three cartoon ball characters and read YOU GET A SUPER BALL, SCORE -24." loading="lazy">
+    <div class="filmbox"><img src="../docs/img/gif/show_wind_you_get.webp" class="x2" width="256" height="224" alt="A reconstruction: the class-finished scene at night, in front of a fairground with a roller coaster and a Ferris wheel. Letters fly in over three cartoon ball characters and read YOU GET A SUPER BALL, SCORE -24." loading="lazy"><button type="button" class="hold" hidden></button></div>
     <figcaption>Reconstruction, not a real screen of the game: the two lost texts put where it normally reads YOU FINISHED.</figcaption>
   </figure>
   <h2>Prize two: four more classes</h2>
   <p>After Master the game counts one more class as open, takes it back at once and jumps over the scene that should follow. The scene is still there: GO TO NEXT CLASS, the hillside slides over to a second page, and the stop sign in front of EXTRA 1 flies off. Finish that one and EXTRA 2 opens, up to EXTRA 4.</p>
   <figure>
-    <img src="../docs/img/gif/show_wind_extra_opens.gif" class="x2" width="256" height="224" alt="After the Master class the words GO TO NEXT CLASS appear, the hillside menu slides over to EXTRA 1 to EXTRA 4, and the stop sign in front of EXTRA 1 flies off" loading="lazy">
+    <div class="filmbox"><img src="../docs/img/gif/show_wind_extra_opens.webp" class="x2" width="256" height="224" alt="After the Master class the words GO TO NEXT CLASS appear, the hillside menu slides over to EXTRA 1 to EXTRA 4, and the stop sign in front of EXTRA 1 flies off" loading="lazy"><button type="button" class="hold" hidden></button></div>
     <figcaption>Opened by two codes. A script forced the end of the round, and a few other codes were on in the film.</figcaption>
   </figure>
   <h2>What is behind the stop signs</h2>
@@ -72,7 +70,7 @@ document.addEventListener("load", e => { const i = e.target; if (i.tagName !== "
     <li><a href="course3-intro.html"><img src="../docs/img/stories/course3-intro.webp" alt="" loading="lazy"><div><small>Kirby&#x27;s Dream Course (USA)</small><b>Kirby from behind: the frames that looked unused</b>
       <span>Seven frames of Kirby facing away never come up in the game&#x27;s pose tables. They are the course 3 and 5 intros, which load them their own way.</span></div></a></li>
   </ul>
-  <p class="meta" style="border:0;margin-top:18px"><a href="./">All 17 stories →</a></p>
+  <p class="meta" style="border:0;margin-top:18px"><a href="./">All 17 stories →</a> · <a href="https://github.com/maxxthunder/kirbysdreamcourse/issues">Report a mistake</a></p>
 </main>
 </body>
 </html>
