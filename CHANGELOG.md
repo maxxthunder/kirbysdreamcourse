@@ -2,7 +2,8 @@
 
 Changes to the Kirby's Dream Course codes page and research notes.
 
-## Unreleased
+## 1.0.0 (2026-12-30)
+The first version on the web.
 - The recordings of the games' music are no longer on the site; the unused sound effects and the BYOON jingle stay. `tools/emu/record_audio.py` records the music from your own ROM.
 - The fonts, icons and flags are part of the site (`docs/fonts/`, `tools/fonts.py`): the pages load nothing from other sites, and look the same offline.
 - A licence (MIT) for our own code and text, a Report a mistake link on the pages, and a README that starts with what the site is. Links to the notes open them on GitHub.

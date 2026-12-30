@@ -1,8 +1,8 @@
 # Kirby's Dream Course: codes, secrets and every hole in 3D
 
-A fan site about Kirby's Dream Course (Super NES, 1995), its Japanese original Kirby Bowl and the Special Tee Shot prototype.
+**[Open the site →](https://maxxthunder.github.io/kirbysdreamcourse/)** &nbsp;[![v1.0.0](https://img.shields.io/badge/version-1.0.0-ff8fc4)](CHANGELOG.md) [![live site](https://img.shields.io/badge/live-github.io-3984ff)](https://maxxthunder.github.io/kirbysdreamcourse/)
 
-**[Open the site](https://maxxthunder.github.io/kirbysdreamcourse/)**
+A fan site about Kirby's Dream Course (Super NES, 1995), its Japanese original Kirby Bowl and the Special Tee Shot prototype.
 
 [![Play the holes in 3D: the eight holes of course 1](docs/og/holes.jpg)](https://maxxthunder.github.io/kirbysdreamcourse/holes.html)
 
